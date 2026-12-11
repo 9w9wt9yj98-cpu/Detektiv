@@ -4,7 +4,7 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 
 **Spela:** https://9w9wt9yj98-cpu.github.io/Detektiv/ (fungerar i mobilen och kan läggas på hemskärmen)
 
-**Status:** Sex spelbara fall: 1 *Halsbandet på Ekbacka* (scenundersökning), 2 *Nattåget mot Narvik* (förhör), 3 *Middagen på Solgläntan* (logikrutnät), 4 *Brudskålen* (bildjämförelse), 5 *Kvart i elva* (tidslinje med gångtider) och 6 *Fyren på Gråskär* (dokumentanalys, opålitlig berättare).
+**Status:** Elva spelbara fall i tre kapitel: 1 *Halsbandet på Ekbacka* (scenundersökning), 2 *Nattåget mot Narvik* (förhör), 3 *Middagen på Solgläntan* (logikrutnät), 4 *Brudskålen* (bildjämförelse), 5 *Kvart i elva* (tidslinje med gångtider), 6 *Fyren på Gråskär* (dokumentanalys, opålitlig berättare), 7 *Sista akten* (förhör), 8 *Nyårsnatten på Vitanäs* (tidslinje), 9 *Fjällgården, 1968* (dokument, tidshopp), 10 *Grönt bläck* (logikrutnät) och 11 *Låda sju* (bildjämförelse).
 
 ## Så spelar du
 

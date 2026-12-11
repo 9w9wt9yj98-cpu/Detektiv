@@ -24,7 +24,8 @@ export async function visaMeny(app) {
   for (const [ki, kap] of idx.kapitel.entries()) {
     const { oppet, krav, foregaende } = kapStatus[ki];
     kort.push(`<h2 class="kapitel">${esc(kap.titel)}</h2>`);
-    const lasText = oppet ? '' : `Öppnas när ${esc(kortTitel(foregaende.titel))} är avslutat${krav ? ` – eller när du når rangen ${esc(krav.namn)} (${krav.krav - glas} förstoringsglas kvar)` : ''}.`;
+    const rangText = krav && glas < krav.krav ? ` – eller när du når rangen ${esc(krav.namn)} (${krav.krav - glas} förstoringsglas kvar)` : '';
+    const lasText = oppet ? '' : `Öppnas när ${esc(kortTitel(foregaende.titel))} är avslutat${rangText}.`;
     if (!oppet) kort.push(`<p class="kapitel-las">🔒 ${lasText} Ett fall räknas som avslutat när du har löst det eller valt att se lösningen.</p>`);
     for (const post of kap.fall) {
       if (post.kommer) {
