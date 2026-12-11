@@ -613,3 +613,15 @@ Martin: ”Kör verklig grafik som standard, jag vill ha ett bra grafiskt spel.�
 - **Tester:** `node test/spela.mjs` och `npm test` kör standardstilen, alltså den verkliga. `STIL=vanlig` kör den enkla. Utan grafikkort hinner skärmbilderna i fall 1 inte tas inom tidsgränsen i den verkliga stilen; då behövs `TIDSFAKTOR=3`.
 
 **Att följa upp:** bildhastigheten på riktiga telefoner är inte mätt här – testmiljön saknar grafikkort. Personerna är fortfarande de enkla figurerna, eftersom det inte finns fria modeller som passar epokerna.
+
+## Verklig grafik: riktiga 3D-personer (december 2026) – väntar på Martins godkännande
+
+Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personerna. Alla **60 personer** i fall 1–11 ersätts nu automatiskt i den verkliga stilen av två riggade CC0-basmodeller från MakeHuman-projektet och Margaret Toigos kostympaket (`suits01`), utan att någon fall-JSON behöver ändras. I den enkla stilen (`?stil=vanlig`) står de gamla figurerna kvar oförändrade.
+
+- **Två basmodeller (`modeller/person_man.glb`, 744 kB och `modeller/person_kvinna.glb`, 723 kB – totalt 1,47 MB):** riggade med skelett och separata materialzoner (`rock`, `byxor`/`kjol`, `skjorta`, `slips`, `har`, `hud`, `ogon`, `skor`) så varje person behåller sina färger ur fallets JSON. Källor och CC0-licenser i `modeller/KALLOR.md`.
+- **Poser och liv (`js/tre/personmodell.js`):** varje modell har tre bakade poser (`sta`, `sta2` för variation mellan stående personer i samma rum, samt `sitta` för sittande personer; liggande personer använder den avslappnade `sta`-posen). Stående och sittande personer har en svag andningsrörelse i bröstkorgen och vrider huvudet lätt mot spelaren när man går fram.
+- **Tillbehör fästa på skelettets ben:** hatt, skärmmössa, sjalett, glasögon och skägg sitter på huvudbenet (och följer med när personen vrider på huvudet), förkläde på överkroppen och Johans spjälkade ben i fall 6 på vadbenet.
+- **Prestanda och offline:** klonas med `SkeletonUtils.clone` (redan vendrad i `vendor/three/addons/`) med delade geometrier och texturer; modellerna förladdas för intilliggande rum och ligger i `sw.js`.
+
+Före- och efterbilder: `docs/bilder/modeller-personer/`.
+
