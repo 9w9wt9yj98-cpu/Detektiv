@@ -669,4 +669,14 @@ Lättviktiga visuella och ljudmässiga stämningseffekter utan extra textur- ell
   - Tre nya miljöljud: `sorl` (avlägset balsals- och teatersorl i fall 7 och 8), `knarr` (glest träknarr i gamla salar och scengolv i fall 7 och 8) och `vatten` (kluckande kanalvatten kring kanalångaren i fall 10).
 - **Färgtonade medaljonger (`js/vyer/gemensamt.js`, `css/stil.css`):** varje person får en egen dämpad, tidsenlig nyans (åtta sepia-/juveltoner med mässingsram) så personerna känns igen direkt mellan presentationssida, 3D-förhör, anteckningsbok, tidslinje och anklagelse.
 
+## Livligare 3D-rum: tavlor, speglar, hyllor, växter och lister (december 2026) – väntar på beslut
+
+För att göra rummen i alla elva fall mer ombonade och levande har spelet fått en geometri-medveten inredningsmotor (`js/tre/inredning.js`) och tolv tidstypiska konstverk i `bilder/tavlor/*.jpg` (totalt ca 519 kB, hämtas vid behov till `detektiv-resurser-v2`):
+
+- **Väggdekorationer utan krockar (`inredRum` i `js/tre/inredning.js`):** räknar fram fria väggsträckor utifrån befintliga möbler, dörrar, fönster och interaktiva markörer (`halo`) och hänger upp inramade målningar, kopparstick, botaniska planscher, speglar (som speglar rummets ljus i den verkliga stilen), bokhyllor på väggen (`vagghylla`) samt diskreta dekorlampetter (utan extra `PointLight` för att spara mobil-GPU). Befintliga `fancy_picture_frame_01.glb` och `02.glb` återanvänds med egen duk över `canvas`-ytan.
+- **Befintliga porträtt & tavlor:** oljeporträtten i Vitanäs porträttgalleri och disponentens rum i fall 11 får snidade 3D-ramar i den verkliga stilen, och den fasta tavlan i fall 2 får målad duk (medan fotot i fall 9, `motiv: "foto"`, lämnas orört).
+- **Arkitektoniska lister, mattor och hörnmöbler:** inomhusrum får golv-, bröst- och hörnlister i ett enda sammanslaget ritanrop (avklippta runt dörrar och fönster), nya varianter av `T.matta(variant)` på tomma golv utan golvledtrådar, samt krukväxter och små hörnbord i fria hörn med god marginal till dörrar, startpunkt och ledtrådar.
+- **Känsliga rum och enkel stil:** råa miljöer (tornet, lanternan, lindraget, undre maskineriet, skidrummet, utomhus) lämnas kala, och väggar/golv som förekommer på fotografier i bildjämförelserna (skänken i fall 4, ritkontorets norrvägg i fall 11, kulisserna på scenen i fall 7) skyddas helt. Bakom `?stil=vanlig` ritas förbättrade `T.malning(seed)`, `T.matta(variant)` och `T.spegel()` utan extra filhämtningar, och ingen dekor kan någonsin blockera klick (`raycast`).
+
+
 

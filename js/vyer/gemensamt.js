@@ -68,8 +68,10 @@ export function modal(inner, { klass = '', onStang } = {}) {
   requestAnimationFrame(() => el.classList.add('oppen'));
   const stang = () => { el.classList.remove('oppen'); setTimeout(() => el.remove(), 180); onStang?.(); };
   const skapad = performance.now();
-  // Ignorera "spökklick" från trycket som öppnade kortet
-  el.addEventListener('click', (e) => { if (e.target === el && performance.now() - skapad > 450) stang(); });
+  // Ignorera "spökklick" från trycket som öppnade kortet (även när en tung bildruta fördröjer click)
+  let nedPa = false;
+  el.addEventListener('pointerdown', (e) => { nedPa = e.target === el; });
+  el.addEventListener('click', (e) => { if (nedPa && e.target === el && performance.now() - skapad > 450) stang(); nedPa = false; });
   $$('[data-stang]', el).forEach((b) => b.addEventListener('click', stang));
   return { el, stang };
 }

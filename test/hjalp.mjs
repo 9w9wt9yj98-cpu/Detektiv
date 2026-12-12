@@ -42,13 +42,18 @@ export async function undersok(p, id, x, z, { viaKnapp = false } = {}) {
       pos = await p.evaluate((id) => window.__detektiv.motor.projicera(id), id);
     }
     assert.ok(pos?.synlig, `${id} syns inte`);
-    await vanta(150);
-    pos = await p.evaluate((id) => window.__detektiv.motor.projicera(id), id);
-    const r = await p.locator('.rum3d-canvas').boundingBox();
-    const px = r.x + pos.x * r.width, py = r.y + pos.y * r.height;
-    if (p.mobil) await p.touchscreen.tap(px, py); else await p.mouse.click(px, py);
+    const kort = p.locator('.modal-bakgrund.oppen, .bok-bakgrund.oppen').first();
+    for (let forsok = 0; forsok < 3; forsok++) {
+      await vanta(150);
+      pos = await p.evaluate((id) => window.__detektiv.motor.projicera(id), id);
+      const r = await p.locator('.rum3d-canvas').boundingBox();
+      const px = r.x + pos.x * r.width, py = r.y + pos.y * r.height;
+      if (p.mobil) await p.touchscreen.tap(px, py); else await p.mouse.click(px, py);
+      try { await kort.waitFor({ timeout: (forsok < 2 ? 1500 : 4000) * TID }); break; }
+      catch (e) { if (forsok === 2) throw e; }
+    }
   }
-  await p.locator('.modal-bakgrund.oppen, .bok-bakgrund.oppen').first().waitFor({ timeout: 4000 * TID });
+  if (viaKnapp) await p.locator('.modal-bakgrund.oppen, .bok-bakgrund.oppen').first().waitFor({ timeout: 4000 * TID });
   await vanta(200);
 }
 /** Snabbare: undersök via testkroken (används för att gå igenom många föremål). */

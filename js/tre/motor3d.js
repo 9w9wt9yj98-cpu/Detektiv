@@ -10,6 +10,7 @@ const ersattMedModell = (...a) => import('./modeller.js').then((m) => m.ersattMe
 const ersattPerson = (...a) => import('./personmodell.js').then((m) => m.ersattPerson(...a)).catch((e) => { console.warn('Personmodellerna kunde inte laddas', e); return null; });
 import { Kontroller } from './kontroller.js';
 import { byggDamm, byggEld, byggFyrstrale } from './stamning.js';
+import { inredRum } from './inredning.js';
 
 const OGONHOJD = 1.6, RADIE = 0.28, FART = 1.7, MAX_AVSTAND = 3.4;
 // Markörerna (utropstecken m.m.) syns när man är närmare än SYNS_AVSTAND och tonas in över TONING meter.
@@ -94,7 +95,7 @@ export class Rum3D {
   }
 
   /** Bygger rummet från JSON. `inspekterade` = id:n som redan undersökts. */
-  ladda(rum, { inspekterade = new Set(), position = null } = {}) {
+  ladda(rum, { inspekterade = new Set(), position = null, fallId = null, rumId = null } = {}) {
     this.rensa();
     this.rum = rum;
     const scen = (this.scen = new THREE.Scene());
@@ -170,6 +171,7 @@ export class Rum3D {
       if (flimrar) this.flimmer.push({ l, bas: styrka, fas: Math.random() * 10 });
     } };
     const modeller = [];
+    const objPoster = [];
     for (const def of rum.objekt || []) {
       const fab = prefabs[def.typ];
       if (!fab) { console.warn('Okänd föremålstyp', def.typ); continue; }
@@ -188,6 +190,7 @@ export class Rum3D {
       if (def.skala) g.scale.setScalar(def.skala);
       scen.add(g);
       g.updateMatrixWorld(true);
+      objPoster.push({ def, grupp: g, box: new THREE.Box3().setFromObject(g) });
       const kollidera = def.kollision ?? res.kollision ?? true;
       if (kollidera && res.fotavtryck) {
         const h = res.fotavtryck / 2;
@@ -226,6 +229,8 @@ export class Rum3D {
         modeller.push(ersattPerson(g, def).then((u) => { if (u && this.scen === scen) this.levande.push(u); }));
       }
     }
+    // Geometri-medveten rumsdekoration (tavlor, speglar, hyllor, lampetter, växter, mattor och lister)
+    modeller.push(...inredRum(scen, rum, { fallId, rumId, objPoster, interaktiva: this.interaktiva, kollisioner: this.kollisioner, mobil: this.mobil }));
     // Snöfall: partiklar som faller och vrids lätt i vinden
     this.sno = null;
     if (rum.sno) {
@@ -273,10 +278,22 @@ export class Rum3D {
   /** Den verkliga stilen: hämtar modeller och texturer för rum man kan gå till härnäst. */
   forladda(rumLista) {
     if (!VERKLIG || !rumLista?.length) return;
-    import('./modeller.js').then((m) => { for (const r of rumLista) for (const o of r.objekt || []) {
-      if (o.modell?.fil) m.laddaModell(o.modell.fil).catch(() => {});
-      for (const d of Object.values(o.modell?.delar || {})) if (d.fil) m.laddaModell(d.fil).catch(() => {});
-    } }).catch(() => {});
+    import('./modeller.js').then((m) => {
+      for (const r of rumLista) for (const o of r.objekt || []) {
+        if (o.modell?.fil) m.laddaModell(o.modell.fil).catch(() => {});
+        for (const d of Object.values(o.modell?.delar || {})) if (d.fil) m.laddaModell(d.fil).catch(() => {});
+      }
+      const inne = rumLista.filter((r) => r.miljo !== 'ute' && r.miljo !== 'veranda' && r.tak !== false);
+      if (inne.some((r) => Math.min(r.bredd || 0, r.djup || 0) >= 2.5)) {
+        (this.modellerKlara || Promise.resolve()).then(() => {
+          m.laddaModell('modeller/fancy_picture_frame_01.glb').catch(() => {});
+          m.laddaModell('modeller/fancy_picture_frame_02.glb').catch(() => {});
+          if (inne.some((r) => (r.bredd || 0) >= 3.8 && (r.djup || 0) >= 3.6)) {
+            m.laddaModell('modeller/potted_plant_02.glb').catch(() => {});
+          }
+        });
+      }
+    }).catch(() => {});
     const harPerson = rumLista.some((r) => (r.objekt || []).some((o) => o.typ === 'person'));
     if (harPerson) import('./personmodell.js').then((pm) => { for (const r of rumLista) for (const o of r.objekt || []) if (o.typ === 'person') pm.laddaPersonModell(o.kon).catch(() => {}); }).catch(() => {});
     import('./ytor.js').then((y) => { for (const r of rumLista) y.forladdaYtor(r); }).catch(() => {});
@@ -366,7 +383,7 @@ export class Rum3D {
       o.receiveShadow = true;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       const lyser = m?.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.3;
-      o.castShadow = !lampdelar.has(o) && !m?.transparent && !lyser;
+      o.castShadow = !o.userData.ejSkugga && !lampdelar.has(o) && !m?.transparent && !lyser;
     });
     this.renderer.shadowMap.needsUpdate = true;
   }

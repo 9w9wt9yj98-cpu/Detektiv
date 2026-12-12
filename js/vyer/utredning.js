@@ -107,7 +107,7 @@ export async function visaUtredning(app, id) {
     aktuelltRum = m;
     st.rum = m.id;
     const inspekterade = new Set(st.inspekterade);
-    motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null });
+    motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id, rumId: m.id });
     ljud.spelaRum(m.payload.rum.ljud);
     // Den verkliga stilen: hämta modellerna för rummen som dörrarna här leder till.
     motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean));
