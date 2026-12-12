@@ -16,7 +16,8 @@ export class Kontroller {
     window.addEventListener('pointercancel', this._upp);
     window.addEventListener('keydown', this._tn);
     window.addEventListener('keyup', this._tu);
-    window.addEventListener('blur', () => this.tangenter.clear());
+    this._blur = () => this.tangenter.clear();
+    window.addEventListener('blur', this._blur);
   }
   ignoreraTangent(e) { const t = e.target?.tagName; return t === 'INPUT' || t === 'TEXTAREA' || !this.aktiv; }
 
@@ -86,5 +87,6 @@ export class Kontroller {
     window.removeEventListener('pointercancel', this._upp);
     window.removeEventListener('keydown', this._tn);
     window.removeEventListener('keyup', this._tu);
+    window.removeEventListener('blur', this._blur);
   }
 }

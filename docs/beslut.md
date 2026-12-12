@@ -614,9 +614,17 @@ Martin: ”Kör verklig grafik som standard, jag vill ha ett bra grafiskt spel.�
 
 **Att följa upp:** bildhastigheten på riktiga telefoner är inte mätt här – testmiljön saknar grafikkort. Personerna är fortfarande de enkla figurerna, eftersom det inte finns fria modeller som passar epokerna.
 
-## Verklig grafik: riktiga 3D-personer (december 2026) – väntar på Martins godkännande
+## Uppdaterade rangkrav och kedjade kapitellås (december 2026) – Martins beslut (#32)
 
-Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personerna. Alla **60 personer** i fall 1–11 ersätts nu automatiskt i den verkliga stilen av två riggade CC0-basmodeller från MakeHuman-projektet och Margaret Toigos kostympaket (`suits01`), utan att någon fall-JSON behöver ändras. I den enkla stilen (`?stil=vanlig`) står de gamla figurerna kvar oförändrade.
+Med elva fall (högst 33 förstoringsglas) hade de gamla rangkraven (0 / 4 / 8 / 12 / 16) sprungit ifrån innehållet: man kunde nå högsta rangen halvvägs genom spelet och låsa upp kapitel III (krävde 8 glas) redan under kapitel I, utan att ha spelat kapitel II.
+
+- **Nya rangkrav** i `js/motor/poang.js`: Aspirant 0, Konstapel 6 (öppnar kapitel II), Kriminalassistent 15 (öppnar kapitel III), Kommissarie 22 och Mästerdetektiv 29.
+- **Kedjat kapitellås** i `kapitelStatus`: ett kapitel kan bara öppnas om kapitlet före också är öppet, utöver att det antingen är avslutat eller att rangen är nådd. Fall som spelaren redan har påbörjat stängs aldrig.
+- **Smårättningar:** `window.blur`-lyssnaren i `js/tre/kontroller.js` städas nu upp vid rumsbyte, och `README.md` listar alla elva fall.
+
+## Verklig grafik: riktiga 3D-personer (december 2026) – godkänt av Martin (#33)
+
+Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personerna och godkände resultatet efter före- och efterbilderna. Alla **60 personer** i fall 1–11 ersätts nu automatiskt i den verkliga stilen av två riggade CC0-basmodeller från MakeHuman-projektet och Margaret Toigos kostympaket (`suits01`), utan att någon fall-JSON behöver ändras. I den enkla stilen (`?stil=vanlig`) står de gamla figurerna kvar oförändrade.
 
 - **Två basmodeller (`modeller/person_man.glb`, 744 kB och `modeller/person_kvinna.glb`, 723 kB – totalt 1,47 MB):** riggade med skelett och separata materialzoner (`rock`, `byxor`/`kjol`, `skjorta`, `slips`, `har`, `hud`, `ogon`, `skor`) så varje person behåller sina färger ur fallets JSON. Källor och CC0-licenser i `modeller/KALLOR.md`.
 - **Poser och liv (`js/tre/personmodell.js`):** varje modell har tre bakade poser (`sta`, `sta2` för variation mellan stående personer i samma rum, samt `sitta` för sittande personer; liggande personer använder den avslappnade `sta`-posen). Stående och sittande personer har en svag andningsrörelse i bröstkorgen och vrider huvudet lätt mot spelaren när man går fram.
@@ -624,4 +632,5 @@ Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personern
 - **Prestanda och offline:** klonas med `SkeletonUtils.clone` (redan vendrad i `vendor/three/addons/`) med delade geometrier och texturer; modellerna förladdas för intilliggande rum och ligger i `sw.js`.
 
 Före- och efterbilder: `docs/bilder/modeller-personer/`.
+
 
