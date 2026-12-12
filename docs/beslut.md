@@ -642,7 +642,7 @@ Steg 3 i förbättringsplanen gör laddning och uppdateringar lättare på mobil
 - **Flytta framsteg (`js/motor/lagring.js`, `js/vyer/meny.js`):** ny knapp ”Flytta framsteg” i menyns sidfot med export och import av en portabel sparkod (`DETEKTIV1:…`, UTF-8-säker base64). Viktigt särskilt på iOS där Safari och hemskärms-appen inte delar `localStorage`.
 - **Medaljong och roll i förhör (`js/vyer/utredning.js`, `css/stil.css`):** när man pratar med eller undersöker en person i 3D-rummet visas personens initialmedaljong och roll överst i inspektionskortet, i samma stil som på fallets presentationssida.
 
-## Enhetliga tecknade omslag för alla elva fall (december 2026) – väntar på beslut
+## Enhetliga tecknade omslag för alla elva fall (december 2026) – godkänt av Martin (#35)
 
 De sex fall som tidigare haft sepiatonade 3D-skärmdumpar som omslag – fall 3 (*Middagen på Solgläntan*) och fall 7–11 (*Sista akten*, *Nyårsnatten på Vitanäs*, *Fjällgården, 1968*, *Grönt bläck* och *Låda sju*) – har nu fått tecknade omslag i samma tusch- och akvarellstil som fall 1, 2, 4, 5 och 6 (960×720 JPEG, inga människor, ingen text).
 
