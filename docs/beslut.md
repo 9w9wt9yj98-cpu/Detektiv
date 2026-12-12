@@ -669,7 +669,7 @@ Lättviktiga visuella och ljudmässiga stämningseffekter utan extra textur- ell
   - Tre nya miljöljud: `sorl` (avlägset balsals- och teatersorl i fall 7 och 8), `knarr` (glest träknarr i gamla salar och scengolv i fall 7 och 8) och `vatten` (kluckande kanalvatten kring kanalångaren i fall 10).
 - **Färgtonade medaljonger (`js/vyer/gemensamt.js`, `css/stil.css`):** varje person får en egen dämpad, tidsenlig nyans (åtta sepia-/juveltoner med mässingsram) så personerna känns igen direkt mellan presentationssida, 3D-förhör, anteckningsbok, tidslinje och anklagelse.
 
-## Livligare 3D-rum: tavlor, speglar, hyllor, växter och lister (december 2026) – väntar på beslut
+## Livligare 3D-rum: tavlor, speglar, hyllor, växter och lister (december 2026) – godkänt av Martin (#37)
 
 För att göra rummen i alla elva fall mer ombonade och levande har spelet fått en geometri-medveten inredningsmotor (`js/tre/inredning.js`) och tolv tidstypiska konstverk i `bilder/tavlor/*.jpg` (totalt ca 519 kB, hämtas vid behov till `detektiv-resurser-v2`):
 
