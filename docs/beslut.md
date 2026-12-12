@@ -655,7 +655,7 @@ De sex fall som tidigare haft sepiatonade 3D-skärmdumpar som omslag – fall 3 
   - Fall 11 (`bilder/fall11/ritkontoret.jpg`): ritkontoret 1943 med ritbord, klocka på tio i sju, sjunde lådan på glänt med avsliten förseglingsremsa och gruvlaven i snön utanför.
 - **Resurscache:** `sw.js` uppdaterad med `--ny-resurscache` (`detektiv-resurser-v2`) så att återvändande mobilanvändare hämtar de nya omslagen direkt.
 
-## Mer liv och stämning i 3D-scenerna (december 2026) – väntar på beslut
+## Mer liv och stämning i 3D-scenerna (december 2026) – godkänt av Martin (#36)
 
 Lättviktiga visuella och ljudmässiga stämningseffekter utan extra textur- eller ljudfiler:
 
