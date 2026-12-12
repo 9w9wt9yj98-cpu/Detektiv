@@ -655,3 +655,18 @@ De sex fall som tidigare haft sepiatonade 3D-skärmdumpar som omslag – fall 3 
   - Fall 11 (`bilder/fall11/ritkontoret.jpg`): ritkontoret 1943 med ritbord, klocka på tio i sju, sjunde lådan på glänt med avsliten förseglingsremsa och gruvlaven i snön utanför.
 - **Resurscache:** `sw.js` uppdaterad med `--ny-resurscache` (`detektiv-resurser-v2`) så att återvändande mobilanvändare hämtar de nya omslagen direkt.
 
+## Mer liv och stämning i 3D-scenerna (december 2026) – väntar på beslut
+
+Lättviktiga visuella och ljudmässiga stämningseffekter utan extra textur- eller ljudfiler:
+
+- **3D-stämning (`js/tre/stamning.js`, `js/tre/motor3d.js`, `js/tre/foremal/gruva.js`):**
+  - Svävande dammkorn i inomhusrum (verkliga stilen, 1 ritanrop med befintlig glödtextur).
+  - Levande lågor och stigande gnistor i öppna spisar (`eldstad`), pulserande glöd vid tända vedspisar och kaminer (samt ljusflimmer på kaminen i fall 11).
+  - Långsamt roterande ljusstråle ur fyrens Fresnel-lins i fall 6 (`lanternan`).
+  - Subtil gångrörelse på kameran när spelaren rör sig samt svag tågrörelse i fall 2 (`tag`) och lätt kanalbåtsgungning i fall 10 (`vatten`). Alla kamerarörelser stängs av vid `prefers-reduced-motion: reduce`, och ingen effekt blockerar klick (`raycast`).
+- **Fotsteg och rikare miljöljud (`js/ljud.js`, `js/vyer/utredning.js`, fall 7, 8 och 10):**
+  - Syntetiserade fotsteg (`ljud.fotsteg`) i takt med gångrörelsen, anpassade efter golvtyp (trä, sten, järn, snö, gräs).
+  - Tre nya miljöljud: `sorl` (avlägset balsals- och teatersorl i fall 7 och 8), `knarr` (glest träknarr i gamla salar och scengolv i fall 7 och 8) och `vatten` (kluckande kanalvatten kring kanalångaren i fall 10).
+- **Färgtonade medaljonger (`js/vyer/gemensamt.js`, `css/stil.css`):** varje person får en egen dämpad, tidsenlig nyans (åtta sepia-/juveltoner med mässingsram) så personerna känns igen direkt mellan presentationssida, 3D-förhör, anteckningsbok, tidslinje och anklagelse.
+
+

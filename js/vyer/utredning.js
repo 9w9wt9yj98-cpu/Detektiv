@@ -100,7 +100,7 @@ export async function visaUtredning(app, id) {
   fokusKnapp.onclick = () => { if (fokusDef) inspektera(fokusDef); };
 
   let motor;
-  try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus }); }
+  try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus, onSteg: (golv) => ljud.fotsteg(golv) }); }
   catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
 
   function laddaRum(m, { anvandSparad = false } = {}) {

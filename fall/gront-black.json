@@ -357,6 +357,10 @@
             {
               "typ": "dropp",
               "styrka": 0.3
+            },
+            {
+              "typ": "vatten",
+              "styrka": 0.4
             }
           ]
         }
@@ -724,6 +728,10 @@
             {
               "typ": "tick",
               "styrka": 0.4
+            },
+            {
+              "typ": "vatten",
+              "styrka": 0.45
             }
           ]
         }
@@ -893,7 +901,11 @@
             }
           ],
           "ljud": [
-            "faglar"
+            "faglar",
+            {
+              "typ": "vatten",
+              "styrka": 0.7
+            }
           ]
         }
       },

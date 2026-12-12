@@ -106,7 +106,7 @@ function kamin(d, ctx) {
   cyl(g, 0.23, 0.2, 0.05, j, 0, 1.02, 0, 14);
   cyl(g, 0.055, 0.055, (d.hojd || 2.8) - 1.04, j, 0, 1.04 + ((d.hojd || 2.8) - 1.04) / 2, -0.06, 8);
   for (let i = 0; i < 3; i++) cyl(g, 0.02, 0.02, 0.06, j, Math.cos(i * 2.1) * 0.17, 0.035, Math.sin(i * 2.1) * 0.17, 6);
-  if (d.lyser !== false) { box(g, 0.14, 0.12, 0.02, mat('#ff8a3a', { emissive: '#ff6a1a' }), 0, 0.4, 0.21); ctx.ljus(g, new THREE.Vector3(0, 0.45, 0.4), '#ff9a50', d.styrka ?? 0.9, 4); }
+  if (d.lyser !== false) { box(g, 0.14, 0.12, 0.02, mat('#ff8a3a', { emissive: '#ff6a1a' }), 0, 0.4, 0.21); ctx.ljus(g, new THREE.Vector3(0, 0.45, 0.4), '#ff9a50', d.styrka ?? 0.9, 4, true); }
   else box(g, 0.14, 0.12, 0.02, j, 0, 0.4, 0.21);
   return { grupp: g };
 }

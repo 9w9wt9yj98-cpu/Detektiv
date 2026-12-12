@@ -61,6 +61,26 @@ export function effekt(namn) {
   else if (namn === 'sida') svep(t);
 }
 
+/** Diskret fotsteg anpassat efter golvets material ('tra', 'sten', 'jarn', 'sno', 'gras'). */
+export function fotsteg(golv = 'tra') {
+  if (!ctx || !arPa() || ctx.state !== 'running') return;
+  const t = ctx.currentTime;
+  const v = 0.85 + Math.random() * 0.3;
+  if (golv === 'sno') {
+    stot(t, { typ: 'bandpass', frek: 1700 * v, q: 1.1, langd: 0.09, styrka: 0.09 });
+  } else if (golv === 'jarn') {
+    stot(t, { typ: 'bandpass', frek: 520 * v, q: 4, langd: 0.07, styrka: 0.11 });
+    ton(260 * v, t, 0.09, 0.025, 'triangle');
+  } else if (golv === 'sten') {
+    stot(t, { typ: 'bandpass', frek: 850 * v, q: 1.6, langd: 0.045, styrka: 0.1 });
+  } else if (golv === 'gras') {
+    stot(t, { typ: 'bandpass', frek: 1200 * v, q: 0.9, langd: 0.07, styrka: 0.06 });
+  } else {
+    stot(t, { typ: 'lowpass', frek: 210 * v, langd: 0.07, styrka: 0.14 });
+    stot(t + 0.015, { typ: 'bandpass', frek: 650 * v, q: 2, langd: 0.035, styrka: 0.04 });
+  }
+}
+
 // ---------- byggstenar ----------
 function brusKalla() { const s = ctx.createBufferSource(); s.buffer = brus; s.loop = true; s.loopStart = Math.random(); return s; }
 function filter(typ, frek, q = 0.7) { const f = ctx.createBiquadFilter(); f.type = typ; f.frequency.value = frek; f.Q.value = q; return f; }
@@ -146,6 +166,36 @@ const MILJO = {
   hav(L) {
     const s = brusKalla(), f = filter('lowpass', 600), g = forstarkning(0.25);
     s.connect(f); f.connect(g); g.connect(L.ut); s.start(); L.noder.push(s, lfo(0.09, 0.2, g.gain), lfo(0.09, 200, f.frequency));
+  },
+  /** Kluckande kanalvatten mot ett båtskrov. */
+  vatten(L) {
+    const s = brusKalla(), f = filter('lowpass', 380), g = forstarkning(0.14);
+    s.connect(f); f.connect(g); g.connect(L.ut); s.start(); L.noder.push(s, lfo(0.18, 0.06, g.gain), lfo(0.14, 90, f.frequency));
+    L.upprepa((t) => {
+      const o = ctx.createOscillator(), gg = forstarkning(0), f0 = 260 + Math.random() * 220;
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 1.45, t + 0.09);
+      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.08, t + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      o.connect(gg); gg.connect(L.ut); o.start(t); o.stop(t + 0.13);
+    }, 650, 2100);
+  },
+  /** Avlägset varmt sorl i salong eller teaterhus. */
+  sorl(L) {
+    for (const [frek, q, styrka, takt] of [[310, 2.2, 0.11, 0.21], [540, 2.8, 0.07, 0.34]]) {
+      const s = brusKalla(), f = filter('bandpass', frek, q), g = forstarkning(styrka);
+      s.connect(f); f.connect(g); g.connect(L.ut); s.start();
+      L.noder.push(s, lfo(takt, styrka * 0.45, g.gain), lfo(takt * 0.7, 55, f.frequency));
+    }
+  },
+  /** Glest, dämpat träknarr i gamla salar och scengolv. */
+  knarr(L) {
+    L.upprepa((t) => {
+      const o = ctx.createOscillator(), f = filter('bandpass', 420, 3), g = forstarkning(0);
+      o.type = 'sawtooth';
+      const f0 = 120 + Math.random() * 70;
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 0.72, t + 0.28);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      o.connect(f); f.connect(g); g.connect(L.ut); o.start(t); o.stop(t + 0.35);
+    }, 4500, 10500);
   },
   /** Fåglar i sommarkvällen. */
   faglar(L) {

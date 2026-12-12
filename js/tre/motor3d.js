@@ -9,6 +9,7 @@ const forbattraYtor = (...a) => import('./ytor.js').then((m) => m.forbattraYtor(
 const ersattMedModell = (...a) => import('./modeller.js').then((m) => m.ersattMedModell(...a)).catch((e) => { console.warn('3D-modellerna kunde inte laddas', e); return false; });
 const ersattPerson = (...a) => import('./personmodell.js').then((m) => m.ersattPerson(...a)).catch((e) => { console.warn('Personmodellerna kunde inte laddas', e); return null; });
 import { Kontroller } from './kontroller.js';
+import { byggDamm, byggEld, byggFyrstrale } from './stamning.js';
 
 const OGONHOJD = 1.6, RADIE = 0.28, FART = 1.7, MAX_AVSTAND = 3.4;
 // Markörerna (utropstecken m.m.) syns när man är närmare än SYNS_AVSTAND och tonas in över TONING meter.
@@ -22,9 +23,11 @@ function uvSkala(geo, sx, sy) {
 }
 
 export class Rum3D {
-  constructor(behallare, { onInspektera, onMeddelande, onFokus } = {}) {
+  constructor(behallare, { onInspektera, onMeddelande, onFokus, onSteg } = {}) {
     this.behallare = behallare;
-    this.onInspektera = onInspektera; this.onMeddelande = onMeddelande; this.onFokus = onFokus;
+    this.onInspektera = onInspektera; this.onMeddelande = onMeddelande; this.onFokus = onFokus; this.onSteg = onSteg;
+    this._lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._stegFas = 0; this._stegNr = 0; this._gangVikt = 0; this._miljoRorelse = null; this.golvTyp = 'tra';
     this.fokus = null; this.onRam = null; this._v = new THREE.Vector3();
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     // Telefoner får högst 1,5 i pixeltäthet; sjunker bildfrekvensen sänks den automatiskt (se loop()).
@@ -119,6 +122,10 @@ export class Rum3D {
     const ytor = {};
     const golvTyp = typeof rum.golv === 'object' ? rum.golv.typ : 'tra';
     const golvFarg = typeof rum.golv === 'object' ? rum.golv.farg : rum.golv;
+    this.golvTyp = ute ? 'gras' : golvTyp;
+    const ljudTyper = new Set((rum.ljud || []).map((x) => (typeof x === 'string' ? x : x.typ)));
+    this._miljoRorelse = ljudTyper.has('tag') ? 'tag' : ljudTyper.has('vatten') ? 'bat' : null;
+    this._stegFas = 0; this._stegNr = 0; this._gangVikt = 0;
     const gtex = golvTyp === 'sno' ? T.sno([W / 3, D / 3]) : golvTyp === 'sten' ? T.sten([W / 1.2, D / 1.2]) : golvTyp === 'jarn' ? T.jarnplat([W / 1.2, D / 1.2]) : T.traGolv(golvFarg || '#6b4a2c', [W / 2.2, D / 2.2]);
     if (!ute) {
       const golv = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: gtex, glans: golvTyp === 'tra' ? 0.45 : golvTyp === 'sno' ? 1 : 0.85, metall: golvTyp === 'jarn' ? 0.6 : 0 }));
@@ -208,6 +215,11 @@ export class Rum3D {
         scen.add(halo);
         this.interaktiva.set(def.id, { def, grupp: g, halo, inspekterad: inspekterade.has(def.id) });
       }
+      // Visuella stämningseffekter läggs till efter kollision och markör, så ljuskäglor/gnistor aldrig räknas som hinder.
+      const eldFn = byggEld(def, g);
+      if (eldFn) this.levande.push(eldFn);
+      const fyrFn = byggFyrstrale(def, g);
+      if (fyrFn) this.levande.push(fyrFn);
       // Den verkliga stilen: en 3D-modell ersätter prefabens utseende när den har laddats (tre/modeller.js och tre/personmodell.js).
       if (prefabBox) modeller.push(ersattMedModell(g, def, prefabBox, { arLampa: this.lampor.some((l) => l.grupp === g) }));
       else if (VERKLIG && def.typ === 'person') {
@@ -222,6 +234,8 @@ export class Rum3D {
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#eef2f8', map: T.glod(), size: 0.06, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
       scen.add(pts); this.sno = { pts, W, D, H };
+    } else if (VERKLIG && !ute && !veranda && rum.tak !== false) {
+      this.levande.push(byggDamm(scen, W, D, H, { mobil: this.mobil }));
     }
     const start = position || rum.start || { pos: [0, 0], titta: 0 };
     this.flyttaTill(start.pos[0], start.pos[1], start.titta || 0);
@@ -375,7 +389,9 @@ export class Rum3D {
   }
 
   flyttaTill(x, z, tittaGrader = null) {
+    this._gangVikt = 0;
     this.kamera.position.set(x, OGONHOJD, z);
+    this.kamera.rotation.z = 0;
     if (tittaGrader !== null) { this.yaw = rad(tittaGrader); this.pitch = this.kamera.aspect < 0.8 ? -0.22 : -0.1; }
     this.uppdateraKamera();
   }
@@ -395,13 +411,38 @@ export class Rum3D {
     this.yaw -= s.tittaX * kanslighet + -s.vrid * dt * 1.8;
     this.pitch = Math.max(-1.1, Math.min(0.9, this.pitch - s.tittaY * kanslighet));
     this.uppdateraKamera();
+    const p = this.kamera.position;
+    let flytt = 0;
     if (s.fram || s.sida) {
+      const x0 = p.x, z0 = p.z;
       const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw);
       const hx = Math.cos(this.yaw), hz = -Math.sin(this.yaw);
       const dx = (fx * s.fram + hx * s.sida) * FART * dt, dz = (fz * s.fram + hz * s.sida) * FART * dt;
-      const p = this.kamera.position;
       if (!this.kolliderar(p.x + dx, p.z)) p.x += dx;
       if (!this.kolliderar(p.x, p.z + dz)) p.z += dz;
+      flytt = Math.hypot(p.x - x0, p.z - z0);
+    }
+    if (flytt > 0.001) {
+      this._stegFas += flytt * 3.8;
+      this._gangVikt = Math.min(1, this._gangVikt + dt * 7);
+      const nr = Math.floor(this._stegFas / Math.PI);
+      if (nr !== this._stegNr) { this._stegNr = nr; this.onSteg?.(this.golvTyp); }
+    } else {
+      this._gangVikt = Math.max(0, this._gangVikt - dt * 8);
+    }
+    if (!this._lugn) {
+      const t = this.tid;
+      const gangY = Math.sin(this._stegFas * 2) * 0.014 * this._gangVikt;
+      let miljoY = 0, roll = 0;
+      if (this._miljoRorelse === 'tag') {
+        roll = Math.sin(t * 2.1) * 0.0035;
+        miljoY = Math.sin(t * 5.2) * 0.0035;
+      } else if (this._miljoRorelse === 'bat') {
+        roll = Math.sin(t * 0.85) * 0.0055;
+        miljoY = Math.sin(t * 1.15) * 0.006;
+      }
+      p.y = OGONHOJD + gangY + miljoY;
+      this.kamera.rotation.z = roll;
     }
   }
 
@@ -496,7 +537,7 @@ export class Rum3D {
     const t = this.tid;
     this.stega(dt);
     for (const f of this.flimmer) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
-    for (const fn of this.levande) fn(t, this.kamera.position);
+    for (const fn of this.levande) fn(t, this.kamera.position, dt);
     if (this.sno) {
       const a = this.sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = this.sno;
       for (let i = 0; i < v.length; i += 3) {
