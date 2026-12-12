@@ -150,22 +150,28 @@ export function jarnplat(upprepa = [2, 2]) {
   }, { upprepa });
 }
 
-export function matta() {
-  return skapa('matta', 512, 384, (g, w, h) => {
-    g.fillStyle = '#5a1e14'; g.fillRect(0, 0, w, h);
+export function matta(variant = 0) {
+  const nyckel = variant ? 'matta' + variant : 'matta';
+  return skapa(nyckel, 512, 384, (g, w, h) => {
+    const toner = variant === 1
+      ? { kant: '#2d3c28', guld: '#c8a862', b: '#1f2b1c', mitt: '#3c4c33', g1: '#d8cfb2', r: '#2d3c28', c: '#b8944a', seed: 35 }
+      : variant === 2
+        ? { kant: '#1c2638', guld: '#c9a45c', b: '#2a1d24', mitt: '#25334a', g1: '#c8a86a', r: '#182233', c: '#d8bc7e', seed: 37 }
+        : { kant: '#5a1e14', guld: '#b88a4a', b: '#2b2a3a', mitt: '#7a2e1f', g1: 'rgba(200,150,80,0.35)', r: '#3b2030', c: '#c9a56a', seed: 31 };
+    g.fillStyle = toner.kant; g.fillRect(0, 0, w, h);
     const ram = (i, f) => { g.strokeStyle = f; g.lineWidth = 10; g.strokeRect(i, i, w - 2 * i, h - 2 * i); };
-    ram(10, '#2b2a3a'); ram(26, '#b88a4a'); ram(42, '#3b2030'); ram(56, '#a0703a');
-    g.fillStyle = '#7a2e1f'; g.fillRect(64, 64, w - 128, h - 128);
-    const r = rng(31);
-    g.fillStyle = 'rgba(200,150,80,0.35)';
+    ram(10, toner.b); ram(26, toner.guld); ram(42, toner.r); ram(56, '#a0703a');
+    g.fillStyle = toner.mitt; g.fillRect(64, 64, w - 128, h - 128);
+    const r = rng(toner.seed);
+    g.fillStyle = variant ? 'rgba(220,198,140,0.22)' : toner.g1;
     for (let i = 0; i < 260; i++) { g.beginPath(); g.arc(70 + r() * (w - 140), 70 + r() * (h - 140), 2 + r() * 3, 0, 7); g.fill(); }
     g.save(); g.translate(w / 2, h / 2);
-    for (const [s, f] of [[110, '#2b2a3a'], [90, '#b88a4a'], [66, '#5a1e14'], [36, '#c9a56a']]) {
+    for (const [s, f] of [[110, toner.b], [90, toner.guld], [66, toner.kant], [36, toner.c]]) {
       g.fillStyle = f; g.beginPath(); g.moveTo(0, -s * 0.8); g.lineTo(s * 1.3, 0); g.lineTo(0, s * 0.8); g.lineTo(-s * 1.3, 0); g.closePath(); g.fill();
     }
     g.restore();
     for (let x = 0; x < w; x += 6) { g.fillStyle = 'rgba(230,210,170,0.6)'; g.fillRect(x, 0, 2, 4); g.fillRect(x, h - 4, 2, 4); }
-    gravyr(g, w, h, 0.12, 33);
+    gravyr(g, w, h, 0.12, toner.seed + 2);
   });
 }
 
@@ -213,15 +219,50 @@ export function utsikt() {
 
 export function malning(seed = 71) {
   return skapa('malning' + seed, 256, 180, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, '#d9c49a'); gr.addColorStop(1, '#8a7a4a');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const r = rng(seed);
-    g.fillStyle = '#5c6a3a';
-    for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(r() * w, h * 0.55 + r() * 20, 18 + r() * 30, 0, 7); g.fill(); }
-    g.fillStyle = '#e8dcc0'; g.fillRect(w * 0.42, h * 0.42, 50, 34);
-    g.fillStyle = '#7a2e1f'; g.beginPath(); g.moveTo(w * 0.42 - 6, h * 0.42); g.lineTo(w * 0.42 + 25, h * 0.3); g.lineTo(w * 0.42 + 56, h * 0.42); g.fill();
-    gravyr(g, w, h, 0.15, seed + 1);
+    const typ = Math.abs(seed) % 4;
+    if (typ === 0) {
+      // Herrgård vid lugn sjö och björkdunge
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#e0caa0'); gr.addColorStop(0.55, '#b8a87a'); gr.addColorStop(0.6, '#7a8474'); gr.addColorStop(1, '#58523e');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#4c5c34';
+      for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(r() * w, h * 0.48 + r() * 14, 16 + r() * 24, 0, 7); g.fill(); }
+      g.fillStyle = '#eadcc0'; g.fillRect(w * 0.4, h * 0.36, 54, 30);
+      g.fillStyle = '#7a2e1f'; g.beginPath(); g.moveTo(w * 0.4 - 6, h * 0.36); g.lineTo(w * 0.4 + 27, h * 0.24); g.lineTo(w * 0.4 + 60, h * 0.36); g.fill();
+      g.strokeStyle = 'rgba(255,240,200,0.3)';
+      for (let i = 0; i < 16; i++) { g.beginPath(); const y = h * 0.65 + r() * 50, x = r() * w; g.moveTo(x, y); g.lineTo(x + 14 + r() * 24, y); g.stroke(); }
+    } else if (typ === 1) {
+      // Skärgårdshav i skymning med klippor och segel
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#d9b584'); gr.addColorStop(0.52, '#f0d49a'); gr.addColorStop(0.54, '#5a6668'); gr.addColorStop(1, '#2b363a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(255,225,160,0.6)'; g.beginPath(); g.arc(w * 0.65, h * 0.46, 16, 0, 7); g.fill();
+      g.fillStyle = '#3a342c'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * 0.66); g.quadraticCurveTo(w * 0.26, h * 0.56, w * 0.46, h); g.fill();
+      g.fillStyle = '#efe2c8'; g.beginPath(); g.moveTo(w * 0.72, h * 0.53); g.lineTo(w * 0.74, h * 0.36); g.lineTo(w * 0.78, h * 0.53); g.fill();
+      g.fillStyle = '#241a12'; g.fillRect(w * 0.71, h * 0.53, 20, 4);
+    } else if (typ === 2) {
+      // Mörkt stilleben med kruka och blommor
+      const gr = g.createRadialGradient(w * 0.5, h * 0.45, 12, w * 0.5, h * 0.5, w * 0.7);
+      gr.addColorStop(0, '#4c3a28'); gr.addColorStop(1, '#1a120a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#3a2414'; g.fillRect(0, h * 0.72, w, h * 0.28);
+      g.fillStyle = '#a87d3c'; g.beginPath(); g.ellipse(w * 0.5, h * 0.64, 22, 28, 0, 0, 7); g.fill();
+      for (const [dx, dy, c] of [[-24, -18, '#a83c2a'], [0, -28, '#e8d098'], [22, -14, '#b85038'], [-12, -8, '#d4b86a'], [14, -22, '#6a7a42']]) {
+        g.fillStyle = c; g.beginPath(); g.arc(w * 0.5 + dx, h * 0.44 + dy, 12, 0, 7); g.fill();
+      }
+    } else {
+      // Vinterkväll med granar och upplyst stugfönster
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#3a4658'); gr.addColorStop(0.58, '#8a94a0'); gr.addColorStop(0.6, '#d8dde2'); gr.addColorStop(1, '#aab4be');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#2c3a2c';
+      for (let i = 0; i < 6; i++) { const tx = 20 + i * 42; g.beginPath(); g.moveTo(tx - 16, h * 0.68); g.lineTo(tx, h * 0.28 + (i % 2) * 14); g.lineTo(tx + 16, h * 0.68); g.fill(); }
+      g.fillStyle = '#6a2418'; g.fillRect(w * 0.55, h * 0.55, 42, 24);
+      g.fillStyle = '#f2ead8'; g.beginPath(); g.moveTo(w * 0.55 - 5, h * 0.55); g.lineTo(w * 0.55 + 21, h * 0.44); g.lineTo(w * 0.55 + 47, h * 0.55); g.fill();
+      g.fillStyle = '#ffd268'; g.fillRect(w * 0.55 + 14, h * 0.61, 10, 10);
+    }
+    gravyr(g, w, h, 0.14, seed + 1);
   });
 }
 

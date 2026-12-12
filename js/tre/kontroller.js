@@ -59,7 +59,7 @@ export class Kontroller {
     if (p.joystick) {
       this.rorelse.x = 0; this.rorelse.y = 0; this.joyEl.classList.remove('synlig');
       if (p.flyttat < 10 && performance.now() - p.t < 350) this.tap(p);
-    } else if (p.flyttat < 10 && performance.now() - p.t < 450) this.tap(p);
+    } else if (p.flyttat < 10 && performance.now() - p.t < 750) this.tap(p);
   }
   tap(p) {
     const r = this.yta.getBoundingClientRect();
