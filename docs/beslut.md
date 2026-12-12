@@ -613,3 +613,12 @@ Martin: ”Kör verklig grafik som standard, jag vill ha ett bra grafiskt spel.�
 - **Tester:** `node test/spela.mjs` och `npm test` kör standardstilen, alltså den verkliga. `STIL=vanlig` kör den enkla. Utan grafikkort hinner skärmbilderna i fall 1 inte tas inom tidsgränsen i den verkliga stilen; då behövs `TIDSFAKTOR=3`.
 
 **Att följa upp:** bildhastigheten på riktiga telefoner är inte mätt här – testmiljön saknar grafikkort. Personerna är fortfarande de enkla figurerna, eftersom det inte finns fria modeller som passar epokerna.
+
+## Uppdaterade rangkrav och kedjade kapitellås (december 2026) – Martins beslut
+
+Med elva fall (högst 33 förstoringsglas) hade de gamla rangkraven (0 / 4 / 8 / 12 / 16) sprungit ifrån innehållet: man kunde nå högsta rangen halvvägs genom spelet och låsa upp kapitel III (krävde 8 glas) redan under kapitel I, utan att ha spelat kapitel II.
+
+- **Nya rangkrav** i `js/motor/poang.js`: Aspirant 0, Konstapel 6 (öppnar kapitel II), Kriminalassistent 15 (öppnar kapitel III), Kommissarie 22 och Mästerdetektiv 29.
+- **Kedjat kapitellås** i `kapitelStatus`: ett kapitel kan bara öppnas om kapitlet före också är öppet, utöver att det antingen är avslutat eller att rangen är nådd. Fall som spelaren redan har påbörjat stängs aldrig.
+- **Smårättningar:** `window.blur`-lyssnaren i `js/tre/kontroller.js` städas nu upp vid rumsbyte, och `README.md` listar alla elva fall.
+

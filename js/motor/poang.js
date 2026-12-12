@@ -1,11 +1,11 @@
 // Poäng och förstoringsglas enligt designförslaget (avsnitt 1.2 och 5.4).
 export const FEL_KOSTNAD = 30;
 export const MAX_FEL = 2;
-// Kraven är satta så att alla ranger går att nå med de sex första fallen (högst 18 förstoringsglas).
+// Kraven är satta för elva fall (högst 33 förstoringsglas).
 // Höj dem när fler fall kommer till – Mästerdetektiv ska kräva nästan fullt på alla fall.
 export const RANGER = [
-  { namn: 'Aspirant', krav: 0 }, { namn: 'Konstapel', krav: 4 }, { namn: 'Kriminalassistent', krav: 8 },
-  { namn: 'Kommissarie', krav: 12 }, { namn: 'Mästerdetektiv', krav: 16 },
+  { namn: 'Aspirant', krav: 0 }, { namn: 'Konstapel', krav: 6 }, { namn: 'Kriminalassistent', krav: 15 },
+  { namn: 'Kommissarie', krav: 22 }, { namn: 'Mästerdetektiv', krav: 29 },
 ];
 
 export function ledtradKostnad(fall, antal) {
@@ -39,16 +39,18 @@ export function arAvslutat(data, id) {
   return !!(s?.basta || s?.status === 'lost' || s?.status === 'misslyckad');
 }
 /**
- * Vilka kapitel är öppna? Kapitel 1 är alltid öppet. Ett senare kapitel öppnas när alla fall i kapitlet
- * före är avslutade (lösta eller med visad lösning), eller när spelaren når rangen i `lases_upp_av_rang`.
- * Returnerar per kapitel { oppet, krav } där krav är rangen som också låser upp det.
+ * Vilka kapitel är öppna? Kapitel 1 är alltid öppet. Ett senare kapitel öppnas när kapitlet före är öppet
+ * och antingen avslutat (lösta eller med visad lösning) eller när spelaren når rangen i `lases_upp_av_rang`.
+ * Returnerar per kapitel { oppet, krav, foregaende } där krav är rangen som också låser upp det.
  */
 export function kapitelStatus(idx, data) {
   const glas = totalGlas(data);
+  let foregaendeOppet = true;
   let foregaendeKlart = true;
   return idx.kapitel.map((kap, i) => {
     const krav = kap.lases_upp_av_rang ? RANGER.find((x) => x.namn === kap.lases_upp_av_rang) : null;
-    const oppet = i === 0 || foregaendeKlart || (!!krav && glas >= krav.krav);
+    const oppet = i === 0 || (foregaendeOppet && (foregaendeKlart || (!!krav && glas >= krav.krav)));
+    foregaendeOppet = oppet;
     foregaendeKlart = kap.fall.filter((p) => !p.kommer).every((p) => arAvslutat(data, p.id));
     return { oppet, krav, foregaende: i > 0 ? idx.kapitel[i - 1] : null };
   });
