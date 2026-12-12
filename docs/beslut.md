@@ -633,7 +633,7 @@ Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personern
 
 Före- och efterbilder: `docs/bilder/modeller-personer/`.
 
-## Mobilprestanda, sparningsexport och förhörskort (december 2026) – väntar på beslut
+## Mobilprestanda, sparningsexport och förhörskort (december 2026) – godkänt av Martin (#34)
 
 Steg 3 i förbättringsplanen gör laddning och uppdateringar lättare på mobil, skyddar spelarens framsteg mellan webbläsare och hemskärms-app och gör förhörskorten tydligare:
 
