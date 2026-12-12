@@ -1,5 +1,5 @@
 // Service worker: cachar spelets filer så att det fungerar offline och kan läggas på hemskärmen.
-const VERSION = 'detektiv-v47';
+const VERSION = 'detektiv-v48';
 const FILER = [
   './',
   './index.html',
@@ -33,6 +33,7 @@ const FILER = [
   './js/tre/kontroller.js',
   './js/tre/modeller.js',
   './js/tre/motor3d.js',
+  './js/tre/personmodell.js',
   './js/tre/stil.js',
   './js/tre/texturer.js',
   './js/tre/ytor.js',
@@ -100,6 +101,8 @@ const FILER = [
   './modeller/oil_tin.glb',
   './modeller/painted_wooden_chair_01.glb',
   './modeller/painted_wooden_table.glb',
+  './modeller/person_kvinna.glb',
+  './modeller/person_man.glb',
   './modeller/potted_plant_02.glb',
   './modeller/round_wooden_table_01.glb',
   './modeller/side_table_tall_01.glb',

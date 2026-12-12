@@ -7,6 +7,7 @@ import { VERKLIG } from './stil.js';
 // (t.ex. offline innan modellerna har cachats) står prefaberna kvar.
 const forbattraYtor = (...a) => import('./ytor.js').then((m) => m.forbattraYtor(...a)).catch((e) => { console.warn('Texturerna kunde inte laddas', e); return false; });
 const ersattMedModell = (...a) => import('./modeller.js').then((m) => m.ersattMedModell(...a)).catch((e) => { console.warn('3D-modellerna kunde inte laddas', e); return false; });
+const ersattPerson = (...a) => import('./personmodell.js').then((m) => m.ersattPerson(...a)).catch((e) => { console.warn('Personmodellerna kunde inte laddas', e); return null; });
 import { Kontroller } from './kontroller.js';
 
 const OGONHOJD = 1.6, RADIE = 0.28, FART = 1.7, MAX_AVSTAND = 3.4;
@@ -61,6 +62,7 @@ export class Rum3D {
     this.raycaster = new THREE.Raycaster();
     this.interaktiva = new Map();
     this.flimmer = [];
+    this.levande = [];
     this.kollisioner = [];
     this.forraT = 0; this.tid = 0;
     this.kor = false;
@@ -206,8 +208,11 @@ export class Rum3D {
         scen.add(halo);
         this.interaktiva.set(def.id, { def, grupp: g, halo, inspekterad: inspekterade.has(def.id) });
       }
-      // Den verkliga stilen: en 3D-modell ersätter prefabens utseende när den har laddats (tre/modeller.js).
+      // Den verkliga stilen: en 3D-modell ersätter prefabens utseende när den har laddats (tre/modeller.js och tre/personmodell.js).
       if (prefabBox) modeller.push(ersattMedModell(g, def, prefabBox, { arLampa: this.lampor.some((l) => l.grupp === g) }));
+      else if (VERKLIG && def.typ === 'person') {
+        modeller.push(ersattPerson(g, def).then((u) => { if (u && this.scen === scen) this.levande.push(u); }));
+      }
     }
     // Snöfall: partiklar som faller och vrids lätt i vinden
     this.sno = null;
@@ -258,6 +263,8 @@ export class Rum3D {
       if (o.modell?.fil) m.laddaModell(o.modell.fil).catch(() => {});
       for (const d of Object.values(o.modell?.delar || {})) if (d.fil) m.laddaModell(d.fil).catch(() => {});
     } }).catch(() => {});
+    const harPerson = rumLista.some((r) => (r.objekt || []).some((o) => o.typ === 'person'));
+    if (harPerson) import('./personmodell.js').then((pm) => { for (const r of rumLista) for (const o of r.objekt || []) if (o.typ === 'person') pm.laddaPersonModell(o.kon).catch(() => {}); }).catch(() => {});
     import('./ytor.js').then((y) => { for (const r of rumLista) y.forladdaYtor(r); }).catch(() => {});
   }
 
@@ -489,6 +496,7 @@ export class Rum3D {
     const t = this.tid;
     this.stega(dt);
     for (const f of this.flimmer) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
+    for (const fn of this.levande) fn(t, this.kamera.position);
     if (this.sno) {
       const a = this.sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = this.sno;
       for (let i = 0; i < v.length; i += 3) {
@@ -544,7 +552,7 @@ export class Rum3D {
       if (o.geometry && !o.isSprite && !DELADE.has(o.geometry)) o.geometry.dispose();
       for (const m of [].concat(o.material || [])) if (!DELADE.has(m)) m.dispose();
     });
-    this.interaktiva.clear(); this.flimmer = []; this.kollisioner = []; this.sno = null;
+    this.interaktiva.clear(); this.flimmer = []; this.levande = []; this.kollisioner = []; this.sno = null;
     this.scen = null;
   }
   forstor() {

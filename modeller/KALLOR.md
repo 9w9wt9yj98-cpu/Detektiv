@@ -39,5 +39,8 @@ Utseendet i övrigt är oförändrat.
 | `wall_clock.glb` | Wall Clock | PierreB3D | https://polyhaven.com/a/wall_clock | CC0 1.0 | Fall 11, ritkontoret och disponentens rum: väggklockorna (urtavlan med rätt tid läggs på av spelet och täcker modellens egen) |
 | `vintage_cabinet_01.glb` | Vintage Cabinet 01 | Rico Cilliers | https://polyhaven.com/a/vintage_cabinet_01 | CC0 1.0 | Fall 11, disponentens rum: bokskåpet (står i bokhyllans ställe) |
 | `lifebuoy.glb` | Lifebuoy | Hank Kaamura | https://polyhaven.com/a/lifebuoy | CC0 1.0 | Fall 10, promenaddäcket: livbojen på salongsväggen |
+| `person_man.glb` | Basfigur, hud, ögon, hår (`short01`), skor (`shoes03`), kostym (`toigo_male_suit_tie_and_jacket`) | MakeHuman-projektet, Margaret Toigo | https://static.makehumancommunity.org/assets/assetpacks/ | CC0 1.0 | Alla manliga personer (fall 1–11), färgas och poseras i `js/tre/personmodell.js` |
+| `person_kvinna.glb` | Basfigur, hud, ögon, hår (`bob02`), skor (`shoes03`), dräkt (`toigo_female_suit`) | MakeHuman-projektet, Margaret Toigo | https://static.makehumancommunity.org/assets/assetpacks/ | CC0 1.0 | Alla kvinnliga personer (fall 1–11), färgas och poseras i `js/tre/personmodell.js` |
 
-Licenstext: https://creativecommons.org/publicdomain/zero/1.0/ – Poly Havens licensvillkor: https://polyhaven.com/license
+Licenstext: https://creativecommons.org/publicdomain/zero/1.0/ – Poly Havens licensvillkor: https://polyhaven.com/license – MakeHumans tillgångar i systempaketet och `suits01` är släppta under CC0 1.0 (MPFB2 används enbart som byggverktyg i Blender och följer inte med i spelet).
+
