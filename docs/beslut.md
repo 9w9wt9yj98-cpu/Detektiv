@@ -641,3 +641,17 @@ Steg 3 i förbättringsplanen gör laddning och uppdateringar lättare på mobil
 - **Snabbare meny (`fall/index.json`, `js/vyer/meny.js`):** menymetadata (`titel`, `miljo`, `epok`, `langd`, `uppskattad_tid_min`, `svarighet`, `omslag`, `accentfarg`) ligger nu i `fall/index.json` (6 kB), så startmenyn slipper hämta alla elva fulla fallfiler (~640 kB) bara för att rita korten. `verktyg/validera_fall.mjs` kontrollerar att `fall/index.json` alltid stämmer med respektive `fall/*.json`.
 - **Flytta framsteg (`js/motor/lagring.js`, `js/vyer/meny.js`):** ny knapp ”Flytta framsteg” i menyns sidfot med export och import av en portabel sparkod (`DETEKTIV1:…`, UTF-8-säker base64). Viktigt särskilt på iOS där Safari och hemskärms-appen inte delar `localStorage`.
 - **Medaljong och roll i förhör (`js/vyer/utredning.js`, `css/stil.css`):** när man pratar med eller undersöker en person i 3D-rummet visas personens initialmedaljong och roll överst i inspektionskortet, i samma stil som på fallets presentationssida.
+
+## Enhetliga tecknade omslag för alla elva fall (december 2026) – väntar på beslut
+
+De sex fall som tidigare haft sepiatonade 3D-skärmdumpar som omslag – fall 3 (*Middagen på Solgläntan*) och fall 7–11 (*Sista akten*, *Nyårsnatten på Vitanäs*, *Fjällgården, 1968*, *Grönt bläck* och *Låda sju*) – har nu fått tecknade omslag i samma tusch- och akvarellstil som fall 1, 2, 4, 5 och 6 (960×720 JPEG, inga människor, ingen text).
+
+- **Kanondetaljer kontrollerade på varje omslag:**
+  - Fall 3 (`bilder/fall3/verandan.jpg`): avlångt bord med vit duk, fem kuvert och blåsta placeringskort på verandan mot fjärden i skymning.
+  - Fall 7 (`bilder/fall7/teatern.jpg`): nedfallen sandsäck med sprucket hörn, utspilld sand vid kritkrysset och **hel, oskuren** lina hopringlad bredvid.
+  - Fall 8 (`bilder/fall8/vitanas.jpg`): slottsbiblioteket i snöig nyårsnatt, 1910-talets vevtelefon utan fingerskiva med dinglande lur och en ensam vit herrhandske under skrivbordet.
+  - Fall 9 (`bilder/fall9/fjallgarden.jpg`): uppbruten väggpanel i skidrummet med kofot, gamla träskidor, pjäxor, röd anorak och resväska.
+  - Fall 10 (`bilder/fall10/vatterstjarnan.jpg`): vit 1920-tals kanalångare med livbåt och livboj förtöjd i morgondimma längs Göta kanal.
+  - Fall 11 (`bilder/fall11/ritkontoret.jpg`): ritkontoret 1943 med ritbord, klocka på tio i sju, sjunde lådan på glänt med avsliten förseglingsremsa och gruvlaven i snön utanför.
+- **Resurscache:** `sw.js` uppdaterad med `--ny-resurscache` (`detektiv-resurser-v2`) så att återvändande mobilanvändare hämtar de nya omslagen direkt.
+
