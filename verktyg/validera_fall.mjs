@@ -31,6 +31,11 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
   for (const k of ['id', 'version', 'meta', 'intro', 'personer', 'moment', 'fynd', 'losning', 'ledtradar', 'aterkoppling'])
     if (!(k in f)) varna(f.id, `saknar fältet ${k}`);
   if (f.id !== post.id) varna(f.id, `id skiljer sig från index (${post.id})`);
+  if (post.meta) {
+    for (const [k, v] of Object.entries(post.meta)) {
+      if (JSON.stringify(v) !== JSON.stringify(f.meta[k])) varna(f.id, `index.json meta.${k} skiljer sig från ${post.fil}`);
+    }
+  }
   const mat = materialMap(f);
   const fyndId = new Set(f.fynd.map((x) => x.id));
   // Dokumentstycken med id räknas som tillgängliga när deras dokument är hittat.

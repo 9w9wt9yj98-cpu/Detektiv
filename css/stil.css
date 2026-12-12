@@ -95,6 +95,7 @@ button { font-family: inherit; }
 .sigill { margin-left: auto; align-self: center; margin-right: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--rod); color: #e9c9a0; display: grid; place-items: center; }
 .meny-fot { text-align: center; color: var(--papper2); font-size: 14px; opacity: .8; margin-top: 18px; }
 .meny-fot .lank { color: var(--papper2); }
+.meny-lankar { margin: 4px 0; }
 
 /* Presentation */
 .omslag { height: 220px; border-radius: 8px; background-size: cover; background-position: center; position: relative; box-shadow: 0 6px 22px rgba(0,0,0,.5); filter: sepia(.2); }
@@ -148,6 +149,13 @@ button { font-family: inherit; }
 .helskarm .modal { max-width: 560px; }
 .inspektionskort { align-items: flex-end; }
 .inspektionskort .modal { border-top: 4px solid var(--massing); }
+.inspektion-person { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.inspektion-person h3 { margin: 0; }
+.person-roll { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--brun3); }
+.spar-etikett { display: block; font-weight: 600; font-size: 15px; margin: 8px 0 4px; color: var(--brun2); }
+.sparkod { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.4; padding: 8px 10px; border: 1px solid var(--brun3); border-radius: 4px; background: #f6ecd4; color: var(--black); resize: vertical; word-break: break-all; }
+.spar-linje { border: 0; border-top: 1px dashed rgba(90,59,34,.35); margin: 14px 0 8px; }
+.spar-fel { margin: 6px 0 0; font-size: 14px; color: var(--rod); font-weight: 600; }
 .nytt-fynd { margin: 10px 0 0; padding: 10px 12px; border-radius: 6px; background: rgba(184,137,58,.18); border: 1px dashed var(--massing-mork); animation: in .4s ease-out; }
 .nytt-fynd > span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--brun3); }
 .fyndrad { font-weight: 600; font-size: 17px; }

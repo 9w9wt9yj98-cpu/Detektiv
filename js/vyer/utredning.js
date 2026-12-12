@@ -6,7 +6,7 @@ import { bokMoment } from '../mekaniker/index.js';
 import { oppnaAnteckningsbok, oppnaLedtradar } from './anteckningsbok.js';
 import { oppnaAnklagelse, avslutaFall } from './anklagelse.js';
 import { startaHandledning } from './handledning.js';
-import { esc, modal, toast, doljToast, lampa, bokIkon, hemIkon, $ } from './gemensamt.js';
+import { esc, modal, toast, doljToast, lampa, bokIkon, hemIkon, medaljong, $ } from './gemensamt.js';
 import * as ljud from '../ljud.js';
 
 function webglFinns() {
@@ -150,8 +150,16 @@ export async function visaUtredning(app, id) {
     pausa();
     const citat = nyaM.filter((mid) => material[mid]?.typ === 'utsaga');
     const ovrigt = [...nyaM.filter((mid) => material[mid]?.typ !== 'utsaga'), ...harlett];
+    const person = def.typ === 'person'
+      ? (f.personer || []).find((p) => p.id === def.id)
+        || (f.personer || []).find((p) => i.namn && p.namn && (i.namn.toLowerCase().includes(p.namn.toLowerCase()) || p.namn.toLowerCase().includes(i.namn.toLowerCase())))
+        || { namn: i.namn || 'Person' }
+      : null;
+    const rubrik = person
+      ? `<div class="inspektion-person">${medaljong(person)}<div><h3>${esc(i.namn || person.namn)}</h3>${person.roll ? `<p class="person-roll">${esc(person.roll)}</p>` : ''}</div></div>`
+      : `<h3>${esc(i.namn || 'Föremål')}</h3>`;
     const m = modal(`<div class="inspektion">
-      <h3>${esc(i.namn || 'Föremål')}</h3>
+      ${rubrik}
       ${i.text ? `<p class="modal-text">${esc(i.text)}</p>` : ''}
       ${citat.map((mid) => `<blockquote class="replik">${esc(material[mid].text)}</blockquote>`).join('')}
       ${nya.length || nyaM.length || harlett.length ? `<div class="nytt-fynd"><span>Nytt i anteckningsboken</span>

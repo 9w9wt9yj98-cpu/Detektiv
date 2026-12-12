@@ -1,7 +1,7 @@
 import { laddaIndex, laddaFall } from '../motor/fall.js';
-import { las, nollstallAllt } from '../motor/lagring.js';
+import { las, nollstallAllt, exporteraSparning, granskaSparning, importeraSparning } from '../motor/lagring.js';
 import { totalGlas, rang, kapitelStatus } from '../motor/poang.js';
-import { esc, glasRad, bekrafta, $ } from './gemensamt.js';
+import { esc, glasRad, bekrafta, modal, toast, $ } from './gemensamt.js';
 import { VERSION } from '../version.js';
 import { VERKLIG } from '../tre/stil.js';
 
@@ -14,9 +14,15 @@ export async function visaMeny(app) {
   const data = las();
   const glas = totalGlas(data);
   const r = rang(glas);
-  // Hämta alla fall samtidigt. Ett fall som inte går att läsa ska inte stoppa resten av menyn.
+  // Menyn läser kortens metadata direkt ur fall/index.json för att slippa hämta alla fulla fallfiler.
+  // Saknar en post meta (t.ex. under utveckling) hämtas fallet som reserv.
   const poster = idx.kapitel.flatMap((k) => k.fall).filter((p) => !p.kommer);
-  const laddade = new Map(await Promise.all(poster.map((p) => laddaFall(p.id).then((f) => [p.id, f], (e) => { console.warn('Fallet kunde inte läsas', p.id, e); return [p.id, null]; }))));
+  const laddade = new Map(poster.filter((p) => p.meta).map((p) => [p.id, { id: p.id, nummer: p.nummer, meta: p.meta }]));
+  const saknarMeta = poster.filter((p) => !p.meta);
+  if (saknarMeta.length) {
+    const reserv = await Promise.all(saknarMeta.map((p) => laddaFall(p.id).then((f) => [p.id, f], (e) => { console.warn('Fallet kunde inte läsas', p.id, e); return [p.id, null]; })));
+    for (const [id, f] of reserv) laddade.set(id, f);
+  }
   const kort = [];
   const kapStatus = kapitelStatus(idx, data);
   // Ett fall som spelaren redan har påbörjat stängs aldrig, även om kapitlet annars är låst.
@@ -71,14 +77,70 @@ export async function visaMeny(app) {
     <section class="fallista">${kort.join('')}</section>
     <footer class="meny-fot">
       <p>Allt som behövs för att lösa ett fall finns i materialet. Du behöver aldrig gissa.</p>
-      <button class="lank" id="nollstall">Nollställ all progression</button>
+      <p class="meny-lankar"><button class="lank" id="spara-flytta">Flytta framsteg</button><span aria-hidden="true"> · </span><button class="lank" id="nollstall">Nollställ all progression</button></p>
       <p class="stil-merke">${VERKLIG ? 'Går spelet trögt? <a href="?stil=vanlig#/">Byt till enkel grafik</a>' : 'Enkel grafik · <a href="?stil=verklig#/">byt till verklig grafik</a>'}</p>
       <p class="version">Version ${VERSION}</p>
     </footer>
   </div>`;
   visaOmslag(app);
+  $('#spara-flytta', app).onclick = () => oppnaSparModal(app);
   $('#nollstall', app).onclick = async () => { if (await bekrafta('Radera alla sparade fall och poäng?', { ja: 'Radera' })) { nollstallAllt(); visaMeny(app); } };
   return null;
+}
+
+function oppnaSparModal(app) {
+  const kod = exporteraSparning();
+  const m = modal(`<div class="spar-modal">
+    <h3>Flytta framsteg</h3>
+    <p class="bok-not">Framstegen sparas i den här webbläsaren. På iPhone och iPad delar inte Safari och en tillagd hemskärms-app samma lagring – kopiera sparkoden nedan för att flytta dina framsteg mellan dem eller till en annan enhet.</p>
+    <label class="spar-etikett" for="spar-ut">Din sparkod</label>
+    <textarea id="spar-ut" class="sparkod" rows="3" readonly>${esc(kod)}</textarea>
+    <div class="knapprad"><button class="knapp sekundar" data-kopiera>Kopiera sparkod</button></div>
+    <hr class="spar-linje">
+    <label class="spar-etikett" for="spar-in">Läs in en sparkod</label>
+    <textarea id="spar-in" class="sparkod" rows="3" placeholder="Klistra in en kod som börjar med DETEKTIV1: …"></textarea>
+    <p class="spar-fel" data-fel hidden></p>
+    <div class="knapprad">
+      <button class="knapp massing" data-lasin>Läs in sparkod</button>
+      <button class="knapp sekundar" data-stang>Stäng</button>
+    </div>
+  </div>`);
+  const ut = $('#spar-ut', m.el);
+  const inEl = $('#spar-in', m.el);
+  const felEl = $('[data-fel]', m.el);
+  ut.onclick = () => ut.select();
+  $('[data-kopiera]', m.el).onclick = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(kod);
+        toast('Sparkoden är kopierad.');
+        return;
+      }
+    } catch { /* fall back to select */ }
+    ut.focus();
+    ut.select();
+    const ok = document.execCommand?.('copy');
+    toast(ok ? 'Sparkoden är kopierad.' : 'Markera och kopiera koden i rutan.');
+  };
+  $('[data-lasin]', m.el).onclick = async () => {
+    felEl.hidden = true;
+    try { granskaSparning(inEl.value); } catch (e) {
+      felEl.textContent = e.message;
+      felEl.hidden = false;
+      return;
+    }
+    const harSparat = Object.values(las().fall).some((f) => f.status !== 'ny' || f.basta);
+    if (harSparat && !(await bekrafta('Ersätta dina nuvarande framsteg med den inklistrade sparkoden?', { ja: 'Läs in' }))) return;
+    try {
+      const res = importeraSparning(inEl.value);
+      m.stang();
+      await visaMeny(app);
+      toast(res.antalFall ? `Framsteg inlästa (${res.antalFall} fall, ${res.glas} förstoringsglas).` : 'Sparkoden lästes in.');
+    } catch (e) {
+      felEl.textContent = e.message;
+      felEl.hidden = false;
+    }
+  };
 }
 
 /**
