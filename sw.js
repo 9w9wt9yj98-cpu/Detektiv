@@ -1,5 +1,7 @@
-// Service worker: cachar spelets filer så att det fungerar offline och kan läggas på hemskärmen.
-const VERSION = 'detektiv-v48';
+// Service worker: delar upp cachen i en lätt appkärna (uppdateras vid varje release) och en
+// långlivad resurscache för 3D-modeller, texturer och bilder (hämtas vid behov och ligger kvar mellan releaser).
+const VERSION = 'detektiv-v49';
+const RESURSER = 'detektiv-resurser-v1';
 const FILER = [
   './',
   './index.html',
@@ -49,110 +51,52 @@ const FILER = [
   './js/vyer/upplosning.js',
   './js/vyer/utredning.js',
   './vendor/three/three.module.min.js',
-  './fall/brudskalen.json',
-  './fall/fjallgarden-1968.json',
-  './fall/fyren-pa-graskar.json',
-  './fall/gront-black.json',
-  './fall/halsbandet-pa-ekbacka.json',
+  './vendor/three/addons/loaders/GLTFLoader.js',
+  './vendor/three/addons/utils/BufferGeometryUtils.js',
+  './vendor/three/addons/utils/SkeletonUtils.js',
   './fall/index.json',
-  './fall/kvart-i-elva.json',
-  './fall/lada-sju.json',
-  './fall/middagen-pa-solglantan.json',
-  './fall/nattaget-mot-narvik.json',
-  './fall/nyarsnatten-pa-vitanas.json',
-  './fall/sista-akten.json',
-  './bilder/fall1/koksgangen.jpg',
-  './bilder/fall1/matsalen.jpg',
-  './bilder/fall1/sovrummet.jpg',
-  './bilder/fall10/vatterstjarnan.jpg',
-  './bilder/fall11/ritkontoret.jpg',
-  './bilder/fall2/sovvagnen.jpg',
-  './bilder/fall3/verandan.jpg',
-  './bilder/fall4/garden.jpg',
-  './bilder/fall5/urmakeriet.jpg',
-  './bilder/fall6/fyren.jpg',
-  './bilder/fall7/teatern.jpg',
-  './bilder/fall8/vitanas.jpg',
-  './bilder/fall9/fjallgarden.jpg',
   './ikoner/favicon.png',
   './ikoner/ikon-180.png',
   './ikoner/ikon-192.png',
   './ikoner/ikon-512.png',
   './ikoner/ikon-maskable-512.png',
-  './vendor/three/addons/loaders/GLTFLoader.js',
-  './vendor/three/addons/utils/BufferGeometryUtils.js',
-  './vendor/three/addons/utils/SkeletonUtils.js',
-  './modeller/antique_ceramic_vase_01.glb',
-  './modeller/arm_chair_01.glb',
-  './modeller/chandelier_01.glb',
-  './modeller/chandelier_03.glb',
-  './modeller/classic_console_01.glb',
-  './modeller/classic_nightstand_01.glb',
-  './modeller/dining_chair_02.glb',
-  './modeller/dining_table.glb',
-  './modeller/fancy_picture_frame_01.glb',
-  './modeller/fancy_picture_frame_02.glb',
-  './modeller/gothic_bed_01.glb',
-  './modeller/gothic_commode_01.glb',
-  './modeller/industrial_wall_lamp.glb',
-  './modeller/lifebuoy.glb',
-  './modeller/mantel_clock_01.glb',
-  './modeller/metal_office_desk.glb',
-  './modeller/oil_tin.glb',
-  './modeller/painted_wooden_chair_01.glb',
-  './modeller/painted_wooden_table.glb',
-  './modeller/person_kvinna.glb',
-  './modeller/person_man.glb',
-  './modeller/potted_plant_02.glb',
-  './modeller/round_wooden_table_01.glb',
-  './modeller/side_table_tall_01.glb',
-  './modeller/street_lamp_01.glb',
-  './modeller/vintage_cabinet_01.glb',
-  './modeller/vintage_oil_lamp.glb',
-  './modeller/wall_clock.glb',
-  './modeller/wooden_table_02.glb',
-  './texturer/brown_planks_05_diff.webp',
-  './texturer/brown_planks_05_nor.webp',
-  './texturer/brown_planks_05_rough.webp',
-  './texturer/castle_wall_slates_diff.webp',
-  './texturer/castle_wall_slates_nor.webp',
-  './texturer/castle_wall_slates_rough.webp',
-  './texturer/cobblestone_floor_05_diff.webp',
-  './texturer/cobblestone_floor_05_nor.webp',
-  './texturer/cobblestone_floor_05_rough.webp',
-  './texturer/dark_wood_diff.webp',
-  './texturer/dark_wood_nor.webp',
-  './texturer/dark_wood_rough.webp',
-  './texturer/floor_tiles_06_diff.webp',
-  './texturer/floor_tiles_06_nor.webp',
-  './texturer/floor_tiles_06_rough.webp',
-  './texturer/herringbone_parquet_diff.webp',
-  './texturer/herringbone_parquet_nor.webp',
-  './texturer/herringbone_parquet_rough.webp',
-  './texturer/metal_plate_02_diff.webp',
-  './texturer/metal_plate_02_nor.webp',
-  './texturer/metal_plate_02_rough.webp',
-  './texturer/plastered_wall_04_nor.webp',
-  './texturer/plastered_wall_04_rough.webp',
-  './texturer/rock_tile_floor_02_diff.webp',
-  './texturer/rock_tile_floor_02_nor.webp',
-  './texturer/rock_tile_floor_02_rough.webp',
-  './texturer/wood_floor_worn_diff.webp',
-  './texturer/wood_floor_worn_nor.webp',
-  './texturer/wood_floor_worn_rough.webp',
 ];
+
+const arTungResurs = (pathname) => /\/(modeller|texturer|bilder)\//.test(pathname);
+
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILER)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== VERSION).map((n) => caches.delete(n)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((n) => n !== VERSION && n !== RESURSER).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim()),
+  );
 });
-// Nätet först (så att nya versioner syns direkt), cache som reserv offline.
-// cache: 'no-cache' gör att webbläsarens HTTP-cache inte kan blanda gamla och nya moduler efter en release.
-// Svarar nätet inte inom VANTA_MS används den sparade kopian, så att spelet inte hänger på ett dåligt mobilnät.
+
+// Tunga resurser (modeller, texturer, omslagsbilder): cache först i den långlivade resurscachen, så att mobilen
+// slipper hämta ~12 MB på nytt efter varje kod- eller textuppdatering.
+// Appkärna och fall-JSON: nätet först med 4 s tidsgräns (cache: 'no-cache' hindrar blandning av gamla/nya moduler)
+// och sparad kopia som reserv offline.
 const VANTA_MS = 4000;
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;
+
+  if (arTungResurs(url.pathname)) {
+    e.respondWith((async () => {
+      const c = await caches.open(RESURSER);
+      const sparad = await c.match(e.request, { ignoreSearch: true });
+      if (sparad) return sparad;
+      const svar = await fetch(e.request);
+      if (svar.ok) c.put(e.request, svar.clone()).catch(() => {});
+      return svar;
+    })());
+    return;
+  }
+
   e.respondWith((async () => {
     const natet = fetch(e.request, { cache: 'no-cache' }).then((svar) => {
       if (svar.ok) { const kopia = svar.clone(); caches.open(VERSION).then((c) => c.put(e.request, kopia)).catch(() => {}); }

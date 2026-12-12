@@ -633,4 +633,11 @@ Martin bad om riktiga 3D-figurer i stället för de enkla dockliknande personern
 
 Före- och efterbilder: `docs/bilder/modeller-personer/`.
 
+## Mobilprestanda, sparningsexport och förhörskort (december 2026) – väntar på beslut
 
+Steg 3 i förbättringsplanen gör laddning och uppdateringar lättare på mobil, skyddar spelarens framsteg mellan webbläsare och hemskärms-app och gör förhörskorten tydligare:
+
+- **Delad service worker-cache (`sw.js`, `verktyg/release.mjs`):** kärnan (`detektiv-v49`, ca 1,3 MB – HTML, CSS, JS, fall-JSON och Three.js) hämtas fortfarande direkt vid installation, medan tunga och sällan ändrade resurser i `modeller/`, `texturer/` och `bilder/` (~12 MB) läggs i en egen beständig cache (`detektiv-resurser-v1`) som laddas cache-first vid behov och behålls mellan kod- och textuppdateringar. Vid byte av befintliga modeller/bilder kan resurscachen bumpas med `node verktyg/release.mjs --ny-resurscache`. Nödknappen ”Hämta spelet på nytt” i `index.html` rensar fortfarande båda cacherna.
+- **Snabbare meny (`fall/index.json`, `js/vyer/meny.js`):** menymetadata (`titel`, `miljo`, `epok`, `langd`, `uppskattad_tid_min`, `svarighet`, `omslag`, `accentfarg`) ligger nu i `fall/index.json` (6 kB), så startmenyn slipper hämta alla elva fulla fallfiler (~640 kB) bara för att rita korten. `verktyg/validera_fall.mjs` kontrollerar att `fall/index.json` alltid stämmer med respektive `fall/*.json`.
+- **Flytta framsteg (`js/motor/lagring.js`, `js/vyer/meny.js`):** ny knapp ”Flytta framsteg” i menyns sidfot med export och import av en portabel sparkod (`DETEKTIV1:…`, UTF-8-säker base64). Viktigt särskilt på iOS där Safari och hemskärms-appen inte delar `localStorage`.
+- **Medaljong och roll i förhör (`js/vyer/utredning.js`, `css/stil.css`):** när man pratar med eller undersöker en person i 3D-rummet visas personens initialmedaljong och roll överst i inspektionskortet, i samma stil som på fallets presentationssida.

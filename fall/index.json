@@ -8,22 +8,74 @@
         {
           "nummer": 1,
           "id": "halsbandet-pa-ekbacka",
-          "fil": "halsbandet-pa-ekbacka.json"
+          "fil": "halsbandet-pa-ekbacka.json",
+          "meta": {
+            "titel": "Halsbandet på Ekbacka",
+            "miljo": "Herrgård i Sörmland",
+            "epok": "1920-tal",
+            "langd": "kort",
+            "uppskattad_tid_min": [
+              2,
+              5
+            ],
+            "svarighet": 1,
+            "omslag": "bilder/fall1/matsalen.jpg",
+            "accentfarg": "#7a2e1f"
+          }
         },
         {
           "nummer": 2,
           "id": "nattaget-mot-narvik",
-          "fil": "nattaget-mot-narvik.json"
+          "fil": "nattaget-mot-narvik.json",
+          "meta": {
+            "titel": "Nattåget mot Narvik",
+            "miljo": "Sovvagn på Malmbanan",
+            "epok": "1930-tal",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              10,
+              15
+            ],
+            "svarighet": 2,
+            "omslag": "bilder/fall2/sovvagnen.jpg",
+            "accentfarg": "#2e3a5a"
+          }
         },
         {
           "nummer": 3,
           "id": "middagen-pa-solglantan",
-          "fil": "middagen-pa-solglantan.json"
+          "fil": "middagen-pa-solglantan.json",
+          "meta": {
+            "titel": "Middagen på Solgläntan",
+            "miljo": "Villa i Saltsjöbaden",
+            "epok": "1950-tal",
+            "langd": "kort",
+            "uppskattad_tid_min": [
+              4,
+              6
+            ],
+            "svarighet": 2,
+            "omslag": "bilder/fall3/verandan.jpg",
+            "accentfarg": "#4f5d2f"
+          }
         },
         {
           "nummer": 4,
           "id": "brudskalen",
-          "fil": "brudskalen.json"
+          "fil": "brudskalen.json",
+          "meta": {
+            "titel": "Brudskålen",
+            "miljo": "Släktgård i Leksand",
+            "epok": "Nutid",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              10,
+              15
+            ],
+            "svarighet": 3,
+            "omslag": "bilder/fall4/garden.jpg",
+            "accentfarg": "#3a5a3a"
+          }
         }
       ]
     },
@@ -35,27 +87,92 @@
         {
           "nummer": 5,
           "id": "kvart-i-elva",
-          "fil": "kvart-i-elva.json"
+          "fil": "kvart-i-elva.json",
+          "meta": {
+            "titel": "Kvart i elva",
+            "miljo": "Urmakeri i Gamla stan",
+            "epok": "1890-tal",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              15,
+              20
+            ],
+            "svarighet": 3,
+            "omslag": "bilder/fall5/urmakeriet.jpg",
+            "accentfarg": "#2a3a5a"
+          }
         },
         {
           "nummer": 6,
           "id": "fyren-pa-graskar",
-          "fil": "fyren-pa-graskar.json"
+          "fil": "fyren-pa-graskar.json",
+          "meta": {
+            "titel": "Fyren på Gråskär",
+            "miljo": "Fyrplats i ytterskärgården",
+            "epok": "1930-tal",
+            "langd": "lang",
+            "uppskattad_tid_min": [
+              20,
+              30
+            ],
+            "svarighet": 4,
+            "omslag": "bilder/fall6/fyren.jpg",
+            "accentfarg": "#3a4a52"
+          }
         },
         {
           "nummer": 7,
           "id": "sista-akten",
-          "fil": "sista-akten.json"
+          "fil": "sista-akten.json",
+          "meta": {
+            "titel": "Sista akten",
+            "miljo": "Teater i Göteborg",
+            "epok": "1950-tal",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              12,
+              18
+            ],
+            "svarighet": 3,
+            "omslag": "bilder/fall7/teatern.jpg",
+            "accentfarg": "#5a1a22"
+          }
         },
         {
           "nummer": 8,
           "id": "nyarsnatten-pa-vitanas",
-          "fil": "nyarsnatten-pa-vitanas.json"
+          "fil": "nyarsnatten-pa-vitanas.json",
+          "meta": {
+            "titel": "Nyårsnatten på Vitanäs",
+            "miljo": "Slott i Skåne",
+            "epok": "1910-tal",
+            "langd": "lang",
+            "uppskattad_tid_min": [
+              20,
+              30
+            ],
+            "svarighet": 4,
+            "omslag": "bilder/fall8/vitanas.jpg",
+            "accentfarg": "#2a3a5a"
+          }
         },
         {
           "nummer": 9,
           "id": "fjallgarden-1968",
-          "fil": "fjallgarden-1968.json"
+          "fil": "fjallgarden-1968.json",
+          "meta": {
+            "titel": "Fjällgården, 1968",
+            "miljo": "Fjällhotell i Storlien (kallt fall)",
+            "epok": "Nutid",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              15,
+              25
+            ],
+            "svarighet": 4,
+            "omslag": "bilder/fall9/fjallgarden.jpg",
+            "accentfarg": "#3a5a6a"
+          }
         }
       ]
     },
@@ -67,12 +184,38 @@
         {
           "nummer": 10,
           "id": "gront-black",
-          "fil": "gront-black.json"
+          "fil": "gront-black.json",
+          "meta": {
+            "titel": "Grönt bläck",
+            "miljo": "Kanalångare på Göta kanal",
+            "epok": "1920-tal",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              12,
+              20
+            ],
+            "svarighet": 3,
+            "omslag": "bilder/fall10/vatterstjarnan.jpg",
+            "accentfarg": "#2a5a5a"
+          }
         },
         {
           "nummer": 11,
           "id": "lada-sju",
-          "fil": "lada-sju.json"
+          "fil": "lada-sju.json",
+          "meta": {
+            "titel": "Låda sju",
+            "miljo": "Gruvkontor i Bergslagen",
+            "epok": "1940-tal",
+            "langd": "medel",
+            "uppskattad_tid_min": [
+              12,
+              20
+            ],
+            "svarighet": 3,
+            "omslag": "bilder/fall11/ritkontoret.jpg",
+            "accentfarg": "#5a3a2a"
+          }
         }
       ]
     }
