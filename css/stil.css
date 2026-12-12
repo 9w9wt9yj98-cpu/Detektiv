@@ -109,7 +109,7 @@ button { font-family: inherit; }
 .personer li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed rgba(90,59,34,.3); }
 .personer em { color: var(--brun3); font-size: 15px; }
 .personer span { font-size: 15px; }
-.medaljong { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--massing-ljus); background: radial-gradient(circle at 35% 30%, #6a4728, #2b1a0a); border: 2px solid var(--massing); font-size: 16px; }
+.medaljong { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--massing-ljus); background: radial-gradient(circle at 35% 30%, var(--med-ljus, #6a4728), var(--med-mork, #2b1a0a)); border: 2px solid var(--massing); font-size: 16px; }
 .basta { text-align: center; }
 
 /* Utredning (3D) */

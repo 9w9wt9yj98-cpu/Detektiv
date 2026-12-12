@@ -581,6 +581,16 @@
               ],
               "textstorlek": 48
             }
+          ],
+          "ljud": [
+            {
+              "typ": "sorl",
+              "styrka": 0.35
+            },
+            {
+              "typ": "knarr",
+              "styrka": 0.45
+            }
           ]
         }
       },
@@ -1560,6 +1570,16 @@
               "rot": 90,
               "styrka": 0.9,
               "rackvidd": 4
+            }
+          ],
+          "ljud": [
+            {
+              "typ": "sorl",
+              "styrka": 0.25
+            },
+            {
+              "typ": "knarr",
+              "styrka": 0.4
             }
           ]
         }

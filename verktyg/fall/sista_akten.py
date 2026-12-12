@@ -322,7 +322,12 @@ fall["aterkoppling"] = {
     {"text": "Fru Wall är skyldig. Fru Sterner ville få henne avskedad till nyår – och med arbetet skulle hon förlora rummet där hon bott i över trettio år.", "fynd": ["f-brevet", "f-penna"]}]}
 
 # Miljöljud per rum (se js/ljud.js)
-LJUD = {"undre": ["dropp"], "lindraget": [{"typ": "vind", "styrka": 0.2}]}
+LJUD = {
+  "scenen": [{"typ": "sorl", "styrka": 0.35}, {"typ": "knarr", "styrka": 0.45}],
+  "logerna": [{"typ": "sorl", "styrka": 0.25}, {"typ": "knarr", "styrka": 0.4}],
+  "undre": ["dropp"],
+  "lindraget": [{"typ": "vind", "styrka": 0.2}],
+}
 for m in fall["moment"]:
   if m["id"] in LJUD: m["payload"]["rum"]["ljud"] = LJUD[m["id"]]
 

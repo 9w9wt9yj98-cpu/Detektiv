@@ -28,9 +28,24 @@ export function hemIkon() {
   return `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M8 13v13h6v-7h4v7h6V13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 }
 
+const MEDALJONG_TONER = [
+  ['#6a4728', '#2b1a0a'], // varm umbra
+  ['#6c2f27', '#2e100c'], // djup bordeaux
+  ['#2f4c36', '#122116'], // skogsgrön
+  ['#2d425a', '#111b29'], // marinblå
+  ['#563954', '#221322'], // antik plommon
+  ['#5c4f28', '#251f0d'], // olivbrons
+  ['#2c5150', '#102323'], // mörk petroleum
+  ['#6f4328', '#2f190c'], // bränd ockra
+];
 export function medaljong(p) {
-  const init = p.namn.split(/\s+/).map((d) => d[0]).slice(0, 2).join('');
-  return `<span class="medaljong" aria-hidden="true">${esc(init)}</span>`;
+  const namn = String(p?.namn || '?').trim();
+  const init = namn.split(/\s+/).map((d) => d[0]).slice(0, 2).join('');
+  const nyckel = String(p?.id || namn);
+  let h = 0;
+  for (let i = 0; i < nyckel.length; i++) h = (h * 31 + nyckel.charCodeAt(i)) >>> 0;
+  const [ljus, mork] = MEDALJONG_TONER[h % MEDALJONG_TONER.length];
+  return `<span class="medaljong" style="--med-ljus:${ljus};--med-mork:${mork}" aria-hidden="true">${esc(init)}</span>`;
 }
 
 let toastTimer;

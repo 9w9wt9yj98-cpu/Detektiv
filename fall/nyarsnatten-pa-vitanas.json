@@ -782,6 +782,16 @@
                 "text": "Ner för stora trappan till balsalen."
               }
             }
+          ],
+          "ljud": [
+            {
+              "typ": "sorl",
+              "styrka": 0.35
+            },
+            {
+              "typ": "knarr",
+              "styrka": 0.3
+            }
           ]
         }
       },
@@ -1117,6 +1127,12 @@
               "interaktiv": {
                 "namn": "Anteckningsboken"
               }
+            }
+          ],
+          "ljud": [
+            {
+              "typ": "sorl",
+              "styrka": 0.65
             }
           ]
         }

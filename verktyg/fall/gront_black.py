@@ -229,7 +229,11 @@ fall["aterkoppling"] = {
     {"text": "Rut Malm skriver om Lövsund, men öppet och på maskin. Oskar Ring skrev brevet.", "fynd": ["f-manuset"]}]}
 
 # Miljöljud per rum (se js/ljud.js)
-LJUD = {"korridoren": [{"typ": "dropp", "styrka": 0.3}], "salongen": [{"typ": "tick", "styrka": 0.4}], "dacket": ["faglar"]}
+LJUD = {
+  "korridoren": [{"typ": "dropp", "styrka": 0.3}, {"typ": "vatten", "styrka": 0.4}],
+  "salongen": [{"typ": "tick", "styrka": 0.4}, {"typ": "vatten", "styrka": 0.45}],
+  "dacket": ["faglar", {"typ": "vatten", "styrka": 0.7}],
+}
 for m in fall["moment"]:
   if m["id"] in LJUD and "rum" in m["payload"]: m["payload"]["rum"]["ljud"] = LJUD[m["id"]]
 
