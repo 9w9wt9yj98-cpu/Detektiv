@@ -678,7 +678,7 @@ För att göra rummen i alla elva fall mer ombonade och levande har spelet fått
 - **Arkitektoniska lister, mattor och hörnmöbler:** inomhusrum får golv-, bröst- och hörnlister i ett enda sammanslaget ritanrop (avklippta runt dörrar och fönster), nya varianter av `T.matta(variant)` på tomma golv utan golvledtrådar, samt krukväxter och små hörnbord i fria hörn med god marginal till dörrar, startpunkt och ledtrådar.
 - **Känsliga rum och enkel stil:** råa miljöer (tornet, lanternan, lindraget, undre maskineriet, skidrummet, utomhus) lämnas kala, och väggar/golv som förekommer på fotografier i bildjämförelserna (skänken i fall 4, ritkontorets norrvägg i fall 11, kulisserna på scenen i fall 7) skyddas helt. Bakom `?stil=vanlig` ritas förbättrade `T.malning(seed)`, `T.matta(variant)` och `T.spegel()` utan extra filhämtningar, och ingen dekor kan någonsin blockera klick (`raycast`).
 
-## Sammanhängande hus i Fall 1 – Ekbacka (december 2026) – väntar på beslut
+## Sammanhängande hus i Fall 1 – Ekbacka (december 2026) – godkänt av Martin (#38)
 
 För att ersätta rums-teleportation med riktig gång genom dörrar har spelet fått ett datadrivet husläge (`planritning` i fallets JSON, `js/tre/hus.js` och `Rum3D.laddaHus()` i `js/tre/motor3d.js`). Fall 1 (*Halsbandet på Ekbacka*) fungerar som första steg (pilot):
 
