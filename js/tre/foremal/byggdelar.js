@@ -7,18 +7,25 @@ import { mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT
 function dorr(d) {
   const g = new THREE.Group();
   const m = mat(d.farg || '#4a2c16');
-  box(g, 1.2, 0.1, 0.12, mat(MORKTRA), 0, 2.3, 0.03);
-  box(g, 0.1, 2.3, 0.12, mat(MORKTRA), -0.55, 1.15, 0.03);
-  box(g, 0.1, 2.3, 0.12, mat(MORKTRA), 0.55, 1.15, 0.03);
-  const blad = new THREE.Group(); blad.position.set(-0.5, 0, 0.03); g.add(blad);
-  box(blad, 1.0, 2.2, 0.06, m, 0.5, 1.1, 0);
-  for (const y of [0.55, 1.6]) box(blad, 0.7, 0.7, 0.02, mat('#3a2210'), 0.5, y, 0.035);
-  box(blad, 0.1, 0.22, 0.02, massing(), 0.88, 1.0, 0.05);
-  sph(blad, 0.035, massing(), 0.88, 1.06, 0.08, 8);
-  box(blad, 0.02, 0.05, 0.01, mat('#111'), 0.88, 0.95, 0.065);
-  if (d.oppen) blad.rotation.y = -(d.oppen === true ? 0.9 : d.oppen);
-  if (d.morker) plan(g, 1.0, 2.2, mat('#0e0904'), 0, 1.1, 0.005);
-  return { grupp: g, kollision: false };
+  const karmM = mat(MORKTRA);
+  box(g, 1.2, 0.1, 0.12, karmM, 0, 2.3, 0.03);
+  box(g, 0.1, 2.3, 0.12, karmM, -0.55, 1.15, 0.03);
+  box(g, 0.1, 2.3, 0.12, karmM, 0.55, 1.15, 0.03);
+  let blad = null;
+  if (!d.utanBlad) {
+    blad = new THREE.Group(); blad.position.set(-0.5, 0, 0.03); g.add(blad);
+    box(blad, 1.0, 2.2, 0.06, m, 0.5, 1.1, 0);
+    const spegelM = mat('#3a2210'), mM = massing(), halM = mat('#111');
+    for (const s of [1, -1]) {
+      for (const y of [0.55, 1.6]) box(blad, 0.7, 0.7, 0.02, spegelM, 0.5, y, s * 0.035);
+      box(blad, 0.1, 0.22, 0.02, mM, 0.88, 1.0, s * 0.05);
+      sph(blad, 0.035, mM, 0.88, 1.06, s * 0.08, 8);
+      box(blad, 0.02, 0.05, 0.01, halM, 0.88, 0.95, s * 0.065);
+    }
+    if (d.oppen) blad.rotation.y = -(d.oppen === true ? 0.9 : d.oppen);
+  }
+  if (d.morker && !d.genomgang) plan(g, 1.0, 2.2, mat('#0e0904'), 0, 1.1, 0.005);
+  return { grupp: g, blad, kollision: false };
 }
 
 function kallardorr(d, ctx) {
@@ -33,7 +40,7 @@ function kupedorr(d) {
   box(blad, 0.86, 2.0, 0.05, tra, 0, 1.0, 0);
   plan(blad, 0.5, 0.5, mat('#ffffff', { map: T.lader('#5a3020') }), 0, 1.45, 0.027);
   box(blad, 0.05, 0.2, 0.03, massing(), 0.36, 1.0, 0.04);
-  if (d.morker || d.oppen) plan(g, 0.86, 2.0, mat('#0d0805'), d.oppen ? -0.2 : 0, 1.0, 0.012);
+  if ((d.morker || d.oppen) && !d.genomgang) plan(g, 0.86, 2.0, mat('#0d0805'), d.oppen ? -0.2 : 0, 1.0, 0.012);
   if (d.nummer) { plan(g, 0.16, 0.12, mat('#ffffff', { map: T.skylt(String(d.nummer), { bredd: 128, hojd: 96, grund: '#d8b26a', storlek: 60 }) }), 0, 2.2, 0.05); }
   if (d.kedja) {
     const k = mat('#c9c2b0', { emissive: '#333' });
@@ -43,7 +50,7 @@ function kupedorr(d) {
     else { for (let i = 0; i < 4; i++) ogla(0.3, 1.22 - i * 0.032); }
     box(g, 0.05, 0.08, 0.03, massing(), 0.5, 1.25, 0.07);
   }
-  return { grupp: g, kollision: false, haloPos: new THREE.Vector3(0.2, 1.3, 0.2) };
+  return { grupp: g, blad, skjut: true, kollision: false, haloPos: new THREE.Vector3(0.2, 1.3, 0.2) };
 }
 
 function mellandorr(d) {

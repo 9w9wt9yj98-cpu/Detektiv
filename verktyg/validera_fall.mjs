@@ -169,6 +169,20 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
       if (r.overflodiga.length) varna(f.id, `ledtrådar som inte behövs: ${r.overflodiga.join(', ')}`);
     }
   }
+  if (f.planritning) {
+    const scenMap = new Map(f.moment.filter((m) => m.payload?.visning === '3d').map((m) => [m.id, m]));
+    for (const rid of Object.keys(f.planritning.rum || {})) {
+      if (!scenMap.has(rid)) varna(f.id, `planritning.rum pekar på okänd 3D-scen ${rid}`);
+    }
+    for (const [ki, k] of (f.planritning.kopplingar || []).entries()) {
+      for (const sida of ['fran', 'till']) {
+        const ref = k[sida];
+        const m = ref && scenMap.get(ref.rum);
+        if (!ref || !f.planritning.rum?.[ref.rum] || !m) { varna(f.id, `planritning.kopplingar[${ki}].${sida} pekar på okänt rum ${ref?.rum}`); continue; }
+        if (!m.payload.rum.objekt?.some((o) => o.id === ref.dorr)) varna(f.id, `planritning.kopplingar[${ki}].${sida} saknar dörren ${ref.dorr} i ${ref.rum}`);
+      }
+    }
+  }
   console.log(`  ${fyndId.size} fynd, ${Object.keys(mat).length} material, ${(f.slutsatser || []).length} slutsatser – allt nåbart: ${[...allaId].every((i) => har.has(i)) ? 'ja' : 'nej'}`);
 }
 console.log(fel ? `\n${fel} fel.` : '\nAlla fall är giltiga ✓');
