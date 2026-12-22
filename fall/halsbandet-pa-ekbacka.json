@@ -1437,5 +1437,31 @@
       ],
       "slutsats": "Ärendet till källaren var påhittat. Flaskan stod redan i skafferiet – tio minuter blev över till något annat."
     }
-  ]
+  ],
+  "planritning": {
+    "rum": {
+      "sovrummet": { "pos": [0, 1.6, 0], "rot": 0 },
+      "koksgangen": { "pos": [-1.9, 0, 9.96], "rot": 180 },
+      "matsalen": { "pos": [2.56, 0, 13.86], "rot": -90 }
+    },
+    "kopplingar": [
+      {
+        "fran": { "rum": "sovrummet", "dorr": "dorr" },
+        "till": { "rum": "koksgangen", "dorr": "trappdorr" },
+        "typ": "trappa",
+        "bredd": 1.5,
+        "smyg": 0.12,
+        "vilplan_uppe": 0.88,
+        "vilplan_nere": 0.74,
+        "steg": 8
+      },
+      {
+        "fran": { "rum": "koksgangen", "dorr": "saldorr" },
+        "till": { "rum": "matsalen", "dorr": "tillbaka" },
+        "typ": "dorr",
+        "djup": 0.16,
+        "svang_in": "matsalen"
+      }
+    ]
+  }
 }

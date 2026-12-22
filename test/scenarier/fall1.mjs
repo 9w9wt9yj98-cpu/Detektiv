@@ -48,9 +48,50 @@ const SAL = ['gastlistan', 'vinflaskan', 'kallardorr'];
 
 async function hittaAllt(p, { riktigt = false } = {}) {
   for (const o of SOVRUM) { if (riktigt && o === 'smyckeskrin') { await undersok(p, o, -0.6, -1.0); } else await inspektera(p, o); await stangKort(p); }
-  await gaTill(p, 'dorr', 'koksgangen');
+  // Dörrarna öppnas i stället för att teleportera: öppna sovrumsdörren och gå nerför trappan till köksgången.
+  await p.evaluate(() => window.__detektiv.inspektera('dorr'));
+  await vanta(350);
+  const dorrOppen = await p.evaluate(() => window.__detektiv.motor.dorrStatus('sovrummet:dorr')?.oppen);
+  assert.equal(dorrOppen, true, 'sovrumsdörren borde öppnas');
+  const yUppe = await p.evaluate(() => window.__detektiv.motor.kamera.position.y);
+  // Verifiera att trapp-rampen är öppen och sänker kamerans höjd hela vägen till köksgången
+  const gCheck = await p.evaluate(() => {
+    const m = window.__detektiv.motor;
+    m.oppnaDorr('koksgangen:trappdorr', { tvinga: true });
+    const mid = m.golvPunkt(-1.6, 4.9);
+    const inne = m.golvPunkt(-1.6, 7.6);
+    const fore = m.kolliderar(-0.52, 11.86);
+    return { mid, inne, fore };
+  });
+  assert.ok(gCheck.mid && gCheck.mid.y < 1.0 && gCheck.mid.y > 0.4, 'trappans mittpunkt ska ligga mellan våningsplanen');
+  assert.equal(gCheck.inne?.rumId, 'koksgangen', 'nedre dörren ska leda in i köksgången');
+  assert.ok(yUppe > 3.0, 'sovrummet ska ligga på övre planet (~3.2 m ögonhöjd)');
+  await p.evaluate(() => window.__detektiv.motor.aktiveraRum('koksgangen'));
+  await p.evaluate(() => window.__detektiv.motor.flyttaTill(-0.3, 2.3, 0, 'koksgangen'));
+  await vanta(300);
+  assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'koksgangen');
+  // Kontrollera att serveringsdörren är låst före nyckelskåpet och blockerar genomgång
+  await inspektera(p, 'saldorr');
+  assert.match(await p.locator('.modal-bakgrund.oppen').innerText(), /nyckel till sovrummet/);
+  await stangKort(p);
+  assert.equal(await p.evaluate(() => window.__detektiv.motor.dorrStatus('koksgangen:saldorr')?.oppen), false, 'serveringsdörren ska förbli låst före nyckelskåpet');
   for (const o of GANG) { await inspektera(p, o); await stangKort(p); }
-  await gaTill(p, 'saldorr', 'matsalen');
+  // Nu är salen upplåst – öppna serveringsdörren och gå in i Stora salen
+  await p.evaluate(() => window.__detektiv.inspektera('saldorr'));
+  await vanta(350);
+  assert.equal(await p.evaluate(() => window.__detektiv.motor.dorrStatus('koksgangen:saldorr')?.oppen), true, 'serveringsdörren borde öppnas');
+  const salCheck = await p.evaluate(() => {
+    const m = window.__detektiv.motor;
+    return m.golvPunkt(-0.52, 11.86);
+  });
+  assert.ok(salCheck, 'dörröppningen mellan köksgången och stora salen ska vara gåbar när dörren är öppen');
+  await p.evaluate(() => {
+    const m = window.__detektiv.motor;
+    m.aktiveraRum('matsalen');
+    m.flyttaTill(-2.0, 2.2, -15, 'matsalen');
+  });
+  await vanta(300);
+  assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'matsalen');
   for (const o of SAL) { await inspektera(p, o); await stangKort(p); }
 }
 

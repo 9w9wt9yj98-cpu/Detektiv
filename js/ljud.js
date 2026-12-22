@@ -52,12 +52,18 @@ export function spelaRum(lista) {
 export function tystna() { for (const l of lager) l.stopp(); lager = []; }
 export function lamna() { onskade = []; tystna(); }
 
-/** Korta effekter: 'fynd', 'dorr', 'sida'. */
+/** Korta effekter: 'fynd', 'dorr', 'dorr-stang', 'last', 'sida'. */
 export function effekt(namn) {
   if (!ctx || !arPa() || ctx.state !== 'running') return;
   const t = ctx.currentTime;
   if (namn === 'fynd') { ton(660, t, 0.5, 0.07); ton(990, t + 0.09, 0.6, 0.06); }
   else if (namn === 'dorr') stot(t, { typ: 'lowpass', frek: 180, langd: 0.25, styrka: 0.5 });
+  else if (namn === 'dorr-stang') { stot(t, { typ: 'lowpass', frek: 140, langd: 0.16, styrka: 0.42 }); stot(t + 0.06, { typ: 'bandpass', frek: 620, q: 2.5, langd: 0.04, styrka: 0.08 }); }
+  else if (namn === 'last') {
+    stot(t, { typ: 'bandpass', frek: 950, q: 3.5, langd: 0.045, styrka: 0.16 });
+    stot(t + 0.09, { typ: 'bandpass', frek: 760, q: 3.0, langd: 0.055, styrka: 0.14 });
+    ton(180, t, 0.07, 0.04, 'triangle');
+  }
   else if (namn === 'sida') svep(t);
 }
 

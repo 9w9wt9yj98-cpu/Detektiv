@@ -84,33 +84,68 @@ export async function visaUtredning(app, id) {
   const { Rum3D } = await import('../tre/motor3d.js');
   let modalOppen = 0;
   const pausa = () => { modalOppen++; motor.pausa(); fokusKnapp.hidden = true; };
-  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) motor.starta(); uppdateraHud(); visaFokus(motor.fokus?.def || null); };
+  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) motor.starta(); uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
 
   const fokusKnapp = $('[data-fokus]', app);
-  let fokusDef = null;
-  function visaFokus(def) {
-    fokusDef = def;
+  let fokusDef = null, fokusNyckel = null;
+  function visaFokus(def, nyckel = null) {
+    fokusDef = def; fokusNyckel = nyckel;
     if (!def || modalOppen) { fokusKnapp.hidden = true; return; }
-    const namn = def.funktion === 'anteckningsbok' ? 'Öppna anteckningsboken' : def.gar_till && !def.interaktiv?.ger_fynd ? (def.interaktiv?.namn || 'Dörren') : (def.interaktiv?.namn || 'Föremålet');
-    const klar = st.inspekterade.includes(def.id) && !def.funktion && !def.gar_till;
-    fokusKnapp.innerHTML = `<span aria-hidden="true">${def.funktion === 'anteckningsbok' ? '📖' : def.gar_till ? '🚪' : '🔍'}</span> ${esc(namn)}${klar ? ' <small>(undersökt)</small>' : ''}`;
+    const ds = motor?.dorrStatus?.(nyckel || def.id);
+    let ikon = def.funktion === 'anteckningsbok' ? '📖' : def.gar_till ? '🚪' : '🔍';
+    let namn = def.funktion === 'anteckningsbok' ? 'Öppna anteckningsboken' : (def.interaktiv?.namn || (def.gar_till ? 'Dörren' : 'Föremålet'));
+    let klar = st.inspekterade.includes(def.id) && !def.funktion && !def.gar_till;
+    if (ds) {
+      const ger = objektGer(def);
+      const harNytt = ger.fynd.some((fid) => !st.fynd.includes(fid)) || ger.material.some((mid) => !st.material.includes(mid));
+      const mal = def.gar_till ? f.moment.find((m) => m.id === def.gar_till) : null;
+      if (harNytt) { ikon = '🔍'; }
+      else if (mal && !arUpplast(mal, st)) { ikon = '🔒'; }
+      else {
+        ikon = '🚪';
+        namn = `${ds.oppen ? 'Stäng' : 'Öppna'} ${namn.charAt(0).toLowerCase() + namn.slice(1)}`;
+      }
+      klar = false;
+    }
+    fokusKnapp.innerHTML = `<span aria-hidden="true">${ikon}</span> ${esc(namn)}${klar ? ' <small>(undersökt)</small>' : ''}`;
     fokusKnapp.classList.toggle('undersokt', klar);
     fokusKnapp.hidden = false;
   }
-  fokusKnapp.onclick = () => { if (fokusDef) inspektera(fokusDef); };
+  fokusKnapp.onclick = () => { if (fokusDef) inspektera(fokusDef, { nyckel: fokusNyckel }); };
+
+  const bytAktivtRum = (rumId) => {
+    const m = rum.find((x) => x.id === rumId);
+    if (!m || m === aktuelltRum) return;
+    aktuelltRum = m;
+    st.rum = m.id;
+    ljud.spelaRum(m.payload.rum.ljud);
+    spara();
+    uppdateraHud();
+    toast(m.namn);
+  };
 
   let motor;
-  try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus, onSteg: (golv) => ljud.fotsteg(golv) }); }
+  try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus, onSteg: (golv) => ljud.fotsteg(golv), onBytRum: bytAktivtRum }); }
   catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
 
+  const harHus = !!(f.planritning && f.planritning.rum?.[aktuelltRum.id]);
   function laddaRum(m, { anvandSparad = false } = {}) {
     aktuelltRum = m;
     st.rum = m.id;
     const inspekterade = new Set(st.inspekterade);
-    motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id, rumId: m.id });
-    ljud.spelaRum(m.payload.rum.ljud);
-    // Den verkliga stilen: hämta modellerna för rummen som dörrarna här leder till.
-    motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean));
+    if (f.planritning && f.planritning.rum?.[m.id]) {
+      if (!motor.husLage) {
+        motor.laddaHus(f.planritning, rum, { startRumId: m.id, inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id });
+      } else {
+        motor.bytRum(m.id);
+      }
+      ljud.spelaRum(m.payload.rum.ljud);
+    } else {
+      motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id, rumId: m.id });
+      ljud.spelaRum(m.payload.rum.ljud);
+      // Den verkliga stilen: hämta modellerna för rummen som dörrarna här leder till.
+      motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean));
+    }
     spara();
     uppdateraHud();
   }
@@ -131,7 +166,7 @@ export async function visaUtredning(app, id) {
   }
 
   let guide = null;
-  function inspektera(def) {
+  function inspektera(def, { nyckel = null, tvingaKort = false } = {}) {
     if (def.funktion === 'anteckningsbok') { oppnaBok(); return; }
     const i = def.interaktiv || {};
     const fore = upplasta();
@@ -139,14 +174,35 @@ export async function visaUtredning(app, id) {
     const nya = ger.fynd.filter((fid) => !st.fynd.includes(fid));
     const nyaM = ger.material.filter((mid) => !st.material.includes(mid));
     const gamla = ger.fynd.length + ger.material.length - nya.length - nyaM.length;
+    const mal = def.gar_till ? f.moment.find((m) => m.id === def.gar_till) : null;
+    const malOppet = mal && arUpplast(mal, st);
+    const dorrNyckel = nyckel || `${aktuelltRum.id}:${def.id}`;
+    const ds = motor.dorrStatus?.(dorrNyckel) || null;
+
+    // I husläge: en redan undersökt upplåst dörr öppnas/stängs direkt utan modal!
+    if (ds && !tvingaKort && !nya.length && !nyaM.length) {
+      if (mal && !malOppet) {
+        motor.skakaDorr(dorrNyckel);
+        ljud.effekt('last');
+      } else {
+        const nyOpp = motor.oppnaDorr(dorrNyckel);
+        if (nyOpp !== null) {
+          ljud.effekt(nyOpp ? 'dorr' : 'dorr-stang');
+          if (!st.inspekterade.includes(def.id)) { st.inspekterade.push(def.id); motor.markera(dorrNyckel); spara(); }
+          visaFokus(motor.fokus?.def || def, motor.fokus?.nyckel || dorrNyckel);
+        }
+        return;
+      }
+    }
+
     st.fynd.push(...nya);
     st.material.push(...nyaM);
     const harlett = uppdateraHarlett(f, st);
     if (!st.inspekterade.includes(def.id)) st.inspekterade.push(def.id);
-    motor.markera(def.id);
+    motor.markera(dorrNyckel);
     spara();
-    const mal = def.gar_till ? f.moment.find((m) => m.id === def.gar_till) : null;
-    const malOppet = mal && arUpplast(mal, st);
+    const malOppetEfter = mal && arUpplast(mal, st);
+    if (ds && mal && !malOppetEfter) { motor.skakaDorr(dorrNyckel); ljud.effekt('last'); }
     pausa();
     const citat = nyaM.filter((mid) => material[mid]?.typ === 'utsaga');
     const ovrigt = [...nyaM.filter((mid) => material[mid]?.typ !== 'utsaga'), ...harlett];
@@ -158,6 +214,7 @@ export async function visaUtredning(app, id) {
     const rubrik = person
       ? `<div class="inspektion-person">${medaljong(person)}<div><h3>${esc(i.namn || person.namn)}</h3>${person.roll ? `<p class="person-roll">${esc(person.roll)}</p>` : ''}</div></div>`
       : `<h3>${esc(i.namn || 'Föremål')}</h3>`;
+    const gaText = ds ? 'Öppna dörren →' : `Gå till ${esc(mal?.namn || '')} →`;
     const m = modal(`<div class="inspektion">
       ${rubrik}
       ${i.text ? `<p class="modal-text">${esc(i.text)}</p>` : ''}
@@ -168,14 +225,26 @@ export async function visaUtredning(app, id) {
         ${ovrigt.map((mid) => `<div class="fyndrad"><span class="fyndikon">${material[mid].ikon || '📄'}</span> ${esc(MATERIAL_ETIKETT[material[mid].typ] || '')}: ${esc(material[mid].titel || material[mid].person || '')}</div>`).join('')}
       </div>` : ''}
       ${!nya.length && !nyaM.length && gamla ? '<p class="bok-not">Redan antecknat.</p>' : ''}
-      ${mal && !malOppet ? `<p class="last">${esc(mal.last_text || 'Du har ingen anledning att gå dit än.')}</p>` : ''}
+      ${mal && !malOppetEfter ? `<p class="last">${esc(mal.last_text || 'Du har ingen anledning att gå dit än.')}</p>` : ''}
       <div class="knapprad">
-        ${mal && malOppet ? `<button class="knapp massing" data-ga>Gå till ${esc(mal.namn)} →</button>` : ''}
-        <button class="knapp ${mal && malOppet ? 'sekundar' : 'massing'}" data-stang>Fortsätt undersöka</button>
+        ${mal && malOppetEfter ? `<button class="knapp massing" data-ga>${gaText}</button>` : ''}
+        <button class="knapp ${mal && malOppetEfter ? 'sekundar' : 'massing'}" data-stang>Fortsätt undersöka</button>
       </div></div>`, { klass: 'inspektionskort', onStang: fortsatt });
     const ga = $('[data-ga]', m.el);
     if (nya.length || nyaM.length || harlett.length) ljud.effekt('fynd');
-    if (ga) ga.onclick = () => { m.el.remove(); ljud.effekt('dorr'); laddaRum(mal); fortsatt(); toast(mal.namn); };
+    if (ga) ga.onclick = () => {
+      m.el.remove();
+      ljud.effekt('dorr');
+      if (ds && !tvingaKort) {
+        motor.oppnaDorr(dorrNyckel, { tvinga: true });
+      } else if (harHus && motor.husLage && ds) {
+        motor.oppnaDorr(dorrNyckel, { tvinga: true });
+      } else {
+        laddaRum(mal);
+        toast(mal.namn);
+      }
+      fortsatt();
+    };
     if (nya.length || nyaM.length) { app.querySelector('.liten-bok').classList.add('puls'); setTimeout(() => app.querySelector('.liten-bok')?.classList.remove('puls'), 1600); }
     nyaUpplasningar(fore);
     uppdateraHud();
@@ -274,8 +343,14 @@ export async function visaUtredning(app, id) {
   window.__detektiv = {
     motor, st, f,
     rum: () => aktuelltRum.id,
-    byt: (mid) => laddaRum(f.moment.find((m) => m.id === mid)),
-    inspektera: (oid) => { const o = aktuelltRum.payload.rum.objekt.find((x) => x.id === oid); if (o) inspektera(o); },
+    byt: (mid) => {
+      const m = f.moment.find((x) => x.id === mid);
+      if (m) laddaRum(m);
+    },
+    inspektera: (oid, opts) => {
+      const o = aktuelltRum.payload.rum.objekt.find((x) => x.id === oid);
+      if (o) inspektera(o, { nyckel: `${aktuelltRum.id}:${oid}`, ...(opts || {}) });
+    },
   };
 
   return () => {
