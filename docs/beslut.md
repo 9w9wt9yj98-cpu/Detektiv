@@ -687,7 +687,7 @@ För att ersätta rums-teleportation med riktig gång genom dörrar har spelet f
 - **Öppningsbara dörrar (`js/tre/foremal/byggdelar.js`, `js/vyer/utredning.js`, `js/ljud.js`):** dörrblad har speglar, mässingsplåt och trycke på båda sidor och svänger upp mjukt ~95° vid ett tryck (med ljudet `dorr` / `dorr-stang`). En låst dörr skakar synligt med ljudet `last` och visar varför den är låst; en dörr med oupptäckt fynd visar först kortet och knappen *”Öppna dörren →”*.
 - **Flerrums-kollision & prestanda:** `golvPunkt(x, z)` hanterar plana rumsgolv, öppna dörrpassager och trappans lutning. När spelaren kliver över tröskeln uppdateras rumsnamn, räknare, golvljud och miljöljud automatiskt, och endast aktiva rummets starkaste lampa kastar skuggor. Övriga fall (2–11) fortsätter i befintligt läge tills Steg 2.
 
-## Steg 2: Sammanhängande hus, tåg och kartor i alla flerrumsfall (december 2026) – väntar på beslut
+## Steg 2: Sammanhängande hus, tåg och kartor i alla flerrumsfall (december 2026) – godkänt av Martin (#39)
 
 Utvidgning av husläget (`planritning`, `js/tre/hus.js` och `Rum3D.laddaHus()`) till samtliga **9 återstående flerrumsfall** – fall 2 (*Nattåget mot Narvik*), 4 (*Brudskålen*), 5 (*Kvart i elva*), 6 (*Fyren på Gråskär*), 7 (*Sista akten*), 8 (*Nyårsnatten på Vitanäs*), 9 (*Fjällgården, 1968*), 10 (*Grönt bläck*) och 11 (*Låda sju*). Fall 3 (*Middagen på Solgläntan*) förblir en enda utomhusscen (`verandan`).
 
@@ -695,7 +695,7 @@ Utvidgning av husläget (`planritning`, `js/tre/hus.js` och `Rum3D.laddaHus()`) 
 - **Öppningsbara sväng- och skjutdörrar (`js/tre/foremal/byggdelar.js`, `js/tre/motor3d.js`, `js/vyer/utredning.js`):** kupédörrar i fall 2 glider sidledes på skena, övriga dörrar svänger upp ~95°; låsta dörrar skakar med ljudet `last`. Korrekta dörrar kan öppnas och stängas direkt utan extra modal när fyndet redan är antecknat.
 - **Sikt, synlighet och tester:** `uppdateraSynlighet()` döljer intilliggande rum bakom stängda dörrar och öppnar siktlinjen när en dörr svängs/glids upp. `test/framkomlighet.mjs`, `test/hjalp.mjs`, `test/spela.mjs` samt `test/scenarier/fall{1,2,8,9}.mjs` är uppdaterade för husläge och riktiga dörrar.
 
-## Steg 3: Kritisk granskning och realismlyft i två rundor (december 2026) – väntar på beslut
+## Steg 3: Kritisk granskning och realismlyft i två rundor (december 2026) – godkänt av Martin (#39)
 
 Spelet granskades kritiskt i två förbättringsrundor med fokus på ett mer återhållsamt, trovärdigt modernt kriminaldrama utan externa CDN:er och med oförändrad `?stil=vanlig`-reserv (inga extra filhämtningar).
 
