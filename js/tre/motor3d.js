@@ -533,6 +533,18 @@ export class Rum3D {
       return rm.grupp.localToWorld(new THREE.Vector3(lx, 0, lz));
     };
 
+    // Flytta delade/trappans dörrblad till scenrot under ett eget ankare med samma världstransform som karmen,
+    // så att stängda dörrblad syns och går att klicka på även när grannrummet bakom är dolt av portalsynligheten.
+    const lossaBlad = (bInfo) => {
+      if (!bInfo?.blad || !bInfo.grupp) return null;
+      bInfo.grupp.updateMatrixWorld(true);
+      const ankare = new THREE.Group();
+      bInfo.grupp.matrixWorld.decompose(ankare.position, ankare.quaternion, ankare.scale);
+      ankare.add(bInfo.blad);
+      scen.add(ankare);
+      return ankare;
+    };
+
     // Bygg kopplingar (trappor, delade dörrsmygar, animationsposter & passagezoner)
     for (const k of kopplingar) {
       const pA = dorrVard(k.fran), pB = dorrVard(k.till);
@@ -543,7 +555,8 @@ export class Rum3D {
         const tr = byggTrappa(scen, k, pA, pB, { rumUppe: rmA.rum, rumNere: rmB.rum });
         if (VERKLIG && tr.ytor) modeller.push(forbattraTrappa(tr.ytor, { aktiv }));
         this.golvZoner.push(...tr.zoner);
-        this.husKopplingar.push({ typ: 'trappa', rumA: k.fran.rum, rumB: k.till.rum, nA, nB, trappGrupp: tr.grupp });
+        const ankA = lossaBlad(dorrBlad.get(nA)), ankB = lossaBlad(dorrBlad.get(nB));
+        this.husKopplingar.push({ typ: 'trappa', rumA: k.fran.rum, rumB: k.till.rum, nA, nB, trappGrupp: tr.grupp, ankA, ankB });
         // Varje trappdörr har sitt eget animationsblad
         for (const [nyckel, pt, rumId, malRum] of [[nA, pA, k.fran.rum, k.till.rum], [nB, pB, k.till.rum, k.fran.rum]]) {
           const bInfo = dorrBlad.get(nyckel);
@@ -559,9 +572,10 @@ export class Rum3D {
         const defA = this.husRum.get(k.fran.rum).rum.objekt.find((o) => o.id === k.fran.dorr);
         const arKupe = defA?.typ === 'kupedorr';
         byggDorrSmyg(scen, pA, pB, { hojd: arKupe ? 2.04 : 2.26, bredd: arKupe ? 0.90 : 1.06, farg: arKupe ? '#2e160c' : '#3e2512' });
-        this.husKopplingar.push({ typ: 'dorr', rumA: k.fran.rum, rumB: k.till.rum, nA, nB });
         const agare = k.svang_in === k.fran.rum ? nA : nB;
         const bInfo = dorrBlad.get(agare);
+        const bladAnkare = lossaBlad(bInfo);
+        this.husKopplingar.push({ typ: 'dorr', rumA: k.fran.rum, rumB: k.till.rum, nA, nB, bladAnkare });
         const mitt = pA.clone().add(pB).multiplyScalar(0.5);
         const dPost = {
           id: agare, blad: bInfo?.blad || null, skjut: !!bInfo?.skjut,
@@ -651,6 +665,8 @@ export class Rum3D {
       const aOpp = dorrSynlig(k.nA), bOpp = dorrSynlig(k.nB);
       const visaTrappa = this._iTrappa || (synliga.has(k.rumA) && aOpp) || (synliga.has(k.rumB) && bOpp);
       k.trappGrupp.visible = visaTrappa;
+      if (k.ankA) k.ankA.visible = visaTrappa || synliga.has(k.rumA);
+      if (k.ankB) k.ankB.visible = visaTrappa || synliga.has(k.rumB);
       if (visaTrappa) {
         if (aOpp && !synliga.has(k.rumA)) synliga.set(k.rumA, 2);
         if (bOpp && !synliga.has(k.rumB)) synliga.set(k.rumB, 2);
@@ -658,6 +674,11 @@ export class Rum3D {
     }
     for (const [rumId, rm] of this.husRum) {
       rm.grupp.visible = synliga.has(rumId);
+    }
+    for (const k of this.husKopplingar) {
+      if (k.typ === 'dorr' && k.bladAnkare) {
+        k.bladAnkare.visible = synliga.has(k.rumA) || synliga.has(k.rumB);
+      }
     }
   }
 
