@@ -205,7 +205,7 @@ terr = {"id": "terrassen", "namn": "Terrassen", "mekanik": "scen", "last_upp_av"
   "ljus": {"omgivning": "#9fb0d0", "omgivning_styrka": 0.6, "bas": 0.28},
   "start": {"pos": [0, 1.6], "titta": 0},
   "objekt": [
-    obj("fasaden", "slottsfasad", [-1.0, 0, -6.0], bredd=16, hojd=12, upplysta=[1, 2, 3, 5, 9, 10], kollision=False),
+    obj("fasaden", "slottsfasad", [-1.0, 0, -6.0], bredd=16, hojd=12, upplysta=[1, 2, 3, 5, 9, 10], kollision=False, dorrHal={"x": 0, "bredd": 1.06, "hojd": 2.26}),
     obj("balustrad", "balustrad", [0, 0, 3.0], langd=12, sno=True),
     # Snön: nertrampad runt lådorna och i en stig från dörren, orörd i övrigt (också under bibliotekets fönster)
     obj("trampat", "trampad_sno", [2.6, 0, 1.5], storlek=3.4, seed=3),
@@ -379,6 +379,24 @@ for m in fall["moment"]:
 TEXT_I = {"biblioteket": "i biblioteket", "galleriet": "i porträttgalleriet", "balsalen": "i balsalen", "rokrummet": "i rökrummet", "vaxeln": "i telefonväxeln", "terrassen": "på terrassen"}
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
+
+fall["planritning"] = {
+  "rum": {
+    "galleriet": {"pos": [0, 1.6, 0], "rot": 0},
+    "biblioteket": {"pos": [0, 1.6, -11.2], "rot": 0},
+    "vaxeln": {"pos": [-3.88, 1.6, 5.6], "rot": 0},
+    "balsalen": {"pos": [0, 0, 17.46], "rot": 0},
+    "rokrummet": {"pos": [10.7, 0, 19.36], "rot": 0},
+    "terrassen": {"pos": [1, 0, 28.74], "rot": 0},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "galleriet", "dorr": "bibldorr"}, "till": {"rum": "biblioteket", "dorr": "dorr"}, "typ": "dorr", "djup": 0.2, "svang_in": "galleriet"},
+    {"fran": {"rum": "galleriet", "dorr": "vaxeldorr"}, "till": {"rum": "vaxeln", "dorr": "dorr"}, "typ": "dorr", "djup": 0.18, "svang_in": "vaxeln"},
+    {"fran": {"rum": "galleriet", "dorr": "baldorr"}, "till": {"rum": "balsalen", "dorr": "galldorr"}, "typ": "trappa", "bredd": 2.2, "smyg": 0.12, "vilplan_uppe": 0.88, "vilplan_nere": 0.74, "steg": 8},
+    {"fran": {"rum": "balsalen", "dorr": "rokdorr"}, "till": {"rum": "rokrummet", "dorr": "baldorr"}, "typ": "dorr", "djup": 0.2, "svang_in": "rokrummet"},
+    {"fran": {"rum": "balsalen", "dorr": "terrdorr"}, "till": {"rum": "terrassen", "dorr": "dorr"}, "typ": "dorr", "djup": 0.28, "svang_in": "balsalen"},
+  ],
+}
 
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'nyarsnatten-pa-vitanas.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)

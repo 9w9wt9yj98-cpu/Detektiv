@@ -6,7 +6,7 @@ import { bokMoment } from '../mekaniker/index.js';
 import { oppnaAnteckningsbok, oppnaLedtradar } from './anteckningsbok.js';
 import { oppnaAnklagelse, avslutaFall } from './anklagelse.js';
 import { startaHandledning } from './handledning.js';
-import { esc, modal, toast, doljToast, lampa, bokIkon, hemIkon, medaljong, $ } from './gemensamt.js';
+import { esc, modal, toast, doljToast, lampa, bokIkon, hemIkon, ljudIkon, sokIkon, dorrIkon, lasIkon, fyndIkon, medaljong, $ } from './gemensamt.js';
 import * as ljud from '../ljud.js';
 
 function webglFinns() {
@@ -15,7 +15,8 @@ function webglFinns() {
 /** Tar bort sparade id:n som inte längre finns i fallet (om fallets JSON har ändrats sedan utredningen sparades). */
 function rensaOkanda(f, st) {
   const kanda = new Set([...f.fynd.map((x) => x.id), ...Object.keys(materialMap(f))]);
-  const objekt = new Set(rumMoment(f).flatMap((m) => (m.payload.rum.objekt || []).map((o) => o.id)));
+  const objekt = new Set();
+  for (const m of rumMoment(f)) for (const o of m.payload.rum.objekt || []) { objekt.add(o.id); objekt.add(`${m.id}:${o.id}`); }
   st.fynd = st.fynd.filter((x) => kanda.has(x));
   st.material = (st.material || []).filter((x) => kanda.has(x));
   st.inspekterade = st.inspekterade.filter((x) => objekt.has(x));
@@ -32,6 +33,20 @@ export async function visaUtredning(app, id) {
   const fynd = fyndMap(f);
   const material = materialMap(f);
   const rum = rumMoment(f);
+  const idAntal = new Map();
+  for (const m of rum) for (const o of m.payload.rum.objekt || []) idAntal.set(o.id, (idAntal.get(o.id) || 0) + 1);
+  const dubblaId = new Set([...idAntal].filter(([, n]) => n > 1).map(([oid]) => oid));
+  const arInspekterad = (rumId, def) => {
+    const nyckel = `${rumId}:${def.id}`;
+    return st.inspekterade.includes(nyckel) || (!dubblaId.has(def.id) && st.inspekterade.includes(def.id));
+  };
+  const inspekteradeSet = () => {
+    const s = new Set(st.inspekterade);
+    for (const m of rum) for (const o of m.payload.rum.objekt || []) {
+      if (arInspekterad(m.id, o)) { s.add(`${m.id}:${o.id}`); if (!dubblaId.has(o.id)) s.add(o.id); }
+    }
+    return s;
+  };
   uppdateraHarlett(f, st);
   document.title = fallTitel(f) + ' · Detektiv';
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -55,7 +70,7 @@ export async function visaUtredning(app, id) {
   </div>`;
   const behallare = $('.rum3d', app);
   const ljudKnapp = $('[data-ljud]', app);
-  const visaLjud = () => { const pa = ljud.arPa(); ljudKnapp.textContent = pa ? '🔊' : '🔇'; ljudKnapp.setAttribute('aria-label', pa ? 'Stäng av ljudet' : 'Sätt på ljudet'); ljudKnapp.setAttribute('aria-pressed', String(pa)); };
+  const visaLjud = () => { const pa = ljud.arPa(); ljudKnapp.innerHTML = ljudIkon(pa, 19); ljudKnapp.setAttribute('aria-label', pa ? 'Stäng av ljudet' : 'Sätt på ljudet'); ljudKnapp.setAttribute('aria-pressed', String(pa)); };
   ljudKnapp.onclick = () => { ljud.satt(!ljud.arPa()); visaLjud(); };
   visaLjud();
   const uppdateraHud = () => {
@@ -83,7 +98,7 @@ export async function visaUtredning(app, id) {
   if (!webglFinns()) return visaUtan3D();
   const { Rum3D } = await import('../tre/motor3d.js');
   let modalOppen = 0;
-  const pausa = () => { modalOppen++; motor.pausa(); fokusKnapp.hidden = true; };
+  const pausa = () => { modalOppen++; doljToast(); motor.pausa(); fokusKnapp.hidden = true; };
   const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) motor.starta(); uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
 
   const fokusKnapp = $('[data-fokus]', app);
@@ -92,28 +107,28 @@ export async function visaUtredning(app, id) {
     fokusDef = def; fokusNyckel = nyckel;
     if (!def || modalOppen) { fokusKnapp.hidden = true; return; }
     const ds = motor?.dorrStatus?.(nyckel || def.id);
-    let ikon = def.funktion === 'anteckningsbok' ? '📖' : def.gar_till ? '🚪' : '🔍';
+    let ikon = def.funktion === 'anteckningsbok' ? bokIkon() : def.gar_till ? dorrIkon(18) : sokIkon(18);
     let namn = def.funktion === 'anteckningsbok' ? 'Öppna anteckningsboken' : (def.interaktiv?.namn || (def.gar_till ? 'Dörren' : 'Föremålet'));
-    let klar = st.inspekterade.includes(def.id) && !def.funktion && !def.gar_till;
+    let klar = arInspekterad(aktuelltRum.id, def) && !def.funktion && !def.gar_till;
     if (ds) {
       const ger = objektGer(def);
       const harNytt = ger.fynd.some((fid) => !st.fynd.includes(fid)) || ger.material.some((mid) => !st.material.includes(mid));
       const mal = def.gar_till ? f.moment.find((m) => m.id === def.gar_till) : null;
-      if (harNytt) { ikon = '🔍'; }
-      else if (mal && !arUpplast(mal, st)) { ikon = '🔒'; }
+      if (harNytt) { ikon = sokIkon(18); }
+      else if (mal && !arUpplast(mal, st)) { ikon = lasIkon(16); }
       else {
-        ikon = '🚪';
+        ikon = dorrIkon(18);
         namn = `${ds.oppen ? 'Stäng' : 'Öppna'} ${namn.charAt(0).toLowerCase() + namn.slice(1)}`;
       }
       klar = false;
     }
-    fokusKnapp.innerHTML = `<span aria-hidden="true">${ikon}</span> ${esc(namn)}${klar ? ' <small>(undersökt)</small>' : ''}`;
+    fokusKnapp.innerHTML = `<span class="fokus-ikon" aria-hidden="true">${ikon}</span> <span>${esc(namn)}${klar ? ' <small>(undersökt)</small>' : ''}</span>`;
     fokusKnapp.classList.toggle('undersokt', klar);
     fokusKnapp.hidden = false;
   }
   fokusKnapp.onclick = () => { if (fokusDef) inspektera(fokusDef, { nyckel: fokusNyckel }); };
 
-  const bytAktivtRum = (rumId) => {
+  const bytAktivtRum = (rumId, { tyst = false } = {}) => {
     const m = rum.find((x) => x.id === rumId);
     if (!m || m === aktuelltRum) return;
     aktuelltRum = m;
@@ -121,7 +136,7 @@ export async function visaUtredning(app, id) {
     ljud.spelaRum(m.payload.rum.ljud);
     spara();
     uppdateraHud();
-    toast(m.namn);
+    if (!tyst) toast(m.namn);
   };
 
   let motor;
@@ -132,7 +147,7 @@ export async function visaUtredning(app, id) {
   function laddaRum(m, { anvandSparad = false } = {}) {
     aktuelltRum = m;
     st.rum = m.id;
-    const inspekterade = new Set(st.inspekterade);
+    const inspekterade = inspekteradeSet();
     if (f.planritning && f.planritning.rum?.[m.id]) {
       if (!motor.husLage) {
         motor.laddaHus(f.planritning, rum, { startRumId: m.id, inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id });
@@ -178,6 +193,11 @@ export async function visaUtredning(app, id) {
     const malOppet = mal && arUpplast(mal, st);
     const dorrNyckel = nyckel || `${aktuelltRum.id}:${def.id}`;
     const ds = motor.dorrStatus?.(dorrNyckel) || null;
+    const markeraInspekterad = () => {
+      if (!st.inspekterade.includes(dorrNyckel)) st.inspekterade.push(dorrNyckel);
+      if (!dubblaId.has(def.id) && !st.inspekterade.includes(def.id)) st.inspekterade.push(def.id);
+      motor.markera(dorrNyckel);
+    };
 
     // I husläge: en redan undersökt upplåst dörr öppnas/stängs direkt utan modal!
     if (ds && !tvingaKort && !nya.length && !nyaM.length) {
@@ -188,7 +208,8 @@ export async function visaUtredning(app, id) {
         const nyOpp = motor.oppnaDorr(dorrNyckel);
         if (nyOpp !== null) {
           ljud.effekt(nyOpp ? 'dorr' : 'dorr-stang');
-          if (!st.inspekterade.includes(def.id)) { st.inspekterade.push(def.id); motor.markera(dorrNyckel); spara(); }
+          markeraInspekterad();
+          spara();
           visaFokus(motor.fokus?.def || def, motor.fokus?.nyckel || dorrNyckel);
         }
         return;
@@ -198,8 +219,7 @@ export async function visaUtredning(app, id) {
     st.fynd.push(...nya);
     st.material.push(...nyaM);
     const harlett = uppdateraHarlett(f, st);
-    if (!st.inspekterade.includes(def.id)) st.inspekterade.push(def.id);
-    motor.markera(dorrNyckel);
+    markeraInspekterad();
     spara();
     const malOppetEfter = mal && arUpplast(mal, st);
     if (ds && mal && !malOppetEfter) { motor.skakaDorr(dorrNyckel); ljud.effekt('last'); }
@@ -211,18 +231,19 @@ export async function visaUtredning(app, id) {
         || (f.personer || []).find((p) => i.namn && p.namn && (i.namn.toLowerCase().includes(p.namn.toLowerCase()) || p.namn.toLowerCase().includes(i.namn.toLowerCase())))
         || { namn: i.namn || 'Person' }
       : null;
+    const kat = person ? 'Vittnesmål' : (ds || def.gar_till) ? 'Dörr & passage' : 'Observation & bevis';
     const rubrik = person
-      ? `<div class="inspektion-person">${medaljong(person)}<div><h3>${esc(i.namn || person.namn)}</h3>${person.roll ? `<p class="person-roll">${esc(person.roll)}</p>` : ''}</div></div>`
-      : `<h3>${esc(i.namn || 'Föremål')}</h3>`;
+      ? `<p class="inspektion-kat">${kat}</p><div class="inspektion-person">${medaljong(person)}<div><h3>${esc(i.namn || person.namn)}</h3>${person.roll ? `<p class="person-roll">${esc(person.roll)}</p>` : ''}</div></div>`
+      : `<p class="inspektion-kat">${kat}</p><h3>${esc(i.namn || 'Föremål')}</h3>`;
     const gaText = ds ? 'Öppna dörren →' : `Gå till ${esc(mal?.namn || '')} →`;
     const m = modal(`<div class="inspektion">
       ${rubrik}
       ${i.text ? `<p class="modal-text">${esc(i.text)}</p>` : ''}
       ${citat.map((mid) => `<blockquote class="replik">${esc(material[mid].text)}</blockquote>`).join('')}
       ${nya.length || nyaM.length || harlett.length ? `<div class="nytt-fynd"><span>Nytt i anteckningsboken</span>
-        ${nya.map((fid) => `<div class="fyndrad"><span class="fyndikon">${esc(fynd[fid].ikon || '')}</span> ${esc(fynd[fid].titel)}</div>`).join('')}
-        ${citat.length ? `<div class="fyndrad"><span class="fyndikon">🗨️</span> ${citat.length} ${citat.length === 1 ? 'utsaga' : 'utsagor'} till förhörsprotokollet</div>` : ''}
-        ${ovrigt.map((mid) => `<div class="fyndrad"><span class="fyndikon">${material[mid].ikon || '📄'}</span> ${esc(MATERIAL_ETIKETT[material[mid].typ] || '')}: ${esc(material[mid].titel || material[mid].person || '')}</div>`).join('')}
+        ${nya.map((fid) => `<div class="fyndrad"><span class="fyndikon">${fyndIkon(fynd[fid], 16)}</span> ${esc(fynd[fid].titel)}</div>`).join('')}
+        ${citat.length ? `<div class="fyndrad"><span class="fyndikon-tag">Utsaga</span> ${citat.length} ${citat.length === 1 ? 'utsaga' : 'utsagor'} till förhörsprotokollet</div>` : ''}
+        ${ovrigt.map((mid) => `<div class="fyndrad"><span class="fyndikon-tag">${esc(MATERIAL_ETIKETT[material[mid].typ] || 'Akt')}</span> ${esc(material[mid].titel || material[mid].person || '')}</div>`).join('')}
       </div>` : ''}
       ${!nya.length && !nyaM.length && gamla ? '<p class="bok-not">Redan antecknat.</p>' : ''}
       ${mal && !malOppetEfter ? `<p class="last">${esc(mal.last_text || 'Du har ingen anledning att gå dit än.')}</p>` : ''}

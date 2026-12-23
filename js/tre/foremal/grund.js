@@ -23,7 +23,7 @@ export function mat(farg, { map = null, emissive = null, transparent = false, op
     let m;
     if (VERKLIG) {
       m = new THREE.MeshStandardMaterial({ color: farg, map, transparent, opacity, side, roughness: glans ?? (transparent ? 0.08 : 0.68), metalness: metall });
-      if (map && !transparent) { m.bumpMap = map; m.bumpScale = 3; }
+      if (map && !transparent) { m.bumpMap = map; m.bumpScale = 0.35; }
     } else m = new THREE.MeshLambertMaterial({ color: farg, map, transparent, opacity, side });
     if (emissive) { m.emissive = new THREE.Color(emissive); m.emissiveIntensity = 1; }
     if (transparent) m.depthWrite = false;
@@ -57,7 +57,7 @@ export const TRA = '#5e3b20', MORKTRA = '#3d2614', MASSING = '#b8893a', MARMOR =
 export const HUD = ['#e8c4a0', '#d9b08c', '#c99a74', '#f0d2b4'], MAHOGNY = '#4a2216';
 export const FALU = '#8a2a1e', VIT = '#efe9dc', JARN = '#2a2a2c';
 export const massing = () => mat(MASSING, { emissive: '#2a1a05', glans: 0.26, metall: 0.75 });
-export const glas = () => mat('#cfe0e0', { transparent: true, opacity: 0.35, glans: 0.04 });
+export const glas = () => mat('#dce8ea', { transparent: true, opacity: 0.20, glans: 0.05 });
 export const flamma = () => mat('#ffd27a', { emissive: '#ffb030' });
 
 /** Registret: typnamn -> funktion(def, ctx) som returnerar { grupp, kollision?, haloPos? }. Fylls av kategorifilerna. */

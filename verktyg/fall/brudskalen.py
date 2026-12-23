@@ -238,6 +238,16 @@ TEXT_I = {"salen": "i salen", "garden": "på gården", "kontoret": "i Gunnars ko
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
 
+fall["planritning"] = {
+  "rum": {
+    "salen": {"pos": [0, 0, 0], "rot": 0},
+    "kontoret": {"pos": [5.46, 0, 0.8], "rot": 0},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "salen", "dorr": "dorr-kontor"}, "till": {"rum": "kontoret", "dorr": "dorr"}, "typ": "dorr", "djup": 0.16, "svang_in": "kontoret"},
+  ],
+}
+
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'brudskalen.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)
 print('skrev', os.path.normpath(ut))

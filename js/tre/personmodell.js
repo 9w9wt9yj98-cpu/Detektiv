@@ -7,6 +7,7 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import { clone as klonaSkelett } from '../../vendor/three/addons/utils/SkeletonUtils.js';
 import { DELADE, mat, box, cyl, sph, massing, HUD } from './foremal/grund.js';
+import * as T from './texturer.js';
 
 const FILER = {
   m: 'modeller/person_man.glb',
@@ -62,26 +63,26 @@ function fargaMaterial(rot, def) {
     const namn = (m.name || '').replace(/\.\d+$/, '');
     if (namn === 'rock') {
       nm.color.set(rockFarg);
-      nm.roughness = 0.86;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
     } else if (namn === 'byxor') {
       nm.color.set(byxFarg);
-      nm.roughness = 0.88;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
     } else if (namn === 'kjol') {
       nm.color.set(def.byxor || rockFarg);
-      nm.roughness = 0.86;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
     } else if (namn === 'skjorta') {
       nm.color.set(skjortFarg);
-      nm.roughness = 0.82;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.92;
     } else if (namn === 'slips') {
       nm.color.set(slipsFarg);
-      nm.roughness = 0.55;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.65;
     } else if (namn === 'har') {
       nm.color.set(harFarg);
       nm.transparent = false;
       nm.alphaTest = 0.35;
       nm.depthWrite = true;
       nm.side = THREE.DoubleSide;
-      nm.roughness = 0.72;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.86;
     } else if (namn === 'hud') {
       // Håll ansiktstexturen naturlig: blanda försiktigt mot personens hudton.
       const c = new THREE.Color(hudBas);
@@ -91,7 +92,7 @@ function fargaMaterial(rot, def) {
         Math.min(1.12, 0.72 + 0.28 * (c.g / Math.max(0.1, ref.g))),
         Math.min(1.12, 0.72 + 0.28 * (c.b / Math.max(0.1, ref.b))),
       );
-      nm.roughness = 0.68;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.78;
     }
     nm.needsUpdate = true;
     klonade.set(m, nm);
@@ -118,45 +119,68 @@ function laggTillbehor(rot, def) {
     if (kvinna) acc.position.y = -0.175;
     const s = kvinna ? 0.94 : 1.0;
     if (def.hatt === 'mossa') {
-      const f = mat(def.hattfarg || '#1e2433', { glans: 0.78 });
+      const f = mat(def.hattfarg || '#1e2433', { glans: 0.92 });
       cyl(acc, 0.110 * s, 0.104 * s, 0.068 * s, f, 0, 0.210 * s, 0.015 * s, 18);
-      box(acc, 0.138 * s, 0.011 * s, 0.078 * s, mat('#111', { glans: 0.25 }), 0, 0.175 * s, 0.102 * s, 0.14);
+      box(acc, 0.138 * s, 0.011 * s, 0.078 * s, mat('#111', { glans: 0.35 }), 0, 0.175 * s, 0.102 * s, 0.14);
       box(acc, 0.072 * s, 0.016 * s, 0.008 * s, massing(), 0, 0.216 * s, 0.112 * s);
     } else if (def.hatt === 'hatt') {
-      const f = mat(def.hattfarg || '#2b2420', { glans: 0.85 });
+      const f = mat(def.hattfarg || '#2b2420', { glans: 0.92 });
       cyl(acc, 0.185 * s, 0.185 * s, 0.01 * s, f, 0, 0.185 * s, 0.01 * s, 22);
       cyl(acc, 0.092 * s, 0.106 * s, 0.108 * s, f, 0, 0.238 * s, 0.01 * s, 18);
-      cyl(acc, 0.107 * s, 0.107 * s, 0.022 * s, mat('#1a1410', { glans: 0.7 }), 0, 0.198 * s, 0.01 * s, 18);
+      cyl(acc, 0.107 * s, 0.107 * s, 0.022 * s, mat('#1a1410', { glans: 0.80 }), 0, 0.198 * s, 0.01 * s, 18);
     } else if (def.hatt === 'sjalett') {
-      const f = mat(def.hattfarg || '#5a2e2a', { glans: 0.88 });
-      const k = sph(acc, 0.118 * s, f, 0, 0.155 * s, -0.052 * s, 16);
-      k.scale.set(1.06, 0.96, 0.90);
-      const knut = sph(acc, 0.042 * s, f, 0, 0.02 * s, -0.105 * s, 10);
-      knut.scale.set(1.2, 0.8, 0.9);
+      // Sjaletten läggs som en öppen hätta som lutar bakåt över hjässan så att den aldrig täcker ögonen
+      const f = mat(def.hattfarg || '#5a2e2a', { glans: 0.95, side: THREE.DoubleSide });
+      const hjassa = new THREE.Mesh(
+        new THREE.SphereGeometry(0.122 * s, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56),
+        f,
+      );
+      hjassa.position.set(0, 0.168 * s, -0.022 * s);
+      hjassa.rotation.x = -0.34;
+      hjassa.scale.set(1.06, 0.94, 1.06);
+      acc.add(hjassa);
+      const nacke = cyl(acc, 0.098 * s, 0.068 * s, 0.105 * s, f, 0, 0.078 * s, -0.062 * s, 16);
+      nacke.scale.set(1.08, 1, 0.62);
+      const knut = sph(acc, 0.025 * s, f, 0, 0.028 * s, -0.094 * s, 10);
+      knut.scale.set(1.2, 0.85, 0.8);
     }
     if (def.glasogon) {
-      const b = mat('#3a2a18', { glans: 0.3, metall: 0.65 });
+      const b = mat('#3a2a18', { glans: 0.30, metall: 0.65 });
+      const linsM = mat('#dce8ee', { transparent: true, opacity: 0.22, glans: 0.08, side: THREE.DoubleSide });
+      const linsGeo = new THREE.CircleGeometry(0.020 * s, 14);
       for (const sx of [-1, 1]) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.020 * s, 0.0028 * s, 6, 16), b);
-        ring.position.set(sx * 0.032 * s, 0.125 * s, 0.102 * s);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.021 * s, 0.0022 * s, 6, 18), b);
+        ring.position.set(sx * 0.034 * s, 0.125 * s, 0.102 * s);
         acc.add(ring);
+        const lins = new THREE.Mesh(linsGeo, linsM);
+        lins.position.set(sx * 0.034 * s, 0.125 * s, 0.102 * s);
+        acc.add(lins);
+        // Skalmar som löper bak mot öronen
+        box(acc, 0.003 * s, 0.003 * s, 0.085 * s, b, sx * 0.055 * s, 0.128 * s, 0.060 * s);
       }
-      box(acc, 0.024 * s, 0.004 * s, 0.004 * s, b, 0, 0.129 * s, 0.104 * s);
+      box(acc, 0.028 * s, 0.0035 * s, 0.0035 * s, b, 0, 0.129 * s, 0.104 * s);
     }
     if (def.skagg) {
-      const hm = mat(harFarg, { glans: 0.88 });
-      const haka = sph(acc, 0.056 * s, hm, 0, 0.032 * s, 0.064 * s, 14);
-      haka.scale.set(1.08, 0.88, 0.78);
-      const must = sph(acc, 0.024 * s, hm, 0, 0.068 * s, 0.101 * s, 12);
-      must.scale.set(1.45, 0.36, 0.45);
+      const hm = mat(harFarg, { glans: 0.96, metall: 0 });
+      // Format rundat hakskägg och smal mustasch utan utstickande hörn på kinderna
+      const haka = sph(acc, 0.044 * s, hm, 0, 0.043 * s, 0.060 * s, 16);
+      haka.scale.set(1.16, 0.72, 0.66);
+      haka.rotation.x = -0.18;
+      for (const sx of [-1, 1]) {
+        const sid = sph(acc, 0.026 * s, hm, sx * 0.028 * s, 0.049 * s, 0.050 * s, 12);
+        sid.scale.set(0.68, 0.70, 0.96);
+        sid.rotation.set(0.20, sx * 0.25, 0);
+      }
+      const must = sph(acc, 0.017 * s, hm, 0, 0.071 * s, 0.096 * s, 12);
+      must.scale.set(1.45, 0.26, 0.34);
     }
     if (acc.children.length) huvud.add(acc);
   }
 
   if (def.forklade && brost) {
     const f = new THREE.Group();
-    box(f, 0.30, 0.56, 0.012, mat('#f2ede0', { glans: 0.9 }), 0, -0.22, 0.145);
-    box(f, 0.34, 0.028, 0.016, mat('#e2dccd', { glans: 0.9 }), 0, 0.04, 0.148);
+    box(f, 0.30, 0.56, 0.012, mat('#f2ede0', { glans: 0.95 }), 0, -0.22, 0.145);
+    box(f, 0.34, 0.028, 0.016, mat('#e2dccd', { glans: 0.95 }), 0, 0.04, 0.148);
     brost.add(f);
   }
 
@@ -164,10 +188,11 @@ function laggTillbehor(rot, def) {
     const vad = rot.getObjectByName(def.spjalk === 'h' ? 'calf_r' : 'calf_l');
     if (vad) {
       const sp = new THREE.Group();
-      const brada = mat('#b89868', { glans: 0.82 }), linne = mat('#e8e0cc', { glans: 0.92 });
-      // Längs vadbenet (y = 0 vid knät, +y ned mot foten i benets koordinater)
-      for (const s of [-1, 1]) box(sp, 0.022, 0.44, 0.072, brada, s * 0.078, 0.21, 0);
-      for (const y of [0.06, 0.16, 0.26, 0.36]) cyl(sp, 0.088, 0.088, 0.045, linne, 0, y, 0, 12);
+      const brada = mat('#a6875a', { glans: 0.90 }), linne = mat('#dcd4c2', { glans: 0.96 });
+      // Tätt lindat oblekt linnebandage med två slanka träspjälor
+      cyl(sp, 0.058, 0.050, 0.32, linne, 0, 0.21, 0, 14);
+      for (const s of [-1, 1]) box(sp, 0.010, 0.36, 0.036, brada, s * 0.056, 0.21, 0);
+      for (const y of [0.07, 0.16, 0.25, 0.34]) cyl(sp, 0.062, 0.057, 0.032, linne, 0, y, 0, 14);
       vad.add(sp);
     }
   }
@@ -177,7 +202,7 @@ function laggTillbehor(rot, def) {
  * Byter ut prefabens enkla figur mot en riktig riggad 3D-personmodell i den verkliga stilen.
  * Returnerar en uppdateringsfunktion `(t, kameraPos) => void` för subtil andning och blick, eller null.
  */
-export async function ersattPerson(g, def) {
+export async function ersattPerson(g, def, { klickId = null } = {}) {
   let gltf;
   try {
     gltf = await laddaPersonModell(def.kon);
@@ -210,6 +235,22 @@ export async function ersattPerson(g, def) {
   modell.scale.setScalar(skala);
 
   if (pose === 'ligga') {
+    // Slappna av armar, händer, lår och fötter så liggande pose inte ser stel ut
+    const uL = modell.getObjectByName('upperarm_l'), uR = modell.getObjectByName('upperarm_r');
+    const lL = modell.getObjectByName('lowerarm_l'), lR = modell.getObjectByName('lowerarm_r');
+    const hL = modell.getObjectByName('hand_l'), hR = modell.getObjectByName('hand_r');
+    const tL = modell.getObjectByName('thigh_l'), tR = modell.getObjectByName('thigh_r');
+    const fL = modell.getObjectByName('foot_l'), fR = modell.getObjectByName('foot_r');
+    if (uL) uL.rotation.z -= 0.16;
+    if (uR) uR.rotation.z += 0.16;
+    if (lL) lL.rotation.x -= 0.26;
+    if (lR) lR.rotation.x -= 0.26;
+    if (hL) { hL.rotation.z -= 0.18; hL.rotation.x += 0.15; }
+    if (hR) { hR.rotation.z += 0.18; hR.rotation.x += 0.15; }
+    if (tL) tL.rotation.z += 0.06;
+    if (tR) tR.rotation.z -= 0.06;
+    if (fL) { fL.rotation.x += 0.48; fL.rotation.y += 0.14; }
+    if (fR) { fR.rotation.x += 0.48; fR.rotation.y -= 0.14; }
     yttre.rotation.x = -Math.PI / 2;
     yttre.position.set(0, def.lagHojd ?? 0.5, 0.8);
   } else if (pose === 'sitta') {
@@ -222,11 +263,24 @@ export async function ersattPerson(g, def) {
     o.castShadow = true;
     o.receiveShadow = true;
     if (o.isSkinnedMesh) o.frustumCulled = false;
-    if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = def.id;
+    if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = klickId || def.id;
   });
 
   doljPrefab(g);
   g.add(yttre);
+
+  if (pose !== 'ligga') {
+    // Mjuk kontaktskugga under personen så fötterna står stadigt på golvet
+    const skugga = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.68, 0.68),
+      new THREE.MeshBasicMaterial({ map: T.skuggaBlobb(), transparent: true, opacity: 0.40, depthWrite: false }),
+    );
+    skugga.rotation.x = -Math.PI / 2;
+    skugga.position.y = 0.004;
+    skugga.userData.ejSkugga = true;
+    skugga.raycast = () => {};
+    g.add(skugga);
+  }
 
   // Liggande personer (t.ex. Johan på köksbänken eller offer) rör sig inte.
   if (pose === 'ligga') return null;

@@ -1700,5 +1700,40 @@
         ]
       }
     ]
+  },
+  "planritning": {
+    "rum": {
+      "salen": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      "kontoret": {
+        "pos": [
+          5.46,
+          0,
+          0.8
+        ],
+        "rot": 0
+      }
+    },
+    "kopplingar": [
+      {
+        "fran": {
+          "rum": "salen",
+          "dorr": "dorr-kontor"
+        },
+        "till": {
+          "rum": "kontoret",
+          "dorr": "dorr"
+        },
+        "typ": "dorr",
+        "djup": 0.16,
+        "svang_in": "kontoret"
+      }
+    ]
   }
 }

@@ -80,9 +80,9 @@ function kameraskap() {
   for (const sx of [-1, 1]) box(g, 0.02, H, D, tra, sx * (W / 2 - 0.01), H / 2, -D / 2);
   box(g, W, 0.02, D, tra, 0, H - 0.01, -D / 2); box(g, W, 0.08, D, mork, 0, 0.04, -D / 2);
   box(g, W - 0.04, 0.02, D - 0.02, tra, 0, 0.95, -D / 2); // hyllan kameran står på
-  // Dörren står öppen åt höger
-  const dorr = new THREE.Group(); dorr.position.set(W / 2, 0, 0); dorr.rotation.y = 1.9; g.add(dorr);
-  box(dorr, W, H - 0.1, 0.02, tra, -W / 2, H / 2 + 0.03, 0); sph(dorr, 0.018, massing(), -W + 0.06, 1.0, 0.02, 6);
+  // Dörren står öppen åt vänster bort från ytterdörren till gruvbacken
+  const dorr = new THREE.Group(); dorr.position.set(-W / 2, 0, 0); dorr.rotation.y = -1.35; g.add(dorr);
+  box(dorr, W, H - 0.1, 0.02, tra, W / 2, H / 2 + 0.03, 0); sph(dorr, 0.018, massing(), W - 0.06, 1.0, 0.02, 6);
   // Reprostativet
   box(g, 0.44, 0.02, 0.34, mat('#3a3a38'), 0, 0.97, -D / 2);
   cyl(g, 0.014, 0.014, 0.62, krom, 0, 1.29, -D / 2 - 0.13, 8);

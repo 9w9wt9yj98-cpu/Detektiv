@@ -6,6 +6,7 @@ import { VERKLIG } from './stil.js';
 // Modell-laddaren (och GLTFLoader) hämtas bara i den verkliga stilen. Går den inte att hämta
 // (t.ex. offline innan modellerna har cachats) står prefaberna kvar.
 const forbattraYtor = (...a) => import('./ytor.js').then((m) => m.forbattraYtor(...a)).catch((e) => { console.warn('Texturerna kunde inte laddas', e); return false; });
+const forbattraTrappa = (...a) => import('./ytor.js').then((m) => m.forbattraTrappa(...a)).catch((e) => { console.warn('Trapptexturerna kunde inte laddas', e); return false; });
 const ersattMedModell = (...a) => import('./modeller.js').then((m) => m.ersattMedModell(...a)).catch((e) => { console.warn('3D-modellerna kunde inte laddas', e); return false; });
 const ersattPerson = (...a) => import('./personmodell.js').then((m) => m.ersattPerson(...a)).catch((e) => { console.warn('Personmodellerna kunde inte laddas', e); return null; });
 import { Kontroller } from './kontroller.js';
@@ -42,18 +43,19 @@ export class Rum3D {
     this.renderer.setPixelRatio(this.pixelkvot);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = VERKLIG ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = VERKLIG ? 1.25 : 1.05;
+    this.renderer.toneMappingExposure = VERKLIG ? 1.14 : 1.05;
     // Skuggor: rummen står still, så skuggkartan räknas bara om när ett rum laddas (se skuggor()).
     this.mobil = mobil;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = mobil ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.domElement.className = 'rum3d-canvas';
     behallare.appendChild(this.renderer.domElement);
     // Telefonen kan ta tillbaka grafikminnet (t.ex. när appen legat i bakgrunden). three.js bygger upp
     // sitt tillstånd igen när kontexten återställs; vi pausar under tiden och fortsätter sedan.
-    this.tappad = false; this._startaIgen = false;
+    this._forstord = false; this.tappad = false; this._startaIgen = false;
     this.renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      if (this._forstord) return;
       e.preventDefault();
       this.tappad = true; this._startaIgen = this.kor; this.kor = false;
       this.onMeddelande?.('3D-vyn laddas om …');
@@ -112,14 +114,14 @@ export class Rum3D {
     // Den verkliga stilen får en del av sitt fyllnadsljus från omgivningskartan i stället.
     // Ljusnivån beror på platsen: inomhus, dagsljus ute eller natt under öppen himmel (t.ex. gatan i snöyran).
     const natt = !ute && !veranda && rum.tak === false;
-    const fyll = !VERKLIG ? 1 : ute || veranda ? 0.75 : 0.6;
+    const fyll = !VERKLIG ? 1 : ute || veranda ? 0.72 : 0.52;
     if (VERKLIG) {
       this._utomhus = ute || veranda; scen.environment = this.miljoKarta(this._utomhus);
-      scen.environmentIntensity = this._utomhus ? 0.3 : natt ? 0.12 : 0.85;
-      this.renderer.toneMappingExposure = this._utomhus ? 0.95 : natt ? 1.1 : 1.25;
+      scen.environmentIntensity = this._utomhus ? 0.28 : natt ? 0.14 : 0.68;
+      this.renderer.toneMappingExposure = this._utomhus ? 0.94 : natt ? 1.04 : 1.14;
     }
-    scen.add(new THREE.HemisphereLight(ljus.omgivning || '#ffe2b8', '#3a2414', (ljus.omgivning_styrka ?? 0.6) * fyll));
-    scen.add(new THREE.AmbientLight('#ffdcae', (ljus.bas ?? 0.25) * fyll));
+    scen.add(new THREE.HemisphereLight(ljus.omgivning || (natt ? '#748db0' : '#f0d8b6'), natt ? '#121720' : '#23262e', (ljus.omgivning_styrka ?? (natt ? 0.42 : 0.48)) * fyll));
+    scen.add(new THREE.AmbientLight(natt ? '#7a94b8' : '#c8d0dc', (ljus.bas ?? (natt ? 0.10 : 0.14)) * fyll));
     this.sol = null; this.lampor = [];
     if (veranda || ute) { const sol = new THREE.DirectionalLight('#ffd49a', ljus.sol ?? 1.4); sol.position.set(4, 5, -8); scen.add(sol); this.sol = sol; }
 
@@ -145,6 +147,15 @@ export class Rum3D {
         const tak = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat('#ffffff', { map: rum.vagg === 'sten' ? T.stenvagg() : rum.takfarg ? T.puts(rum.takfarg) : T.tak() }));
         tak.rotation.x = Math.PI / 2; tak.position.y = H; scen.add(tak);
         if (rum.vagg !== 'sten') ytor.tak = tak;
+      } else {
+        const himmel = new THREE.Mesh(
+          new THREE.SphereGeometry(Math.max(W, D) * 1.4, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+          new THREE.MeshBasicMaterial({ map: T.natthimmel(), side: THREE.BackSide, fog: false }),
+        );
+        himmel.position.y = H - 0.3;
+        himmel.userData.ejSkugga = true;
+        himmel.raycast = () => {};
+        scen.add(himmel);
       }
       const vtyp = rum.vagg || 'tapet';
       const vtex = vtyp === 'fasad' ? T.fasad(rum.fasadfarg) : vtyp === 'puts' ? T.puts(rum.putsfarg) : vtyp === 'sten' ? T.stenvagg() : vtyp === 'trapanel' ? T.trapanel(rum.panelfarg) : T.tapet(rum.tapet?.grund, rum.tapet?.monster);
@@ -160,6 +171,10 @@ export class Rum3D {
         const v = new THREE.Mesh(uvSkala(new THREE.PlaneGeometry(L, H), L * vskala[0], H * vskala[1]), tapet);
         v.position.set(x, H / 2, z); v.rotation.y = ry; scen.add(v);
         (ytor.vaggar ||= []).push(v);
+        if (rum.tak === false) {
+          const kron = new THREE.Mesh(new THREE.BoxGeometry(L + 0.16, 0.12, 0.16), mat('#24262b', { glans: 0.78 }));
+          kron.position.set(x, H, z); kron.rotation.y = ry; kron.translateZ(0.06); scen.add(kron);
+        }
         if (rum.panel === false) continue;
         const p = new THREE.Mesh(uvSkala(new THREE.BoxGeometry(L, 0.9, 0.03), L / 1.6, 1), pan);
         p.position.set(x, 0.45, z); p.rotation.y = ry; p.translateZ(0.015); scen.add(p);
@@ -241,7 +256,7 @@ export class Rum3D {
       const N = rum.sno === true ? 700 : rum.sno, pos = new Float32Array(N * 3);
       for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * W; pos[i * 3 + 1] = Math.random() * H; pos[i * 3 + 2] = (Math.random() - 0.5) * D; }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#eef2f8', map: T.glod(), size: 0.06, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#dce8f8', map: T.snoflinga(), size: 0.052, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.NormalBlending }));
       scen.add(pts); this.sno = { pts, W, D, H };
     } else if (VERKLIG && !ute && !veranda && rum.tak !== false) {
       this.levande.push(byggDamm(scen, W, D, H, { mobil: this.mobil }));
@@ -270,18 +285,20 @@ export class Rum3D {
     scen.background = new THREE.Color('#1a120a');
     scen.fog = new THREE.Fog('#24170c', 10, 26);
 
-    const fyll = VERKLIG ? 0.6 : 1;
+    const fyll = VERKLIG ? 0.52 : 1;
     if (VERKLIG) {
       this._utomhus = false;
       scen.environment = this.miljoKarta(false);
-      scen.environmentIntensity = 0.85;
-      this.renderer.toneMappingExposure = 1.25;
+      scen.environmentIntensity = 0.68;
+      this.renderer.toneMappingExposure = 1.14;
     }
-    scen.add(new THREE.HemisphereLight('#ffe2b8', '#3a2414', 0.55 * fyll));
-    scen.add(new THREE.AmbientLight('#ffdcae', 0.25 * fyll));
     this.sol = null; this.lampor = [];
     this.sno = null; this._miljoRorelse = null;
     this._stegFas = 0; this._stegNr = 0; this._gangVikt = 0;
+    this._hemi = new THREE.HemisphereLight('#f0d8b6', '#23262e', 0.48 * fyll);
+    this._amb = new THREE.AmbientLight('#c8d0dc', 0.14 * fyll);
+    scen.add(this._hemi);
+    scen.add(this._amb);
 
     const momMap = new Map(rumLista.map((m) => [m.id, m]));
     const kopplingar = planritning.kopplingar || [];
@@ -290,18 +307,21 @@ export class Rum3D {
     const utanBlad = new Set();
     const delaPar = new Map();
 
-    // Beräkna vilken vägg ('N'/'S'/'W'/'E') och lokal u-position en dörr sitter på
+    // Beräkna vilken vägg ('N'/'S'/'W'/'E'), lokal u-position och exakt väggplan en dörr sitter på
     const dorrVagg = (rum, def) => {
       const W = rum.bredd, D = rum.djup;
       const [x, , z] = def.pos || [0, 0, 0];
       const avst = [
-        ['N', Math.abs(z - (-D / 2)), x],
-        ['S', Math.abs(z - D / 2), -x],
-        ['W', Math.abs(x - (-W / 2)), -z],
-        ['E', Math.abs(x - W / 2), z],
+        ['N', Math.abs(z - (-D / 2)), x, x, -D / 2],
+        ['S', Math.abs(z - D / 2), -x, x, D / 2],
+        ['W', Math.abs(x - (-W / 2)), -z, -W / 2, z],
+        ['E', Math.abs(x - W / 2), z, W / 2, z],
       ].sort((a, b) => a[1] - b[1]);
-      return { sida: avst[0][0], u: avst[0][2] };
+      return { sida: avst[0][0], u: avst[0][2], lx: avst[0][3], lz: avst[0][4] };
     };
+    const halMatt = (def) => def?.typ === 'kupedorr'
+      ? { bredd: 0.86, hojd: 2.02 }
+      : { bredd: 1.02, hojd: 2.22 };
 
     for (const k of kopplingar) {
       for (const sida of ['fran', 'till']) {
@@ -311,7 +331,7 @@ export class Rum3D {
         if (!m || !def) continue;
         const { sida: vid, u } = dorrVagg(m.payload.rum, def);
         const h = halPerRum.get(ref.rum) || {};
-        (h[vid] ||= []).push({ u, bredd: 1.02, hojd: 2.22 });
+        (h[vid] ||= []).push({ u, ...halMatt(def) });
         halPerRum.set(ref.rum, h);
         koppladeDorrar.add(`${ref.rum}:${ref.dorr}`);
       }
@@ -359,6 +379,23 @@ export class Rum3D {
         tak.rotation.x = Math.PI / 2; tak.position.y = H;
         rumGrupp.add(tak);
         if (rum.vagg !== 'sten') ytor.tak = tak;
+      } else {
+        const himmel = new THREE.Mesh(
+          new THREE.SphereGeometry(Math.max(W, D) * 1.4, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+          new THREE.MeshBasicMaterial({ map: T.natthimmel(), side: THREE.BackSide, fog: false }),
+        );
+        himmel.position.y = H - 0.3;
+        himmel.userData.ejSkugga = true;
+        himmel.raycast = () => {};
+        rumGrupp.add(himmel);
+        const kronM = mat('#24262b', { glans: 0.78 });
+        for (const [L, [x, z], ry] of [
+          [W, [0, -D / 2], 0], [W, [0, D / 2], Math.PI], [D, [-W / 2, 0], Math.PI / 2], [D, [W / 2, 0], -Math.PI / 2],
+        ]) {
+          const kron = new THREE.Mesh(new THREE.BoxGeometry(L + 0.16, 0.12, 0.16), kronM);
+          kron.position.set(x, H, z); kron.rotation.y = ry; kron.translateZ(0.06);
+          rumGrupp.add(kron);
+        }
       }
 
       byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerRum.get(rumId) || {}, ytor);
@@ -434,7 +471,7 @@ export class Rum3D {
           halo.userData.typ = typ;
           halo.visible = false;
           scen.add(halo);
-          const post = { nyckel, rumId, objId: def.id, def, grupp: g, halo, inspekterad: inspekterade.has(def.id) };
+          const post = { nyckel, rumId, objId: def.id, def, grupp: g, halo, inspekterad: inspekterade.has(nyckel) || inspekterade.has(def.id) };
           this.interaktiva.set(nyckel, post);
           // Lokal proxy för inredRum (behöver bara halo.position i rummets lokala koordinater)
           rumInteraktiva.set(def.id, { halo: { position: hp.clone() } });
@@ -444,14 +481,29 @@ export class Rum3D {
         if (eldFn) this.levande.push(eldFn);
         const fyrFn = byggFyrstrale(def, g);
         if (fyrFn) this.levande.push(fyrFn);
-        if (prefabBox) modeller.push(ersattMedModell(g, def, prefabBox, { arLampa: lList.some((l) => l.grupp === g) }));
+        if (prefabBox) modeller.push(ersattMedModell(g, def, prefabBox, { arLampa: lList.some((l) => l.grupp === g), klickId: nyckel }));
         else if (VERKLIG && def.typ === 'person') {
-          modeller.push(ersattPerson(g, def).then((u) => { if (u && this.scen === scen) this.levande.push(u); }));
+          modeller.push(ersattPerson(g, def, { klickId: nyckel }).then((u) => { if (u && this.scen === scen) this.levande.push(u); }));
         }
       }
 
-      modeller.push(...inredRum(rumGrupp, rum, { fallId, rumId, objPoster, interaktiva: rumInteraktiva, kollisioner: rumKollisioner, mobil: this.mobil }));
-      if (VERKLIG && rum.tak !== false) this.levande.push(byggDamm(rumGrupp, W, D, H, { mobil: this.mobil }));
+      modeller.push(...inredRum(rumGrupp, rum, { fallId, rumId, objPoster, interaktiva: rumInteraktiva, kollisioner: rumKollisioner, mobil: this.mobil, husLage: true }));
+      let rumSno = null;
+      if (rum.sno) {
+        const N = rum.sno === true ? 700 : rum.sno, snoPos = new Float32Array(N * 3);
+        for (let i = 0; i < N; i++) {
+          snoPos[i * 3] = (Math.random() - 0.5) * W;
+          snoPos[i * 3 + 1] = Math.random() * H;
+          snoPos[i * 3 + 2] = (Math.random() - 0.5) * D;
+        }
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(snoPos, 3));
+        const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#dce8f8', map: T.snoflinga(), size: 0.052, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.NormalBlending }));
+        pts.raycast = () => {};
+        rumGrupp.add(pts);
+        rumSno = { pts, W, D, H };
+      } else if (VERKLIG && rum.tak !== false) {
+        this.levande.push(byggDamm(rumGrupp, W, D, H, { mobil: this.mobil }));
+      }
 
       // Omvandla rummets lokala kollisionsboxar till världskoordinater (taggade med golvhöjd y)
       rumGrupp.updateMatrixWorld(true);
@@ -474,16 +526,16 @@ export class Rum3D {
         y0: pos[1], y1: pos[1], rumId, golvTyp,
       });
 
-      this.husRum.set(rumId, { id: rumId, rum, grupp: rumGrupp, pos, rot, golvTyp, ytor, lampor: lList });
+      this.husRum.set(rumId, { id: rumId, rum, grupp: rumGrupp, pos, rot, golvTyp, ytor, lampor: lList, sno: rumSno });
       allaYtor.push({ ytor, rum, W, D, golvFarg });
     }
 
-    // Hjälpare för världskoordinaten för en dörrs golvcentrum
+    // Hjälpare för världskoordinaten för en dörrs golvcentrum (projicerad på exakt väggplan)
     const dorrVard = (ref) => {
       const rm = this.husRum.get(ref.rum);
       const def = rm.rum.objekt.find((o) => o.id === ref.dorr);
-      const [x, , z] = def.pos || [0, 0, 0];
-      return rm.grupp.localToWorld(new THREE.Vector3(x, 0, z));
+      const { lx, lz } = dorrVagg(rm.rum, def);
+      return rm.grupp.localToWorld(new THREE.Vector3(lx, 0, lz));
     };
 
     // Bygg kopplingar (trappor, delade dörrsmygar, animationsposter & passagezoner)
@@ -494,6 +546,7 @@ export class Rum3D {
       if (k.typ === 'trappa') {
         const rmA = this.husRum.get(k.fran.rum), rmB = this.husRum.get(k.till.rum);
         const tr = byggTrappa(scen, k, pA, pB, { rumUppe: rmA.rum, rumNere: rmB.rum });
+        if (VERKLIG && tr.ytor) modeller.push(forbattraTrappa(tr.ytor));
         this.golvZoner.push(...tr.zoner);
         this.husKopplingar.push({ typ: 'trappa', rumA: k.fran.rum, rumB: k.till.rum, nA, nB, trappGrupp: tr.grupp });
         // Varje trappdörr har sitt eget animationsblad
@@ -501,19 +554,23 @@ export class Rum3D {
           const bInfo = dorrBlad.get(nyckel);
           const dPost = {
             id: nyckel, blad: bInfo?.blad || null, skjut: !!bInfo?.skjut,
+            skjutRiktning: k.skjut_riktning ?? 1,
             oppen: false, vinkel: 0, malVinkel: 0, skak: 0,
             rumA: rumId, rumB: malRum, trappDorr: true, centrum: pt.clone(),
           };
           this.dorrar.set(nyckel, dPost);
         }
       } else {
-        byggDorrSmyg(scen, pA, pB, { hojd: 2.26, bredd: 1.06, farg: '#3e2512' });
+        const defA = this.husRum.get(k.fran.rum).rum.objekt.find((o) => o.id === k.fran.dorr);
+        const arKupe = defA?.typ === 'kupedorr';
+        byggDorrSmyg(scen, pA, pB, { hojd: arKupe ? 2.04 : 2.26, bredd: arKupe ? 0.90 : 1.06, farg: arKupe ? '#2e160c' : '#3e2512' });
         this.husKopplingar.push({ typ: 'dorr', rumA: k.fran.rum, rumB: k.till.rum, nA, nB });
         const agare = k.svang_in === k.fran.rum ? nA : nB;
         const bInfo = dorrBlad.get(agare);
         const mitt = pA.clone().add(pB).multiplyScalar(0.5);
         const dPost = {
           id: agare, blad: bInfo?.blad || null, skjut: !!bInfo?.skjut,
+          skjutRiktning: k.skjut_riktning ?? 1,
           oppen: false, vinkel: 0, malVinkel: 0, skak: 0,
           rumA: k.fran.rum, rumB: k.till.rum, par: [nA, nB], centrum: mitt.clone(),
         };
@@ -523,10 +580,11 @@ export class Rum3D {
         // Passagezon genom dörröppningen (öppen endast när dörren är öppen)
         const dx = pB.x - pA.x, dz = pB.z - pA.z;
         const axelZ = Math.abs(dz) >= Math.abs(dx);
-        const minX = Math.min(pA.x, pB.x) - (axelZ ? 0.22 : RADIE + 0.08);
-        const maxX = Math.max(pA.x, pB.x) + (axelZ ? 0.22 : RADIE + 0.08);
-        const minZ = Math.min(pA.z, pB.z) - (axelZ ? RADIE + 0.08 : 0.22);
-        const maxZ = Math.max(pA.z, pB.z) + (axelZ ? RADIE + 0.08 : 0.22);
+        const halvBredd = arKupe ? 0.16 : 0.22;
+        const minX = Math.min(pA.x, pB.x) - (axelZ ? halvBredd : RADIE + 0.08);
+        const maxX = Math.max(pA.x, pB.x) + (axelZ ? halvBredd : RADIE + 0.08);
+        const minZ = Math.min(pA.z, pB.z) - (axelZ ? RADIE + 0.08 : halvBredd);
+        const maxZ = Math.max(pA.z, pB.z) + (axelZ ? RADIE + 0.08 : halvBredd);
         this.golvZoner.push({
           minX, maxX, minZ, maxZ, y0: pA.y, y1: pB.y,
           rumId: null, golvTyp: 'tra', kraverDorr: nA,
@@ -562,26 +620,46 @@ export class Rum3D {
     this.aktiveraRum(this.aktivtRumId, { meddela: false });
   }
 
-  /** Portal-synlighet: rita bara nuvarande rum samt rum/trapphus som syns genom öppna dörrar. */
+  /** Portal-synlighet (2-stegs BFS): rita nuvarande rum samt rum/trapphus som syns genom öppna dörrar. */
   uppdateraSynlighet() {
     if (!this.husLage) return;
     const dorrSynlig = (nyckel) => {
       const d = this.dorrar.get(nyckel);
       return !!(d && (d.oppen || Math.abs(d.vinkel) > 0.05));
     };
-    const synliga = new Set([this.aktivtRumId]);
-    for (const k of this.husKopplingar) {
-      if (k.typ === 'trappa') {
-        const aOpp = dorrSynlig(k.nA), bOpp = dorrSynlig(k.nB);
-        const visaTrappa = this._iTrappa || (this.aktivtRumId === k.rumA && aOpp) || (this.aktivtRumId === k.rumB && bOpp);
-        k.trappGrupp.visible = visaTrappa;
-        if (visaTrappa) {
-          if (aOpp) synliga.add(k.rumA);
-          if (bOpp) synliga.add(k.rumB);
+    const synliga = new Map([[this.aktivtRumId, 0]]);
+    const ko = [[this.aktivtRumId, 0]];
+    if (this._iTrappa) {
+      for (const k of this.husKopplingar) {
+        if (k.typ !== 'trappa') continue;
+        if (this.aktivtRumId === k.rumA || this.aktivtRumId === k.rumB) {
+          for (const r of [k.rumA, k.rumB]) if (!synliga.has(r)) { synliga.set(r, 0); ko.push([r, 0]); }
         }
-      } else if (k.typ === 'dorr' && dorrSynlig(k.nA)) {
-        if (this.aktivtRumId === k.rumA) synliga.add(k.rumB);
-        else if (this.aktivtRumId === k.rumB) synliga.add(k.rumA);
+      }
+    }
+    const maxDjup = 1;
+    while (ko.length) {
+      const [cur, djup] = ko.shift();
+      if (djup >= maxDjup) continue;
+      for (const k of this.husKopplingar) {
+        if (k.typ === 'trappa') {
+          const aOpp = dorrSynlig(k.nA), bOpp = dorrSynlig(k.nB);
+          if (cur === k.rumA && aOpp && bOpp && !synliga.has(k.rumB)) { synliga.set(k.rumB, djup + 1); ko.push([k.rumB, djup + 1]); }
+          else if (cur === k.rumB && aOpp && bOpp && !synliga.has(k.rumA)) { synliga.set(k.rumA, djup + 1); ko.push([k.rumA, djup + 1]); }
+        } else if (k.typ === 'dorr' && dorrSynlig(k.nA)) {
+          const andra = cur === k.rumA ? k.rumB : cur === k.rumB ? k.rumA : null;
+          if (andra && !synliga.has(andra)) { synliga.set(andra, djup + 1); ko.push([andra, djup + 1]); }
+        }
+      }
+    }
+    for (const k of this.husKopplingar) {
+      if (k.typ !== 'trappa') continue;
+      const aOpp = dorrSynlig(k.nA), bOpp = dorrSynlig(k.nB);
+      const visaTrappa = this._iTrappa || (synliga.has(k.rumA) && aOpp) || (synliga.has(k.rumB) && bOpp);
+      k.trappGrupp.visible = visaTrappa;
+      if (visaTrappa) {
+        if (aOpp && !synliga.has(k.rumA)) synliga.set(k.rumA, 2);
+        if (bOpp && !synliga.has(k.rumB)) synliga.set(k.rumB, 2);
       }
     }
     for (const [rumId, rm] of this.husRum) {
@@ -589,12 +667,38 @@ export class Rum3D {
     }
   }
 
-  aktiveraRum(rumId, { meddela = true } = {}) {
+  aktiveraRum(rumId, { meddela = true, tyst = false } = {}) {
     const rm = this.husRum.get(rumId);
     if (!rm) return;
     this.aktivtRumId = rumId;
     this.rum = rm.rum;
     this.golvTyp = rm.golvTyp;
+    const rum = rm.rum;
+    const natt = rum.tak === false;
+    const ljus = rum.ljus || {};
+    const ljudTyper = new Set((rum.ljud || []).map((x) => (typeof x === 'string' ? x : x.typ)));
+    this._miljoRorelse = ljudTyper.has('tag') ? 'tag' : ljudTyper.has('vatten') ? 'bat' : null;
+    if (this.scen) {
+      this.scen.background.set(rum.bakgrund || (natt ? '#0c111c' : '#1a120a'));
+      const dimma = rum.dimma || [];
+      this.scen.fog.color.set(dimma[2] || rum.bakgrund || (natt ? '#0c111c' : '#24170c'));
+      this.scen.fog.near = dimma[0] ?? (natt ? 12 : 10);
+      this.scen.fog.far = dimma[1] ?? (natt ? 32 : 26);
+      const fyll = VERKLIG ? 0.52 : 1;
+      if (VERKLIG) {
+        this.scen.environmentIntensity = natt ? 0.14 : 0.68;
+        this.renderer.toneMappingExposure = natt ? 1.04 : 1.14;
+      }
+      if (this._hemi) {
+        this._hemi.color.set(ljus.omgivning || (natt ? '#748db0' : '#f0d8b6'));
+        this._hemi.groundColor.set(natt ? '#121720' : '#23262e');
+        this._hemi.intensity = (ljus.omgivning_styrka ?? (natt ? 0.42 : 0.48)) * fyll;
+      }
+      if (this._amb) {
+        this._amb.color.set(natt ? '#7a94b8' : '#c8d0dc');
+        this._amb.intensity = (ljus.bas ?? (natt ? 0.10 : 0.14)) * fyll;
+      }
+    }
     const karta = this.mobil ? 512 : 1024;
     let starkast = null;
     for (const lp of rm.lampor) if (!starkast || lp.l.intensity > starkast.intensity) starkast = lp.l;
@@ -610,7 +714,7 @@ export class Rum3D {
       this.renderer.shadowMap.needsUpdate = true;
     }
     this.uppdateraSynlighet();
-    if (meddela) this.onBytRum?.(rumId);
+    if (meddela) this.onBytRum?.(rumId, { tyst });
   }
 
   hittaInteraktiv(id) {
@@ -632,7 +736,7 @@ export class Rum3D {
       if (dist < 0.55) { this.onMeddelande?.('Kliv undan från dörröppningen först.'); return null; }
     }
     d.oppen = mal;
-    d.malVinkel = d.oppen ? -1.65 : 0;
+    d.malVinkel = d.oppen ? (d.skjut ? 0.78 * (d.skjutRiktning ?? 1) : -1.65) : 0;
     this.uppdateraSynlighet();
     return d.oppen;
   }
@@ -652,8 +756,12 @@ export class Rum3D {
 
   oppnaAllaDorrar() {
     for (const d of new Set(this.dorrar.values())) {
-      d.oppen = true; d.malVinkel = -1.65; d.vinkel = -1.65;
-      if (d.blad) d.blad.rotation.y = -1.65;
+      const mal = d.skjut ? 0.78 * (d.skjutRiktning ?? 1) : -1.65;
+      d.oppen = true; d.malVinkel = mal; d.vinkel = mal;
+      if (d.blad) {
+        if (d.skjut) d.blad.position.x = mal;
+        else d.blad.rotation.y = mal;
+      }
     }
     this.uppdateraSynlighet();
   }
@@ -662,8 +770,7 @@ export class Rum3D {
     const rm = this.husRum.get(rumId);
     if (!rm) return;
     const s = rm.rum.start || { pos: [0, 0], titta: 0 };
-    this.aktiveraRum(rumId, { meddela: true });
-    this.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rumId);
+    this.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rumId, { tyst: false });
   }
 
   /**
@@ -726,9 +833,14 @@ export class Rum3D {
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(farg).multiplyScalar(styrka), side }));
       if (pos) { m.position.set(...pos); m.lookAt(0, 0, 0); } s.add(m); delar.push(m);
     };
-    lagg(new THREE.BoxGeometry(10, 6, 10), ute ? '#a8bccb' : '#3a2a1c', 1, null, THREE.BackSide);
+    lagg(new THREE.BoxGeometry(10, 6, 10), ute ? '#9cb2c4' : '#1e1a16', 1, null, THREE.BackSide);
     if (ute) { lagg(new THREE.PlaneGeometry(9, 9), '#fff2d8', 4, [0, 2.9, 0]); lagg(new THREE.PlaneGeometry(10, 10), '#55703a', 1, [0, -2.9, 0]); }
-    else { lagg(new THREE.PlaneGeometry(1.4, 1.4), '#ffd49a', 10, [0, 2.9, 0]); lagg(new THREE.PlaneGeometry(1.2, 2), '#ffe6c0', 3, [-4.9, 1, 0]); lagg(new THREE.PlaneGeometry(1.2, 2), '#ffe6c0', 2, [4.9, 1.2, 1]); }
+    else {
+      lagg(new THREE.PlaneGeometry(1.4, 1.4), '#ffcf90', 8.5, [0, 2.9, 0]);
+      lagg(new THREE.PlaneGeometry(1.4, 2.1), '#7b93ad', 2.4, [-4.9, 1.1, 0]);
+      lagg(new THREE.PlaneGeometry(1.2, 2.0), '#d8b68c', 1.5, [4.9, 1.1, 1]);
+      lagg(new THREE.PlaneGeometry(10, 10), '#14100c', 1, [0, -2.9, 0]);
+    }
     const pm = new THREE.PMREMGenerator(this.renderer);
     const t = pm.fromScene(s, 0.04).texture;
     pm.dispose(); for (const m of delar) { m.geometry.dispose(); m.material.dispose(); }
@@ -819,7 +931,7 @@ export class Rum3D {
     }
   }
 
-  flyttaTill(x, z, tittaGrader = null, rumId = null) {
+  flyttaTill(x, z, tittaGrader = null, rumId = null, { tyst = true } = {}) {
     this._gangVikt = 0;
     if (this.husLage) {
       const rm = this.husRum.get(rumId || this.aktivtRumId);
@@ -829,7 +941,7 @@ export class Rum3D {
         this.kamera.position.set(w.x, this._golvY + OGONHOJD, w.z);
         this.kamera.rotation.z = 0;
         if (tittaGrader !== null) { this.yaw = rad(tittaGrader) + (rm.rot || 0); this.pitch = this.kamera.aspect < 0.8 ? -0.22 : -0.1; }
-        if (rm.id !== this.aktivtRumId) this.aktiveraRum(rm.id, { meddela: false });
+        if (rm.id !== this.aktivtRumId) this.aktiveraRum(rm.id, { meddela: true, tyst });
         this._iTrappa = false;
         this.uppdateraSynlighet();
         this.uppdateraKamera();
@@ -948,6 +1060,8 @@ export class Rum3D {
     if (post.rumId === this.aktivtRumId) return true;
     const d = this.dorrar.get(post.nyckel);
     if (!d) return false;
+    // Dölj baksidans dubblettmarkör för delade dörrpar när spelaren står på någon sida om dörren
+    if (d.par && (d.rumA === this.aktivtRumId || d.rumB === this.aktivtRumId)) return false;
     // Dörrar mot nuvarande rum (t.ex. i trapphuset) eller när spelaren själv står i trapphuset/nära dörren
     if (d.rumA === this.aktivtRumId || d.rumB === this.aktivtRumId) return true;
     const k = this.kamera.position;
@@ -980,7 +1094,7 @@ export class Rum3D {
       }
     }
     if (!id) return;
-    let post = this.interaktiva.get(id);
+    let post = this.hittaInteraktiv(id);
     // Om spelaren klickar på baksidan av ett delat dörrblad, använd posten för det rum spelaren står i
     if (post && this.husLage) {
       const d = this.dorrar.get(post.nyckel);
@@ -1011,8 +1125,8 @@ export class Rum3D {
       p.nara = d <= this.maxAvstand(p.def) + 0.2;
       if (!p.nara) continue;
       const v = this._v.copy(c).project(this.kamera);
-      if (v.z > 1 || Math.abs(v.x) > 0.72 || Math.abs(v.y) > 0.8) continue;
-      const s = Math.hypot(v.x, v.y * 0.8) + d * 0.12 + (p.inspekterad && !p.def.funktion && !p.def.gar_till ? 0.3 : 0);
+      if (v.z > 1 || Math.abs(v.x) > 0.48 || Math.abs(v.y) > 0.58) continue;
+      const s = Math.hypot(v.x * 1.75, v.y * 1.15) + d * 0.045 + (p.inspekterad && !p.def.funktion && !p.def.gar_till ? 0.25 : 0);
       if (s < bastS) { bastS = s; bast = p; }
     }
     if (bast !== this.fokus) { this.fokus = bast; this.onFokus?.(bast ? bast.def : null, bast?.nyckel || null); }
@@ -1073,20 +1187,27 @@ export class Rum3D {
       let skakV = 0;
       if (d.skak > 0) {
         d.skak = Math.max(0, d.skak - dt);
-        skakV = Math.sin(d.skak * 65) * 0.045 * (d.skak / 0.35);
+        skakV = Math.sin(d.skak * 65) * (d.skjut ? 0.025 : 0.045) * (d.skak / 0.35);
       }
-      if (d.blad) d.blad.rotation.y = d.vinkel + skakV;
+      if (d.blad) {
+        if (d.skjut) d.blad.position.x = d.vinkel + skakV;
+        else d.blad.rotation.y = d.vinkel + skakV;
+      }
     }
     if (behovSynl) this.uppdateraSynlighet();
     for (const f of this.flimmer) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
     for (const fn of this.levande) fn(t, this.kamera.position, dt);
-    if (this.sno) {
-      const a = this.sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = this.sno;
+    const animeraSno = (sno) => {
+      const a = sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = sno;
       for (let i = 0; i < v.length; i += 3) {
         v[i + 1] -= dt * (0.5 + (i % 7) * 0.06); v[i] += dt * 0.25 * Math.sin(t * 0.7 + i);
         if (v[i + 1] < 0) { v[i + 1] = H; v[i] = (Math.random() - 0.5) * W; v[i + 2] = (Math.random() - 0.5) * D; }
       }
       a.needsUpdate = true;
+    };
+    if (this.sno) animeraSno(this.sno);
+    if (this.husLage) {
+      for (const rm of this.husRum.values()) if (rm.sno && rm.grupp.visible) animeraSno(rm.sno);
     }
     this.raknaFokus();
     const k = this.kamera.position;
@@ -1140,11 +1261,17 @@ export class Rum3D {
     this.husLage = false; this.aktivtRumId = null; this._golvY = 0;
     this._iTrappa = false; this.husKopplingar = [];
     this.husRum.clear(); this.golvZoner = []; this.dorrar.clear();
+    this._hemi = null; this._amb = null;
     this.scen = null;
   }
   forstor() {
+    this._forstord = true;
     this.pausa(); this.rensa(); this.ro.disconnect(); this.kontroller.forstor();
-    this.renderer.dispose(); this.renderer.forceContextLoss?.();
+    for (const t of Object.values(this._miljo || {})) t?.dispose?.();
+    this._miljo = null;
+    this.renderer.dispose();
+    const c = this.renderer.domElement;
+    if (c) { c.width = 1; c.height = 1; }
     this.behallare.innerHTML = '';
   }
 }

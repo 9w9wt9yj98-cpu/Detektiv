@@ -26,25 +26,26 @@ try {
         const startPos = m.kamera.position;
         const start = [Math.round(startPos.x / steg), Math.round(startPos.z / steg)];
         const nyckel = (i, j) => i + ',' + j;
-        if (m.kolliderar(startPos.x, startPos.z)) { ut.push(`hus: startpunkten (${startPos.x.toFixed(2)}, ${startPos.z.toFixed(2)}) ligger i ett hinder`); return ut; }
-        const nadd = new Set([nyckel(...start)]), ko = [start];
-        while (ko.length) {
-          const [i, j] = ko.pop();
-          for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-            const ni = i + di, nj = j + dj, k = nyckel(ni, nj);
-            if (nadd.has(k) || m.kolliderar(ni * steg, nj * steg)) continue;
-            nadd.add(k); ko.push([ni, nj]);
+        if (m.kolliderar(startPos.x, startPos.z)) { ut.push(`hus: startpunkten (${startPos.x.toFixed(2)}, ${startPos.z.toFixed(2)}) ligger i ett hinder`); }
+        else {
+          const nadd = new Set([nyckel(...start)]), ko = [start];
+          while (ko.length) {
+            const [i, j] = ko.pop();
+            for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const ni = i + di, nj = j + dj, k = nyckel(ni, nj);
+              if (nadd.has(k) || m.kolliderar(ni * steg, nj * steg)) continue;
+              nadd.add(k); ko.push([ni, nj]);
+            }
+          }
+          const punkter = [...nadd].map((k) => k.split(',').map((v) => +v * steg));
+          for (const [oid, post] of m.interaktiva) {
+            const c = post.halo.position, max = post.def.gar_till ? 1.5 : Math.min(2.2, m.maxAvstand(post.def));
+            const narmast = Math.min(...punkter.map(([x, z]) => Math.hypot(x - c.x, z - c.z)));
+            if (narmast > max) ut.push(`${post.rumId}: ”${post.def.interaktiv?.namn || oid}” går inte att nå (närmast ${narmast.toFixed(2)} m, gräns ${max} m)`);
           }
         }
-        const punkter = [...nadd].map((k) => k.split(',').map((v) => +v * steg));
-        for (const [oid, post] of m.interaktiva) {
-          const c = post.halo.position, max = post.def.gar_till ? 1.5 : Math.min(2.2, m.maxAvstand(post.def));
-          const narmast = Math.min(...punkter.map(([x, z]) => Math.hypot(x - c.x, z - c.z)));
-          if (narmast > max) ut.push(`${post.rumId}: ”${post.def.interaktiv?.namn || oid}” går inte att nå (närmast ${narmast.toFixed(2)} m, gräns ${max} m)`);
-        }
-        return ut;
       }
-      for (const mom of d.f.moment.filter((x) => x.payload?.visning === '3d')) {
+      for (const mom of d.f.moment.filter((x) => x.payload?.visning === '3d' && !d.f.planritning?.rum?.[x.id])) {
         d.byt(mom.id); m.pausa();
         const rum = mom.payload.rum, steg = 0.05;
         const W = rum.bredd / 2, D = rum.djup / 2;

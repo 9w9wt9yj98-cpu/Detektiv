@@ -10,7 +10,9 @@ async function hittaAllt(p) {
   await bild(p, 'f9-lobbyn');
   for (const o of ['klockboken', 'snickarboken', 'fotot', 'sune', 'linnea']) { await inspektera(p, o); await stangKort(p); }
   await gaTill(p, 'kallardorr', 'skidrummet');
-  await inspektera(p, 'trappan'); await stangKort(p); // fyndet om källartrappan
+  await p.evaluate(() => window.__detektiv.inspektera('trappan', { tvingaKort: true }));
+  await p.locator('.modal-bakgrund.oppen').first().waitFor({ timeout: 4000 });
+  await stangKort(p); // fyndet om källartrappan
   await gaTill(p, 'trappan', 'lobbyn');
   await gaTill(p, 'ytterdorr', 'arkivet');
   await bild(p, 'f9-arkivet');

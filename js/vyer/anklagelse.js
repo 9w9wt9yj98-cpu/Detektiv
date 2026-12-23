@@ -23,7 +23,7 @@ export function oppnaAnklagelse(f, st, { onAvslutat, onTillbaka } = {}) {
     <fieldset><legend>3. Bevis – välj 1–${maxBevis} fynd <small>(frivilligt – rätt bevis ger ett extra förstoringsglas)</small></legend>
       ${st.fynd.length ? st.fynd.map((fid) => `<label class="valrad"><input type="checkbox" name="bevis" value="${fid}"> <span><strong>${esc(fynd[fid]?.titel || '')}</strong> – ${esc(fynd[fid]?.text || '')}</span></label>`).join('') : '<p class="tomt">Din anteckningsbok är tom.</p>'}
     </fieldset>
-    <div class="knapprad"><button class="knapp sekundar" data-tillbaka>Tillbaka</button><button class="knapp massing" data-anklaga disabled>Peka ut</button></div>
+    <div class="knapprad anklagelse-fot"><button class="knapp sekundar" data-tillbaka>Tillbaka</button><button class="knapp massing" data-anklaga disabled>Peka ut</button></div>
   </div>`, { klass: 'helskarm', onStang: () => onTillbaka?.() });
   const el = m.el;
   const knapp = $('[data-anklaga]', el);

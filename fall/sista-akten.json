@@ -2272,5 +2272,40 @@
         ]
       }
     ]
+  },
+  "planritning": {
+    "rum": {
+      "scenen": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      "logerna": {
+        "pos": [
+          9.2,
+          0,
+          -2.2
+        ],
+        "rot": -90
+      }
+    },
+    "kopplingar": [
+      {
+        "fran": {
+          "rum": "scenen",
+          "dorr": "dorr"
+        },
+        "till": {
+          "rum": "logerna",
+          "dorr": "dorr"
+        },
+        "typ": "dorr",
+        "djup": 0.2,
+        "svang_in": "scenen"
+      }
+    ]
   }
 }

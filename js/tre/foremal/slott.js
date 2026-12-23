@@ -571,10 +571,36 @@ function slottsfasad(d) {
   const tand = mat('#f6d488', { emissive: '#b07a28' }), mork = mat('#1a2232', { emissive: '#070a10', glans: 0.1 });
   const gardin = mat('#c88a3a', { emissive: '#5a3010' });
   const Rt = 2.0, tx = B / 2 - 1.2, tz = 0.9; // tornet
+  const hal = d.dorrHal || null;
+  const hX = hal ? (hal.x ?? 0) : 0;
+  const hB = hal ? (hal.bredd ?? 1.06) : 0;
+  const hH = hal ? (hal.hojd ?? 2.26) : 0;
+  const halMin = hX - hB / 2, halMax = hX + hB / 2;
+  const kroppD = hal ? 0.24 : 1.0;
+  const kroppZ = -kroppD / 2 - (hal ? 0.006 : 0);
+  const sockelD = hal ? 0.28 : 1.24;
+  const sockelZ = hal ? -0.10 : -0.58; // framkant +0.04 framför putsen i z=0
   // Huskroppen, sockeln, våningsband och gesims
-  box(g, B, Hv, 1.0, puts, 0, Hv / 2, -0.5);
-  box(g, B, 1.1 * f, 1.2, sten, 0, 0.55 * f, -0.5);
-  box(g, B + 0.04, 0.12, 0.16, sten, 0, 1.16 * f, 0.04);
+  if (!hal) {
+    box(g, B, Hv, kroppD, puts, 0, Hv / 2, kroppZ);
+    box(g, B, 1.1 * f, sockelD, sten, 0, 0.55 * f, sockelZ);
+    box(g, B + 0.04, 0.12, 0.16, sten, 0, 1.16 * f, 0.05);
+  } else {
+    const vB = halMin - (-B / 2), hBredd = B / 2 - halMax;
+    if (vB > 0.05) {
+      box(g, vB, hH, kroppD, puts, -B / 2 + vB / 2, hH / 2, kroppZ);
+      box(g, vB, Math.min(1.1 * f, hH), sockelD, sten, -B / 2 + vB / 2, Math.min(1.1 * f, hH) / 2, sockelZ);
+      box(g, vB, 0.12, 0.16, sten, -B / 2 + vB / 2, 1.16 * f, 0.05);
+    }
+    if (hBredd > 0.05) {
+      box(g, hBredd, hH, kroppD, puts, halMax + hBredd / 2, hH / 2, kroppZ);
+      box(g, hBredd, Math.min(1.1 * f, hH), sockelD, sten, halMax + hBredd / 2, Math.min(1.1 * f, hH) / 2, sockelZ);
+      box(g, hBredd, 0.12, 0.16, sten, halMax + hBredd / 2, 1.16 * f, 0.05);
+    }
+    if (Hv > hH + 0.02) {
+      box(g, B, Hv - hH, kroppD, puts, 0, hH + (Hv - hH) / 2, kroppZ);
+    }
+  }
   box(g, B, 0.2, 0.14, ljussten, 0, 4.7 * f, 0.05);
   box(g, B + 0.3, 0.28, 0.5, ljussten, 0, Hv - 0.1, 0.05);
   box(g, B + 0.5, 0.14, 0.72, ljussten, 0, Hv + 0.1, 0.1);
@@ -602,7 +628,11 @@ function slottsfasad(d) {
   const vagg = (x, z, ry) => { const fg = new THREE.Group(); fg.position.set(x, 0, z); fg.rotation.y = ry; g.add(fg); return fg; };
   const x0 = -B / 2 + 1.3, x1 = tx - Rt - 0.9, n = Math.max(1, Math.round((x1 - x0) / 2.2) + 1);
   const fx = (i) => (n === 1 ? (x0 + x1) / 2 : x0 + (i * (x1 - x0)) / (n - 1));
-  for (let i = 0; i < n; i++) fonster(vagg(fx(i), 0, 0), 1.8 * f, 1.1, 2.3 * f, true);
+  for (let i = 0; i < n; i++) {
+    const x = fx(i);
+    if (hal && x + 0.7 > halMin - 0.15 && x - 0.7 < halMax + 0.15) { nr++; continue; }
+    fonster(vagg(x, 0, 0), 1.8 * f, 1.1, 2.3 * f, true);
+  }
   for (let i = 0; i < n; i++) fonster(vagg(fx(i), 0, 0), 5.3 * f, 1.1, 2.2 * f, false);
   // Taket: snötäckt sluttning från takfoten upp till nocken, takränna, takkupor och skorstenar
   const rise = Ht - Hv - 0.2, run = rise, sl = Math.hypot(rise, run), vinkel = Math.atan2(rise, run);

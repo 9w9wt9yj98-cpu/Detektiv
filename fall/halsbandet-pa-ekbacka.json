@@ -111,7 +111,7 @@
               "rot": 180,
               "interaktiv": {
                 "namn": "Dörren",
-                "text": "Den tunga ekdörren har ett gediget mässingslås. Inga repor, inga bändmärken – låset är helt oskadat. Dörren var låst när friherrinnan kom upp kl. 21.00. Den leder ut till övre hallen, dit både huvudtrappan och tjänstetrappan kommer upp.",
+                "text": "Den tunga ekdörren har ett gediget mässingslås. Inga repor, inga bändmärken – låset är helt oskadat. Dörren var låst när friherrinnan kom upp kl. 21.00. Utanför går tjänstetrappan rakt ned till köksgången, medan huvudtrappan ligger längre bort längs galleriet.",
                 "ger_fynd": "f-dorr"
               },
               "gar_till": "koksgangen"
@@ -326,9 +326,9 @@
               "id": "fatolj",
               "typ": "fatolj",
               "pos": [
-                -2.2,
+                -2.35,
                 0,
-                0.9
+                0.68
               ],
               "rot": 120,
               "interaktiv": {

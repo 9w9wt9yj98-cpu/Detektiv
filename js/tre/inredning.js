@@ -296,20 +296,26 @@ function byggLampett() {
   box(g, 0.045, 0.13, 0.02, m, 0, 0, 0.014);
   cyl(g, 0.009, 0.009, 0.08, m, 0, 0.01, 0.055, 6).rotation.x = Math.PI / 2;
   cyl(g, 0.035, 0.048, 0.085, mat('#f8e8c4', { emissive: '#b88230', transparent: true, opacity: 0.92 }), 0, 0.055, 0.105, 8);
+  const gloria = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.56, 0.64),
+    new THREE.MeshBasicMaterial({ map: T.ljusgloria(), transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending }),
+  );
+  gloria.position.set(0, 0.055, 0.008);
+  g.add(gloria);
   skuggaDekor(g, false);
   ejKlickbar(g);
   return g;
 }
 
 /** Uppgraderar befintliga icke-modellerade tavlor och oljeporträtt i VERKLIG stil (rör ej foto). */
-function uppgraderaTavlor(objPoster, jobb) {
+function uppgraderaTavlor(objPoster, jobb, rumId = null) {
   if (!VERKLIG) return;
   let portrattNr = 0;
   for (const { def, grupp } of objPoster) {
     if (def.typ !== 'tavla' || def.modell || def.motiv === 'foto') continue;
     const [w, h] = def.storlek || [1, 0.7];
     const seed = def.seed || 71;
-    const klickId = (def.interaktiv || def.funktion || def.gar_till) ? def.id : null;
+    const klickId = (def.interaktiv || def.funktion || def.gar_till) ? (rumId ? `${rumId}:${def.id}` : def.id) : null;
     if (def.motiv === 'portratt') {
       const bildFil = (portrattNr++ % 2 === 0) ? 'bilder/tavlor/portratt_dam.jpg' : 'bilder/tavlor/portratt_herre.jpg';
       jobb.push(bygg3DRam({ fil: 'modeller/fancy_picture_frame_02.glb', w, h, bildFil, klickId }).then((ny) => {
@@ -334,8 +340,11 @@ function uppgraderaTavlor(objPoster, jobb) {
 
 /** Bygger golvlister, bröstlister och hörnlister i ett sammanslaget ritanrop, klippta vid dörrar/fönster. */
 function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
-  const W = rum.bredd, D = rum.djup;
+  const W = rum.bredd, D = rum.djup, H = rum.hojd || 3;
   const g = new THREE.Group();
+  const aoGrupp = new THREE.Group();
+  const aoTex = T.aoRemsa();
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.24, depthWrite: false });
   const panFarg = rum.panel && typeof rum.panel === 'string' ? rum.panel : rum.panelfarg || '#4a2e18';
   const listFarg = '#' + new THREE.Color(panFarg).multiplyScalar(0.65).getHexString();
   const listMat = mat(listFarg);
@@ -369,6 +378,11 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
       }
     }
 
+    const vaggAo = new THREE.Group();
+    vaggAo.position.set(wMeta.axis === 'x' ? 0 : wMeta.wallPos, 0, wMeta.perp === 'z' ? wMeta.wallPos : 0);
+    vaggAo.rotation.y = wMeta.ry;
+    aoGrupp.add(vaggAo);
+
     const lHalv = wMeta.L / 2 - 0.045;
     for (const [a, b] of friaSpan(-lHalv, lHalv, golvBlock)) {
       const seg = b - a;
@@ -379,6 +393,17 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
         0.055,
         wMeta.perp === 'z' ? wMeta.wallPos + wMeta.normalDir * zGolv : u);
       m.rotation.y = wMeta.ry;
+      // Diskret golv-AO längs fria väggsegment (lämnar dörröppningar rena)
+      const ao = new THREE.Mesh(new THREE.PlaneGeometry(seg, 0.28), aoMat);
+      ao.rotation.x = -Math.PI / 2;
+      ao.position.set(wMeta.id === 'S' || wMeta.id === 'W' ? -u : u, 0.004, 0.14);
+      vaggAo.add(ao);
+    }
+    if (rum.tak !== false) {
+      const takAo = new THREE.Mesh(new THREE.PlaneGeometry(wMeta.L, 0.24), aoMat);
+      takAo.rotation.set(Math.PI / 2, 0, Math.PI);
+      takAo.position.set(0, H - 0.005, 0.12);
+      vaggAo.add(takAo);
     }
     if (harPanel) {
       for (const [a, b] of friaSpan(-lHalv, lHalv, brostBlock)) {
@@ -406,13 +431,16 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
   skuggaDekor(g, false);
   ejKlickbar(g);
   scen.add(g);
+  skuggaDekor(aoGrupp, false);
+  ejKlickbar(aoGrupp);
+  scen.add(aoGrupp);
 }
 
 /**
  * Inreder ett 3D-rum utifrån dess tema, storlek och befintliga föremål.
  * Returnerar en lista av Promise-jobb som `Rum3D.visaNarKlart` väntar in innan rummet visas.
  */
-export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [], interaktiva = new Map(), kollisioner = [], mobil = false } = {}) {
+export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [], interaktiva = new Map(), kollisioner = [], mobil = false, husLage = false } = {}) {
   const profil = rumProfil(fallId, rumId, rum);
   if (!profil) return [];
 
@@ -420,7 +448,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
   const W = rum.bredd, D = rum.djup, H = rum.hojd || 3;
   const r = rng(`${fallId || ''}:${rumId || ''}:${W}x${D}`);
 
-  uppgraderaTavlor(objPoster, jobb);
+  uppgraderaTavlor(objPoster, jobb, husLage ? rumId : null);
 
   const vaggMeta = [
     { id: 'N', axis: 'x', perp: 'z', wallPos: -D / 2, normalDir: 1, ry: 0, L: W },

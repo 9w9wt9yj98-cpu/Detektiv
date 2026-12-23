@@ -66,8 +66,11 @@ async function hittaAllt(p, { riktigt = false } = {}) {
   assert.ok(gCheck.mid && gCheck.mid.y < 1.0 && gCheck.mid.y > 0.4, 'trappans mittpunkt ska ligga mellan våningsplanen');
   assert.equal(gCheck.inne?.rumId, 'koksgangen', 'nedre dörren ska leda in i köksgången');
   assert.ok(yUppe > 3.0, 'sovrummet ska ligga på övre planet (~3.2 m ögonhöjd)');
-  await p.evaluate(() => window.__detektiv.motor.aktiveraRum('koksgangen'));
-  await p.evaluate(() => window.__detektiv.motor.flyttaTill(-0.3, 2.3, 0, 'koksgangen'));
+  await p.evaluate(() => {
+    const m = window.__detektiv.motor;
+    m.flyttaTill(-0.3, 2.3, 0, 'koksgangen');
+    m.aktiveraRum('koksgangen');
+  });
   await vanta(300);
   assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'koksgangen');
   // Kontrollera att serveringsdörren är låst före nyckelskåpet och blockerar genomgång
@@ -87,8 +90,8 @@ async function hittaAllt(p, { riktigt = false } = {}) {
   assert.ok(salCheck, 'dörröppningen mellan köksgången och stora salen ska vara gåbar när dörren är öppen');
   await p.evaluate(() => {
     const m = window.__detektiv.motor;
-    m.aktiveraRum('matsalen');
     m.flyttaTill(-2.0, 2.2, -15, 'matsalen');
+    m.aktiveraRum('matsalen');
   });
   await vanta(300);
   assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'matsalen');
