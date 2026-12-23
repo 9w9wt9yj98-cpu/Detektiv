@@ -146,7 +146,6 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus, onSteg: (golv) => ljud.fotsteg(golv), onBytRum: bytAktivtRum }); }
   catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
 
-  const harHus = !!(f.planritning && f.planritning.rum?.[aktuelltRum.id]);
   function laddaRum(m, { anvandSparad = false } = {}) {
     aktuelltRum = m;
     st.rum = m.id;
@@ -157,13 +156,12 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
       } else {
         motor.bytRum(m.id);
       }
-      ljud.spelaRum(m.payload.rum.ljud);
     } else {
       motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id, rumId: m.id });
-      ljud.spelaRum(m.payload.rum.ljud);
       // Den verkliga stilen: hämta modellerna för rummen som dörrarna här leder till.
       motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean));
     }
+    ljud.spelaRum(m.payload.rum.ljud);
     spara();
     uppdateraHud();
   }
@@ -259,9 +257,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     if (ga) ga.onclick = () => {
       m.el.remove();
       ljud.effekt('dorr');
-      if (ds && !tvingaKort) {
-        motor.oppnaDorr(dorrNyckel, { tvinga: true });
-      } else if (motor.husLage && ds) {
+      if (ds) {
         motor.oppnaDorr(dorrNyckel, { tvinga: true });
       } else {
         laddaRum(mal);

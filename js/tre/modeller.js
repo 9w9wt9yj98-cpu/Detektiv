@@ -24,6 +24,7 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import { DELADE, mat, glas } from './foremal/grund.js';
 import * as T from './texturer.js';
+import { doljMesh } from './hjalp.js';
 
 const laddare = new GLTFLoader();
 const cache = new Map();
@@ -124,13 +125,6 @@ function lokalBox(del) {
   });
   return b;
 }
-function dolj(rot, allt = false) {
-  rot.traverse((o) => {
-    if (!o.isMesh || (o.userData.behall && !allt)) return;
-    o.visible = false; o.layers.set(31); // syns inte och träffas inte av strålar (layer 31 används inte)
-  });
-}
-
 /**
  * Byter utseende på föremålet `g` (redan placerat i scenen). `prefabBox` är prefabens låda i föremålets egna
  * koordinater. Med `modell.fil` ersätts hela föremålet; med `modell.delar` ({ namn: spec }) ersätts bara de
@@ -152,11 +146,11 @@ export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klic
     return m;
   };
   const jobb = [];
-  if (spec.fil) jobb.push(byggModell(spec, prefabBox).then((m) => { if (!aktiv()) return; dolj(g, spec.behall === false); g.add(forbered(m)); }));
+  if (spec.fil) jobb.push(byggModell(spec, prefabBox).then((m) => { if (!aktiv()) return; doljMesh(g, { allt: spec.behall === false }); g.add(forbered(m)); }));
   for (const [namn, delspec] of Object.entries(spec.delar || {})) {
     const delar = [];
     g.traverse((o) => { if (o.userData.del === namn) delar.push(o); });
-    for (const del of delar) jobb.push(byggModell(delspec, lokalBox(del)).then((m) => { if (!aktiv()) return; dolj(del); del.add(forbered(m)); }));
+    for (const del of delar) jobb.push(byggModell(delspec, lokalBox(del)).then((m) => { if (!aktiv()) return; doljMesh(del, { allt: false }); del.add(forbered(m)); }));
   }
   const res = await Promise.allSettled(jobb);
   const fel = res.find((r) => r.status === 'rejected');

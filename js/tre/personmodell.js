@@ -8,6 +8,7 @@ import { GLTFLoader } from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import { clone as klonaSkelett } from '../../vendor/three/addons/utils/SkeletonUtils.js';
 import { DELADE, mat, box, cyl, sph, massing, HUD } from './foremal/grund.js';
 import * as T from './texturer.js';
+import { doljMesh, INGEN_TRAFF } from './hjalp.js';
 
 const FILER = {
   m: 'modeller/person_man.glb',
@@ -32,15 +33,6 @@ export function laddaPersonModell(kon) {
     cache.set(fil, p);
   }
   return cache.get(fil);
-}
-
-/** Döljer den enkla prefabens delar utan att ta bort gruppen (så kollision, id och markör ligger kvar). */
-function doljPrefab(rot) {
-  rot.traverse((o) => {
-    if (!o.isMesh) return;
-    o.visible = false;
-    o.layers.set(31);
-  });
 }
 
 /**
@@ -267,7 +259,7 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
     if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = klickId || def.id;
   });
 
-  doljPrefab(g);
+  doljMesh(g);
   g.add(yttre);
 
   if (pose !== 'ligga') {
@@ -279,7 +271,7 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
     skugga.rotation.x = -Math.PI / 2;
     skugga.position.y = 0.004;
     skugga.userData.ejSkugga = true;
-    skugga.raycast = () => {};
+    skugga.raycast = INGEN_TRAFF;
     g.add(skugga);
   }
 

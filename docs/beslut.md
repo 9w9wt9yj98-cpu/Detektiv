@@ -711,7 +711,7 @@ Spelet granskades kritiskt i två förbättringsrundor med fokus på ett mer åt
   - *Fallgeometri & UI:* dubblett `nummer=3` borttagen och `koj`/`kroppen`/`vagg4` flyttade i fall 2 (`verktyg/fall/nattaget.py`), dubblett `spiraltrappa` borttagen och `kroppen`/`start.titta` justerade i fall 6 (`verktyg/fall/fyren.py`), bredare dörrpassage vid `fatolj` i fall 1. Monokroma arkiv-SVG-ikoner (`kartaIkon`, `klockaIkon`, `dokIkon`, `fyndIkon`) ersatte emojis, tvåkolumns `.bj-par` i `.bok.bred` för bildjämförelse, mörk skiffer-`.jf-val` och naturlig `-6deg`-lutning på `.st-blacke` i `jamfor.js`, sticky `.anklagelse-fot`, `doljToast()` vid `pausa()`, `{ tyst }` vid rumsväxling och snävare `raknaFokus()`-kon.
   - *Teknik & prestanda:* `THREE.PCFSoftShadowMap` bytt mot `THREE.PCFShadowMap` (0 deprecationsvarningar). Alla fyra `backdrop-filter: blur(...)`-regler i `css/stil.css` ersattes med tätare mörk skifferbakgrund för att undvika kompositorlåsningar i Chromium över WebGL. I `forstor()` (`js/tre/motor3d.js`) togs det blockerande `forceContextLoss()`-anropet bort; PMREM-texturerna (`_miljo`) frigörs och canvasbufferten krymps till 1×1 innan DOM-rensning. Service worker bumpad till `detektiv-v58` (`detektiv-resurser-v2`).
 
-## Etapp 1 & 2: Säkerhet, stabilitet, VRAM-fixar och offline-PWA (december 2026) – väntar på beslut
+## Etapp 1 & 2: Säkerhet, stabilitet, VRAM-fixar och offline-PWA (december 2026) – godkänt av Martin (#40)
 
 Utförd utifrån den tekniska granskningen av hela kodbasen, uppdelad i Etapp 1 (säkerhet, synlig raycast, omladdningsposition och livscykel) och Etapp 2 (mobilprestanda, VRAM, ljud, offline-PWA och unika SVG-ID:n):
 
@@ -726,3 +726,13 @@ Utförd utifrån den tekniska granskningen av hela kodbasen, uppdelad i Etapp 1 
   - *Ljud (`js/ljud.js`):* `nyttLager.upprepa()` återanvänder en timer-plats per loop och respekterar `stoppad`-flaggan så att timer-arrayen aldrig växer obegränsat. `satt(true)` undviker dubbel `startaLager()` när `AudioContext` skapas.
   - *Offline-PWA (`sw.js`, `verktyg/release.mjs`):* service workern returnerar nätsvar direkt endast när `svar?.ok` och faller annars tillbaka till cachad kopia (med reserv till nätsvaret om inget finns cachat). Samtliga `fall/*.json` förhandscachas nu så att alla 11 fall fungerar offline direkt efter installation. Service worker bumpad till `detektiv-v59` (71 kärnfiler, `detektiv-resurser-v2`).
   - *Unika SVG-ID:n (`js/mekaniker/bildjamforelse.js`):* `ritaFoto()` fick `{ medDefs = true }`; `.bildjamf` renderar nu en enda dold `<svg class="bj-defs">` och skickar `{ medDefs: false }` till varje foto så att inga duplicerade ID:n uppstår i DOM:en.
+
+## Etapp 3: Arkitekturstädning och avduplicering i 3D-lagret (december 2026) – väntar på beslut
+
+Refaktorering utan beteendeförändring för att ta bort duplicerad logik och död kod som identifierades i den tekniska granskningen:
+
+- **Ny delad hjälpmodul (`js/tre/hjalp.js`, utan Three.js-beroenden):** samlar `INGEN_TRAFF`, `ejKlickbar(rot, { ejSkugga })`, `doljMesh(rot, { allt })`, `uvRekt()`, `uvSkala()`, `sloIhopIntervall()` och `friaSpan(minU, maxU, blockerade, minLangd)`. Återanvänds av `js/tre/{hus,inredning,modeller,personmodell,stamning,motor3d}.js`.
+- **Avduplicerad rumsbyggnad i `Rum3D` (`js/tre/motor3d.js`):** gemensamma hjälpmetoder `skapaGolvMat()`, `byggTakEllerHimmel()` (inkl. `kron`-listerna för rum med `tak === false`), `beraknaPrefabBox()`, `laggKollision()`, `skapaMarkor()`, `kopplaStamningOchModell()`, `skapaSno()` och `sattSkuggEgenskaper()` delas nu mellan `ladda()`, `laddaHus()`, `skuggor()` och `skuggorHus()`.
+- **Städning i `js/vyer/utredning.js`:** tog bort oanvända `harHus`-variabeln, slog ihop två identiska `ds`-grenar vid dörröppning och samlade `ljud.spelaRum()` efter `if/else` i `laddaRum()`.
+- **Service worker:** bumpad till `detektiv-v60` (72 kärnfiler inkl. `js/tre/hjalp.js`, `detektiv-resurser-v2`).
+

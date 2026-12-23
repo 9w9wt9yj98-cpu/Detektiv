@@ -4,58 +4,12 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 import { mat, box, cyl, sph, massing, slaIhop, MORKTRA } from './foremal/grund.js';
 import * as T from './texturer.js';
 import { VERKLIG } from './stil.js';
+import { ejKlickbar as ejKlickbarBas, uvRekt, friaSpan as friaSegment } from './hjalp.js';
 
-const INGEN_TRAFF = () => {};
 const DORR_HAL_BREDD = 1.02;
 const DORR_HAL_HOJD = 2.22;
 const PANEL_HOJD = 0.9;
-
-function ejKlickbar(rot) {
-  rot.traverse((o) => {
-    if (!o.isMesh) return;
-    o.raycast = INGEN_TRAFF;
-    o.castShadow = false;
-    o.userData.ejSkugga = true;
-    o.receiveShadow = true;
-  });
-  return rot;
-}
-
-/** Skalar och förskjuter UV-koordinater så tapet och panel flyter sömlöst runt dörrhål. */
-function uvRekt(geo, u0, u1, v0, v1, su, sv) {
-  const uv = geo.attributes.uv;
-  for (let i = 0; i < uv.count; i++) {
-    const ux = uv.getX(i), vy = uv.getY(i);
-    uv.setXY(i, (u0 + ux * (u1 - u0)) * su, (v0 + vy * (v1 - v0)) * sv);
-  }
-  return geo;
-}
-
-function sloIhopIntervall(lista) {
-  if (!lista.length) return [];
-  const s = [...lista].sort((a, b) => a[0] - b[0]);
-  const ut = [s[0].slice()];
-  for (let i = 1; i < s.length; i++) {
-    const [a, b] = s[i], sist = ut[ut.length - 1];
-    if (a <= sist[1]) sist[1] = Math.max(sist[1], b);
-    else ut.push([a, b]);
-  }
-  return ut;
-}
-
-function friaSegment(minU, maxU, blockerade) {
-  let span = [[minU, maxU]];
-  for (const [b0, b1] of sloIhopIntervall(blockerade)) {
-    const nasta = [];
-    for (const [s0, s1] of span) {
-      if (b1 <= s0 || b0 >= s1) { nasta.push([s0, s1]); continue; }
-      if (b0 > s0) nasta.push([s0, b0]);
-      if (b1 < s1) nasta.push([b1, s1]);
-    }
-    span = nasta;
-  }
-  return span.filter(([a, b]) => b - a >= 0.04);
-}
+const ejKlickbar = (rot) => ejKlickbarBas(rot, { ejSkugga: true });
 
 /**
  * Bygger de fyra väggarna i ett rum, med riktiga genomgångshål för kopplade dörrar.
