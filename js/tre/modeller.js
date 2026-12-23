@@ -138,7 +138,7 @@ function dolj(rot, allt = false) {
  * till sin egen låda. `arLampa`: föremålet är en ljuskälla, och modellen ska då inte kasta skugga (som
  * prefabens lampdelar). Returnerar false om någon modell inte gick att ladda – då står den delen av prefaben kvar.
  */
-export async function ersattMedModell(g, def, prefabBox, { arLampa = false } = {}) {
+export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klickId = null } = {}) {
   const spec = def.modell;
   const forbered = (m) => {
     m.traverse((o) => {
@@ -147,7 +147,7 @@ export async function ersattMedModell(g, def, prefabBox, { arLampa = false } = {
       const lyser = mt?.emissive && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0.3;
       o.castShadow = !arLampa && !mt?.transparent && !lyser;
       o.receiveShadow = true;
-      if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = def.id;
+      if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = klickId || def.id;
     });
     return m;
   };

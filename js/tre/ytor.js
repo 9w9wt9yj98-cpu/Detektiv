@@ -73,6 +73,7 @@ export function forladdaYtor(rum) {
 
 export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
   const jobb = [];
+  const golvTyp = typeof rum.golv === 'object' ? rum.golv.typ : 'tra';
   const g = ytor.golv && golvSort(rum);
   if (g) {
     jobb.push(Promise.all([tex(g.namn + '_diff', { farg: true }), tex(g.namn + '_nor'), tex(g.namn + '_rough')]).then(([d, n, r]) => {
@@ -83,6 +84,18 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
       const m = new THREE.MeshStandardMaterial({ color: t, map: upprepad(d, rx, ry), normalMap: upprepad(n, rx, ry), roughnessMap: upprepad(r, rx, ry), roughness: 1, metalness: g.metall || 0 });
       m.normalScale.set(0.8, 0.8);
       ytor.golv.material = m; // det gamla golvmaterialet kommer ur den delade cachen och ligger kvar
+    }));
+  } else if (ytor.golv && golvTyp === 'sno') {
+    jobb.push(Promise.all([tex(PUTS.namn + '_nor'), tex(PUTS.namn + '_rough')]).then(([n, r]) => {
+      const rx = W / 2.6, ry = D / 2.6;
+      const m = ytor.golv.material.clone();
+      m.normalMap = upprepad(n, rx, ry);
+      m.normalScale.set(0.32, 0.32);
+      m.roughnessMap = upprepad(r, rx, ry);
+      m.roughness = 0.92;
+      m.bumpMap = null;
+      m.needsUpdate = true;
+      ytor.golv.material = m;
     }));
   }
   // Väggar som byts helt: fanér (t.ex. sovvagnar, färgat mot tapetens grundfärg), natursten och träpanel (färgad mot panelens färg).
@@ -107,7 +120,7 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
       m.userData.ytor = true;
       m.normalMap = upprepad(n, kx, ky); m.normalScale.set(0.6, 0.6);
       m.roughnessMap = upprepad(r, kx, ky); m.roughness = 1;
-      m.bumpScale = 1.5; // tapetmönstrets egen relief, svagare när putsen ger strukturen
+      m.bumpScale = 0.5; // tapetmönstrets egen relief, svagare när putsen ger strukturen
       m.needsUpdate = true;
     }));
   }
@@ -125,6 +138,39 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
       const m = ytor.tak.material.clone(); // taket delar material med andra rum; klona och sätt rummets mått
       m.normalMap = upprepad(n, W / PUTS.meter, D / PUTS.meter); m.normalScale.set(0.5, 0.5);
       ytor.tak.material = m;
+    }));
+  }
+  await Promise.all(jobb);
+  return true;
+}
+
+/** Lägger PBR-texturer på trappsteg och vilplan så de smälter samman med anslutande rum. */
+export async function forbattraTrappa(ty) {
+  if (!ty) return false;
+  const jobb = [];
+  const bytPlan = (mesh, rum, w, d, fallback) => {
+    if (!mesh) return;
+    const g = (rum && golvSort(rum)) || GOLV[fallback];
+    if (!g) return;
+    const golvFarg = typeof rum?.golv === 'object' ? rum.golv.farg : rum?.golv;
+    jobb.push(Promise.all([tex(g.namn + '_diff', { farg: true }), tex(g.namn + '_nor'), tex(g.namn + '_rough')]).then(([diff, n, r]) => {
+      const rx = Math.max(0.5, w / g.meter), ry = Math.max(0.5, d / g.meter);
+      const t = g.medel ? ton(golvFarg || '#6b4a2c', g.medel).multiplyScalar(0.75) : new THREE.Color('#ffffff').multiplyScalar(g.ton ?? 1);
+      const m = new THREE.MeshStandardMaterial({ color: t, map: upprepad(diff, rx, ry), normalMap: upprepad(n, rx, ry), roughnessMap: upprepad(r, rx, ry), roughness: 1, metalness: g.metall || 0 });
+      m.normalScale.set(0.8, 0.8);
+      mesh.material = m;
+    }));
+  };
+  bytPlan(ty.uppeGolv, ty.rumUppe, ty.bredd, ty.vilUppe, ty.arSten ? 'hallar' : 'plankor');
+  bytPlan(ty.nereGolv, ty.rumNere, ty.bredd, ty.vilNere, ty.arSten ? 'hallar' : 'sten');
+  if (ty.arSten && ty.stenMeshar?.length) {
+    const sg = GOLV.hallar;
+    jobb.push(Promise.all([tex(sg.namn + '_diff', { farg: true }), tex(sg.namn + '_nor'), tex(sg.namn + '_rough')]).then(([diff, n, r]) => {
+      const m = new THREE.MeshStandardMaterial({ color: new THREE.Color('#d2cdc4'), map: upprepad(diff, 0.9, 0.45), normalMap: upprepad(n, 0.9, 0.45), roughnessMap: upprepad(r, 0.9, 0.45), roughness: 0.95, metalness: 0 });
+      m.normalScale.set(0.75, 0.75);
+      const mNos = m.clone();
+      mNos.color = new THREE.Color('#a8a298');
+      for (const item of ty.stenMeshar) item.mesh.material = item.nos ? mNos : m;
     }));
   }
   await Promise.all(jobb);

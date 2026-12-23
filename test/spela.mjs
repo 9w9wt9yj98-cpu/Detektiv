@@ -34,7 +34,9 @@ let misslyckade = 0;
 try {
   for (const namn of valda.length ? valda : Object.keys(SCENARIER)) {
     for (const s of SCENARIER[namn]) {
-      try { await s(browser); } catch (e) { misslyckade++; console.log(`✗ ${namn}/${s.name}: ${e.message.split('\n')[0]}`, (e.stack || '').split('\n').find((l) => l.includes('scenarier')) || ''); }
+      try { await s(browser); }
+      catch (e) { misslyckade++; console.log(`✗ ${namn}/${s.name}: ${e.message.split('\n')[0]}`, (e.stack || '').split('\n').find((l) => l.includes('scenarier')) || ''); }
+      finally { for (const c of browser.contexts()) await c.close().catch(() => {}); }
     }
   }
   if (!valda.length) {

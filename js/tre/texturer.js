@@ -39,28 +39,51 @@ function gravyr(g, w, h, styrka = 0.06, seed = 7) {
 export function tapet(grund = '#c9b48e', monster = '#9c7f58') {
   return skapa('tapet' + grund + monster, 256, 256, (g, w, h) => {
     g.fillStyle = grund; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(80,50,20,0.08)';
-    for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 22, h);
-    g.fillStyle = monster; g.globalAlpha = 0.55;
+    // Fin textil-/linneväv
+    for (let x = 0; x < w; x += 4) { g.fillStyle = x % 8 ? 'rgba(35,24,14,0.028)' : 'rgba(255,248,232,0.025)'; g.fillRect(x, 0, 1, h); }
+    for (let y = 0; y < h; y += 4) { g.fillStyle = y % 8 ? 'rgba(35,24,14,0.024)' : 'rgba(255,248,232,0.02)'; g.fillRect(0, y, w, 1); }
+    // Diskreta satinränder
+    g.fillStyle = 'rgba(40,28,16,0.05)';
+    for (let x = 0; x < w; x += 64) { g.fillRect(x, 0, 18, h); g.fillRect(x + 21, 0, 2, h); }
+    // Sprödare damastkontur
+    g.strokeStyle = monster; g.fillStyle = monster; g.globalAlpha = 0.34; g.lineWidth = 1.6;
     for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 64) {
-      const ox = x + 32 + ((y / 64) % 2 ? 32 : 0) - 32;
+      const cx = x + 32, cy = y + 32;
       g.beginPath();
-      g.moveTo(ox + 32, y + 12); g.quadraticCurveTo(ox + 48, y + 32, ox + 32, y + 52);
-      g.quadraticCurveTo(ox + 16, y + 32, ox + 32, y + 12); g.fill();
-      g.beginPath(); g.arc(ox + 32, y + 32, 4, 0, Math.PI * 2); g.fill();
+      g.moveTo(cx, cy - 20); g.quadraticCurveTo(cx + 15, cy - 6, cx + 10, cy + 8);
+      g.quadraticCurveTo(cx, cy + 20, cx, cy + 20); g.quadraticCurveTo(cx - 10, cy + 8, cx - 10, cy + 8);
+      g.quadraticCurveTo(cx - 15, cy - 6, cx, cy - 20); g.stroke();
+      g.beginPath();
+      g.moveTo(cx, cy - 12); g.quadraticCurveTo(cx + 8, cy, cx, cy + 12); g.quadraticCurveTo(cx - 8, cy, cx, cy - 12); g.fill();
+      g.beginPath(); g.arc(cx, cy - 24, 2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx, cy + 24, 2, 0, Math.PI * 2); g.fill();
     }
-    g.globalAlpha = 1; gravyr(g, w, h, 0.08, 3);
+    g.globalAlpha = 1; gravyr(g, w, h, 0.04, 3);
   });
 }
 
 export function panel(farg = '#5a3b22') {
   return skapa('panel' + farg, 256, 128, (g, w, h) => {
+    const r = rng(19);
     g.fillStyle = farg; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,220,170,0.18)'; g.lineWidth = 3;
-    for (let x = 8; x < w; x += 64) g.strokeRect(x, 14, 48, h - 28);
-    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
-    for (let x = 10; x < w; x += 64) g.strokeRect(x + 2, 16, 48, h - 28);
-    gravyr(g, w, h, 0.1, 5);
+    // Stående träådring
+    for (let i = 0; i < 64; i++) {
+      const x = r() * w;
+      g.strokeStyle = r() < 0.5 ? `rgba(18,10,4,${0.05 + r() * 0.12})` : `rgba(235,205,165,${0.03 + r() * 0.05})`;
+      g.lineWidth = 0.8 + r() * 1.4;
+      g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 4, h * 0.35, x + (r() - 0.5) * 4, h * 0.7, x + (r() - 0.5) * 2, h); g.stroke();
+    }
+    // Fasade spegelfält med diskret över- och underkantsskugga
+    for (let x = 8; x < w; x += 64) {
+      g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x + 2, 16, 48, h - 32);
+      g.strokeStyle = 'rgba(0,0,0,0.42)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x + 50, 14); g.lineTo(x + 2, 14); g.lineTo(x + 2, h - 14); g.stroke();
+      g.strokeStyle = 'rgba(255,232,195,0.16)'; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(x + 50, 14); g.lineTo(x + 50, h - 14); g.lineTo(x + 2, h - 14); g.stroke();
+      g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 1;
+      g.strokeRect(x + 7, 20, 38, h - 40);
+    }
+    gravyr(g, w, h, 0.05, 5);
   });
 }
 
@@ -154,46 +177,71 @@ export function matta(variant = 0) {
   const nyckel = variant ? 'matta' + variant : 'matta';
   return skapa(nyckel, 512, 384, (g, w, h) => {
     const toner = variant === 1
-      ? { kant: '#2d3c28', guld: '#c8a862', b: '#1f2b1c', mitt: '#3c4c33', g1: '#d8cfb2', r: '#2d3c28', c: '#b8944a', seed: 35 }
+      ? { kant: '#2b3627', guld: '#9f8754', b: '#1e271c', mitt: '#354330', r: '#273124', c: '#8d7546', seed: 35 }
       : variant === 2
-        ? { kant: '#1c2638', guld: '#c9a45c', b: '#2a1d24', mitt: '#25334a', g1: '#c8a86a', r: '#182233', c: '#d8bc7e', seed: 37 }
-        : { kant: '#5a1e14', guld: '#b88a4a', b: '#2b2a3a', mitt: '#7a2e1f', g1: 'rgba(200,150,80,0.35)', r: '#3b2030', c: '#c9a56a', seed: 31 };
+        ? { kant: '#1b2433', guld: '#a38952', b: '#171f2d', mitt: '#222f42', r: '#2d2226', c: '#967d4d', seed: 37 }
+        : { kant: '#4d1f19', guld: '#a17f49', b: '#241b24', mitt: '#61281f', r: '#311b1b', c: '#9a7a47', seed: 31 };
     g.fillStyle = toner.kant; g.fillRect(0, 0, w, h);
-    const ram = (i, f) => { g.strokeStyle = f; g.lineWidth = 10; g.strokeRect(i, i, w - 2 * i, h - 2 * i); };
-    ram(10, toner.b); ram(26, toner.guld); ram(42, toner.r); ram(56, '#a0703a');
-    g.fillStyle = toner.mitt; g.fillRect(64, 64, w - 128, h - 128);
+    const ram = (i, lw, f) => { g.strokeStyle = f; g.lineWidth = lw; g.strokeRect(i, i, w - 2 * i, h - 2 * i); };
+    ram(12, 6, toner.b); ram(24, 9, toner.guld); ram(40, 8, toner.r); ram(52, 4, toner.guld);
+    g.fillStyle = toner.mitt; g.fillRect(58, 58, w - 116, h - 116);
     const r = rng(toner.seed);
-    g.fillStyle = variant ? 'rgba(220,198,140,0.22)' : toner.g1;
-    for (let i = 0; i < 260; i++) { g.beginPath(); g.arc(70 + r() * (w - 140), 70 + r() * (h - 140), 2 + r() * 3, 0, 7); g.fill(); }
-    g.save(); g.translate(w / 2, h / 2);
-    for (const [s, f] of [[110, toner.b], [90, toner.guld], [66, toner.kant], [36, toner.c]]) {
-      g.fillStyle = f; g.beginPath(); g.moveTo(0, -s * 0.8); g.lineTo(s * 1.3, 0); g.lineTo(0, s * 0.8); g.lineTo(-s * 1.3, 0); g.closePath(); g.fill();
+    // Vävd medaljong integrerad i ullen (inga hårda kartoonromber eller ljusa prickar)
+    g.save(); g.translate(w / 2, h / 2); g.globalAlpha = 0.72;
+    for (const [sx, sy, f] of [[116, 86, toner.b], [96, 70, toner.guld], [76, 54, toner.kant], [44, 30, toner.c]]) {
+      g.fillStyle = f; g.beginPath();
+      g.moveTo(0, -sy); g.quadraticCurveTo(sx * 0.45, -sy * 0.6, sx, 0);
+      g.quadraticCurveTo(sx * 0.45, sy * 0.6, 0, sy);
+      g.quadraticCurveTo(-sx * 0.45, sy * 0.6, -sx, 0);
+      g.quadraticCurveTo(-sx * 0.45, -sy * 0.6, 0, -sy);
+      g.closePath(); g.fill();
     }
+    g.strokeStyle = toner.guld; g.lineWidth = 2; g.globalAlpha = 0.55;
+    g.beginPath(); g.ellipse(0, 0, 20, 14, 0, 0, Math.PI * 2); g.stroke();
     g.restore();
-    for (let x = 0; x < w; x += 6) { g.fillStyle = 'rgba(230,210,170,0.6)'; g.fillRect(x, 0, 2, 4); g.fillRect(x, h - 4, 2, 4); }
-    gravyr(g, w, h, 0.12, toner.seed + 2);
+    // Diskret slitage i kanter och mitt
+    const slitage = g.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.55);
+    slitage.addColorStop(0, 'rgba(220,205,180,0.08)'); slitage.addColorStop(1, 'rgba(15,10,6,0.22)');
+    g.fillStyle = slitage; g.fillRect(0, 0, w, h);
+    // Tät ullväv (korsande trådar)
+    for (let y = 0; y < h; y += 3) { g.fillStyle = y % 6 ? 'rgba(0,0,0,0.09)' : 'rgba(255,240,215,0.04)'; g.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x += 3) { g.fillStyle = x % 6 ? 'rgba(0,0,0,0.07)' : 'rgba(255,240,215,0.03)'; g.fillRect(x, 0, 1, h); }
+    // Diskret frans i kortändar
+    for (let x = 0; x < w; x += 5) { g.fillStyle = `rgba(210,196,170,${0.32 + r() * 0.25})`; g.fillRect(x, 0, 2, 4); g.fillRect(x, h - 4, 2, 4); }
+    gravyr(g, w, h, 0.05, toner.seed + 2);
   });
 }
 
 export function duk() {
   return skapa('duk', 128, 128, (g, w, h) => {
-    g.fillStyle = '#efe5cf'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(150,120,80,0.15)';
-    for (let i = 0; i < w; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
-    gravyr(g, w, h, 0.05, 41);
+    g.fillStyle = '#ece5d6'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < w; i += 4) {
+      g.fillStyle = i % 8 ? 'rgba(120,104,80,0.045)' : 'rgba(255,252,244,0.08)';
+      g.fillRect(i, 0, 1, h); g.fillRect(0, i, w, 1);
+    }
+    g.strokeStyle = 'rgba(130,115,90,0.09)'; g.lineWidth = 1;
+    g.strokeRect(4, 4, w - 8, h - 8);
+    gravyr(g, w, h, 0.025, 41);
   }, { upprepa: [2, 2] });
 }
 
 export function natt() {
   return skapa('natt', 128, 256, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, '#1b2230'); gr.addColorStop(0.7, '#2e3540'); gr.addColorStop(1, '#3a3428');
+    gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(0.55, '#172133'); gr.addColorStop(0.85, '#202935'); gr.addColorStop(1, '#181e24');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const r = rng(51);
-    g.fillStyle = 'rgba(20,24,18,0.9)';
-    for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(r() * w, h * 0.65 + r() * 40, 20 + r() * 30, 0, 7); g.fill(); }
-    g.strokeStyle = 'rgba(200,210,220,0.25)'; g.lineWidth = 1;
-    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 14); g.stroke(); }
+    // Mjuka molnslöjor mot natthimlen
+    for (let i = 0; i < 6; i++) {
+      const cx = r() * w, cy = r() * h * 0.55, rx = 28 + r() * 44, ry = 8 + r() * 14;
+      const cg = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+      cg.addColorStop(0, 'rgba(62,78,105,0.16)'); cg.addColorStop(1, 'rgba(20,28,44,0)');
+      g.fillStyle = cg; g.save(); g.translate(cx, cy); g.scale(1, ry / rx); g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+    }
+    g.fillStyle = 'rgba(10,13,18,0.88)';
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(r() * w, h * 0.72 + r() * 34, 22 + r() * 28, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(195,215,235,0.16)'; g.lineWidth = 0.8;
+    for (let i = 0; i < 55; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 16); g.stroke(); }
   });
 }
 
@@ -398,30 +446,43 @@ export function glod() {
 export function markor(typ = 'ledtrad') {
   return skapa('markor-' + typ, 128, 128, (g) => {
     g.clearRect(0, 0, 128, 128);
-    // Skugga och bricka
-    g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.arc(64, 68, 50, 0, Math.PI * 2); g.fill();
-    const gr = g.createRadialGradient(50, 44, 6, 64, 64, 52);
-    gr.addColorStop(0, '#fff2c4'); gr.addColorStop(0.55, '#f0c860'); gr.addColorStop(1, '#a8741e');
-    g.fillStyle = gr; g.beginPath(); g.arc(64, 64, 48, 0, Math.PI * 2); g.fill();
-    g.lineWidth = 6; g.strokeStyle = '#4a2e08'; g.stroke();
-    g.fillStyle = '#3a2206'; g.strokeStyle = '#3a2206';
+    // Mjuk skugga
+    const sh = g.createRadialGradient(64, 68, 28, 64, 68, 56);
+    sh.addColorStop(0, 'rgba(0,0,0,0.42)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = sh; g.beginPath(); g.arc(64, 68, 56, 0, Math.PI * 2); g.fill();
+    // Återhållsam mörk skifferkärna med tunn dubbel mässingsring
+    g.fillStyle = 'rgba(20,17,14,0.84)'; g.beginPath(); g.arc(64, 64, 44, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = '#d9be82'; g.beginPath(); g.arc(64, 64, 43, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(223,193,132,0.38)'; g.beginPath(); g.arc(64, 64, 37, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#f4ede0'; g.strokeStyle = '#f4ede0';
     if (typ === 'ledtrad') {
-      // Utropstecken: avsmalnande streck och en prick
-      g.beginPath(); g.moveTo(55, 30); g.lineTo(73, 30); g.lineTo(68, 76); g.lineTo(60, 76); g.closePath(); g.fill();
-      g.beginPath(); g.arc(64, 92, 8, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.moveTo(59, 34); g.lineTo(69, 34); g.lineTo(67, 74); g.lineTo(61, 74); g.closePath(); g.fill();
+      g.beginPath(); g.arc(64, 88, 6.5, 0, Math.PI * 2); g.fill();
     } else if (typ === 'bok') {
-      g.lineWidth = 5; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(64, 44); g.quadraticCurveTo(48, 36, 32, 42); g.lineTo(32, 86); g.quadraticCurveTo(48, 80, 64, 88); g.closePath(); g.stroke();
-      g.beginPath(); g.moveTo(64, 44); g.quadraticCurveTo(80, 36, 96, 42); g.lineTo(96, 86); g.quadraticCurveTo(80, 80, 64, 88); g.closePath(); g.stroke();
-      g.beginPath(); g.moveTo(64, 44); g.lineTo(64, 88); g.stroke();
+      g.lineWidth = 4; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(64, 46); g.quadraticCurveTo(50, 39, 36, 44); g.lineTo(36, 82); g.quadraticCurveTo(50, 77, 64, 84); g.closePath(); g.stroke();
+      g.beginPath(); g.moveTo(64, 46); g.quadraticCurveTo(78, 39, 92, 44); g.lineTo(92, 82); g.quadraticCurveTo(78, 77, 64, 84); g.closePath(); g.stroke();
+      g.beginPath(); g.moveTo(64, 46); g.lineTo(64, 84); g.stroke();
     } else {
-      g.beginPath(); g.moveTo(34, 56); g.lineTo(66, 56); g.lineTo(66, 40); g.lineTo(96, 64); g.lineTo(66, 88); g.lineTo(66, 72); g.lineTo(34, 72); g.closePath(); g.fill();
+      g.lineWidth = 5.5; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(40, 64); g.lineTo(84, 64); g.moveTo(68, 46); g.lineTo(86, 64); g.lineTo(68, 82); g.stroke();
     }
   });
 }
 
 export function tak() {
-  return skapa('tak', 128, 128, (g, w, h) => { g.fillStyle = '#d8c7a3'; g.fillRect(0, 0, w, h); gravyr(g, w, h, 0.06, 99); }, { upprepa: [2, 2] });
+  return skapa('tak', 128, 128, (g, w, h) => {
+    const r = rng(99);
+    g.fillStyle = '#d4c9b2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 18; i++) {
+      const x = r() * w, y = r() * h, R = 16 + r() * 34;
+      const gr = g.createRadialGradient(x, y, 0, x, y, R);
+      gr.addColorStop(0, r() < 0.5 ? 'rgba(255,250,240,0.04)' : 'rgba(60,50,38,0.035)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2);
+    }
+    gravyr(g, w, h, 0.03, 99);
+  }, { upprepa: [2, 2] });
 }
 
 /** Skylt eller lapp med text (handskrift eller tryck). */
@@ -440,15 +501,42 @@ export function skylt(text, { bredd = 256, hojd = 96, grund = '#e9dcbc', farg = 
 
 /** Natt med snöstorm (tågfönster). */
 export function snostorm() {
-  return skapa('snostorm', 128, 128, (g, w, h) => {
+  return skapa('snostorm', 256, 256, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, '#141b28'); gr.addColorStop(1, '#2a3344');
+    gr.addColorStop(0, '#0a101b');
+    gr.addColorStop(0.55, '#162031');
+    gr.addColorStop(0.84, '#222d3e');
+    gr.addColorStop(1, '#18202c');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const r = rng(77);
-    g.fillStyle = 'rgba(230,236,245,0.85)';
-    for (let i = 0; i < 160; i++) { const s = 0.6 + r() * 1.8; g.fillRect(r() * w, r() * h, s, s); }
-    g.strokeStyle = 'rgba(220,230,240,0.35)';
-    for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 10, y + 4); g.stroke(); }
+    // Mjuka drivande moln- och snöslöjor
+    for (let i = 0; i < 9; i++) {
+      const cx = r() * w, cy = r() * h * 0.85, rx = 44 + r() * 72, ry = 14 + r() * 24;
+      const cg = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+      cg.addColorStop(0, 'rgba(92,110,136,0.16)'); cg.addColorStop(1, 'rgba(20,28,42,0)');
+      g.fillStyle = cg; g.save(); g.translate(cx, cy); g.scale(1, ry / rx); g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+    }
+    // Mörk skogssiluett längs nederkanten
+    g.fillStyle = 'rgba(8,12,19,0.78)';
+    g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 12) g.lineTo(x, h * 0.80 + Math.sin(x * 0.05) * 8 + (r() - 0.5) * 14);
+    g.lineTo(w, h); g.closePath(); g.fill();
+    // Fina genomskinliga fartstråk i snöyran
+    for (let i = 0; i < 48; i++) {
+      const x = r() * w, y = r() * h, l = 10 + r() * 22;
+      g.strokeStyle = `rgba(210,224,242,${0.06 + r() * 0.14})`;
+      g.lineWidth = 0.7 + r() * 0.6;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - l, y + l * 0.28); g.stroke();
+    }
+    // Mjuka runda snöflingor (inga kantiga kvadrater)
+    for (let i = 0; i < 110; i++) {
+      const x = r() * w, y = r() * h, rad = 0.8 + r() * 2.2;
+      const fg = g.createRadialGradient(x, y, 0, x, y, rad);
+      const a = 0.22 + r() * 0.48;
+      fg.addColorStop(0, `rgba(225,235,248,${a})`);
+      fg.addColorStop(1, 'rgba(225,235,248,0)');
+      g.fillStyle = fg; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+    }
   });
 }
 /** Frost i fönsterkanten. */
@@ -547,24 +635,72 @@ export function skarm(typ = 'insta') {
   });
 }
 /** Husfasad i Gamla stan: putsad vägg med fönster, några tända. Upprepas i sidled. */
-export function fasad(farg = '#c9a26a') {
+export function fasad(farg = '#b99c74') {
   return skapa('fasad' + farg, 512, 512, (g, w, h) => {
-    g.fillStyle = farg; g.fillRect(0, 0, w, h);
+    // Svalare, väderbiten putston i nordiskt nattljus i stället för varm papplåda
+    const bas = new THREE.Color(farg).lerp(new THREE.Color('#6f7478'), 0.42);
+    g.fillStyle = '#' + bas.getHexString(); g.fillRect(0, 0, w, h);
     const r = rng(23);
-    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '40,25,10' : '255,240,210'},${r() * 0.12})`; g.fillRect(r() * w, r() * h, 2 + r() * 6, 2 + r() * 6); }
-    g.fillStyle = 'rgba(60,40,20,0.35)'; g.fillRect(0, h * 0.62, w, 8); g.fillRect(0, h * 0.3, w, 5);
+    // Vertikal fuktvittring från takfot och sockel
+    const toppVit = g.createLinearGradient(0, 0, 0, h * 0.24);
+    toppVit.addColorStop(0, 'rgba(18,22,28,0.42)'); toppVit.addColorStop(1, 'rgba(18,22,28,0)');
+    g.fillStyle = toppVit; g.fillRect(0, 0, w, h * 0.24);
+    const botVit = g.createLinearGradient(0, h * 0.68, 0, h);
+    botVit.addColorStop(0, 'rgba(18,20,24,0)'); botVit.addColorStop(1, 'rgba(18,20,24,0.34)');
+    g.fillStyle = botVit; g.fillRect(0, h * 0.68, w, h * 0.32);
+    // Mjuk väderbitning och putsfläckar
+    for (let i = 0; i < 42; i++) {
+      const x = r() * w, y = r() * h, R = 24 + r() * 58;
+      const gr = g.createRadialGradient(x, y, 0, x, y, R);
+      gr.addColorStop(0, r() < 0.5 ? 'rgba(22,24,28,0.08)' : 'rgba(218,220,222,0.045)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2);
+    }
+    // Stensockel nedtill och putsade våningsband med lätt skugga under
+    g.fillStyle = 'rgba(52,48,44,0.48)'; g.fillRect(0, h * 0.72, w, h * 0.28);
+    g.fillStyle = 'rgba(30,26,22,0.35)'; g.fillRect(0, h * 0.72, w, 5);
+    g.fillStyle = 'rgba(218,210,196,0.35)'; g.fillRect(0, h * 0.62, w, 7);
+    g.fillStyle = 'rgba(28,22,16,0.28)'; g.fillRect(0, h * 0.62 + 7, w, 8);
+    g.fillStyle = 'rgba(218,210,196,0.28)'; g.fillRect(0, h * 0.30, w, 5);
+    g.fillStyle = 'rgba(28,22,16,0.22)'; g.fillRect(0, h * 0.30 + 5, w, 6);
+    // Övre våningarnas fönster
     for (const [y0, hh] of [[h * 0.08, h * 0.17], [h * 0.38, h * 0.18]]) for (let i = 0; i < 3; i++) {
       const x = w * (0.1 + i * 0.32), fw = w * 0.16;
-      g.fillStyle = '#e8dcc0'; g.fillRect(x - 5, y0 - 5, fw + 10, hh + 10);
-      const tand = r() < 0.45;
-      g.fillStyle = tand ? '#f2c46a' : '#1c2230'; g.fillRect(x, y0, fw, hh);
-      if (tand) { g.fillStyle = 'rgba(255,220,140,0.5)'; g.fillRect(x - 8, y0 - 8, fw + 16, hh + 16); g.fillStyle = '#f6d080'; g.fillRect(x, y0, fw, hh); }
-      g.strokeStyle = '#e8dcc0'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + fw / 2, y0); g.lineTo(x + fw / 2, y0 + hh); g.moveTo(x, y0 + hh * 0.4); g.lineTo(x + fw, y0 + hh * 0.4); g.stroke();
+      g.fillStyle = '#d8d0c0'; g.fillRect(x - 5, y0 - 5, fw + 10, hh + 10);
+      g.fillStyle = 'rgba(24,20,16,0.35)'; g.fillRect(x - 5, y0 + hh + 5, fw + 10, 4);
+      const tand = r() < 0.38;
+      if (tand) {
+        const fg = g.createLinearGradient(0, y0, 0, y0 + hh);
+        fg.addColorStop(0, '#c69a55'); fg.addColorStop(0.5, '#e8c47a'); fg.addColorStop(1, '#9e7438');
+        g.fillStyle = fg; g.fillRect(x, y0, fw, hh);
+        g.fillStyle = 'rgba(90,60,28,0.28)'; g.fillRect(x, y0, fw * 0.22, hh); g.fillRect(x + fw * 0.78, y0, fw * 0.22, hh);
+      } else {
+        const fg = g.createLinearGradient(0, y0, 0, y0 + hh);
+        fg.addColorStop(0, '#18202c'); fg.addColorStop(1, '#0f151e');
+        g.fillStyle = fg; g.fillRect(x, y0, fw, hh);
+        g.fillStyle = 'rgba(180,200,225,0.08)'; g.beginPath(); g.moveTo(x + 4, y0); g.lineTo(x + fw * 0.45, y0); g.lineTo(x + fw * 0.2, y0 + hh); g.lineTo(x + 4, y0 + hh); g.fill();
+      }
+      g.strokeStyle = '#d4ccb8'; g.lineWidth = 3.5;
+      g.beginPath(); g.moveTo(x + fw / 2, y0); g.lineTo(x + fw / 2, y0 + hh); g.moveTo(x, y0 + hh * 0.38); g.lineTo(x + fw, y0 + hh * 0.38); g.stroke();
     }
-    // Bottenvåning: valv och portar
-    for (let i = 0; i < 2; i++) { const x = w * (0.16 + i * 0.5), bw = w * 0.22; g.fillStyle = '#2a1c12'; g.beginPath(); g.moveTo(x, h); g.lineTo(x, h * 0.78); g.arc(x + bw / 2, h * 0.78, bw / 2, Math.PI, 0); g.lineTo(x + bw, h); g.fill(); }
-    g.fillStyle = 'rgba(240,240,250,0.85)'; g.fillRect(0, h * 0.62 - 4, w, 4);
-    gravyr(g, w, h, 0.07, 31);
+    // Bottenvåning: indragen ekport och spröjsat skyltfönster (inga stora svarta valvblobbar)
+    const px = w * 0.14, pw = w * 0.20, py = h * 0.73, ph = h * 0.27;
+    g.fillStyle = '#332b24'; g.fillRect(px - 6, py - 6, pw + 12, ph + 6);
+    g.fillStyle = '#2d1e14'; g.fillRect(px, py, pw, ph);
+    g.strokeStyle = '#47301f'; g.lineWidth = 3;
+    g.strokeRect(px + 8, py + 12, pw / 2 - 12, ph - 24); g.strokeRect(px + pw / 2 + 4, py + 12, pw / 2 - 12, ph - 24);
+    g.fillStyle = '#a88c52'; g.fillRect(px + pw / 2 - 6, py + ph * 0.52, 4, 14); g.fillRect(px + pw / 2 + 2, py + ph * 0.52, 4, 14);
+    // Skyltfönster / butiksfönster
+    const sx = w * 0.56, sw = w * 0.26, sy = h * 0.75, sh = h * 0.18;
+    g.fillStyle = '#c8c0b0'; g.fillRect(sx - 5, sy - 5, sw + 10, sh + 10);
+    const sg = g.createLinearGradient(0, sy, 0, sy + sh);
+    sg.addColorStop(0, '#161e28'); sg.addColorStop(1, '#262420');
+    g.fillStyle = sg; g.fillRect(sx, sy, sw, sh);
+    g.strokeStyle = '#d2c9b6'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(sx + sw / 3, sy); g.lineTo(sx + sw / 3, sy + sh); g.moveTo(sx + (sw * 2) / 3, sy); g.lineTo(sx + (sw * 2) / 3, sy + sh); g.moveTo(sx, sy + sh * 0.45); g.lineTo(sx + sw, sy + sh * 0.45); g.stroke();
+    // Liten snösträng på våningsbandet
+    g.fillStyle = 'rgba(218,228,240,0.68)'; g.fillRect(0, h * 0.62 - 3, w, 3);
+    gravyr(g, w, h, 0.04, 31);
   });
 }
 /** Vitkalkad eller putsad vägg. */
@@ -572,8 +708,24 @@ export function puts(farg = '#e8e0cc', upprepa = [1, 1]) {
   return skapa('puts' + farg, 256, 256, (g, w, h) => {
     g.fillStyle = farg; g.fillRect(0, 0, w, h);
     const r = rng(61);
-    for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '60,45,30' : '255,250,240'},${r() * 0.09})`; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 7, 0, 7); g.fill(); }
-    gravyr(g, w, h, 0.05, 63);
+    // Mjuka kalkputsmoln utan synliga cirkelkanter
+    for (let i = 0; i < 48; i++) {
+      const x = r() * w, y = r() * h, R = 22 + r() * 52;
+      const mork = r() < 0.5;
+      for (const [dx, dy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) {
+        const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, R);
+        gr.addColorStop(0, mork ? 'rgba(48,38,28,0.035)' : 'rgba(255,250,240,0.032)');
+        gr.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = gr; g.fillRect(x + dx - R, y + dy - R, R * 2, R * 2);
+      }
+    }
+    // Fint mineraliskt sandkorn
+    for (let i = 0; i < 1600; i++) {
+      g.fillStyle = r() < 0.5 ? `rgba(55,44,32,${0.03 + r() * 0.045})` : `rgba(255,250,240,${0.025 + r() * 0.04})`;
+      const s = r() < 0.75 ? 1 : 2;
+      g.fillRect(r() * w, r() * h, s, s);
+    }
+    gravyr(g, w, h, 0.03, 63);
   }, { upprepa });
 }
 /** Granitblock (fyrtornets insida). */
@@ -600,13 +752,33 @@ export function trapanel(farg = '#8a6a48') {
 /** Storm över havet om natten (fönster i fyren). */
 export function stormnatt() {
   return skapa('stormnatt', 128, 160, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1a2028'); gr.addColorStop(0.55, '#38424a'); gr.addColorStop(0.56, '#1c2a30'); gr.addColorStop(1, '#0e171c');
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#090e18');
+    gr.addColorStop(0.45, '#192434');
+    gr.addColorStop(0.55, '#253240');
+    gr.addColorStop(0.56, '#101d26');
+    gr.addColorStop(1, '#070e13');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const r = rng(55);
-    g.strokeStyle = 'rgba(220,230,235,0.5)';
-    for (let i = 0; i < 26; i++) { const y = h * 0.58 + r() * h * 0.4, x = r() * w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 6, y - 3, x + 14, y); g.stroke(); }
-    g.strokeStyle = 'rgba(200,210,220,0.35)';
-    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 4, y + 12); g.stroke(); }
+    // Mörka stormmoln
+    for (let i = 0; i < 8; i++) {
+      const cx = r() * w, cy = r() * h * 0.48, rx = 28 + r() * 42;
+      const cg = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+      cg.addColorStop(0, 'rgba(62,78,96,0.20)'); cg.addColorStop(1, 'rgba(10,16,24,0)');
+      g.fillStyle = cg; g.fillRect(cx - rx, cy - rx, rx * 2, rx * 2);
+    }
+    // Skumkammar på havet
+    for (let i = 0; i < 24; i++) {
+      const y = h * 0.58 + r() * h * 0.4, x = r() * w;
+      g.strokeStyle = `rgba(185,205,222,${0.18 + r() * 0.22})`; g.lineWidth = 0.9;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 6, y - 2.5, x + 15, y); g.stroke();
+    }
+    // Fina genomskinliga sneda regnstråk
+    g.strokeStyle = 'rgba(195,215,235,0.16)'; g.lineWidth = 0.8;
+    for (let i = 0; i < 65; i++) {
+      const x = r() * w, y = r() * h;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - 4, y + 14); g.stroke();
+    }
   });
 }
 
@@ -1049,4 +1221,149 @@ export function kartong(farg = '#9a7650') {
     for (let x = 0; x < w; x += 5) { g.fillStyle = 'rgba(40,25,10,0.04)'; g.fillRect(x, 0, 2, h); }
     gravyr(g, w, h, 0.08, 181);
   });
+}
+
+/** Stående träådring för dörrblad och karmar. */
+export function traDorr(farg = '#4a2c16') {
+  return skapa('tradorr' + farg, 256, 512, (g, w, h) => {
+    const r = rng(191 + farg.charCodeAt(1) * 7);
+    const bas = new THREE.Color(farg);
+    g.fillStyle = farg; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 64) {
+      const c = bas.clone().offsetHSL(0, 0, (r() - 0.5) * 0.045);
+      g.fillStyle = '#' + c.getHexString(); g.fillRect(x, 0, 64, h);
+    }
+    for (let i = 0; i < 120; i++) {
+      const x = r() * w;
+      const mork = r() < 0.65;
+      g.strokeStyle = mork ? `rgba(14,8,3,${0.08 + r() * 0.16})` : `rgba(225,192,152,${0.03 + r() * 0.055})`;
+      g.lineWidth = 0.7 + r() * 1.6;
+      g.beginPath(); g.moveTo(x, 0);
+      g.bezierCurveTo(x + (r() - 0.5) * 10, h * 0.3, x + (r() - 0.5) * 12, h * 0.7, x + (r() - 0.5) * 6, h);
+      g.stroke();
+    }
+    // Lätt åldrad vertikal skugga i sidorna
+    const sg = g.createLinearGradient(0, 0, w, 0);
+    sg.addColorStop(0, 'rgba(0,0,0,0.12)'); sg.addColorStop(0.15, 'rgba(0,0,0,0)'); sg.addColorStop(0.85, 'rgba(0,0,0,0)'); sg.addColorStop(1, 'rgba(0,0,0,0.12)');
+    g.fillStyle = sg; g.fillRect(0, 0, w, h);
+    gravyr(g, w, h, 0.03, 193);
+  });
+}
+
+/** Mjuk radiell ljusgloria för väggsken bakom lampetter och vägglampor. */
+export function ljusgloria() {
+  return skapa('ljusgloria', 128, 128, (g) => {
+    g.clearRect(0, 0, 128, 128);
+    const gr = g.createRadialGradient(64, 58, 0, 64, 62, 62);
+    gr.addColorStop(0, 'rgba(255,214,145,0.88)');
+    gr.addColorStop(0.32, 'rgba(255,192,108,0.28)');
+    gr.addColorStop(0.68, 'rgba(255,168,78,0.06)');
+    gr.addColorStop(1, 'rgba(255,160,70,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  });
+}
+
+/** Mjuk mörk radiell kontaktskugga under stående/sittande karaktärer. */
+export function skuggaBlobb() {
+  return skapa('skuggablobb', 128, 128, (g) => {
+    g.clearRect(0, 0, 128, 128);
+    const gr = g.createRadialGradient(64, 64, 4, 64, 64, 60);
+    gr.addColorStop(0, 'rgba(8,6,4,0.75)');
+    gr.addColorStop(0.45, 'rgba(8,6,4,0.34)');
+    gr.addColorStop(0.78, 'rgba(8,6,4,0.08)');
+    gr.addColorStop(1, 'rgba(8,6,4,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  });
+}
+
+/** Linjär skuggremsa för subtil golv- och tak-AO längs rumsväggar (mörk upptill -> transparent nedtill). */
+export function aoRemsa() {
+  return skapa('aoremsa', 16, 64, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, 'rgba(10,7,4,0.52)');
+    gr.addColorStop(0.4, 'rgba(10,7,4,0.18)');
+    gr.addColorStop(1, 'rgba(10,7,4,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+}
+
+/** Mjuk kallvit/isblå snöflinga (för NormalBlending utan orange glöd). */
+export function snoflinga() {
+  return skapa('snoflinga', 32, 32, (g) => {
+    g.clearRect(0, 0, 32, 32);
+    const gr = g.createRadialGradient(16, 16, 0, 16, 16, 14);
+    gr.addColorStop(0, 'rgba(236,244,255,0.95)');
+    gr.addColorStop(0.45, 'rgba(220,234,250,0.68)');
+    gr.addColorStop(1, 'rgba(210,226,248,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+  });
+}
+
+/** Kall nordisk natthimmel för utomhusrum utan tak. */
+export function natthimmel() {
+  return skapa('natthimmel', 512, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, '#070b16');
+    gr.addColorStop(0.45, '#0d1526');
+    gr.addColorStop(0.82, '#142034');
+    gr.addColorStop(1, '#182436');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const r = rng(211);
+    // Tunna drivande molnslöjor
+    for (let i = 0; i < 16; i++) {
+      const cx = r() * w, cy = h * (0.2 + r() * 0.7), rx = 45 + r() * 90, ry = 10 + r() * 20;
+      const cg = g.createRadialGradient(cx, cy, 0, cx, cy, rx);
+      cg.addColorStop(0, `rgba(48,66,94,${0.10 + r() * 0.10})`);
+      cg.addColorStop(1, 'rgba(12,18,32,0)');
+      g.fillStyle = cg; g.save(); g.translate(cx, cy); g.scale(1, ry / rx); g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+    }
+    // Diskreta kalla stjärnprickar i zenit
+    for (let i = 0; i < 64; i++) {
+      const x = r() * w, y = r() * h * 0.68, a = 0.25 + r() * 0.55;
+      g.fillStyle = `rgba(218,230,248,${a})`;
+      g.beginPath(); g.arc(x, y, 0.6 + r() * 0.85, 0, 7); g.fill();
+    }
+  });
+}
+
+/** Sömlös yllematt-löpare för trappor (bårder endast längs vänster/höger kant, upprepas rent längs V). */
+export function trapplopare() {
+  return skapa('trapplopare', 256, 256, (g, w, h) => {
+    g.fillStyle = '#5c251d'; g.fillRect(0, 0, w, h);
+    // Yttre mörk kant och smal guld- och bordeauxbård längs sidorna
+    g.fillStyle = '#2d1412'; g.fillRect(0, 0, 14, h); g.fillRect(w - 14, 0, 14, h);
+    g.fillStyle = '#a07e46'; g.fillRect(14, 0, 10, h); g.fillRect(w - 24, 0, 10, h);
+    g.fillStyle = '#27191f'; g.fillRect(24, 0, 10, h); g.fillRect(w - 34, 0, 10, h);
+    g.fillStyle = '#8d6e3e'; g.fillRect(34, 0, 3, h); g.fillRect(w - 37, 0, 3, h);
+    // Subtil vävd mitt-rand och ullstruktur utan upprepade tvärbårder
+    g.fillStyle = 'rgba(28,12,10,0.16)'; g.fillRect(w / 2 - 22, 0, 44, h);
+    g.fillStyle = 'rgba(160,126,70,0.14)'; g.fillRect(w / 2 - 2, 0, 4, h);
+    for (let y = 0; y < h; y += 4) {
+      g.fillStyle = y % 8 ? 'rgba(0,0,0,0.09)' : 'rgba(255,235,210,0.04)';
+      g.fillRect(0, y, w, 1.5);
+    }
+    for (let x = 0; x < w; x += 3) {
+      g.fillStyle = x % 6 ? 'rgba(0,0,0,0.06)' : 'rgba(255,235,210,0.025)';
+      g.fillRect(x, 0, 1, h);
+    }
+    gravyr(g, w, h, 0.045, 223);
+  }, { upprepa: [1, 1] });
+}
+
+/** Diskret vävd tygtextur för gardiner och yllefiltar. */
+export function tyg(farg = '#d4c7ae') {
+  return skapa('tyg' + farg, 128, 128, (g, w, h) => {
+    g.fillStyle = farg; g.fillRect(0, 0, w, h);
+    const r = rng(229 + farg.charCodeAt(1) * 3);
+    for (let y = 0; y < h; y += 3) {
+      g.fillStyle = y % 6 ? `rgba(10,8,5,${0.05 + r() * 0.03})` : 'rgba(255,250,240,0.04)';
+      g.fillRect(0, y, w, 1);
+    }
+    for (let x = 0; x < w; x += 3) {
+      g.fillStyle = x % 6 ? `rgba(10,8,5,${0.04 + r() * 0.03})` : 'rgba(255,250,240,0.03)';
+      g.fillRect(x, 0, 1, h);
+    }
+    gravyr(g, w, h, 0.035, 231);
+  }, { upprepa: [2, 3] });
 }

@@ -297,6 +297,16 @@ TEXT_I = {"skidrummet": "i skidrummet", "lobbyn": "i lobbyn", "arkivet": "i poli
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
 
+fall["planritning"] = {
+  "rum": {
+    "skidrummet": {"pos": [0, 0, 0], "rot": 0},
+    "lobbyn": {"pos": [-4.6, 1.6, 9.96], "rot": 0},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "lobbyn", "dorr": "kallardorr"}, "till": {"rum": "skidrummet", "dorr": "trappan"}, "typ": "trappa", "bredd": 1.4, "smyg": 0.12, "vilplan_uppe": 0.88, "vilplan_nere": 0.74, "steg": 8, "lopare": False},
+  ],
+}
+
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'fjallgarden-1968.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)
 print('skrev', os.path.normpath(ut))

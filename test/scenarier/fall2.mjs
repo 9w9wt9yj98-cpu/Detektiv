@@ -5,10 +5,13 @@ const ID = 'nattaget-mot-narvik';
 async function hittaAllt(p) {
   await undersok(p, 'kroppen', -0.2, 0.6); await bild(p, 'f2-kroppen'); await stangKort(p);
   for (const o of ['fonster', 'mellandorr', 'vagg4', 'planboken', 'portfolj']) { await inspektera(p, o); await stangKort(p); }
-  // Korridoren är låst tills kedjan är undersökt
-  await inspektera(p, 'korridordorr');
-  assert.ok(await p.locator('[data-ga]').count(), 'korridordörren gick inte att öppna efter kedjan');
-  await p.locator('[data-ga]').click(); await vanta(800);
+  // Korridordörren undersöktes redan i början av ratt() – i husläge öppnas skjutdörren nu direkt utan modal!
+  await p.evaluate(() => window.__detektiv.inspektera('korridordorr'));
+  await vanta(500);
+  const kupeOppen = await p.evaluate(() => window.__detektiv.motor.dorrStatus('kupe3:korridordorr')?.oppen);
+  assert.equal(kupeOppen, true, 'skjutdörren borde öppnas');
+  await p.evaluate(() => window.__detektiv.byt('korridoren'));
+  await vanta(500);
   assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'korridoren');
   await bild(p, 'f2-korridoren');
   await undersok(p, 'ahl', 0.1, 0.2); await bild(p, 'f2-fru-ahl'); await stangKort(p);
@@ -74,9 +77,11 @@ export async function fel(browser) {
   const p = await nySida(browser, true, 'f2-fel');
   await startaFall(p, ID);
   // Låst dörr: restaurangvagnen kräver fru Ahls utsaga
-  await inspektera(p, 'korridordorr'); await p.locator('[data-ga]').click(); await vanta(700);
+  await inspektera(p, 'korridordorr'); await p.locator('[data-ga]').click(); await vanta(500);
+  await p.evaluate(() => window.__detektiv.byt('korridoren')); await vanta(400);
   await inspektera(p, 'restdorr');
   assert.match(await p.locator('.modal-bakgrund.oppen').innerText(), /Förhör grannarna/);
+  assert.equal(await p.evaluate(() => window.__detektiv.motor.dorrStatus('korridoren:restdorr')?.oppen), false, 'restaurangvagnsdörren ska vara låst');
   await stangKort(p);
   await p.locator('[data-ledtrad]').click(); await p.locator('[data-ta]').click(); await p.locator('[data-ja]').click(); await vanta(300);
   const lt = await p.locator('.ledtradlista').innerText();

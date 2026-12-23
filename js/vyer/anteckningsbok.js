@@ -6,7 +6,7 @@ import { MEKANIKER, bokMoment } from '../mekaniker/index.js';
 import { ledtradPekare, pekarText, nastaSteg as nastaStegBas, redoSlutsatser } from '../motor/vagledning.js';
 import { visaSaLoserDu } from './salosdu.js';
 import { renderaSlutsatser } from './slutsatser.js';
-import { esc, html, modal, medaljong, lampa, bekrafta, toast, $, $$ } from './gemensamt.js';
+import { esc, html, modal, medaljong, lampa, lasIkon, fyndIkon, bekrafta, toast, $, $$ } from './gemensamt.js';
 
 export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, onNyttFynd, onVisaLosning, onGuide, banner } = {}) {
   const fynd = fyndMap(f);
@@ -63,6 +63,8 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
 
   function visa(id) {
     aktiv = id;
+    const mekAktuell = id.startsWith('mek:') ? f.moment.find((x) => x.id === id.slice(4)) : null;
+    $('.bok', el)?.classList.toggle('bred', mekAktuell?.mekanik === 'bildjamforelse');
     $$('[data-flik]', el).forEach((b) => b.setAttribute('aria-selected', b.dataset.flik === id));
     $(`[data-flik="${id}"]`, el)?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     sida.scrollTop = 0;
@@ -76,7 +78,7 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
         const x = fynd[fid];
         const kopp = (st.kopplingar[fid] || []).map((pid) => f.personer.find((p) => p.id === pid)?.namn).filter(Boolean);
         const kalla = k[fid]?.[0];
-        return `<button class="fyndkort typ-${x.typ}" data-fynd="${fid}"><span class="fyndikon" aria-hidden="true">${esc(x.ikon || '•')}</span><strong>${esc(x.titel || '')}</strong><span class="fyndtext">${esc(x.text)}</span>${kalla ? `<span class="fyndkalla">${esc(kalla.rumNamn)} · ${esc(kalla.objektNamn)}</span>` : '<span class="fyndkalla">Egen slutsats</span>'}${kopp.length ? `<span class="koppling">↔ ${esc(kopp.join(', '))}</span>` : ''}</button>`;
+        return `<button class="fyndkort typ-${x.typ}" data-fynd="${fid}"><span class="fyndikon" aria-hidden="true">${fyndIkon(x, 20)}</span><strong>${esc(x.titel || '')}</strong><span class="fyndtext">${esc(x.text)}</span>${kalla ? `<span class="fyndkalla">${esc(kalla.rumNamn)} · ${esc(kalla.objektNamn)}</span>` : '<span class="fyndkalla">Egen slutsats</span>'}${kopp.length ? `<span class="koppling">↔ ${esc(kopp.join(', '))}</span>` : ''}</button>`;
       }).join('')}</div>`;
       $$('[data-fynd]', sida).forEach((b) => b.onclick = () => koppla(b.dataset.fynd));
     } else if (id === 'slutsatser') {
@@ -88,12 +90,12 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
         ${steg ? `<p class="nasta-steg">➜ ${esc(steg)}</p>` : ''}
         <ul class="platslista">${rumMoment(f).map((m) => {
           const x = r.perRum[m.id];
-          const status = !x.upplast ? `<span class="pstatus last">🔒 Låst</span>` : x.hittat >= x.total ? `<span class="pstatus klar">✓ Allt hittat</span>` : `<span class="pstatus kvar">${x.total - x.hittat} kvar</span>`;
+          const status = !x.upplast ? `<span class="pstatus last">${lasIkon(13)} Låst</span>` : x.hittat >= x.total ? `<span class="pstatus klar">✓ Allt hittat</span>` : `<span class="pstatus kvar">${x.total - x.hittat} kvar</span>`;
           return `<li class="${x.upplast ? '' : 'last'}"><div><strong>${esc(m.namn)}</strong>${!x.upplast ? `<small>${esc(m.last_text || 'Hitta mer för att komma hit.')}</small>` : `<small>${x.hittat} av ${x.total} fynd</small>`}</div>${status}</li>`;
         }).join('')}</ul>
         ${mek.length ? `<ul class="platslista">${mek.map((m) => {
           const upp = arUpplast(m, st), klar = MEKANIKER[m.mekanik].klar?.(m, st);
-          return `<li class="${upp ? '' : 'last'}"><div><strong>${esc(m.namn)}</strong><small>${esc(upp ? (klar ? 'Klart.' : (m.payload.kort_instruktion || 'Öppna fliken och arbeta vidare.')) : (m.last_text || 'Låses upp av ett fynd.'))}</small></div>${!upp ? '<span class="pstatus last">🔒</span>' : klar ? '<span class="pstatus klar">✓</span>' : `<button class="knapp liten sekundar" data-ga="mek:${m.id}">Öppna</button>`}</li>`;
+          return `<li class="${upp ? '' : 'last'}"><div><strong>${esc(m.namn)}</strong><small>${esc(upp ? (klar ? 'Klart.' : (m.payload.kort_instruktion || 'Öppna fliken och arbeta vidare.')) : (m.last_text || 'Låses upp av ett fynd.'))}</small></div>${!upp ? `<span class="pstatus last">${lasIkon(13)}</span>` : klar ? '<span class="pstatus klar">✓</span>' : `<button class="knapp liten sekundar" data-ga="mek:${m.id}">Öppna</button>`}</li>`;
         }).join('')}</ul>` : ''}
         <p class="hjalptext">Siffrorna räknar allt i rummen som ger något till anteckningsboken. Föremål som bara är stämning räknas inte.</p>
         ${onGuide ? '<button class="lank" data-guide>Visa guiden för styrning igen</button>' : ''}
@@ -155,7 +157,7 @@ export function oppnaLedtradar(f, st, { onAndrat, onVisaLosning } = {}) {
         <p class="bok-not">Tre ledtrådar, var och en tydligare än den förra. De ger aldrig namnet – sista steget tar du själv.</p>
         <ol class="ledtradlista">${tagna.map((l) => {
           const p = ledtradPekare(f, st, l);
-          return `<li><span class="niva">${l.niva} · ${LEDTRAD_RUBRIK[l.niva - 1] || 'Ledtråd'}</span>${p ? `<p class="pekare">📍 Du har inte hittat allt som behövs för det här steget än. ${esc(pekarText(p.vag))}</p>` : ''}${esc(l.text)}</li>`;
+          return `<li><span class="niva">${l.niva} · ${LEDTRAD_RUBRIK[l.niva - 1] || 'Ledtråd'}</span>${p ? `<p class="pekare"><strong>Obs:</strong> Du har inte hittat allt som behövs för det här steget än. ${esc(pekarText(p.vag))}</p>` : ''}${esc(l.text)}</li>`;
         }).join('') || '<li class="tom">Du har inte tagit någon ledtråd ännu.</li>'}</ol>
         <div class="knapprad">${nasta ? `<button class="knapp massing" data-ta>Ta ledtråd ${st.ledtradar + 1} (−${kostnad} poäng)</button>` : '<p class="bok-not">Alla tre ledtrådar är tagna.</p>'}</div>
       </section>

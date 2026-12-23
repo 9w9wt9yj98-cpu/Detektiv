@@ -20,6 +20,7 @@ async function hittaAllt(p) {
   for (const o of ['eldstad', 'ekwall']) { await inspektera(p, o); await stangKort(p); }
   await gaTill(p, 'baldorr', 'balsalen');
   await gaTill(p, 'terrdorr', 'terrassen');
+  assert.equal(await p.evaluate(() => window.__detektiv.motor.dorrStatus('balsalen:terrdorr')?.oppen), true, 'terrassdörren borde vara öppen');
   await bild(p, 'f8-terrassen');
   for (const o of ['fyrverkeri', 'lunde', 'holgersson']) { await inspektera(p, o); await stangKort(p); }
 }

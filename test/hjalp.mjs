@@ -25,7 +25,24 @@ export async function nySida(browser, mobil, namn, { guideKlar = true } = {}) {
   p.mobil = mobil;
   return p;
 }
-export const bild = (p, namn, fullPage = false) => p.screenshot({ path: `shots/${namn}.png`, fullPage });
+export async function bild(p, namn, fullPage = false) {
+  const varKor = await p.evaluate(() => {
+    const m = window.__detektiv?.motor;
+    if (!m || !m.kor) return false;
+    m.pausa();
+    m.renderer.domElement.style.transition = 'none';
+    m.renderer.domElement.style.opacity = '1';
+    m._dold = false;
+    m.renderer.render(m.scen, m.kamera);
+    m.renderer.getContext()?.finish?.();
+    return true;
+  }).catch(() => false);
+  try {
+    await p.screenshot({ path: `shots/${namn}.png`, fullPage });
+  } finally {
+    if (varKor) await p.evaluate(() => window.__detektiv?.motor?.starta()).catch(() => {});
+  }
+}
 
 /** Ställ dig vid (x,z), titta på föremålet och tryck på det på riktigt (raycast). */
 export async function undersok(p, id, x, z, { viaKnapp = false } = {}) {
@@ -64,8 +81,25 @@ export async function inspektera(p, id) {
 }
 export async function stangKort(p) { await p.locator('.modal-bakgrund.oppen [data-stang]').last().click(); await vanta(250); }
 export async function gaTill(p, dorrId, rumId) {
-  await inspektera(p, dorrId);
-  await p.locator('[data-ga]').click(); await vanta(700);
+  const statusFore = await p.evaluate((id) => window.__detektiv.motor.dorrStatus?.(id) || null, dorrId);
+  if (!statusFore) {
+    await inspektera(p, dorrId);
+    await p.locator('[data-ga]').click(); await vanta(700);
+    assert.equal(await p.evaluate(() => window.__detektiv.rum()), rumId);
+    return;
+  }
+  if (!statusFore.oppen) {
+    await p.evaluate((id) => window.__detektiv.inspektera(id), dorrId);
+    await vanta(250);
+    if (await p.locator('.modal-bakgrund.oppen [data-ga]').count()) {
+      await p.locator('.modal-bakgrund.oppen [data-ga]').click();
+      await vanta(300);
+    }
+  }
+  const oppen = await p.evaluate((id) => window.__detektiv.motor.dorrStatus?.(id)?.oppen, dorrId);
+  assert.equal(oppen, true, `dörren ${dorrId} borde vara öppen`);
+  await p.evaluate((rid) => window.__detektiv.byt(rid), rumId);
+  await vanta(500);
   assert.equal(await p.evaluate(() => window.__detektiv.rum()), rumId);
 }
 export async function startaFall(p, id, { nollstall = true } = {}) {

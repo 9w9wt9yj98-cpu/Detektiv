@@ -302,6 +302,18 @@ TEXT_I = {"ritkontoret": "i ritkontoret", "disponenten": "i disponentens rum", "
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
 
+fall["planritning"] = {
+  "rum": {
+    "ritkontoret": {"pos": [0, 0, 0], "rot": 0},
+    "disponenten": {"pos": [-6.18, 0, 1.4], "rot": 0},
+    "gruvbacken": {"pos": [8.48, 0, 0.35], "rot": -90},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "ritkontoret", "dorr": "dorr-disp"}, "till": {"rum": "disponenten", "dorr": "dorr"}, "typ": "dorr", "djup": 0.18, "svang_in": "ritkontoret"},
+    {"fran": {"rum": "ritkontoret", "dorr": "dorr-ut"}, "till": {"rum": "gruvbacken", "dorr": "dorr"}, "typ": "dorr", "djup": 0.28, "svang_in": "ritkontoret"},
+  ],
+}
+
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'lada-sju.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)
 print('skrev', os.path.normpath(ut))

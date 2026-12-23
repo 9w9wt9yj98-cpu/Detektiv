@@ -144,18 +144,19 @@
               "id": "koj",
               "typ": "koj",
               "pos": [
-                0.82,
+                0.85,
                 0,
-                -0.35
-              ]
+                -0.45
+              ],
+              "langd": 1.82
             },
             {
               "id": "kroppen",
               "typ": "taeckt",
               "pos": [
-                0.82,
+                0.85,
                 0.55,
-                -0.35
+                -0.45
               ],
               "interaktiv": {
                 "namn": "Grosshandlare Berg",
@@ -244,8 +245,8 @@
               "typ": "tavla",
               "pos": [
                 1.29,
-                1.45,
-                1.05
+                1.38,
+                1.12
               ],
               "rot": -90,
               "storlek": [
@@ -268,7 +269,6 @@
                 1.59
               ],
               "rot": 180,
-              "nummer": 3,
               "kedja": "avklippt",
               "gar_till": "korridoren",
               "interaktiv": {
@@ -1669,6 +1669,64 @@
         "fynd": [
           "f-konkurs"
         ]
+      }
+    ]
+  },
+  "planritning": {
+    "rum": {
+      "korridoren": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      "kupe3": {
+        "pos": [
+          2.56,
+          0,
+          -0.45
+        ],
+        "rot": -90
+      },
+      "restaurangvagnen": {
+        "pos": [
+          0,
+          0,
+          -8.34
+        ],
+        "rot": 0
+      }
+    },
+    "kopplingar": [
+      {
+        "fran": {
+          "rum": "korridoren",
+          "dorr": "d3"
+        },
+        "till": {
+          "rum": "kupe3",
+          "dorr": "korridordorr"
+        },
+        "typ": "dorr",
+        "djup": 0.16,
+        "svang_in": "kupe3",
+        "skjut_riktning": 1
+      },
+      {
+        "fran": {
+          "rum": "korridoren",
+          "dorr": "restdorr"
+        },
+        "till": {
+          "rum": "restaurangvagnen",
+          "dorr": "dorr"
+        },
+        "typ": "dorr",
+        "djup": 0.24,
+        "svang_in": "restaurangvagnen",
+        "skjut_riktning": 1
       }
     ]
   }

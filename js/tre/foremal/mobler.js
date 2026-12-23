@@ -112,7 +112,23 @@ function fatolj() {
   box(g, 0.8, 0.7, 0.18, m, 0, 0.75, -0.3, -0.12);
   box(g, 0.14, 0.32, 0.7, m, -0.36, 0.55, 0); box(g, 0.14, 0.32, 0.7, m, 0.36, 0.55, 0);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.06, 0.25, 0.06, b, sx * 0.33, 0.125, sz * 0.3);
-  box(g, 0.3, 0.5, 0.03, mat('#2d3550'), 0.38, 0.55, 0.1, 0, 0, 0.3).userData.behall = true; // sjal (står kvar med 3D-modell)
+  // Mjukt draperad yllesjal över högra armstödets utsida (behålls med 3D-modellen)
+  const sjalM = mat('#ffffff', { map: T.tyg('#2b344d'), glans: 0.95, side: THREE.DoubleSide });
+  const topp = cyl(g, 0.055, 0.060, 0.28, sjalM, 0.37, 0.625, 0.05, 10);
+  topp.rotation.x = Math.PI / 2; topp.scale.set(1.25, 1, 0.55); topp.userData.behall = true;
+  const sjalGeo = new THREE.PlaneGeometry(0.28, 0.36, 10, 6);
+  const sp = sjalGeo.attributes.position;
+  for (let i = 0; i < sp.count; i++) {
+    const px = sp.getX(i), py = sp.getY(i);
+    const u = px / 0.28 + 0.5, v = 0.5 - py / 0.36;
+    sp.setZ(i, Math.sin(u * Math.PI * 3) * (0.010 + v * 0.012) + v * 0.032);
+  }
+  sjalGeo.computeVertexNormals();
+  const fall = new THREE.Mesh(sjalGeo, sjalM);
+  fall.position.set(0.435, 0.445, 0.05);
+  fall.rotation.y = Math.PI / 2;
+  fall.userData.behall = true;
+  g.add(fall);
   return { grupp: g };
 }
 
@@ -120,18 +136,22 @@ function langbord(d, ctx) {
   const g = new THREE.Group();
   const [w, h, l] = d.storlek || [1.1, 0.76, 4];
   box(g, w, 0.06, l, mat(TRA), 0, h - 0.03, 0);
-  box(g, w + 0.1, 0.012, l + 0.1, mat('#ffffff', { map: T.duk() }), 0, h + 0.006, 0);
-  box(g, w + 0.1, 0.25, 0.01, mat('#e6dac0'), 0, h - 0.12, l / 2 + 0.05); box(g, w + 0.1, 0.25, 0.01, mat('#e6dac0'), 0, h - 0.12, -l / 2 - 0.05);
-  box(g, 0.01, 0.25, l + 0.1, mat('#e6dac0'), w / 2 + 0.05, h - 0.12, 0); box(g, 0.01, 0.25, l + 0.1, mat('#e6dac0'), -w / 2 - 0.05, h - 0.12, 0);
+  const dukM = mat('#ffffff', { map: T.duk(), glans: 0.92 });
+  box(g, w + 0.1, 0.012, l + 0.1, dukM, 0, h + 0.006, 0);
+  box(g, w + 0.1, 0.25, 0.01, dukM, 0, h - 0.12, l / 2 + 0.05); box(g, w + 0.1, 0.25, 0.01, dukM, 0, h - 0.12, -l / 2 - 0.05);
+  box(g, 0.01, 0.25, l + 0.1, dukM, w / 2 + 0.05, h - 0.12, 0); box(g, 0.01, 0.25, l + 0.1, dukM, -w / 2 - 0.05, h - 0.12, 0);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.07, h - 0.06, 0.07, mat(MORKTRA), sx * (w / 2 - 0.08), (h - 0.06) / 2, sz * (l / 2 - 0.1));
-  const tall = mat('#f3eee2'), kant = mat('#b89a5a');
+  const tall = mat('#f5f1e8', { glans: 0.26 }), kant = mat('#b89a5a', { glans: 0.30, metall: 0.50 }), servett = mat('#ffffff', { map: T.tyg('#e8e0d0'), glans: 0.94 }), skugga = mat('#8f8470', { transparent: true, opacity: 0.34, glans: 1 });
   const kuvert = d.kuvert || 0;
   const perSida = Math.ceil(kuvert / 2);
   for (let i = 0; i < kuvert; i++) {
     const sida = i % 2 ? 1 : -1, idx = Math.floor(i / 2);
     const z = -l / 2 + 0.4 + (idx * (l - 0.8)) / Math.max(1, perSida - 1);
-    cyl(g, 0.12, 0.12, 0.015, kant, sida * (w / 2 - 0.2), h + 0.015, z, 14);
-    cyl(g, 0.1, 0.1, 0.017, tall, sida * (w / 2 - 0.2), h + 0.017, z, 14);
+    const px = sida * (w / 2 - 0.2);
+    cyl(g, 0.126, 0.126, 0.002, skugga, px, h + 0.012, z, 14);
+    cyl(g, 0.122, 0.114, 0.007, kant, px, h + 0.0155, z, 18);
+    cyl(g, 0.116, 0.106, 0.008, tall, px, h + 0.0165, z, 18);
+    box(g, 0.09, 0.012, 0.13, servett, px, h + 0.026, z, 0, sida * 0.08, 0);
   }
   for (const z of d.ljusstakar || []) prefabs.ljusstake({}, ctx, g, new THREE.Vector3(0, h + 0.01, z));
   if (d.stolar) {
@@ -159,10 +179,34 @@ function hylla(d) {
   const m = mat(TRA);
   const W = d.storlek?.[0] || 1.4;
   box(g, W, 2.0, 0.03, m, 0, 1.0, -0.2);
-  const burk = [mat('#c9a35a', { transparent: true, opacity: 0.85 }), mat('#8a3a2a', { transparent: true, opacity: 0.85 }), mat('#6a7a3a', { transparent: true, opacity: 0.85 })];
+  for (const sx of [-1, 1]) box(g, 0.035, 2.0, 0.4, m, sx * (W / 2 - 0.018), 1.0, 0);
+  const glasBurk = [
+    mat('#6b4722', { transparent: true, opacity: 0.62, glans: 0.12 }),
+    mat('#3d4c32', { transparent: true, opacity: 0.58, glans: 0.12 }),
+    mat('#c8d4d2', { transparent: true, opacity: 0.38, glans: 0.08 }),
+  ];
+  const kork = mat('#8c6b48', { glans: 0.92 }), etikett = mat('#efe7d4', { glans: 0.9 }), porslin = mat('#eae3d6', { glans: 0.3 });
   for (let i = 0; i < 4; i++) {
-    const y = 0.3 + i * 0.5; box(g, W, 0.03, 0.4, m, 0, y, 0);
-    for (let x = -W / 2 + 0.12; x < W / 2 - 0.1; x += 0.17) cyl(g, 0.05, 0.05, 0.16, burk[(Math.round(x * 10) + i) % 3], x, y + 0.095, 0, 8);
+    const y = 0.3 + i * 0.5;
+    box(g, W, 0.03, 0.4, m, 0, y, 0);
+    let idx = 0;
+    for (let x = -W / 2 + 0.14; x < W / 2 - 0.12; x += 0.21) {
+      const k = (idx + i * 3) % 7;
+      if (k === 2 || k === 5) {
+        // Liten trave med porslinstallrikar
+        for (let t = 0; t < 3; t++) cyl(g, 0.075, 0.068, 0.014, porslin, x, y + 0.024 + t * 0.016, 0.02, 12);
+      } else {
+        // Apoteks-/skafferiburk med korkpropp och pappersettikett
+        const bh = 0.13 + ((idx * 7 + i * 5) % 4) * 0.032;
+        const br = 0.038 + ((idx + i) % 3) * 0.01;
+        const gm = glasBurk[(idx + i) % glasBurk.length];
+        cyl(g, br, br * 1.04, bh, gm, x, y + 0.015 + bh / 2, (idx % 2 ? 0.04 : -0.02), 10);
+        cyl(g, br * 0.55, br * 0.6, 0.03, gm, x, y + 0.015 + bh + 0.015, (idx % 2 ? 0.04 : -0.02), 8);
+        cyl(g, br * 0.48, br * 0.44, 0.022, kork, x, y + 0.015 + bh + 0.036, (idx % 2 ? 0.04 : -0.02), 8);
+        box(g, br * 1.1, bh * 0.34, 0.004, etikett, x, y + 0.015 + bh * 0.48, (idx % 2 ? 0.04 : -0.02) + br * 1.02);
+      }
+      idx++;
+    }
   }
   return { grupp: g };
 }
@@ -182,12 +226,35 @@ function pulpet() {
 function koj(d) {
   const g = new THREE.Group();
   const [w, l] = [d.bredd || 0.8, d.langd || 1.9];
-  const tra = mat(MAHOGNY);
+  const tra = mat(MAHOGNY, { glans: 0.58 });
+  const tygM = mat('#ffffff', { map: T.tyg(d.tyg || '#2e3a5a'), glans: 0.94 });
+  const lakanM = mat('#e8dcc2', { glans: 0.94 });
+  const kuddeM = mat('#f1e7d2', { glans: 0.95 });
   box(g, w, 0.42, l, tra, 0, 0.21, 0);
-  box(g, w - 0.04, 0.12, l - 0.04, mat(d.tyg || '#2e3a5a'), 0, 0.48, 0);
-  box(g, w - 0.08, 0.04, l - 0.3, mat('#e8dcc2'), 0, 0.56, 0.1);
-  box(g, w - 0.2, 0.1, 0.32, mat('#f1e7d2'), 0, 0.6, -l / 2 + 0.25);
-  if (d.overkoj !== false) { box(g, w, 0.06, l, tra, 0, 1.55, 0); box(g, w - 0.04, 0.1, l - 0.04, mat(d.tyg || '#2e3a5a'), 0, 1.63, 0); }
+  box(g, w - 0.04, 0.12, l - 0.04, tygM, 0, 0.48, 0);
+  box(g, w - 0.08, 0.04, l - 0.3, lakanM, 0, 0.56, 0.1);
+  // Mjuk rundad kudde i stället för vass låda
+  const k1 = sph(g, 0.20, kuddeM, 0, 0.60, -l / 2 + 0.24, 14);
+  k1.scale.set((w - 0.22) / 0.4, 0.36, 0.72);
+  if (d.overkoj !== false) {
+    // Fyra hörnstolpar så överkojen aldrig svävar i tomma intet
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      box(g, 0.045, 1.66, 0.045, tra, sx * (w / 2 - 0.025), 0.83, sz * (l / 2 - 0.025));
+    }
+    box(g, w, 0.06, l, tra, 0, 1.55, 0);
+    box(g, w - 0.04, 0.1, l - 0.04, tygM, 0, 1.63, 0);
+    const k2 = sph(g, 0.19, kuddeM, 0, 1.71, -l / 2 + 0.24, 12);
+    k2.scale.set((w - 0.24) / 0.38, 0.34, 0.68);
+    // Skyddsribba längs överkojens yttre kant
+    box(g, 0.025, 0.09, l * 0.62, tra, -w / 2 + 0.015, 1.72, -0.05);
+    // Nätt mässingsstege på kojens utsida
+    const mM = massing();
+    for (const dz of [-0.14, 0.14]) cyl(g, 0.011, 0.011, 1.52, mM, -w / 2 - 0.025, 0.84, 0.42 + dz, 8);
+    for (let i = 0; i < 4; i++) {
+      const p = cyl(g, 0.009, 0.009, 0.28, mM, -w / 2 - 0.025, 0.34 + i * 0.36, 0.42, 6);
+      p.rotation.x = Math.PI / 2;
+    }
+  }
   return { grupp: g };
 }
 
@@ -295,17 +362,41 @@ function monter(d) {
   return { grupp: g, haloPos: new THREE.Vector3(0, 1.0, 0) };
 }
 
-/** Järnspis med rör och glöd. */
+/** Järnspis med rör, försänkt eldstad, glöd och kopparkanna. */
 function vedspis(d, ctx) {
   const g = new THREE.Group();
-  const j = mat('#1c1c1e');
-  box(g, 0.9, 0.75, 0.6, j, 0, 0.375, 0);
-  box(g, 0.94, 0.04, 0.64, mat('#3a3a3c'), 0, 0.77, 0);
-  for (const x of [-0.2, 0.2]) cyl(g, 0.13, 0.13, 0.015, mat('#2a2a2a'), x, 0.795, 0, 14);
-  box(g, 0.3, 0.2, 0.01, mat('#ff7a2a', { emissive: '#b8400a' }), -0.15, 0.4, 0.305);
-  for (let i = 0; i < 4; i++) box(g, 0.012, 0.2, 0.012, j, -0.27 + i * 0.08, 0.4, 0.31);
-  cyl(g, 0.07, 0.07, 1.6, j, 0.3, 1.6, -0.2, 10);
-  if (d.kanna !== false) { cyl(g, 0.08, 0.1, 0.18, mat('#8a6a3a', { emissive: '#1a1004' }), 0.2, 0.9, 0, 12); }
+  const j = mat('#1d1e21', { glans: 0.62, metall: 0.45 });
+  const hall = mat('#2f3034', { glans: 0.56, metall: 0.42 });
+  const koppar = mat('#9e6438', { glans: 0.30, metall: 0.72 });
+  box(g, 0.9, 0.75, 0.58, j, 0, 0.375, -0.01);
+  box(g, 0.94, 0.04, 0.64, hall, 0, 0.77, 0);
+  // Kokplattor med gjutjärnsringar
+  for (const x of [-0.2, 0.2]) {
+    cyl(g, 0.135, 0.135, 0.012, mat('#25262a', { glans: 0.6, metall: 0.45 }), x, 0.795, 0, 16);
+    cyl(g, 0.08, 0.08, 0.016, mat('#1b1c1f', { glans: 0.62, metall: 0.45 }), x, 0.797, 0, 14);
+  }
+  // Försänkt eldstad med varm glödbädd bakom svarta gjutjärnsgaller
+  box(g, 0.34, 0.24, 0.03, hall, -0.15, 0.40, 0.285);
+  box(g, 0.28, 0.18, 0.02, mat('#100a08'), -0.15, 0.40, 0.292);
+  box(g, 0.24, 0.055, 0.016, mat('#ff7422', { emissive: '#b83c08' }), -0.15, 0.335, 0.298);
+  box(g, 0.20, 0.04, 0.012, mat('#ffaa4a', { emissive: '#e06010' }), -0.15, 0.365, 0.299);
+  for (let i = 0; i < 5; i++) box(g, 0.011, 0.18, 0.012, j, -0.25 + i * 0.05, 0.40, 0.308);
+  // Lucka bredvid och mässingshandtag
+  box(g, 0.28, 0.24, 0.016, hall, 0.22, 0.40, 0.29);
+  cyl(g, 0.008, 0.008, 0.06, massing(), 0.12, 0.40, 0.31, 6);
+  // Rökrör upp mot tak
+  cyl(g, 0.068, 0.068, 1.65, j, 0.3, 1.62, -0.2, 12);
+  if (d.kanna !== false) {
+    // Kopparkanna med lock, knopp, pip och båghandtag
+    cyl(g, 0.068, 0.098, 0.145, koppar, 0.2, 0.865, 0, 14);
+    cyl(g, 0.058, 0.068, 0.025, koppar, 0.2, 0.945, 0, 12);
+    sph(g, 0.014, mat('#241a12'), 0.2, 0.968, 0, 8);
+    const pip = cyl(g, 0.012, 0.020, 0.11, koppar, 0.105, 0.895, 0, 8);
+    pip.rotation.z = 0.85;
+    const htag = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.007, 6, 14, Math.PI), mat('#241c16'));
+    htag.position.set(0.2, 0.935, 0);
+    g.add(htag);
+  }
   ctx.ljus(g, new THREE.Vector3(-0.15, 0.5, 0.7), '#ff8a3a', d.styrka ?? 1.4, 4, true);
   return { grupp: g };
 }

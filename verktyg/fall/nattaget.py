@@ -38,8 +38,8 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
     obj("matta", "matta", [0, 0, 0.3], storlek=[1.6, 2.2], kollision=False),
     obj("fonster", "tagfonster", [0, 0, -1.59], interaktiv=ia("Fönstret",
         "Fönstret är fastfruset. Isen sitter obruten i alla fogar, och snön ligger orörd mot glaset. Det här fönstret har inte öppnats i natt – det går inte ens att rubba.", "f-fonster-is")),
-    obj("koj", "koj", [0.82, 0, -0.35]),
-    obj("kroppen", "taeckt", [0.82, 0.55, -0.35], interaktiv=ia("Grosshandlare Berg",
+    obj("koj", "koj", [0.85, 0, -0.45], langd=1.82),
+    obj("kroppen", "taeckt", [0.85, 0.55, -0.45], interaktiv=ia("Grosshandlare Berg",
         "Anton Berg ligger under en filt på kojen – Lind fann honom på golvet, och doktorn har lagt upp honom. Ett hårt slag mot vänster tinning. Doktor Wiklund, som reser i andra vagnen, har skrivit på en lapp: ”Döden inträffade mellan kl. 01.00 och 02.00. Slaget kommer från ett tungt föremål, inte från ett fall. Inga tecken på kamp.”", "f-dodstid")),
     obj("bord", "bord", [-0.62, 0, -1.3], storlek=[0.7, 0.7, 0.42], modell={"fil": "modeller/classic_nightstand_01.glb", "passa": "box"}),
     obj("planboken", "papper", [-0.78, 0.7, -1.32], antal=2, interaktiv=ia("Bergs plånbok",
@@ -49,9 +49,9 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
         "I portföljen ligger ett konkursprotokoll från 1932: trävaruhandeln Ahl & Söner i Sundsvall, försatt i konkurs på begäran av huvudborgenären – Anton Berg. Någon har strukit under namnet Ahl med blyerts.", "f-konkurs")),
     obj("mellandorr", "mellandorr", [-1.29, 0, 0.75], rot=90, interaktiv=ia("Mellandörren till kupé 2",
         "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.", "f-mellandorr")),
-    obj("vagg4", "tavla", [1.29, 1.45, 1.05], rot=-90, storlek=[0.5, 0.36], seed=74, interaktiv=ia("Väggen mot kupé 4",
+    obj("vagg4", "tavla", [1.29, 1.38, 1.12], rot=-90, storlek=[0.5, 0.36], seed=74, interaktiv=ia("Väggen mot kupé 4",
         "Väggen mot kupé 4 är en hel mahognypanel med en liten tavla. Ingen dörr, ingen lucka – tavlan sitter fastskruvad.", "f-vagg4")),
-    obj("korridordorr", "kupedorr", [0.45, 0, 1.59], rot=180, nummer=3, kedja="avklippt", gar_till="korridoren", interaktiv=ia("Korridordörren",
+    obj("korridordorr", "kupedorr", [0.45, 0, 1.59], rot=180, kedja="avklippt", gar_till="korridoren", interaktiv=ia("Korridordörren",
         "Säkerhetskedjan hänger avklippt. Konduktör Lind fick klippa av den kl. 06.10, eftersom den var hakad på inifrån – fröken Nyqvist stod i korridoren och såg att den satt på. En sådan kedja kan bara hakas på från insidan av kupén.", "f-kedja")),
     obj("lampa", "vagglampa", [-1.27, 1.85, -0.6], rot=90, styrka=1.4),
     obj("lampa2", "vagglampa", [1.27, 1.95, 0.9], rot=-90, styrka=0.9),
@@ -242,6 +242,18 @@ for m in fall["moment"]:
 TEXT_I = {"kupe3": "i kupé 3", "korridoren": "i sovvagnskorridoren", "restaurangvagnen": "i restaurangvagnen"}
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
+
+fall["planritning"] = {
+  "rum": {
+    "korridoren": {"pos": [0, 0, 0], "rot": 0},
+    "kupe3": {"pos": [2.56, 0, -0.45], "rot": -90},
+    "restaurangvagnen": {"pos": [0, 0, -8.34], "rot": 0},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "korridoren", "dorr": "d3"}, "till": {"rum": "kupe3", "dorr": "korridordorr"}, "typ": "dorr", "djup": 0.16, "svang_in": "kupe3", "skjut_riktning": 1},
+    {"fran": {"rum": "korridoren", "dorr": "restdorr"}, "till": {"rum": "restaurangvagnen", "dorr": "dorr"}, "typ": "dorr", "djup": 0.24, "svang_in": "restaurangvagnen", "skjut_riktning": 1},
+  ],
+}
 
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'nattaget-mot-narvik.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)

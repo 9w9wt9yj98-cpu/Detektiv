@@ -1,7 +1,7 @@
 // Förhör och dokument: markera två utsagor, textstycken eller fynd som inte kan vara sanna samtidigt – ”Invänd!”.
 import { har, fyndMap } from '../motor/fall.js';
 import { vagTill, pekarText } from '../motor/vagledning.js';
-import { esc, medaljong, html, $, $$ } from '../vyer/gemensamt.js';
+import { esc, medaljong, dokIkon, fyndIkon, html, $, $$ } from '../vyer/gemensamt.js';
 
 const nyckel = (a, b) => [a, b].sort().join('|');
 
@@ -60,11 +60,12 @@ export function rendera(sida, m, ctx) {
       if (!ms.dok || !agda.some((d) => d.id === ms.dok)) ms.dok = agda[0]?.id || null;
       const d = agda.find((x) => x.id === ms.dok);
       const ej = (p.dokument || []).filter((x) => !har(st, x.id));
+      const pek = ej.length ? vagTill(f, st, ej[0].id) : null;
       innehall = `<div class="jf-dokval">${agda.map((x) => {
           const antal = (x.stycken || []).filter((s) => s.id && valda.includes(s.id)).length;
-          return `<button class="chip ${x.id === ms.dok ? 'vald' : ''}" data-dok="${x.id}">${esc(x.ikon || '📄')} ${esc(x.titel)}${antal ? ' •' : ''}</button>`;
+          return `<button class="chip ${x.id === ms.dok ? 'vald' : ''}" data-dok="${x.id}">${dokIkon(14)} ${esc(x.titel)}${antal ? ' •' : ''}</button>`;
         }).join('')}</div>
-        ${ej.length ? `<p class="jf-okand">${ej.length} ${ej.length === 1 ? 'dokument' : 'dokument'} till finns någonstans på platsen.</p>` : ''}
+        ${ej.length ? `<p class="jf-okand">${ej.length} dokument till finns någonstans på platsen.${pek ? ' ' + esc(pekarText(pek)) : ''}</p>` : ''}
         ${d ? `<article class="dokument stil-${d.stil || 'hand'}"><h4>${esc(d.titel)}</h4>${d.underrubrik ? `<p class="dok-under">${esc(d.underrubrik)}</p>` : ''}
           ${(d.stycken || []).map((s) => s.id
             ? `<button class="jf-post stycke ${valda.includes(s.id) ? 'vald' : ''} ${ms.markerade.includes(s.id) ? 'markerad' : ''} ${s.stil ? 'st-' + s.stil : ''}" data-id="${s.id}">${esc(s.text)}</button>`
@@ -75,9 +76,9 @@ export function rendera(sida, m, ctx) {
     sida.innerHTML = `<div class="jamfor ${dokument ? 'dok' : 'forhor'}">
       <p class="instruktion">${esc(p.instruktion || (dokument ? 'Läs dokumenten noga. Tryck på två stycken – eller ett stycke och ett fynd – som inte kan stämma samtidigt, och tryck på Invänd!' : 'Tryck på en utsaga och sedan på en annan utsaga eller ett fynd som den inte kan stämma med. Tryck sedan på Invänd!'))}</p>
       <p class="jf-status">Motsägelser hittade: <strong>${st0.hittade} av ${st0.totalt}</strong>${st0.klar ? ' ✓' : ''}${st0.extra ? ` <em>(+${st0.extra} extra)</em>` : ''}</p>
-      ${hittade.length ? `<ul class="jf-hittade">${hittade.map((x) => `<li><strong>Motsägelse:</strong> ${esc(x.text)}${x.ger_fynd && fynd[x.ger_fynd] ? ` <span class="fyndchip">${esc(fynd[x.ger_fynd].ikon || '')} ${esc(fynd[x.ger_fynd].titel)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+      ${hittade.length ? `<ul class="jf-hittade">${hittade.map((x) => `<li><strong>Motsägelse:</strong> ${esc(x.text)}${x.ger_fynd && fynd[x.ger_fynd] ? ` <span class="fyndchip">${fyndIkon(fynd[x.ger_fynd], 14)} ${esc(fynd[x.ger_fynd].titel)}</span>` : ''}</li>`).join('')}</ul>` : ''}
       ${innehall}
-      ${fyndChips.length ? `<details class="jf-fynd" ${valda.some((v) => fynd[v]) ? 'open' : ''}><summary>Invänd med ett fynd (${fyndChips.length})</summary><div class="chips">${fyndChips.map((id) => `<button class="jf-post chip ${valda.includes(id) ? 'vald' : ''}" data-id="${id}">${esc(fynd[id].ikon || '')} ${esc(fynd[id].titel)}</button>`).join('')}</div></details>` : ''}
+      ${fyndChips.length ? `<details class="jf-fynd" ${valda.some((v) => fynd[v]) ? 'open' : ''}><summary>Invänd med ett fynd (${fyndChips.length})</summary><div class="chips">${fyndChips.map((id) => `<button class="jf-post chip ${valda.includes(id) ? 'vald' : ''}" data-id="${id}">${fyndIkon(fynd[id], 14)} ${esc(fynd[id].titel)}</button>`).join('')}</div></details>` : ''}
       <div class="jf-val ${valda.length ? 'aktiv' : ''}">
         ${besked ? `<p class="jf-besked ${besked.ok ? 'ok' : 'fel'}">${esc(besked.text)}</p>` : ''}
         <div class="jf-platser">${[0, 1].map((i) => `<div class="jf-plats ${valda[i] ? 'fylld' : ''}">${valda[i] ? esc(kortText(valda[i])) : i === 0 ? 'Välj något att invända mot …' : '… och något som motsäger det'}</div>`).join('<span class="jf-mot">↔</span>')}</div>

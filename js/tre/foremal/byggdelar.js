@@ -4,27 +4,61 @@ import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
 import { mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
 
+function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
+  const n = Math.max(2, antal);
+  const segX = Math.max(12, n * 5);
+  const geo = new THREE.PlaneGeometry(bredd, hojd, segX, 6);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i), py = pos.getY(i);
+    const u = (px / bredd) + 0.5;
+    const v = 0.5 - (py / hojd); // 0 vid stång, 1 vid golv
+    const veckDjup = 0.020 + v * 0.008;
+    const dz = Math.sin(u * Math.PI * n * 2) * veckDjup + Math.sin(v * Math.PI) * 0.008;
+    pos.setZ(i, dz);
+  }
+  geo.computeVertexNormals();
+  const tygMat = mat('#ffffff', { map: T.tyg('#' + m.color.getHexString()), glans: 0.95, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, tygMat);
+  mesh.position.set(x, yMitt, z);
+  g.add(mesh);
+}
+
 function dorr(d) {
   const g = new THREE.Group();
-  const m = mat(d.farg || '#4a2c16');
-  const karmM = mat(MORKTRA);
-  box(g, 1.2, 0.1, 0.12, karmM, 0, 2.3, 0.03);
-  box(g, 0.1, 2.3, 0.12, karmM, -0.55, 1.15, 0.03);
-  box(g, 0.1, 2.3, 0.12, karmM, 0.55, 1.15, 0.03);
+  const farg = d.farg || '#4a2c16';
+  const m = mat('#ffffff', { map: T.traDorr(farg), glans: 0.62 });
+  const spegelFarg = '#' + new THREE.Color(farg).multiplyScalar(0.76).getHexString();
+  const spegelM = mat('#ffffff', { map: T.traDorr(spegelFarg), glans: 0.66 });
+  const listM = mat('#' + new THREE.Color(farg).multiplyScalar(0.55).getHexString(), { glans: 0.58 });
+  const karmM = mat('#ffffff', { map: T.traDorr(MORKTRA), glans: 0.58 });
+  box(g, 1.2, 0.1, 0.12, karmM, 0, 2.29, 0.03);
+  box(g, 0.1, 2.34, 0.12, karmM, -0.55, 1.17, 0.03);
+  box(g, 0.1, 2.34, 0.12, karmM, 0.55, 1.17, 0.03);
   let blad = null;
   if (!d.utanBlad) {
-    blad = new THREE.Group(); blad.position.set(-0.5, 0, 0.03); g.add(blad);
-    box(blad, 1.0, 2.2, 0.06, m, 0.5, 1.1, 0);
-    const spegelM = mat('#3a2210'), mM = massing(), halM = mat('#111');
+    blad = new THREE.Group(); blad.position.set(-0.51, 0, 0.03); g.add(blad);
+    box(blad, 1.02, 2.25, 0.06, m, 0.51, 1.125, 0);
+    const mM = massing(), halM = mat('#111');
+    // Två mässingsgångjärn på gångjärnssidan
+    for (const gy of [0.42, 1.82]) cyl(blad, 0.011, 0.011, 0.09, mM, 0.01, gy, 0.032, 8);
     for (const s of [1, -1]) {
-      for (const y of [0.55, 1.6]) box(blad, 0.7, 0.7, 0.02, spegelM, 0.5, y, s * 0.035);
-      box(blad, 0.1, 0.22, 0.02, mM, 0.88, 1.0, s * 0.05);
-      sph(blad, 0.035, mM, 0.88, 1.06, s * 0.08, 8);
-      box(blad, 0.02, 0.05, 0.01, halM, 0.88, 0.95, s * 0.065);
+      // Fasade spegelramar och innerfält på båda sidor
+      for (const [y, sh] of [[0.52, 0.68], [1.58, 0.80]]) {
+        box(blad, 0.72, sh, 0.014, listM, 0.51, y, s * 0.031);
+        box(blad, 0.62, sh - 0.1, 0.016, spegelM, 0.51, y, s * 0.035);
+      }
+      // Långskylt, nyckelhål och L-format mässingshandtag (rosett + hals + tryckarm)
+      box(blad, 0.052, 0.21, 0.01, mM, 0.89, 1.01, s * 0.036);
+      cyl(blad, 0.016, 0.016, 0.014, mM, 0.89, 1.055, s * 0.044, 10).rotation.x = Math.PI / 2;
+      cyl(blad, 0.0085, 0.0085, 0.048, mM, 0.89, 1.055, s * 0.068, 8).rotation.x = Math.PI / 2;
+      const arm = cyl(blad, 0.01, 0.008, 0.115, mM, 0.838, 1.055, s * 0.088, 8);
+      arm.rotation.z = Math.PI / 2;
+      box(blad, 0.014, 0.038, 0.008, halM, 0.89, 0.945, s * 0.042);
     }
     if (d.oppen) blad.rotation.y = -(d.oppen === true ? 0.9 : d.oppen);
   }
-  if (d.morker && !d.genomgang) plan(g, 1.0, 2.2, mat('#0e0904'), 0, 1.1, 0.005);
+  if (d.morker && !d.genomgang) plan(g, 1.02, 2.25, mat('#0e0904'), 0, 1.125, 0.005);
   return { grupp: g, blad, kollision: false };
 }
 
@@ -34,28 +68,45 @@ function kallardorr(d, ctx) {
 
 function kupedorr(d) {
   const g = new THREE.Group();
-  const tra = mat(d.farg || MAHOGNY), ram = mat('#2a120a');
+  const farg = d.farg || MAHOGNY;
+  const tra = mat('#ffffff', { map: T.traDorr(farg), glans: 0.56 }), ram = mat('#2a120a', { glans: 0.58 });
+  const mM = massing();
   box(g, 0.95, 0.08, 0.1, ram, 0, 2.06, 0.03); box(g, 0.07, 2.06, 0.1, ram, -0.47, 1.03, 0.03); box(g, 0.07, 2.06, 0.1, ram, 0.47, 1.03, 0.03);
-  const blad = new THREE.Group(); blad.position.set(d.oppen ? 0.55 : 0, 0, 0.04); g.add(blad);
-  box(blad, 0.86, 2.0, 0.05, tra, 0, 1.0, 0);
-  plan(blad, 0.5, 0.5, mat('#ffffff', { map: T.lader('#5a3020') }), 0, 1.45, 0.027);
-  box(blad, 0.05, 0.2, 0.03, massing(), 0.36, 1.0, 0.04);
+  // Övre skjutskena från vänster karm till öppet blads kant (sticker inte ut i luften)
+  box(g, 1.42, 0.024, 0.026, mM, 0.24, 2.02, 0.068);
+  let blad = null;
+  if (!d.utanBlad) {
+    blad = new THREE.Group(); blad.position.set(d.oppen ? 0.55 : 0, 0, 0.04); g.add(blad);
+    box(blad, 0.86, 2.0, 0.05, tra, 0, 1.0, 0);
+    const laderMat = mat('#ffffff', { map: T.lader('#5a3020'), glans: 0.74 });
+    const listM = mat('#241008', { glans: 0.55 });
+    for (const s of [1, -1]) {
+      box(blad, 0.56, 0.56, 0.012, listM, 0, 1.45, s * 0.025);
+      const spegel = plan(blad, 0.5, 0.5, laderMat, 0, 1.45, s * 0.032);
+      if (s < 0) spegel.rotation.y = Math.PI;
+      // Nedre träfyllning
+      box(blad, 0.56, 0.62, 0.01, listM, 0, 0.56, s * 0.024);
+      // Infällt skjuthandtag i mässing
+      box(blad, 0.052, 0.16, 0.01, mM, 0.35, 1.0, s * 0.029);
+      box(blad, 0.024, 0.1, 0.008, mat('#1e140e'), 0.35, 1.0, s * 0.033);
+    }
+    if (d.kedja) {
+      const k = mat('#c9c2b0', { emissive: '#333' });
+      const ogla = (x, y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.005, 4, 8), k); t.position.set(x, y, 0.08); blad.add(t); };
+      box(blad, 0.08, 0.03, 0.02, mM, 0.3, 1.25, 0.05);
+      if (d.kedja === 'hakad') for (let i = 0; i < 6; i++) ogla(0.32 + i * 0.03, 1.25 - (i % 2) * 0.01);
+      else { for (let i = 0; i < 4; i++) ogla(0.3, 1.22 - i * 0.032); }
+      box(g, 0.05, 0.08, 0.03, mM, 0.5, 1.25, 0.07);
+    }
+  }
   if ((d.morker || d.oppen) && !d.genomgang) plan(g, 0.86, 2.0, mat('#0d0805'), d.oppen ? -0.2 : 0, 1.0, 0.012);
   if (d.nummer) { plan(g, 0.16, 0.12, mat('#ffffff', { map: T.skylt(String(d.nummer), { bredd: 128, hojd: 96, grund: '#d8b26a', storlek: 60 }) }), 0, 2.2, 0.05); }
-  if (d.kedja) {
-    const k = mat('#c9c2b0', { emissive: '#333' });
-    const ogla = (x, y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.005, 4, 8), k); t.position.set(x, y, 0.08); blad.add(t); };
-    box(blad, 0.08, 0.03, 0.02, massing(), 0.3, 1.25, 0.05);
-    if (d.kedja === 'hakad') for (let i = 0; i < 6; i++) ogla(0.32 + i * 0.03, 1.25 - (i % 2) * 0.01);
-    else { for (let i = 0; i < 4; i++) ogla(0.3, 1.22 - i * 0.032); }
-    box(g, 0.05, 0.08, 0.03, massing(), 0.5, 1.25, 0.07);
-  }
   return { grupp: g, blad, skjut: true, kollision: false, haloPos: new THREE.Vector3(0.2, 1.3, 0.2) };
 }
 
 function mellandorr(d) {
   const g = new THREE.Group();
-  const tra = mat(d.farg || '#55291a');
+  const tra = mat('#ffffff', { map: T.traDorr(d.farg || '#55291a'), glans: 0.62 });
   box(g, 0.7, 0.06, 0.08, mat('#2a120a'), 0, 1.93, 0.02);
   box(g, 0.62, 1.9, 0.05, tra, 0, 0.95, 0.03);
   for (const y of [0.5, 1.35]) box(g, 0.44, 0.6, 0.02, mat('#3e1c10'), 0, y, 0.06);
@@ -92,10 +143,12 @@ function fonster(d) {
     if (oppen) p.rotation.y = sgn * -1.1;
   };
   bage(-W / 2, false); bage(W / 2, !!d.oppet);
-  const gard = mat('#d8c8a4');
-  box(g, 0.32, 2.5, 0.08, gard, -W / 2 - 0.3, 1.3, 0.16);
-  box(g, 0.32, 2.5, 0.08, gard, W / 2 + 0.3, 1.3, 0.16);
-  box(g, W + 1.1, 0.05, 0.05, massing(), 0, 2.6, 0.18);
+  const gard = mat('#d4c7ae', { glans: 0.94 });
+  gardinDraperi(g, -W / 2 - 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
+  gardinDraperi(g, W / 2 + 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
+  const stang = cyl(g, 0.016, 0.016, W + 0.92, massing(), 0, 2.58, 0.155, 8);
+  stang.rotation.z = Math.PI / 2;
+  for (const sx of [-1, 1]) sph(g, 0.028, massing(), sx * (W / 2 + 0.47), 2.58, 0.155, 8);
   return { grupp: g, kollision: false };
 }
 
@@ -109,9 +162,12 @@ function tagfonster(d) {
   box(g, 0.06, H, 0.08, ram, -W / 2 - 0.03, y0 + H / 2, 0.03); box(g, 0.06, H, 0.08, ram, W / 2 + 0.03, y0 + H / 2, 0.03);
   box(g, W, 0.03, 0.04, ram, 0, y0 + H * 0.72, 0.03);
   if (d.isig !== false) box(g, W - 0.02, 0.025, 0.05, mat('#dfe8f0', { emissive: '#1c2430' }), 0, y0 + 0.012, 0.05);
-  const gard = mat(d.gardin || '#2e3a5a');
-  box(g, 0.2, H + 0.25, 0.04, gard, -W / 2 - 0.1, y0 + H / 2 + 0.05, 0.09); box(g, 0.2, H + 0.25, 0.04, gard, W / 2 + 0.1, y0 + H / 2 + 0.05, 0.09);
-  if (d.gardinspringa) box(g, W * 0.42, H * 0.95, 0.03, gard, -W * 0.27, y0 + H / 2, 0.07);
+  const gard = mat(d.gardin || '#2e3a5a', { glans: 0.94 });
+  gardinDraperi(g, -W / 2 - 0.055, y0 + H / 2 + 0.04, 0.065, 0.14, H + 0.22, gard, 3);
+  gardinDraperi(g, W / 2 + 0.055, y0 + H / 2 + 0.04, 0.065, 0.14, H + 0.22, gard, 3);
+  if (d.gardinspringa) gardinDraperi(g, -W * 0.27, y0 + H / 2, 0.055, W * 0.42, H * 0.95, gard, 4);
+  const stang = cyl(g, 0.01, 0.01, W + 0.28, massing(), 0, y0 + H + 0.15, 0.072, 6);
+  stang.rotation.z = Math.PI / 2;
   return { grupp: g, kollision: false, haloPos: new THREE.Vector3(0, y0 + H / 2, 0.15) };
 }
 
@@ -134,10 +190,12 @@ function dagfonster(d) {
   // natt: true – mörker utanför (t.ex. nyårsnatten i fall 8) i stället för dagsljus.
   korsfonster(g, { W, H, y0, utsikt: d.natt ? T.natt() : T.dagsljus(), sken: d.natt ? '#0a0e12' : '#3a3a30', ram: mat(d.ram || VIT), karm: 0.06, sprojs: 0.04 });
   if (d.gardin) {
-    const tyg = mat(d.gardin === true ? '#e6dcc2' : d.gardin);
-    if (d.dragen) box(g, W + 0.2, H + 0.2, 0.03, tyg, 0, y0 + H / 2, 0.14);
-    else for (const sx of [-1, 1]) box(g, 0.26, H + 0.4, 0.04, tyg, sx * (W / 2 + 0.2), y0 + H / 2, 0.14);
-    box(g, W + 0.7, 0.03, 0.03, mat('#cfc4a8'), 0, y0 + H + 0.22, 0.16);
+    const tyg = mat(d.gardin === true ? '#dfd6c2' : d.gardin, { glans: 0.94 });
+    if (d.dragen) gardinDraperi(g, 0, y0 + H / 2, 0.125, W + 0.22, H + 0.24, tyg, 8);
+    else for (const sx of [-1, 1]) gardinDraperi(g, sx * (W / 2 + 0.16), y0 + H / 2, 0.125, 0.24, H + 0.36, tyg, 4);
+    const stang = cyl(g, 0.013, 0.013, W + 0.62, massing(), 0, y0 + H + 0.2, 0.135, 6);
+    stang.rotation.z = Math.PI / 2;
+    for (const sx of [-1, 1]) sph(g, 0.022, massing(), sx * (W / 2 + 0.32), y0 + H + 0.2, 0.135, 6);
   }
   return { grupp: g, kollision: false };
 }

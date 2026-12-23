@@ -1491,5 +1491,44 @@
         ]
       }
     ]
+  },
+  "planritning": {
+    "rum": {
+      "korridoren": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      "salongen": {
+        "pos": [
+          -7.8,
+          1.4,
+          1.7
+        ],
+        "rot": 90
+      }
+    },
+    "kopplingar": [
+      {
+        "fran": {
+          "rum": "salongen",
+          "dorr": "trappan"
+        },
+        "till": {
+          "rum": "korridoren",
+          "dorr": "trappan"
+        },
+        "typ": "trappa",
+        "bredd": 1.3,
+        "smyg": 0.12,
+        "vilplan_uppe": 0.78,
+        "vilplan_nere": 0.72,
+        "steg": 7,
+        "lopare": true
+      }
+    ]
   }
 }

@@ -27,6 +27,61 @@ export function bokIkon() {
 export function hemIkon() {
   return `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M8 13v13h6v-7h4v7h6V13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 }
+export function ljudIkon(pa = true, storlek = 20) {
+  return `<svg width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+    ${pa ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>' : '<path d="M22 9l-6 6M16 9l6 6"/>'}</svg>`;
+}
+export function sokIkon(storlek = 18) {
+  return `<svg width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>`;
+}
+export function dorrIkon(storlek = 18) {
+  return `<svg width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M13 4h6v16h-6M5 20V4l8-2v20l-8-2z"/><circle cx="10.5" cy="12" r=".8" fill="currentColor"/></svg>`;
+}
+export function lasIkon(storlek = 16) {
+  return `<svg width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+}
+export function kartaIkon(storlek = 15) {
+  return `<svg class="ui-ikon" width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>`;
+}
+export function klockaIkon(storlek = 15) {
+  return `<svg class="ui-ikon" width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.8M9 2h6M12 2v3"/></svg>`;
+}
+export function dokIkon(storlek = 14) {
+  return `<svg class="ui-ikon" width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 3h9l4 4v14H6V3z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>`;
+}
+export function fyndIkon(x, storlek = 18) {
+  const s = `${x?.ikon || ''} ${x?.titel || ''} ${x?.id || ''}`.toLowerCase();
+  let path;
+  if (x?.typ === 'nyckel' || /nyckel|🔑|🗝|lås|kedja|regel|sigill|spärr/.test(s)) {
+    path = '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M18.5 4.5l2.5 2.5"/>';
+  } else if (/klocka|tid|timme|minut|ur\b|pendyl|⏰|⌚|🕰|📅|dag/.test(s)) {
+    path = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.8M9 2h6"/>';
+  } else if (/fot|spår|sko|stövel|känga|👣|🥾/.test(s)) {
+    path = '<ellipse cx="9" cy="9" rx="2.5" ry="4"/><path d="M7.5 15c0 1.4 3 1.4 3 0"/><ellipse cx="15" cy="14" rx="2.5" ry="4"/><path d="M13.5 20c0 1.2 3 1.2 3 0"/>';
+  } else if (/glas|vin|flaska|dryck|gift|mugg|skål|tallrik|mat|buffé|brud|🍷|🍸|🍽|🥂|🍾/.test(s)) {
+    path = '<path d="M7 3h10l-1 6a4 4 0 0 1-8 0L7 3zM12 13v7M8 20h8"/>';
+  } else if (/foto|bild|kamera|repro|film|negative|📷|📸/.test(s)) {
+    path = '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>';
+  } else if (/brev|bok|dagbok|logg|papper|not|journal|protokoll|lapp|skuldsedel|utkast|penna|bläck|blyerts|📄|📜|📝|✉|📔|📓|✒|🖋|✍/.test(s)) {
+    path = '<path d="M6 3h9l4 4v14H6V3z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>';
+  } else if (/person|vittne|utsaga|säger|alibi|hör|röst|👤|🗣|👂/.test(s)) {
+    path = '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>';
+  } else if (/kniv|blod|slag|blåmärke|död|kropp|mord|vapen|ben|spjäl|skada|⚠|🩸|☠/.test(s)) {
+    path = '<path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17h.01"/>';
+  } else if (/dörr|trappa|fönster|lucka|karta|🚪|🪟|🗺/.test(s)) {
+    path = '<path d="M13 4h6v16h-6M5 20V4l8-2v20l-8-2z"/><circle cx="10.5" cy="12" r=".8" fill="currentColor"/>';
+  } else {
+    path = '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>';
+  }
+  return `<svg class="ui-ikon" width="${storlek}" height="${storlek}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
 
 const MEDALJONG_TONER = [
   ['#6a4728', '#2b1a0a'], // varm umbra

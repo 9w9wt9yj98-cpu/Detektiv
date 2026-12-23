@@ -294,11 +294,47 @@ function fotspar(d) {
 
 function taeckt(d) {
   const g = new THREE.Group();
-  const m = mat(d.farg || '#6a6458');
-  const kropp = box(g, 0.48, 0.18, 1.5, m, 0, 0.09, 0.05); void kropp;
-  const h = sph(g, 0.15, m, 0, 0.12, -0.78, 8); h.scale.set(1, 0.8, 1);
-  for (const sx of [-1, 1]) { const f = sph(g, 0.09, m, sx * 0.1, 0.13, 0.8, 6); f.scale.set(1, 1.3, 1); }
-  box(g, 0.52, 0.02, 1.7, mat('#5d574c'), 0, 0.01, 0);
+  const farg = d.farg || '#5c564b';
+  const m = mat('#ffffff', { map: T.tyg(farg), glans: 0.96, side: THREE.DoubleSide });
+  const kantM = mat('#' + new THREE.Color(farg).multiplyScalar(0.80).getHexString(), { glans: 0.96 });
+  // Formad kropp under tjock yllefilt: axlar/bål, smalare ben, diskret huvudform och tältveck vid fötterna
+  const bal = new THREE.Mesh(new THREE.CapsuleGeometry(0.185, 0.56, 6, 14), m);
+  bal.rotation.x = Math.PI / 2;
+  bal.scale.set(1.22, 1, 0.58);
+  bal.position.set(0, 0.105, -0.18);
+  g.add(bal);
+  const ben = new THREE.Mesh(new THREE.CapsuleGeometry(0.145, 0.62, 6, 12), m);
+  ben.rotation.x = Math.PI / 2;
+  ben.scale.set(1.08, 1, 0.56);
+  ben.position.set(0, 0.088, 0.34);
+  g.add(ben);
+  const huvud = sph(g, 0.125, m, 0, 0.105, -0.74, 14);
+  huvud.scale.set(0.95, 0.72, 1.15);
+  // Mjukt tältveck över fötterna
+  const fotA = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.14, 5, 10), m);
+  fotA.rotation.x = 0.25;
+  fotA.position.set(-0.075, 0.115, 0.72);
+  fotA.scale.set(0.85, 1.0, 0.72);
+  g.add(fotA);
+  const fotB = fotA.clone();
+  fotB.position.set(0.08, 0.11, 0.71);
+  fotB.rotation.z = -0.16;
+  g.add(fotB);
+  // Mjukt nedfallande filtkant runt konturen (ingen hård skolåda)
+  const kjolGeo = new THREE.PlaneGeometry(0.62, 1.72, 10, 14);
+  const kp = kjolGeo.attributes.position;
+  for (let i = 0; i < kp.count; i++) {
+    const px = kp.getX(i), py = kp.getY(i);
+    const nx = Math.abs(px) / 0.31;
+    const ny = Math.abs(py) / 0.86;
+    const yFall = Math.max(0.008, (1 - nx * nx * 0.85) * 0.072 * (1 - ny * ny * 0.35));
+    kp.setZ(i, yFall + Math.sin(py * 9 + px * 5) * 0.006);
+  }
+  kjolGeo.computeVertexNormals();
+  const kjol = new THREE.Mesh(kjolGeo, kantM);
+  kjol.rotation.x = -Math.PI / 2;
+  kjol.position.set(0, 0.008, -0.02);
+  g.add(kjol);
   return { grupp: g, kollision: false };
 }
 

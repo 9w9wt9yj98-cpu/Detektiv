@@ -2,7 +2,7 @@
 // visar när någon skulle behöva vara på två ställen samtidigt, och låter spelaren pröva varje person mot brottstiden.
 import { har, fyndMap, personMap } from '../motor/fall.js';
 import { vagTill, pekarText } from '../motor/vagledning.js';
-import { esc, medaljong, $, $$ } from '../vyer/gemensamt.js';
+import { esc, medaljong, kartaIkon, klockaIkon, $, $$ } from '../vyer/gemensamt.js';
 
 /** "22.40" → minuter efter midnatt. Timmar före 12 räknas som efter midnatt (natten). */
 export function minuter(t) {
@@ -150,9 +150,9 @@ export function rendera(sida, m, ctx) {
     sida.innerHTML = `<div class="tidslinje">
       <p class="instruktion">${esc(p.instruktion || 'Tryck på ett tidskort och sedan på den person det gäller. Gångtiderna räknas ut åt dig.')}</p>
       <p class="jf-status">Klart: <strong>${s0.hittade} av ${s0.totalt}</strong>${s0.klar ? ' ✓' : ''}</p>
-      <details class="tl-tabell"><summary>🗺️ Gångtider i minuter</summary><table>${(p.gangtider || []).map(([a, b, t]) => `<tr><td>${esc(plats(a))} ↔ ${esc(plats(b))}</td><td>${t}</td></tr>`).join('')}</table></details>
-      <p class="tl-brottrad">${brottKant() && p.brott ? `🕰️ <strong>Brottstiden:</strong> ${esc(p.brott.fran)}–${esc(p.brott.till)} i ${esc(plats(p.brott.plats))}` : '🕰️ Brottstiden är inte fastställd än. Besvara frågan under Slutsatser när du har tre oberoende källor.'}</p>
-      <div class="tl-hog">${ejLagda.length ? `<p class="tl-hogrubrik">Tidskort att lägga (${ejLagda.length}):</p>` : ''}${ejLagda.map((k) => `<button class="tl-kort ${k.typ || 'fakta'} ${vald === k.id ? 'vald' : ''}" data-kort="${k.id}"><span class="tl-tid">${esc(k.fran)}${k.till ? '–' + esc(k.till) : ''}</span> ${esc(k.ikon || '')} ${esc(k.titel)}<small>${esc(k.text || '')}${k.kalla ? ` (${esc(k.kalla)})` : ''}</small></button>`).join('')}
+      <details class="tl-tabell"><summary>${kartaIkon(15)} Gångtider i minuter</summary><table>${(p.gangtider || []).map(([a, b, t]) => `<tr><td>${esc(plats(a))} ↔ ${esc(plats(b))}</td><td>${t}</td></tr>`).join('')}</table></details>
+      <p class="tl-brottrad">${brottKant() && p.brott ? `${klockaIkon(15)} <strong>Brottstiden:</strong> ${esc(p.brott.fran)}–${esc(p.brott.till)} i ${esc(plats(p.brott.plats))}` : `${klockaIkon(15)} Brottstiden är inte fastställd än. Besvara frågan under Slutsatser när du har tre oberoende källor.`}</p>
+      <div class="tl-hog">${ejLagda.length ? `<p class="tl-hogrubrik">Tidskort att lägga (${ejLagda.length}):</p>` : ''}${ejLagda.map((k) => `<button class="tl-kort ${k.typ || 'fakta'} ${vald === k.id ? 'vald' : ''}" data-kort="${k.id}"><span class="tl-tid">${esc(k.fran)}${k.till ? '–' + esc(k.till) : ''}</span> ${esc(k.titel)}<small>${esc(k.text || '')}${k.kalla ? ` (${esc(k.kalla)})` : ''}</small></button>`).join('')}
         ${!ejLagda.length && !okanda.length ? '<p class="jf-okand">Alla tidskort ligger på plats.</p>' : ''}
         ${okanda.length ? `<p class="jf-okand">${okanda.length} tidskort till finns att hitta.${pek ? ' ' + esc(pekarText(pek)) : ''}</p>` : ''}</div>
       <div class="bj-besked-ruta ${besked ? 'aktiv' : ''}">${besked ? `<p class="jf-besked ${besked.ok ? 'ok' : besked.neutral ? 'neutral' : 'fel'}">${esc(besked.text)}</p>` : `<p class="jf-besked neutral">${vald ? '→ Tryck på ”Lägg här” hos den person kortet gäller.' : 'Tryck på ett tidskort.'}</p>`}</div>

@@ -1,7 +1,7 @@
 // Sammanhängande hus: dörrhål i väggar, träklädda dörrsmygar och gåbara trapphus
 // som binder ihop rum placerade enligt fallets `planritning`.
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { mat, box, cyl, massing, slaIhop, MORKTRA } from './foremal/grund.js';
+import { mat, box, cyl, sph, massing, slaIhop, MORKTRA } from './foremal/grund.js';
 import * as T from './texturer.js';
 
 const INGEN_TRAFF = () => {};
@@ -115,10 +115,12 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
       }
     }
 
-    // 2. Taklist (oavbruten längs hela väggen)
-    const taklist = new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, 0.06), taklistMat);
-    taklist.position.set(0, H - 0.05, 0.03);
-    vaggGrupp.add(taklist);
+    // 2. Taklist (oavbruten längs hela väggen, endast inomhusrum med tak)
+    if (rum.tak !== false && rum.panel !== false) {
+      const taklist = new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, 0.06), taklistMat);
+      taklist.position.set(0, H - 0.05, 0.03);
+      vaggGrupp.add(taklist);
+    }
 
     // 3. Bröstpanel (klipps runt dörrhålen så panelen inte skär genom öppningen)
     if (rum.panel !== false) {
@@ -147,10 +149,10 @@ export function byggDorrSmyg(scen, punktA, punktB, { hojd = 2.26, bredd = 1.06, 
   const tjock = 0.06;
   const m = mat(farg);
   // Vänster och höger smygvägg
-  box(g, tjock, hojd + tjock, djup + 0.02, m, -bredd / 2 - tjock / 2, hojd / 2, 0);
-  box(g, tjock, hojd + tjock, djup + 0.02, m, bredd / 2 + tjock / 2, hojd / 2, 0);
+  box(g, tjock, hojd + tjock, djup + 0.04, m, -bredd / 2 - tjock / 2, hojd / 2, 0);
+  box(g, tjock, hojd + tjock, djup + 0.04, m, bredd / 2 + tjock / 2, hojd / 2, 0);
   // Överstycke (smygtak)
-  box(g, bredd + tjock * 2, tjock, djup + 0.02, m, 0, hojd + tjock / 2, 0);
+  box(g, bredd + tjock * 2, tjock, djup + 0.04, m, 0, hojd + tjock / 2, 0);
   // Låg fasad ektröskel
   if (troskel) box(g, bredd + 0.04, 0.022, djup + 0.04, mat('#4e321a'), 0, 0.011, 0);
   slaIhop(g);
@@ -163,7 +165,19 @@ export function byggDorrSmyg(scen, punktA, punktB, { hojd = 2.26, bredd = 1.06, 
  * Bygger ett komplett, tätt och upplyst trapphus mellan två dörrar i världskoordinater.
  * Stöder axelriktad trappa längs Z (t.ex. Fall 1: sovrummet y=1.6 → köksgången y=0.0).
  */
-export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = {}) {
+export function byggTrappa(scen, koppling, pA, pB, { rumUppe: rumA, rumNere: rumB } = {}) {
+  const vand = pA.y < pB.y;
+  const pUppe = vand ? pB : pA;
+  const pNere = vand ? pA : pB;
+  const refUppe = vand ? koppling.till : koppling.fran;
+  const refNere = vand ? koppling.fran : koppling.till;
+  const rumUppe = vand ? rumB : rumA;
+  const rumNere = vand ? rumA : rumB;
+  const arSten = koppling.stil === 'sten';
+  const harLopare = !arSten && koppling.lopare !== false;
+  const golvTypUppe = typeof rumUppe?.golv === 'object' ? rumUppe.golv.typ : (arSten ? 'sten' : 'tra');
+  const golvTypNere = typeof rumNere?.golv === 'object' ? rumNere.golv.typ : (arSten ? 'sten' : 'tra');
+
   const g = new THREE.Group();
   const smyg = koppling.smyg ?? 0.12;
   const vilUppe = koppling.vilplan_uppe ?? 0.88;
@@ -176,7 +190,7 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
   const totalL = Math.hypot(vx, vz);
   const rotY = Math.atan2(vx, vz); // lokal +Z pekar från övre mot nedre
   const yUppe = pUppe.y, yNere = pNere.y;
-  const dy = yUppe - yNere; // > 0 när pUppe är högre än pNere
+  const dy = yUppe - yNere; // >= 0 när pUppe är högre än pNere
   const stegStart = smyg + vilUppe;
   const stegSlut = totalL - smyg - vilNere;
   const stegL = Math.max(0.4, stegSlut - stegStart);
@@ -194,56 +208,80 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
   const pNereIn = new THREE.Vector3(
     pNere.x - (vx / totalL) * smyg, yNere, pNere.z - (vz / totalL) * smyg
   );
-  byggDorrSmyg(scen, pUppe, pUppeIn, { hojd: 2.25, bredd: 1.06, farg: '#3e2512' });
-  byggDorrSmyg(scen, pNereIn, pNere, { hojd: 2.25, bredd: 1.06, farg: '#3e2512' });
+  const smygFarg = arSten ? '#3e3d3a' : '#3e2512';
+  byggDorrSmyg(scen, pUppe, pUppeIn, { hojd: 2.25, bredd: 1.06, farg: smygFarg });
+  byggDorrSmyg(scen, pNereIn, pNere, { hojd: 2.25, bredd: 1.06, farg: smygFarg });
 
-  const tapetMat = mat('#ffffff', { map: T.tapet(rumNere?.tapet?.grund || '#b9a47e', rumNere?.tapet?.monster || '#8a7350'), glans: 0.92 });
+  const tapetMat = arSten
+    ? mat('#b8b0a0', { map: T.stenvagg(), glans: 0.92 })
+    : rumNere?.vagg === 'trapanel'
+      ? mat('#ffffff', { map: T.trapanel(rumNere.panelfarg || '#6a4e32'), glans: 0.85 })
+      : rumNere?.vagg === 'puts'
+        ? mat('#ffffff', { map: T.puts(rumNere.putsfarg || '#c8bfb0'), glans: 0.92 })
+        : mat('#ffffff', { map: T.tapet(rumNere?.tapet?.grund || '#b9a47e', rumNere?.tapet?.monster || '#8a7350'), glans: 0.92 });
+  const harPanel = !arSten && rumNere?.panel !== false && rumNere?.vagg !== 'trapanel';
   const panMat = mat('#ffffff', { map: T.panel(rumNere?.panel || '#4a3420'), glans: 0.55 });
-  const traMat = mat('#4e321c', { glans: 0.5 });
-  const trappNosMat = mat('#3e2614', { glans: 0.45 });
-  const takMat = mat('#ffffff', { map: T.tak() });
-  const lopareMat = mat('#ffffff', { map: T.matta(0), glans: 0.92 });
-  const mMat = massing();
-  const listMat = mat('#3a2412');
+  const traMat = arSten ? mat('#7d7870', { glans: 0.88 }) : mat('#4e321c', { glans: 0.5 });
+  const trappNosMat = arSten ? mat('#5d5852', { glans: 0.82 }) : mat('#3e2614', { glans: 0.45 });
+  const takMat = arSten ? mat('#9e9890', { map: T.puts('#8a857d'), glans: 0.94 }) : mat('#ffffff', { map: T.tak() });
+  const lopareTex = T.trapplopare();
+  const lopMatMedV = (vLen) => {
+    const tex = lopareTex.clone();
+    tex.repeat.set(1, Math.max(0.15, vLen / 0.8));
+    tex.needsUpdate = true;
+    return mat('#ffffff', { map: tex, glans: 0.94 });
+  };
+  const mMat = arSten ? mat('#2b2c30', { glans: 0.42, metall: 0.65 }) : massing();
+  const listMat = arSten ? mat('#25262a', { glans: 0.45, metall: 0.6 }) : mat('#3a2412');
+  const stenMeshar = [];
 
-  // 1. Övre vilplan (trägolv)
-  box(g, bredd + 0.08, 0.14, vilUppe + 0.06, mat('#ffffff', { map: T.traGolv(rumUppe?.golv || '#6b4a2c', [bredd / 2.2, vilUppe / 2.2]) }), 0, yUppe - 0.07, smyg + vilUppe / 2);
-  // Liten löpare över övre vilplanet fram till första steget
-  const lopBredd = 0.72;
-  const lopUppe = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, vilUppe + 0.02), lopareMat);
-  lopUppe.rotation.x = -Math.PI / 2;
-  lopUppe.position.set(0, yUppe + 0.006, smyg + vilUppe / 2);
-  g.add(lopUppe);
+  // 1. Övre vilplan
+  const uppeGolvMat = golvTypUppe === 'sten' || golvTypUppe === 'jarn' || arSten
+    ? mat('#ffffff', { map: T.sten([bredd / 1.2, vilUppe / 1.2]), glans: 0.85 })
+    : mat('#ffffff', { map: T.traGolv((typeof rumUppe?.golv === 'string' ? rumUppe.golv : rumUppe?.golv?.farg) || '#6b4a2c', [bredd / 2.2, vilUppe / 2.2]), glans: 0.5 });
+  const uppeGolv = box(g, bredd + 0.08, 0.14, vilUppe + 0.06, uppeGolvMat, 0, yUppe - 0.07, smyg + vilUppe / 2);
+  const lopBredd = Math.min(0.72, bredd * 0.52);
+  if (harLopare) {
+    const lopUppe = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, vilUppe + 0.02), lopMatMedV(vilUppe + 0.02));
+    lopUppe.rotation.x = -Math.PI / 2;
+    lopUppe.position.set(0, yUppe + 0.006, smyg + vilUppe / 2);
+    g.add(lopUppe);
+  }
 
-  // 2. Nedre vilplan (stengolv matchande köksgången)
-  box(g, bredd + 0.08, 0.14, vilNere + 0.06, mat('#ffffff', { map: T.sten([bredd / 1.2, vilNere / 1.2]) }), 0, yNere - 0.07, totalL - smyg - vilNere / 2);
+  // 2. Nedre vilplan
+  const nereGolvMat = golvTypNere === 'tra' && !arSten
+    ? mat('#ffffff', { map: T.traGolv((typeof rumNere?.golv === 'string' ? rumNere.golv : rumNere?.golv?.farg) || '#5a3e26', [bredd / 2.2, vilNere / 2.2]), glans: 0.5 })
+    : mat('#ffffff', { map: T.sten([bredd / 1.2, vilNere / 1.2]), glans: 0.85 });
+  const nereGolv = box(g, bredd + 0.08, 0.14, vilNere + 0.06, nereGolvMat, 0, yNere - 0.07, totalL - smyg - vilNere / 2);
 
-  // 3. Åtta riktiga trätrappsteg med trappnos, löpare och mässingsstång
+  // 3. Riktiga trappsteg med trappnos (och sömlös löpare + mässingsstång med fästen)
+  const lopStegMat = harLopare ? lopMatMedV(stegDjup + 0.02) : null;
+  const lopSattMat = harLopare ? lopMatMedV(stegHojd + 0.01) : null;
   for (let i = 0; i < stegAntal; i++) {
     const z0 = stegStart + i * stegDjup;
     const yTopp = yUppe - (i + 1) * stegHojd;
     const yBotten = yNere - 0.1;
     const bh = Math.max(0.1, yTopp - yBotten);
-    // Själva steget / sättsteget
-    box(g, bredd + 0.04, bh, stegDjup + 0.01, traMat, 0, yBotten + bh / 2, z0 + stegDjup / 2);
-    // Framskjutande trappnos
-    box(g, bredd + 0.04, 0.036, stegDjup + 0.03, trappNosMat, 0, yTopp - 0.018, z0 + stegDjup / 2 + 0.01);
-    // Plansteg löpare
-    const lp = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegDjup + 0.02), lopareMat);
-    lp.rotation.x = -Math.PI / 2;
-    lp.position.set(0, yTopp + 0.006, z0 + stegDjup / 2);
-    g.add(lp);
-    // Sättsteg löpare (bakom/ner från övre steg)
-    const ls = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegHojd + 0.01), lopareMat);
-    ls.position.set(0, yTopp + stegHojd / 2, z0 + 0.008);
-    g.add(ls);
-    // Mässingsstång i stegvecket
-    const stang = cyl(g, 0.008, 0.008, lopBredd + 0.08, mMat, 0, yTopp + 0.012, z0 + 0.012, 6);
-    stang.rotation.z = Math.PI / 2;
+    const stegM = box(g, bredd + 0.04, bh, stegDjup + 0.01, traMat, 0, yBotten + bh / 2, z0 + stegDjup / 2);
+    const nosM = box(g, bredd + 0.04, 0.036, stegDjup + 0.03, trappNosMat, 0, yTopp - 0.018, z0 + stegDjup / 2 + 0.01);
+    if (arSten) stenMeshar.push({ mesh: stegM, nos: false }, { mesh: nosM, nos: true });
+    if (harLopare) {
+      const lp = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegDjup + 0.02), lopStegMat);
+      lp.rotation.x = -Math.PI / 2;
+      lp.position.set(0, yTopp + 0.006, z0 + stegDjup / 2);
+      g.add(lp);
+      const ls = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegHojd + 0.01), lopSattMat);
+      ls.position.set(0, yTopp + stegHojd / 2, z0 + 0.008);
+      g.add(ls);
+      const stang = cyl(g, 0.008, 0.008, lopBredd + 0.08, mMat, 0, yTopp + 0.012, z0 + 0.012, 6);
+      stang.rotation.z = Math.PI / 2;
+      // Mässingsfästen i ändarna av varje trappstång
+      for (const sx of [-1, 1]) cyl(g, 0.013, 0.013, 0.018, mMat, sx * (lopBredd / 2 + 0.042), yTopp + 0.012, z0 + 0.012, 8).rotation.z = Math.PI / 2;
+    }
   }
 
-  // 4. Sidoväggar (tapet + lutande bröstpanel + golv-/smyglister)
-  const takHojdOver = 2.95;
+  // 4. Sidoväggar (tapet/sten/panel + ev. lutande bröstpanel + golv-/smyglister)
+  const takHojdOver = Math.min(3.1, Math.max(2.55, rumUppe?.hojd || 2.95));
   const yTakUppe = yUppe + takHojdOver;
   const yTakNere = yNere + takHojdOver;
   const zInStart = smyg, zInSlut = totalL - smyg;
@@ -270,52 +308,64 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
     v.rotation.y = rotW;
     g.add(v);
 
-    // Bröstpanel i 3 delar (övre vilplan, trappdel, nedre vilplan)
-    const panBredd = 0.03;
-    const pUppe = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(vilUppe + 0.04, 0.9, panBredd), 0, vilUppe, 0, 1, 1 / 1.6, 1), panMat);
-    pUppe.position.set(wx - s * 0.015, yUppe + 0.45, smyg + vilUppe / 2);
-    pUppe.rotation.y = rotW;
-    g.add(pUppe);
+    if (harPanel) {
+      // Bröstpanel i 3 delar (övre vilplan, trappdel, nedre vilplan)
+      const panBredd = 0.03;
+      const pUppe = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(vilUppe + 0.04, 0.9, panBredd), 0, vilUppe, 0, 1, 1 / 1.6, 1), panMat);
+      pUppe.position.set(wx - s * 0.015, yUppe + 0.45, smyg + vilUppe / 2);
+      pUppe.rotation.y = rotW;
+      g.add(pUppe);
 
-    const pNere = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(vilNere + 0.04, 0.9, panBredd), 0, vilNere, 0, 1, 1 / 1.6, 1), panMat);
-    pNere.position.set(wx - s * 0.015, yNere + 0.45, totalL - smyg - vilNere / 2);
-    pNere.rotation.y = rotW;
-    g.add(pNere);
+      const pNere = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(vilNere + 0.04, 0.9, panBredd), 0, vilNere, 0, 1, 1 / 1.6, 1), panMat);
+      pNere.position.set(wx - s * 0.015, yNere + 0.45, totalL - smyg - vilNere / 2);
+      pNere.rotation.y = rotW;
+      g.add(pNere);
 
-    // Lutande panel under trappdelen med polygon-shape så den följer stegen exakt
-    const shape = new THREE.Shape();
-    shape.moveTo(stegStart, yNere - 0.1);
-    shape.lineTo(stegSlut, yNere - 0.1);
-    shape.lineTo(stegSlut, yNere + 0.9);
-    shape.lineTo(stegStart, yUppe + 0.9);
-    shape.closePath();
-    const pLuta = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: panBredd, bevelEnabled: false }), panMat);
-    // Shape X = lokal Z, Shape Y = lokal Y, Extrude Z = lokal -X
-    pLuta.rotation.y = -Math.PI / 2;
-    pLuta.position.set(wx - (s < 0 ? -0.03 : 0), 0, 0);
-    // Placera panelskivan precis innanför sidoväggen
-    pLuta.position.x = s < 0 ? wx + 0.03 : wx;
-    g.add(pLuta);
+      // Lutande panel under trappdelen med polygon-shape så den följer stegen exakt
+      const shape = new THREE.Shape();
+      shape.moveTo(stegStart, yNere - 0.1);
+      shape.lineTo(stegSlut, yNere - 0.1);
+      shape.lineTo(stegSlut, yNere + 0.9);
+      shape.lineTo(stegStart, yUppe + 0.9);
+      shape.closePath();
+      const pLuta = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: panBredd, bevelEnabled: false }), panMat);
+      pLuta.rotation.y = -Math.PI / 2;
+      pLuta.position.set(s < 0 ? wx + 0.03 : wx, 0, 0);
+      g.add(pLuta);
+    }
 
-    // Ledstång på mässingskonsoler längs väggen
+    // Ledstång på konsoler längs väggen
     const lStart = new THREE.Vector3(wx - s * 0.075, panelTopp(stegStart - 0.3) + 0.08, stegStart - 0.3);
     const lSlut = new THREE.Vector3(wx - s * 0.075, panelTopp(stegSlut + 0.25) + 0.08, stegSlut + 0.25);
     const lMid = lStart.clone().add(lSlut).multiplyScalar(0.5);
     const lLen = lStart.distanceTo(lSlut);
     const lStang = cyl(g, 0.024, 0.024, lLen, listMat, lMid.x, lMid.y, lMid.z, 10);
     lStang.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), lSlut.clone().sub(lStart).normalize());
+    // Böjda väggreturer med mässingsrosett i båda ändar så ledstången inte slutar avkapad i luften
+    for (const kp of [lStart, lSlut]) {
+      const ande = sph(g, 0.024, listMat, kp.x, kp.y, kp.z, 8);
+      ande.userData.ejSkugga = true;
+      const retur = cyl(g, 0.020, 0.020, 0.075, listMat, wx - s * 0.038, kp.y, kp.z, 8);
+      retur.rotation.z = Math.PI / 2;
+      retur.userData.ejSkugga = true;
+      const rosett = cyl(g, 0.036, 0.036, 0.012, mMat, wx - s * 0.008, kp.y, kp.z, 10);
+      rosett.rotation.z = Math.PI / 2;
+      rosett.userData.ejSkugga = true;
+    }
     for (const t of [0.1, 0.5, 0.9]) {
       const kp = lStart.clone().lerp(lSlut, t);
       const konsol = box(g, 0.07, 0.025, 0.025, mMat, wx - s * 0.038, kp.y - 0.015, kp.z);
       konsol.userData.ejSkugga = true;
     }
 
-    // Mörk bröstlist ovanpå panelen i trappan
-    const bStart = new THREE.Vector3(wx - s * 0.026, yUppe + 0.91, stegStart);
-    const bSlut = new THREE.Vector3(wx - s * 0.026, yNere + 0.91, stegSlut);
-    const bMid = bStart.clone().add(bSlut).multiplyScalar(0.5);
-    const bBox = box(g, 0.04, 0.038, bStart.distanceTo(bSlut) + 0.02, listMat, bMid.x, bMid.y, bMid.z);
-    bBox.rotation.x = Math.atan2(dy, stegL);
+    if (harPanel) {
+      // Mörk bröstlist ovanpå panelen i trappan
+      const bStart = new THREE.Vector3(wx - s * 0.026, yUppe + 0.91, stegStart);
+      const bSlut = new THREE.Vector3(wx - s * 0.026, yNere + 0.91, stegSlut);
+      const bMid = bStart.clone().add(bSlut).multiplyScalar(0.5);
+      const bBox = box(g, 0.04, 0.038, bStart.distanceTo(bSlut) + 0.02, listMat, bMid.x, bMid.y, bMid.z);
+      bBox.rotation.x = Math.atan2(dy, stegL);
+    }
   }
 
   // 5. Täta ändväggar runt övre och nedre dörrhålen (1.06 m brett, 2.25 m högt)
@@ -331,9 +381,11 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
       const w = new THREE.Mesh(uvRekt(new THREE.PlaneGeometry(sidB + 0.02, toppY - (yGolv - 0.1)), 0, sidB, 0, toppY - yGolv, 1 / 1.1, 1 / 1.1), tapetMat);
       w.position.set(sx * (dB / 2 + sidB / 2), (toppY + yGolv - 0.1) / 2, 0);
       endG.add(w);
-      const pw = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(sidB + 0.02, 0.9, 0.03), 0, sidB, 0, 1, 1 / 1.6, 1), panMat);
-      pw.position.set(sx * (dB / 2 + sidB / 2), yGolv + 0.45, 0.015);
-      endG.add(pw);
+      if (harPanel) {
+        const pw = new THREE.Mesh(uvRekt(new THREE.BoxGeometry(sidB + 0.02, 0.9, 0.03), 0, sidB, 0, 1, 1 / 1.6, 1), panMat);
+        pw.position.set(sx * (dB / 2 + sidB / 2), yGolv + 0.45, 0.015);
+        endG.add(pw);
+      }
     }
     const overH = toppY - (yGolv + dH);
     if (overH > 0.02) {
@@ -373,7 +425,7 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
   ejKlickbar(g);
 
   // Ett mjukt ljus i trapphuset (ingen skuggkarta för mobilprestandans skull)
-  const trappLjus = new THREE.PointLight('#ffd89a', 1.9, 8.5, 1.5);
+  const trappLjus = new THREE.PointLight('#ffd89a', arSten ? 2.2 : 1.9, 8.5, 1.5);
   trappLjus.position.set(lampX - 0.28, lampY + 0.14, lampZ);
   trappLjus.castShadow = false;
   g.add(trappLjus);
@@ -406,18 +458,21 @@ export function byggTrappa(scen, koppling, pUppe, pNere, { rumUppe, rumNere } = 
     };
   };
 
+  const zUppeTyp = golvTypUppe === 'sten' || golvTypUppe === 'jarn' || arSten ? 'sten' : 'tra';
+  const zNereTyp = golvTypNere === 'tra' && !arSten ? 'tra' : 'sten';
+  const zStegTyp = arSten ? 'sten' : 'tra';
   const zoner = [
-    // Övre tröskelgenomgång (överlappar in i sovrummet och ut på övre vilplanet)
-    zon(-0.34, smyg + 0.12, yUppe, yUppe, null, 'tra', `${koppling.fran.rum}:${koppling.fran.dorr}`),
-    // Övre vilplan
-    zon(smyg, stegStart + 0.04, yUppe, yUppe, null, 'tra'),
-    // Lutande trappsteg
-    zon(stegStart, stegSlut, yUppe, yNere, null, 'tra'),
-    // Nedre vilplan
-    zon(stegSlut - 0.04, totalL - smyg, yNere, yNere, null, 'sten'),
-    // Nedre tröskelgenomgång (överlappar in i köksgången)
-    zon(totalL - smyg - 0.12, totalL + 0.34, yNere, yNere, null, 'sten', `${koppling.till.rum}:${koppling.till.dorr}`),
+    zon(-0.34, smyg + 0.12, yUppe, yUppe, null, zUppeTyp, `${refUppe.rum}:${refUppe.dorr}`),
+    zon(smyg, stegStart + 0.04, yUppe, yUppe, null, zUppeTyp),
+    zon(stegStart, stegSlut, yUppe, yNere, null, zStegTyp),
+    zon(stegSlut - 0.04, totalL - smyg, yNere, yNere, null, zNereTyp),
+    zon(totalL - smyg - 0.12, totalL + 0.34, yNere, yNere, null, zNereTyp, `${refNere.rum}:${refNere.dorr}`),
   ];
 
-  return { grupp: g, zoner, ljus: trappLjus };
+  return {
+    grupp: g,
+    zoner,
+    ljus: trappLjus,
+    ytor: { uppeGolv, nereGolv, stenMeshar, rumUppe, rumNere, arSten, bredd, vilUppe, vilNere },
+  };
 }

@@ -33,11 +33,10 @@ tornet = {"id": "tornet", "namn": "Tornets nedre avsats", "mekanik": "scen", "pa
   "bredd": 4.4, "djup": 4.4, "hojd": 4.2, "miljo": "inomhus", "vagg": "sten", "panel": False, "bakgrund": "#0e1216", "dimma": [5, 13, "#12171c"],
   "golv": {"typ": "sten"}, "verklig_golv": "hallar",
   "ljus": {"omgivning": "#c8d0d8", "omgivning_styrka": 0.45, "bas": 0.25},
-  "start": {"pos": [-0.6, 1.5], "titta": -42},
+  "start": {"pos": [-0.45, 1.45], "titta": 12},
   "objekt": [
-    obj("trappan", "spiraltrappa", [0.7, 0, -1.0], radie=1.1, hojd=4.2, steg=18, varv=1.0),
-    obj("kroppen", "taeckt", [1.2, 0, -0.5], rot=95, farg="#5a5448", interaktiv=ia("Holger Wenngren",
-        "Fyrmästaren ligger under en grå filt på nedre avsatsen, tvärs över trappans första steg. Nålad på filten sitter doktor Lagerkvists anteckning från fyndet. Du lyfter filten: blåmärken på båda överarmarna, som efter ett hårt grepp. I bröstfickan sitter blyertspennan kvar.", "f-blamarken", ["dok-fyndet"])),
+    obj("kroppen", "taeckt", [-0.85, 0, -1.55], rot=82, farg="#5a5448", interaktiv=ia("Holger Wenngren",
+        "Fyrmästaren ligger under en grå filt på nedre avsatsen, tvärs över trappans nedre avsats mot lanternan. Nålad på filten sitter doktor Lagerkvists anteckning från fyndet. Du lyfter filten: blåmärken på båda överarmarna, som efter ett hårt grepp. I bröstfickan sitter blyertspennan kvar.", "f-blamarken", ["dok-fyndet"])),
     obj("elof", "person", [1.3, 0, 1.0], rot=-140, rock="#3a4a5a", byxor="#2a2a30", har="#c8a060", glasogon=True, seed=3,
         interaktiv=ia("Elof Granath", "Elof tar din hand i båda sina. ”Tack för att ni kom! Papperen ligger där de hör hemma – loggboken och instruktionen uppe i lanternan, min dagbok i stugan, doktorns journal på stationen. Fråga mig vad som helst. Jag vill bara att det här ska bli utrett, för Signes skull.”", "f-elof-hjalp")),
     obj("kannor", "fotogen", [-1.6, 0, 1.7], antal=3, modell=KANNOR),
@@ -72,7 +71,7 @@ lanternan = {"id": "lanternan", "namn": "Lanternan", "mekanik": "scen", "last_up
     obj("bord", "bord", [-0.9, 0, 1.1], storlek=[0.9, 0.75, 0.6], farg="#5a4a3a", modell=BORD),
     obj("loggboken", "liggare", [-0.9, 0.75, 1.1], storlek=[0.46, 0.32], farg="#2a3a4a", interaktiv=ia("Loggboken", "Fyrens loggbok ligger uppslagen vid natten mellan den 13 och 14 oktober. En ny blyertspenna från förrådet ligger i falsen.", material=["dok-loggbok"])),
     obj("bok", "anteckningsbok", [-0.6, 0.75, 1.25], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
-    obj("pulpet", "pulpet", [1.2, 0, 1.2], rot=-130, interaktiv=ia("Fyrmästarens pulpet", "I pulpetens lock ligger ett utkast i Holgers kantiga blyertsstil, adresserat till Kungl. Lotsverket. Han hann aldrig skicka det.", "f-anmalan", ["dok-anmalan"])),
+    obj("pulpet", "pulpet", [1.45, 0, 0.55], rot=-90, interaktiv=ia("Fyrmästarens pulpet", "I pulpetens lock ligger ett utkast i Holgers kantiga blyertsstil, adresserat till Kungl. Lotsverket. Han hann aldrig skicka det.", "f-anmalan", ["dok-anmalan"])),
     obj("dorr-ned", "dorr", [0.7, 0, 1.79], rot=180, farg="#3a3a36", gar_till="tornet", interaktiv=ia("Nedför trappan", "Ned till tornets nedre avsats.")),
   ]}}}
 
@@ -312,6 +311,18 @@ for m in fall["moment"]:
 TEXT_I = {"tornet": "på tornets nedre avsats", "lanternan": "i lanternan", "koket": "i fyrmästarbostadens kök", "stugan": "i biträdesstugan", "stationen": "på väderstationen"}
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
+
+fall["planritning"] = {
+  "rum": {
+    "tornet": {"pos": [0, 0, 0], "rot": 0},
+    "lanternan": {"pos": [-2, 2, -8.56], "rot": 0},
+    "stugan": {"pos": [4.18, 0, 1.8], "rot": -90},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "lanternan", "dorr": "dorr-ned"}, "till": {"rum": "tornet", "dorr": "dorr-upp"}, "typ": "trappa", "bredd": 1.35, "smyg": 0.12, "vilplan_uppe": 0.72, "vilplan_nere": 0.72, "steg": 10, "stil": "sten", "lopare": False},
+    {"fran": {"rum": "tornet", "dorr": "dorr-stugan"}, "till": {"rum": "stugan", "dorr": "dorr"}, "typ": "dorr", "djup": 0.28, "svang_in": "stugan"},
+  ],
+}
 
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'fyren-pa-graskar.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)

@@ -282,6 +282,18 @@ TEXT_I = {"urmakeriet": "i urmakeriet", "gatan": "på Österlånggatan", "polisk
 for m in fall["moment"]:
   if m["id"] in TEXT_I: m["text_i"] = TEXT_I[m["id"]]
 
+fall["planritning"] = {
+  "rum": {
+    "gatan": {"pos": [0, 0, 0], "rot": 0},
+    "urmakeriet": {"pos": [-4.54, 0, 1.6], "rot": 90},
+    "poliskammaren": {"pos": [4.24, 0, -1.4], "rot": -90},
+  },
+  "kopplingar": [
+    {"fran": {"rum": "gatan", "dorr": "dorr-butik"}, "till": {"rum": "urmakeriet", "dorr": "dorr-ut"}, "typ": "dorr", "djup": 0.24, "svang_in": "urmakeriet"},
+    {"fran": {"rum": "gatan", "dorr": "dorr-polis"}, "till": {"rum": "poliskammaren", "dorr": "dorr"}, "typ": "dorr", "djup": 0.24, "svang_in": "poliskammaren"},
+  ],
+}
+
 ut = os.path.join(os.path.dirname(__file__), '..', '..', 'fall', 'kvart-i-elva.json')
 json.dump(fall, open(ut, 'w'), ensure_ascii=False, indent=2)
 print('skrev', os.path.normpath(ut))
