@@ -1,6 +1,6 @@
 // Service worker: delar upp cachen i en lätt appkärna (uppdateras vid varje release) och en
 // långlivad resurscache för 3D-modeller, texturer och bilder (hämtas vid behov och ligger kvar mellan releaser).
-const VERSION = 'detektiv-v59';
+const VERSION = 'detektiv-v60';
 const RESURSER = 'detektiv-resurser-v2';
 const FILER = [
   './',
@@ -32,6 +32,7 @@ const FILER = [
   './js/tre/foremal/smasaker.js',
   './js/tre/foremal/teater.js',
   './js/tre/foremal/ute.js',
+  './js/tre/hjalp.js',
   './js/tre/hus.js',
   './js/tre/inredning.js',
   './js/tre/kontroller.js',

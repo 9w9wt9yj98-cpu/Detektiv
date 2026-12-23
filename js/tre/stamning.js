@@ -2,8 +2,7 @@
 // Alla effekter använder lätta geometrier/partiklar utan egna texturfiler och blockerar aldrig klick (raycast).
 import * as THREE from '../../vendor/three/three.module.min.js';
 import * as T from './texturer.js';
-
-const INGEN_TRAFF = () => {};
+import { INGEN_TRAFF } from './hjalp.js';
 
 /** Svävande dammkorn i inomhusljus (verkliga stilen). Returnerar uppdaterare (t, kamera, dt). */
 export function byggDamm(scen, W, D, H, { mobil = false } = {}) {

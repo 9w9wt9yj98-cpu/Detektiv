@@ -6,9 +6,9 @@ import { mat, box, cyl, sph, plan, massing, DELADE, slaIhop, MORKTRA, MAHOGNY, T
 import { prefabs } from './foremal/index.js';
 import * as T from './texturer.js';
 import { VERKLIG } from './stil.js';
+import { INGEN_TRAFF, ejKlickbar, doljMesh, friaSpan as friaSpanBas } from './hjalp.js';
 const laddaModell = (fil) => import('./modeller.js').then((m) => m.laddaModell(fil));
-
-const INGEN_TRAFF = () => {};
+const friaSpan = (minU, maxU, blockerade) => friaSpanBas(minU, maxU, blockerade, 0.72);
 const DORRTYPER = new Set(['dorr', 'kallardorr', 'kupedorr', 'mellandorr']);
 const GOLVLEDTRAD = new Set(['fotspar', 'span', 'golvmarke', 'trampad_sno', 'snodriva', 'taeckt', 'byggplast']);
 const BOCKER = ['#6a2a1a', '#2e3a4a', '#4a3a1a', '#3a4a2a', '#5a4630', '#7a5a2a'];
@@ -112,11 +112,6 @@ function rng(nyckel) {
   };
 }
 
-function ejKlickbar(rot) {
-  rot.traverse((o) => { if (o.isMesh) o.raycast = INGEN_TRAFF; });
-  return rot;
-}
-
 function skuggaDekor(rot, kasta = false) {
   rot.traverse((o) => {
     if (!o.isMesh) return;
@@ -159,32 +154,6 @@ function rumProfil(fallId, rumId, rum) {
   if (fallId === 'fjallgarden-1968' && rumId === 'lobbyn') ingenMatta = true;
 
   return { tema, tillatVagg: null, skyddaVagg, ingenMatta, ingaHorn, ingaLister: rum.vagg === 'sten' };
-}
-
-function sloIhopIntervall(lista) {
-  if (!lista.length) return [];
-  const s = [...lista].sort((a, b) => a[0] - b[0]);
-  const ut = [s[0].slice()];
-  for (let i = 1; i < s.length; i++) {
-    const [a, b] = s[i], sist = ut[ut.length - 1];
-    if (a <= sist[1]) sist[1] = Math.max(sist[1], b);
-    else ut.push([a, b]);
-  }
-  return ut;
-}
-
-function friaSpan(minU, maxU, blockerade) {
-  let span = [[minU, maxU]];
-  for (const [b0, b1] of sloIhopIntervall(blockerade)) {
-    const nasta = [];
-    for (const [s0, s1] of span) {
-      if (b1 <= s0 || b0 >= s1) { nasta.push([s0, s1]); continue; }
-      if (b0 > s0) nasta.push([s0, b0]);
-      if (b1 < s1) nasta.push([b1, s1]);
-    }
-    span = nasta;
-  }
-  return span.filter(([a, b]) => b - a >= 0.72);
 }
 
 /** Bygger en enkel/klassisk flerskiktsram (vanlig stil, reserv och smäckra/moderna väggar). */
@@ -320,7 +289,7 @@ function uppgraderaTavlor(objPoster, jobb, rumId = null, aktiv = () => true) {
       const bildFil = (portrattNr++ % 2 === 0) ? 'bilder/tavlor/portratt_dam.jpg' : 'bilder/tavlor/portratt_herre.jpg';
       jobb.push(bygg3DRam({ fil: 'modeller/fancy_picture_frame_02.glb', w, h, bildFil, klickId }).then((ny) => {
         if (!aktiv()) return;
-        grupp.traverse((o) => { if (o.isMesh) { o.visible = false; o.layers.set(31); } });
+        doljMesh(grupp);
         grupp.add(ny);
       }).catch(() => {}));
     } else {
@@ -734,7 +703,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
           m.scale.setScalar(s);
           const c = b.getCenter(new THREE.Vector3());
           m.position.set(-c.x * s, -b.min.y * s, -c.z * s);
-          vg.traverse((o) => { if (o.isMesh) { o.visible = false; o.layers.set(31); } });
+          doljMesh(vg);
           m.traverse((o) => { if (o.isMesh) { o.castShadow = !mobil; o.receiveShadow = true; o.raycast = INGEN_TRAFF; } });
           vg.add(m);
         }).catch(() => {}));
@@ -773,7 +742,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
             const vc = vb.getCenter(new THREE.Vector3());
             vm.position.set(-vc.x * vs, 0.72 - vb.min.y * vs, -vc.z * vs);
 
-            bg.traverse((o) => { if (o.isMesh) { o.visible = false; o.layers.set(31); } });
+            doljMesh(bg);
             for (const mm of [bm, vm]) {
               mm.traverse((o) => { if (o.isMesh) { o.castShadow = !mobil; o.receiveShadow = true; o.raycast = INGEN_TRAFF; } });
               bg.add(mm);
