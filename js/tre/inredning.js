@@ -308,7 +308,7 @@ function byggLampett() {
 }
 
 /** Uppgraderar befintliga icke-modellerade tavlor och oljeporträtt i VERKLIG stil (rör ej foto). */
-function uppgraderaTavlor(objPoster, jobb, rumId = null) {
+function uppgraderaTavlor(objPoster, jobb, rumId = null, aktiv = () => true) {
   if (!VERKLIG) return;
   let portrattNr = 0;
   for (const { def, grupp } of objPoster) {
@@ -319,6 +319,7 @@ function uppgraderaTavlor(objPoster, jobb, rumId = null) {
     if (def.motiv === 'portratt') {
       const bildFil = (portrattNr++ % 2 === 0) ? 'bilder/tavlor/portratt_dam.jpg' : 'bilder/tavlor/portratt_herre.jpg';
       jobb.push(bygg3DRam({ fil: 'modeller/fancy_picture_frame_02.glb', w, h, bildFil, klickId }).then((ny) => {
+        if (!aktiv()) return;
         grupp.traverse((o) => { if (o.isMesh) { o.visible = false; o.layers.set(31); } });
         grupp.add(ny);
       }).catch(() => {}));
@@ -327,6 +328,7 @@ function uppgraderaTavlor(objPoster, jobb, rumId = null) {
       const urval = ['bilder/tavlor/landskap_vinter.jpg', 'bilder/tavlor/landskap_skargard.jpg', 'bilder/tavlor/landskap_herrgard.jpg'];
       const fil = urval[Math.abs(seed) % urval.length];
       jobb.push(bildMaterial(fil).then((mNy) => {
+        if (!aktiv()) return;
         grupp.traverse((o) => {
           if (o.isMesh && o.material?.map) {
             o.material = mNy;
@@ -440,7 +442,7 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
  * Inreder ett 3D-rum utifrån dess tema, storlek och befintliga föremål.
  * Returnerar en lista av Promise-jobb som `Rum3D.visaNarKlart` väntar in innan rummet visas.
  */
-export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [], interaktiva = new Map(), kollisioner = [], mobil = false, husLage = false } = {}) {
+export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [], interaktiva = new Map(), kollisioner = [], mobil = false, husLage = false, aktiv = () => true } = {}) {
   const profil = rumProfil(fallId, rumId, rum);
   if (!profil) return [];
 
@@ -448,7 +450,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
   const W = rum.bredd, D = rum.djup, H = rum.hojd || 3;
   const r = rng(`${fallId || ''}:${rumId || ''}:${W}x${D}`);
 
-  uppgraderaTavlor(objPoster, jobb, husLage ? rumId : null);
+  uppgraderaTavlor(objPoster, jobb, husLage ? rumId : null, aktiv);
 
   const vaggMeta = [
     { id: 'N', axis: 'x', perp: 'z', wallPos: -D / 2, normalDir: 1, ry: 0, L: W },
@@ -623,11 +625,13 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
         if (VERKLIG) {
           if (anvandGLB) {
             jobb.push(bygg3DRam({ fil: glb, w, h, bildFil: arSpegel ? null : kSpec.fil, spegel: arSpegel }).then((ram3D) => {
+              if (!aktiv()) return;
               reserv.visible = false;
               hallare.add(ram3D);
             }).catch(() => {}));
           } else if (!arSpegel) {
             jobb.push(bildMaterial(kSpec.fil).then((mNy) => {
+              if (!aktiv()) return;
               reserv.traverse((o) => { if (o.isMesh && o.material?.map) o.material = mNy; });
             }).catch(() => {}));
           }
@@ -723,6 +727,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
 
       if (VERKLIG) {
         jobb.push(laddaModell('modeller/potted_plant_02.glb').then((orig) => {
+          if (!aktiv()) return;
           const m = orig.clone();
           const b = new THREE.Box3().setFromObject(m);
           const s = 0.92 / Math.max(0.1, b.max.y - b.min.y);
@@ -753,6 +758,7 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
             laddaModell('modeller/side_table_tall_01.glb'),
             laddaModell('modeller/antique_ceramic_vase_01.glb'),
           ]).then(([bordOrig, vasOrig]) => {
+            if (!aktiv()) return;
             const bm = bordOrig.clone();
             const bb = new THREE.Box3().setFromObject(bm);
             const bs = 0.72 / Math.max(0.1, bb.max.y - bb.min.y);

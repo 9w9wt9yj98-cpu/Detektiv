@@ -12,7 +12,7 @@ export const arPa = () => installningar().ljud !== false;
 
 export function satt(pa) {
   installningar().ljud = !!pa; spara();
-  if (pa) { vakna(); spelaRum(onskade); } else tystna();
+  if (pa) { const skapades = !ctx; vakna(); if (!skapades) spelaRum(onskade); } else tystna();
   if (master && ctx) master.gain.setTargetAtTime(pa ? 1 : 0, ctx.currentTime, 0.1);
 }
 
@@ -115,14 +115,23 @@ function nyttLager(styrka) {
   const ut = forstarkning(0); ut.connect(master);
   ut.gain.setTargetAtTime(styrka, ctx.currentTime, RAMP / 3);
   const noder = [], timers = [];
+  let stoppad = false;
   return {
     ut, noder, timers,
     upprepa(fn, min, max) { // kör fn(tid) med slumpat mellanrum
-      const steg = () => { if (ctx.state === 'running') fn(ctx.currentTime + 0.05); timers.push(setTimeout(steg, min + Math.random() * (max - min))); };
-      timers.push(setTimeout(steg, Math.random() * min));
+      const idx = timers.length;
+      timers.push(null);
+      const steg = () => {
+        if (stoppad) return;
+        if (ctx.state === 'running') fn(ctx.currentTime + 0.05);
+        if (!stoppad) timers[idx] = setTimeout(steg, min + Math.random() * (max - min));
+      };
+      timers[idx] = setTimeout(steg, Math.random() * min);
     },
     stopp() {
+      stoppad = true;
       timers.forEach(clearTimeout);
+      timers.length = 0;
       ut.gain.setTargetAtTime(0, ctx.currentTime, RAMP / 4);
       setTimeout(() => { for (const n of noder) { try { n.stop(); } catch { /* redan stoppad */ } } ut.disconnect(); }, RAMP * 1500);
     },

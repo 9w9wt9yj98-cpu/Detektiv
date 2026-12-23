@@ -24,8 +24,9 @@ function rensaOkanda(f, st) {
 const UTAN_3D = 'Spelet behöver WebGL för att visa rummen, men det gick inte att starta här. Prova att starta om webbläsaren, stänga andra appar eller slå på maskinvaruacceleration. Din utredning är sparad.';
 const MATERIAL_ETIKETT = { utsaga: 'Utsaga', dokument: 'Dokument', bild: 'Bild', kort: 'Tidskort' };
 
-export async function visaUtredning(app, id) {
+export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   const f = await laddaFall(id);
+  if (avbruten()) return null;
   const st = fallData(id);
   rensaOkanda(f, st);
   if (st.status === 'lost' || st.status === 'misslyckad') { location.hash = `#/fall/${id}/upplosning`; return null; }
@@ -51,7 +52,7 @@ export async function visaUtredning(app, id) {
   document.title = fallTitel(f) + ' · Detektiv';
   const touch = matchMedia('(pointer: coarse)').matches;
 
-  app.innerHTML = `<div class="utredning" style="--accent:${f.meta.accentfarg}">
+  app.innerHTML = `<div class="utredning" style="--accent:${esc(f.meta.accentfarg)}">
     <header class="hud-topp">
       <a class="ikonknapp" href="#/fall/${id}" aria-label="Till fallets presentation">${hemIkon()}</a>
       <div class="hud-titel"><h1>${esc(fallTitel(f))}</h1><span class="rumnamn"></span></div>
@@ -97,7 +98,9 @@ export async function visaUtredning(app, id) {
   };
   if (!webglFinns()) return visaUtan3D();
   const { Rum3D } = await import('../tre/motor3d.js');
+  if (avbruten()) return null;
   let modalOppen = 0;
+  let nyttToastTimer = null;
   const pausa = () => { modalOppen++; doljToast(); motor.pausa(); fokusKnapp.hidden = true; };
   const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) motor.starta(); uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
 
@@ -258,7 +261,7 @@ export async function visaUtredning(app, id) {
       ljud.effekt('dorr');
       if (ds && !tvingaKort) {
         motor.oppnaDorr(dorrNyckel, { tvinga: true });
-      } else if (harHus && motor.husLage && ds) {
+      } else if (motor.husLage && ds) {
         motor.oppnaDorr(dorrNyckel, { tvinga: true });
       } else {
         laddaRum(mal);
@@ -292,7 +295,7 @@ export async function visaUtredning(app, id) {
       onAnklaga: () => { fortsatt(); anklaga(); },
       onNyttFynd: () => {
         const nya = uppdateraHarlett(f, st);
-        if (nya.length) setTimeout(() => toast(`Nytt i anteckningsboken: ${nya.map((x) => material[x]?.titel || 'en utsaga').join(', ')}`), 2700);
+        if (nya.length) { clearTimeout(nyttToastTimer); nyttToastTimer = setTimeout(() => toast(`Nytt i anteckningsboken: ${nya.map((x) => material[x]?.titel || 'en utsaga').join(', ')}`), 2700); }
         uppdateraHud();
       },
       onVisaLosning: visaLosning,
@@ -316,9 +319,7 @@ export async function visaUtredning(app, id) {
   $('[data-ledtrad]', app).onclick = () => {
     lampKnapp.classList.remove('fastnat'); doljToast();
     pausa();
-    const m = oppnaLedtradar(f, st, { onAndrat: uppdateraHud, onVisaLosning: visaLosning });
-    const obs = new MutationObserver(() => { if (!m.el.isConnected) { obs.disconnect(); fortsatt(); } });
-    obs.observe(document.getElementById('lager'), { childList: true });
+    oppnaLedtradar(f, st, { onAndrat: uppdateraHud, onVisaLosning: visaLosning, onStang: fortsatt });
   };
   $('[data-anklaga]', app).onclick = anklaga;
 
@@ -350,14 +351,15 @@ export async function visaUtredning(app, id) {
     toast('Fastnat? Tryck på lampan – där finns ett gratis tips om vad du kan göra härnäst.');
   }
 
-  // Tid och position sparas löpande
+  // Tid och position sparas löpande (position bara på riktigt rumsgolv, inte i trappor/dörrtrösklar)
   let tick = 0;
+  const sparaPosition = () => { if (motor.iAktivtRum()) st.position = motor.position(); };
   const timer = setInterval(() => {
     if (document.hidden) return;
     kollaFastnat();
     if (!motor.kor) return;
     st.tid += 1000;
-    if (++tick % 5 === 0) { st.position = motor.position(); spara(); }
+    if (++tick % 5 === 0) { sparaPosition(); spara(); }
   }, 1000);
 
   // Testkrokar (används av Playwright-testerna)
@@ -376,9 +378,10 @@ export async function visaUtredning(app, id) {
 
   return () => {
     clearInterval(timer);
+    clearTimeout(nyttToastTimer);
     window.removeEventListener('pointerdown', vakna); window.removeEventListener('keydown', vakna);
     ljud.lamna();
-    try { st.position = motor.position(); } catch { /* ignore */ }
+    try { sparaPosition(); } catch { /* ignore */ }
     spara();
     guide?.avbryt?.();
     motor.forstor();

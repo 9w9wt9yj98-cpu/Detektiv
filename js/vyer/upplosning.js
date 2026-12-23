@@ -28,7 +28,7 @@ export async function visaUpplosning(app, id) {
   const villospar = f.fynd.filter((x) => x.forklaring);
   const hurText = f.anklagelse?.hur_alternativ?.find((h) => h.id === res.hur)?.text;
 
-  app.innerHTML = `<div class="sida upplosning" style="--accent:${f.meta.accentfarg}">
+  app.innerHTML = `<div class="sida upplosning" style="--accent:${esc(f.meta.accentfarg)}">
     <a class="tillbaka" href="#/">‹ Fallmenyn</a>
     <header class="upplosning-huvud ${res.losta ? 'ratt' : 'fel'}">
       <p class="rubrik-liten">${esc(fallTitel(f))}</p>
@@ -56,9 +56,9 @@ export async function visaUpplosning(app, id) {
       <section class="papperskort resultat">
         <h2>Resultat</h2>
         <dl>
-          <dt>Betyg</dt><dd>${glasRad(res.glas, 3, 22)} ${res.glas} av 3</dd>
-          <dt>Poäng</dt><dd>${res.poang} av 100</dd>
-          <dt>Ledtrådar</dt><dd>${res.ledtradar} av 3 använda</dd>
+          <dt>Betyg</dt><dd>${glasRad(res.glas, 3, 22)} ${Math.max(0, Math.min(3, Math.floor(Number(res.glas) || 0)))} av 3</dd>
+          <dt>Poäng</dt><dd>${Math.max(0, Math.min(100, Math.floor(Number(res.poang) || 0)))} av 100</dd>
+          <dt>Ledtrådar</dt><dd>${Math.max(0, Math.min(3, Math.floor(Number(res.ledtradar) || 0)))} av 3 använda</dd>
           <dt>Felaktiga anklagelser</dt><dd>${res.fel.length ? res.fel.map((p) => esc(person[p]?.namn)).join(', ') : 'Inga'}</dd>
           <dt>Hur och när</dt><dd>${res.hur ? (res.hurRatt ? '✓ Rätt' : '✗ Fel') + ` – ${esc(hurText || '')}` : 'Inte angivet'}<br><small>Svar: ${esc(f.losning.hur_text || '')}</small></dd>
           <dt>Bevis</dt><dd>${res.bevis.length ? (res.bevisRatt ? '✓ Bevisen håller' : '✗ Bevisen räcker inte') : 'Inga bevis angivna'}${res.bevis.length ? `<div class="chips">${res.bevis.map(chip).join('')}</div>` : ''}</dd>

@@ -32,9 +32,10 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
   const sida = $('.bok-sida', el);
   let aktiv = null;
 
-  const stang = () => { el.classList.remove('oppen'); setTimeout(() => el.remove(), 180); spara(); onStang?.(); };
+  let stangd = false;
+  const stang = () => { if (stangd) return; stangd = true; el.classList.remove('oppen'); setTimeout(() => el.remove(), 180); spara(); onStang?.(); };
   $('[data-stang]', el).onclick = stang;
-  $('[data-anklaga]', el).onclick = () => { el.remove(); spara(); onAnklaga?.(); };
+  $('[data-anklaga]', el).onclick = () => { if (stangd) return; stangd = true; el.remove(); spara(); onAnklaga?.(); };
   $('[data-ledtrad]', el).onclick = () => oppnaLedtradar(f, st, {
     onAndrat: () => { $('[data-ledtrad] .bricka', el).textContent = f.ledtradar.length - st.ledtradar; },
     onVisaLosning: () => { el.remove(); onVisaLosning?.(); },
@@ -143,7 +144,7 @@ function nastaSteg(f, st) { return nastaStegBas(f, st, { framsteg: (m) => MEKANI
  * 3) hela lösningen. Överst en länk till ”Så löser du ett fall”.
  */
 const LEDTRAD_RUBRIK = ['Var du ska titta', 'Frågan att ställa', 'Nästan svaret'];
-export function oppnaLedtradar(f, st, { onAndrat, onVisaLosning } = {}) {
+export function oppnaLedtradar(f, st, { onAndrat, onVisaLosning, onStang } = {}) {
   const rita = () => {
     const tagna = f.ledtradar.slice(0, st.ledtradar);
     const nasta = f.ledtradar[st.ledtradar];
@@ -164,7 +165,7 @@ export function oppnaLedtradar(f, st, { onAndrat, onVisaLosning } = {}) {
       ${onVisaLosning ? '<section class="hjalp-steg sista"><h4><span class="hjalp-nr">3</span> Lösningen</h4><p class="visa-losning"><button class="lank" data-losning>Jag ger upp – visa lösningen</button></p></section>' : ''}
       <div class="knapprad"><button class="knapp sekundar" data-stang>Stäng</button></div>`;
   };
-  const m = modal(rita(), { klass: 'over-bok ledtradar' });
+  const m = modal(rita(), { klass: 'over-bok ledtradar', onStang });
   const koppla = () => {
     const b = $('[data-ta]', m.el);
     $$('[data-stang]', m.el).forEach((x) => x.onclick = m.stang);

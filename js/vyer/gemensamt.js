@@ -16,7 +16,9 @@ export function lupp(fylld = true, storlek = 26) {
     <path d="M20 20 L29 29" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 }
 export function glasRad(antal, max = 3, storlek = 26) {
-  return `<span class="glasrad" aria-label="${antal} av ${max} förstoringsglas">${Array.from({ length: max }, (_, i) => lupp(i < antal, storlek)).join('')}</span>`;
+  const m = Math.max(0, Math.floor(Number(max) || 0));
+  const n = Math.max(0, Math.min(m, Math.floor(Number(antal) || 0)));
+  return `<span class="glasrad" aria-label="${n} av ${m} förstoringsglas">${Array.from({ length: m }, (_, i) => lupp(i < n, storlek)).join('')}</span>`;
 }
 export function lampa() {
   return `<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-5 0-8 3.6-8 8 0 3.4 2.2 5.2 3.4 7.2.8 1.3.9 2.6.9 3.8h7.4c0-1.2.1-2.5.9-3.8C21.8 16.2 24 14.4 24 11c0-4.4-3-8-8-8z" fill="rgba(255,214,130,.35)" stroke="currentColor" stroke-width="2"/><path d="M12.5 25h7M13.5 28.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -121,7 +123,8 @@ export function modal(inner, { klass = '', onStang } = {}) {
   const el = html(`<div class="modal-bakgrund ${klass}"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`);
   lager.appendChild(el);
   requestAnimationFrame(() => el.classList.add('oppen'));
-  const stang = () => { el.classList.remove('oppen'); setTimeout(() => el.remove(), 180); onStang?.(); };
+  let stangd = false;
+  const stang = () => { if (stangd) return; stangd = true; el.classList.remove('oppen'); setTimeout(() => el.remove(), 180); onStang?.(); };
   const skapad = performance.now();
   // Ignorera "spökklick" från trycket som öppnade kortet (även när en tung bildruta fördröjer click)
   let nedPa = false;

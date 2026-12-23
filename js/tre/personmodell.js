@@ -202,7 +202,7 @@ function laggTillbehor(rot, def) {
  * Byter ut prefabens enkla figur mot en riktig riggad 3D-personmodell i den verkliga stilen.
  * Returnerar en uppdateringsfunktion `(t, kameraPos) => void` för subtil andning och blick, eller null.
  */
-export async function ersattPerson(g, def, { klickId = null } = {}) {
+export async function ersattPerson(g, def, { klickId = null, aktiv = () => true } = {}) {
   let gltf;
   try {
     gltf = await laddaPersonModell(def.kon);
@@ -210,6 +210,7 @@ export async function ersattPerson(g, def, { klickId = null } = {}) {
     console.warn('Kunde inte ladda personmodellen', def.id, e);
     return null;
   }
+  if (!aktiv()) return null;
 
   const modell = klonaSkelett(gltf.scene);
   fargaMaterial(modell, def);

@@ -21,7 +21,7 @@ function tex(namn, { farg = false } = {}) {
   return cache.get(namn);
 }
 /** En kopia med egen upprepning; bilden delas (three.js laddar upp samma källa en gång). */
-function upprepad(t, rx, ry) { const k = t.clone(); k.repeat.set(rx, ry); k.needsUpdate = true; return k; }
+function upprepad(t, rx, ry) { const k = t.clone(); k.repeat.set(rx, ry); k.userData = { ...(k.userData || {}), frigor: true }; k.needsUpdate = true; return k; }
 
 // Golvsorter: textur, storlek i meter som texturen täcker, och texturens medelfärg (sRGB) för färgningen.
 const GOLV = {
@@ -71,12 +71,13 @@ export function forladdaYtor(rum) {
   for (const n of namn) tex(n).catch(() => {});
 }
 
-export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
+export async function forbattraYtor(ytor, rum, W, D, golvFarg, { aktiv = () => true } = {}) {
   const jobb = [];
   const golvTyp = typeof rum.golv === 'object' ? rum.golv.typ : 'tra';
   const g = ytor.golv && golvSort(rum);
   if (g) {
     jobb.push(Promise.all([tex(g.namn + '_diff', { farg: true }), tex(g.namn + '_nor'), tex(g.namn + '_rough')]).then(([d, n, r]) => {
+      if (!aktiv()) return;
       const rx = W / g.meter, ry = D / g.meter;
       // Färga mot rummets golvfärg: förhållandet mellan önskad färg och texturens medelfärg (linjärt).
       // Matta PBR-plankor ser ljusare ut än canvasgolvet; 0,75 håller rummets ton.
@@ -87,6 +88,7 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
     }));
   } else if (ytor.golv && golvTyp === 'sno') {
     jobb.push(Promise.all([tex(PUTS.namn + '_nor'), tex(PUTS.namn + '_rough')]).then(([n, r]) => {
+      if (!aktiv()) return;
       const rx = W / 2.6, ry = D / 2.6;
       const m = ytor.golv.material.clone();
       m.normalMap = upprepad(n, rx, ry);
@@ -102,6 +104,7 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
   const v = ytor.vaggar?.length && vaggSort(rum);
   if (v) {
     jobb.push(Promise.all([tex(v.namn + '_diff', { farg: true }), tex(v.namn + '_nor'), tex(v.namn + '_rough')]).then(([d, n, r]) => {
+      if (!aktiv()) return;
       // Väggarnas UV upprepas var 1,1 m (stenväggar var 2,2 m); texturen täcker v.meter.
       const k = (rum.vagg === 'sten' ? 2.2 : 1.1) / v.meter;
       const vrid = (t) => { if (v.lodratt) { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; } return t; };
@@ -114,6 +117,7 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
   // Väggmaterialen kommer ur den delade cachen i foremal/grund.js; de ändras en gång och behåller ändringen.
   if (ytor.vagg && !v && !ytor.vagg.userData.ytor) {
     jobb.push(Promise.all([tex(PUTS.namn + '_nor'), tex(PUTS.namn + '_rough')]).then(([n, r]) => {
+      if (!aktiv()) return;
       // Tapet och puts upprepar sin UV var 1,1 m; en fasad täcker 7 m × väggens höjd med en enda UV.
       const m = ytor.vagg, fasad = ytor.vaggTyp === 'fasad';
       const kx = fasad ? 7 / PUTS.meter : 1.1 / PUTS.meter, ky = fasad ? (ytor.H || 3) / PUTS.meter : kx;
@@ -126,6 +130,7 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
   }
   if (ytor.panel && !ytor.panel.userData.ytor) {
     jobb.push(Promise.all([tex(TRA.namn + '_nor'), tex(TRA.namn + '_rough')]).then(([n, r]) => {
+      if (!aktiv()) return;
       const m = ytor.panel, k = 1.6 / TRA.meter; // panelens UV upprepas var 1,6 m
       m.userData.ytor = true;
       m.normalMap = upprepad(n, k, 1); m.normalScale.set(0.5, 0.5);
@@ -135,17 +140,18 @@ export async function forbattraYtor(ytor, rum, W, D, golvFarg) {
   }
   if (ytor.tak) {
     jobb.push(tex(PUTS.namn + '_nor').then((n) => {
+      if (!aktiv()) return;
       const m = ytor.tak.material.clone(); // taket delar material med andra rum; klona och sätt rummets mått
       m.normalMap = upprepad(n, W / PUTS.meter, D / PUTS.meter); m.normalScale.set(0.5, 0.5);
       ytor.tak.material = m;
     }));
   }
   await Promise.all(jobb);
-  return true;
+  return aktiv();
 }
 
 /** Lägger PBR-texturer på trappsteg och vilplan så de smälter samman med anslutande rum. */
-export async function forbattraTrappa(ty) {
+export async function forbattraTrappa(ty, { aktiv = () => true } = {}) {
   if (!ty) return false;
   const jobb = [];
   const bytPlan = (mesh, rum, w, d, fallback) => {
@@ -154,6 +160,7 @@ export async function forbattraTrappa(ty) {
     if (!g) return;
     const golvFarg = typeof rum?.golv === 'object' ? rum.golv.farg : rum?.golv;
     jobb.push(Promise.all([tex(g.namn + '_diff', { farg: true }), tex(g.namn + '_nor'), tex(g.namn + '_rough')]).then(([diff, n, r]) => {
+      if (!aktiv()) return;
       const rx = Math.max(0.5, w / g.meter), ry = Math.max(0.5, d / g.meter);
       const t = g.medel ? ton(golvFarg || '#6b4a2c', g.medel).multiplyScalar(0.75) : new THREE.Color('#ffffff').multiplyScalar(g.ton ?? 1);
       const m = new THREE.MeshStandardMaterial({ color: t, map: upprepad(diff, rx, ry), normalMap: upprepad(n, rx, ry), roughnessMap: upprepad(r, rx, ry), roughness: 1, metalness: g.metall || 0 });
@@ -166,6 +173,7 @@ export async function forbattraTrappa(ty) {
   if (ty.arSten && ty.stenMeshar?.length) {
     const sg = GOLV.hallar;
     jobb.push(Promise.all([tex(sg.namn + '_diff', { farg: true }), tex(sg.namn + '_nor'), tex(sg.namn + '_rough')]).then(([diff, n, r]) => {
+      if (!aktiv()) return;
       const m = new THREE.MeshStandardMaterial({ color: new THREE.Color('#d2cdc4'), map: upprepad(diff, 0.9, 0.45), normalMap: upprepad(n, 0.9, 0.45), roughnessMap: upprepad(r, 0.9, 0.45), roughness: 0.95, metalness: 0 });
       m.normalScale.set(0.75, 0.75);
       const mNos = m.clone();
@@ -174,5 +182,5 @@ export async function forbattraTrappa(ty) {
     }));
   }
   await Promise.all(jobb);
-  return true;
+  return aktiv();
 }

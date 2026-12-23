@@ -152,10 +152,10 @@ function ankare(b, r) {
   return { kant: [200, 162, 40], handtag: [200, 168, 50], skal: [200, 168, 44], vas: [vasX, 150, 36], ljus: [ljusX, 146, 36], gardin: [200, 64, 72], utsikt: [200, 64, 64], person: [80, 190, 56] }[r];
 }
 
-export function ritaFoto(b, ringar = []) {
+export function ritaFoto(b, ringar = [], { medDefs = true } = {}) {
   const inre = b.motiv === 'ritkontor' ? ritkontor(b.varden) : b.motiv === 'narbild' ? narbild(b.varden) : skank(b.varden);
   const ring = ringar.map(([r, typ]) => { const a = ankare(b, r); return a ? `<circle class="ring ${typ}" cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>` : ''; }).join('');
-  return `<svg class="foto-svg" viewBox="0 0 400 300" role="img" aria-label="${esc(b.titel)}">${DEFS}<g filter="url(#sepia)">${inre}</g><rect width="400" height="300" fill="url(#foto-vinjett)" pointer-events="none"/>${ring}</svg>`;
+  return `<svg class="foto-svg" viewBox="0 0 400 300" role="img" aria-label="${esc(b.titel)}">${medDefs ? DEFS : ''}<g filter="url(#sepia)">${inre}</g><rect width="400" height="300" fill="url(#foto-vinjett)" pointer-events="none"/>${ring}</svg>`;
 }
 
 // ---------- Jämförelse ----------
@@ -208,12 +208,13 @@ export function rendera(sida, m, ctx) {
     };
     const hittade = (p.upptackter || []).filter((u) => ms.hittade.includes(u.id) && u.text);
     sida.innerHTML = `<div class="bildjamf">
+      <svg class="bj-defs" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">${DEFS}</svg>
       <p class="instruktion">${esc(p.instruktion || 'Välj två bilder. Tryck på något som skiljer dem åt – eller på något som är exakt likadant och betyder något. Fel tryck kostar ingenting.')}</p>
       <p class="jf-status">Viktiga upptäckter: <strong>${s0.hittade} av ${s0.totalt}</strong>${s0.klar ? ' ✓' : ''}${ms.oviktiga.length ? ` · ${ms.oviktiga.length} oviktiga skillnader sorterade bort` : ''}</p>
       <div class="bj-remsa">${mina.map((b) => `<button class="bj-tumme ${ms.par.includes(b.id) ? 'vald' : ''}" data-bild="${b.id}"><span class="bj-tid">${esc(b.tid)}</span><span>${esc(b.kort || b.titel)}</span></button>`).join('')}</div>
       ${ej.length ? `<p class="jf-okand">${ej.length} ${ej.length === 1 ? 'bild' : 'bilder'} till finns hos någon på platsen.${pekare ? ' ' + esc(pekarText(pekare)) : ''}</p>` : ''}
-      ${mina.length < 2 ? `${X ? `<figure class="bj-foto ensam" data-i="0"><div class="bj-ram">${ritaFoto(X, [])}</div><figcaption><strong>${esc(X.tid)}</strong> · ${esc(X.titel)}${X.kalla ? ` <em>(${esc(X.kalla)})</em>` : ''}</figcaption></figure>` : ''}<p class="tomt">${X ? 'Du behöver en bild till för att kunna jämföra.' : 'Du behöver minst två bilder för att jämföra.'} Fråga gästerna – och leta efter fler.</p>` : `
-      <div class="bj-par">${[X, Y].map((B, i) => `<figure class="bj-foto" data-i="${i}"><div class="bj-ram">${ritaFoto(B, ringar(B, i ? X : Y))}</div><figcaption><strong>${esc(B.tid)}</strong> · ${esc(B.titel)}${B.kalla ? ` <em>(${esc(B.kalla)})</em>` : ''}</figcaption></figure>`).join('')}</div>
+      ${mina.length < 2 ? `${X ? `<figure class="bj-foto ensam" data-i="0"><div class="bj-ram">${ritaFoto(X, [], { medDefs: false })}</div><figcaption><strong>${esc(X.tid)}</strong> · ${esc(X.titel)}${X.kalla ? ` <em>(${esc(X.kalla)})</em>` : ''}</figcaption></figure>` : ''}<p class="tomt">${X ? 'Du behöver en bild till för att kunna jämföra.' : 'Du behöver minst två bilder för att jämföra.'} Fråga gästerna – och leta efter fler.</p>` : `
+      <div class="bj-par">${[X, Y].map((B, i) => `<figure class="bj-foto" data-i="${i}"><div class="bj-ram">${ritaFoto(B, ringar(B, i ? X : Y), { medDefs: false })}</div><figcaption><strong>${esc(B.tid)}</strong> · ${esc(B.titel)}${B.kalla ? ` <em>(${esc(B.kalla)})</em>` : ''}</figcaption></figure>`).join('')}</div>
       <div class="bj-besked-ruta ${besked ? 'aktiv' : ''}">${besked ? `<p class="jf-besked ${besked.ok ? 'ok' : besked.neutral ? 'neutral' : 'fel'}">${esc(besked.text)}</p>` : '<p class="jf-besked neutral">↕ Tryck på en detalj i någon av bilderna.</p>'}</div>`}
       ${hittade.length ? `<ul class="jf-hittade">${hittade.map((u) => `<li><strong>Upptäckt:</strong> ${esc(u.text)}${u.ger_fynd && fynd[u.ger_fynd] ? ` <span class="fyndchip">${fyndIkon(fynd[u.ger_fynd], 14)} ${esc(fynd[u.ger_fynd].titel)}</span>` : ''}</li>`).join('')}</ul>` : ''}
     </div>`;
