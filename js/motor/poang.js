@@ -56,7 +56,10 @@ export function kapitelStatus(idx, data) {
   });
 }
 export function totalGlas(data) {
-  return Object.values(data.fall).reduce((s, f) => s + (f.basta?.glas || 0), 0);
+  return Object.values(data.fall || {}).reduce((s, f) => {
+    const n = Number(f?.basta?.glas);
+    return s + (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.floor(n))) : 0);
+  }, 0);
 }
 export function rang(glas) {
   let r = RANGER[0];

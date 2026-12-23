@@ -2,20 +2,30 @@
 import * as THREE from '../../vendor/three/three.module.min.js';
 
 const cache = new Map();
+const canvasCache = new Map();
+const kvant = (v) => Math.max(0.5, Math.round(v * 2) / 2);
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 function skapa(nyckel, w, h, rita, { upprepa = [1, 1] } = {}) {
-  const k = nyckel + '|' + upprepa.join('x');
+  const ux = kvant(upprepa[0]), uy = kvant(upprepa[1]);
+  const ck = `${nyckel}|${w}|${h}`;
+  const k = `${ck}|${ux}x${uy}`;
   if (cache.has(k)) return cache.get(k);
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const g = c.getContext('2d');
-  rita(g, w, h);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(upprepa[0], upprepa[1]);
-  t.anisotropy = 4;
+  let base = canvasCache.get(ck);
+  if (!base) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    rita(g, w, h);
+    base = new THREE.CanvasTexture(c);
+    base.colorSpace = THREE.SRGBColorSpace;
+    base.wrapS = base.wrapT = THREE.RepeatWrapping;
+    base.anisotropy = 4;
+    canvasCache.set(ck, base);
+  }
+  const t = ux === 1 && uy === 1 ? base : base.clone();
+  t.repeat.set(ux, uy);
+  t.needsUpdate = true;
   cache.set(k, t);
   return t;
 }
@@ -37,7 +47,7 @@ function gravyr(g, w, h, styrka = 0.06, seed = 7) {
 }
 
 export function tapet(grund = '#c9b48e', monster = '#9c7f58') {
-  return skapa('tapet' + grund + monster, 256, 256, (g, w, h) => {
+  return skapa('tapet|' + grund + '|' + monster, 256, 256, (g, w, h) => {
     g.fillStyle = grund; g.fillRect(0, 0, w, h);
     // Fin textil-/linneväv
     for (let x = 0; x < w; x += 4) { g.fillStyle = x % 8 ? 'rgba(35,24,14,0.028)' : 'rgba(255,248,232,0.025)'; g.fillRect(x, 0, 1, h); }

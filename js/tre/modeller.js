@@ -138,7 +138,7 @@ function dolj(rot, allt = false) {
  * till sin egen låda. `arLampa`: föremålet är en ljuskälla, och modellen ska då inte kasta skugga (som
  * prefabens lampdelar). Returnerar false om någon modell inte gick att ladda – då står den delen av prefaben kvar.
  */
-export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klickId = null } = {}) {
+export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klickId = null, aktiv = () => true } = {}) {
   const spec = def.modell;
   const forbered = (m) => {
     m.traverse((o) => {
@@ -152,11 +152,11 @@ export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klic
     return m;
   };
   const jobb = [];
-  if (spec.fil) jobb.push(byggModell(spec, prefabBox).then((m) => { dolj(g, spec.behall === false); g.add(forbered(m)); }));
+  if (spec.fil) jobb.push(byggModell(spec, prefabBox).then((m) => { if (!aktiv()) return; dolj(g, spec.behall === false); g.add(forbered(m)); }));
   for (const [namn, delspec] of Object.entries(spec.delar || {})) {
     const delar = [];
     g.traverse((o) => { if (o.userData.del === namn) delar.push(o); });
-    for (const del of delar) jobb.push(byggModell(delspec, lokalBox(del)).then((m) => { dolj(del); del.add(forbered(m)); }));
+    for (const del of delar) jobb.push(byggModell(delspec, lokalBox(del)).then((m) => { if (!aktiv()) return; dolj(del); del.add(forbered(m)); }));
   }
   const res = await Promise.allSettled(jobb);
   const fel = res.find((r) => r.status === 'rejected');

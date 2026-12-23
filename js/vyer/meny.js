@@ -45,7 +45,7 @@ export async function visaMeny(app) {
       }
       const st = data.fall[f.id];
       if (!oppet && !paborjat(f.id)) {
-        kort.push(`<div class="fallkort last" style="--accent:${f.meta.accentfarg || '#7a2e1f'}" aria-disabled="true">
+        kort.push(`<div class="fallkort last" style="--accent:${esc(f.meta.accentfarg || '#7a2e1f')}" aria-disabled="true">
           <div class="fallkort-bild" data-omslag="${esc(f.meta.omslag)}"></div>
           <div class="fallkort-nr">${f.nummer}</div>
           <div class="fallkort-text"><h3>${esc(f.meta.titel)}</h3><p class="meta">${esc(f.meta.miljo)} · ${esc(f.meta.epok)}</p>
@@ -56,7 +56,7 @@ export async function visaMeny(app) {
       if (st?.basta) status = glasRad(st.basta.glas, 3, 20);
       else if (st?.status === 'misslyckad') status = '<span class="status">Olöst</span>';
       if (st?.status === 'pagaende') status += ' <span class="status pagar">Pågår</span>';
-      kort.push(`<a class="fallkort" href="#/fall/${f.id}" style="--accent:${f.meta.accentfarg || '#7a2e1f'}">
+      kort.push(`<a class="fallkort" href="#/fall/${f.id}" style="--accent:${esc(f.meta.accentfarg || '#7a2e1f')}">
         <div class="fallkort-bild" data-omslag="${esc(f.meta.omslag)}"></div>
         <div class="fallkort-nr">${f.nummer}</div>
         <div class="fallkort-text">
@@ -72,7 +72,7 @@ export async function visaMeny(app) {
       <div class="emblem" aria-hidden="true">${glasRad(1, 1, 44)}</div>
       <h1>Detektiv</h1>
       <p class="undertitel">Fall att lösa med logik och observation</p>
-      <div class="rang"><span>Rang: <strong>${esc(r.namn)}</strong></span><span>${glas} förstoringsglas${r.nasta ? ` · ${r.nasta.krav - glas} till ${esc(r.nasta.namn)}` : ''}</span></div>
+      <div class="rang"><span>Rang: <strong>${esc(r.namn)}</strong></span><span>${Number(glas) || 0} förstoringsglas${r.nasta ? ` · ${r.nasta.krav - (Number(glas) || 0)} till ${esc(r.nasta.namn)}` : ''}</span></div>
     </header>
     <section class="fallista">${kort.join('')}</section>
     <footer class="meny-fot">

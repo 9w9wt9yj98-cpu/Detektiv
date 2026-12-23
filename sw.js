@@ -1,6 +1,6 @@
 // Service worker: delar upp cachen i en lätt appkärna (uppdateras vid varje release) och en
 // långlivad resurscache för 3D-modeller, texturer och bilder (hämtas vid behov och ligger kvar mellan releaser).
-const VERSION = 'detektiv-v58';
+const VERSION = 'detektiv-v59';
 const RESURSER = 'detektiv-resurser-v2';
 const FILER = [
   './',
@@ -57,7 +57,18 @@ const FILER = [
   './vendor/three/addons/loaders/GLTFLoader.js',
   './vendor/three/addons/utils/BufferGeometryUtils.js',
   './vendor/three/addons/utils/SkeletonUtils.js',
+  './fall/brudskalen.json',
+  './fall/fjallgarden-1968.json',
+  './fall/fyren-pa-graskar.json',
+  './fall/gront-black.json',
+  './fall/halsbandet-pa-ekbacka.json',
   './fall/index.json',
+  './fall/kvart-i-elva.json',
+  './fall/lada-sju.json',
+  './fall/middagen-pa-solglantan.json',
+  './fall/nattaget-mot-narvik.json',
+  './fall/nyarsnatten-pa-vitanas.json',
+  './fall/sista-akten.json',
   './ikoner/favicon.png',
   './ikoner/ikon-180.png',
   './ikoner/ikon-192.png',
@@ -109,7 +120,9 @@ self.addEventListener('fetch', (e) => {
     const tidsgrans = new Promise((r) => setTimeout(r, VANTA_MS, null));
     try {
       const svar = await Promise.race([natet, tidsgrans]);
-      if (svar) return svar;
+      if (svar?.ok) return svar;
+      const sparad = await caches.match(e.request, { ignoreSearch: true });
+      return sparad || svar || natet;
     } catch { /* nätet svarade inte – prova cachen */ }
     const sparad = await caches.match(e.request, { ignoreSearch: true });
     return sparad || natet;

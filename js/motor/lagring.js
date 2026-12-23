@@ -1,13 +1,124 @@
 // Sparar progression, poäng och pågående utredningar i localStorage.
 const NYCKEL = 'detektiv:v1';
+const FORBUDNA_NYCKLAR = new Set(['__proto__', 'constructor', 'prototype']);
+const GILTIGA_STATUS = new Set(['ny', 'pagaende', 'lost', 'misslyckad']);
+const INSTALLNING_NYCKLAR = ['autofyll', 'visatStyrhjalp', 'handledningKlar', 'settBokBanner', 'saLoserDuSett', 'ljud'];
 let data = null;
 
 function tomt() { return { fall: {}, installningar: { autofyll: true, visatStyrhjalp: false, handledningKlar: false } }; }
+function arEnkeltObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function klampHeltal(v, min, max, fallback = 0) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, Math.floor(n)));
+}
+function strLista(v) {
+  return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+}
+function saneraJson(v, djup = 0) {
+  if (djup > 6) return null;
+  if (v === null || typeof v === 'boolean' || typeof v === 'string') return v;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (Array.isArray(v)) return v.map((x) => saneraJson(x, djup + 1));
+  if (arEnkeltObj(v)) {
+    const ut = {};
+    for (const [k, x] of Object.entries(v)) {
+      if (FORBUDNA_NYCKLAR.has(k)) continue;
+      ut[k] = saneraJson(x, djup + 1);
+    }
+    return ut;
+  }
+  return null;
+}
+function saneraInstallningar(obj) {
+  const ut = tomt().installningar;
+  if (!arEnkeltObj(obj)) return ut;
+  for (const k of INSTALLNING_NYCKLAR) {
+    if (typeof obj[k] === 'boolean') ut[k] = obj[k];
+  }
+  return ut;
+}
+function saneraFall(v) {
+  const ut = { ...nyUtredning(), basta: null };
+  if (!arEnkeltObj(v)) return ut;
+  ut.status = GILTIGA_STATUS.has(v.status) ? v.status : 'ny';
+  ut.fynd = strLista(v.fynd);
+  ut.material = strLista(v.material);
+  ut.inspekterade = strLista(v.inspekterade);
+  ut.fel = strLista(v.fel);
+  if (v.rutnatLedtradar !== undefined) ut.rutnatLedtradar = strLista(v.rutnatLedtradar);
+  if (v.besoktaFlikar !== undefined) ut.besoktaFlikar = strLista(v.besoktaFlikar);
+  if (arEnkeltObj(v.slutsatser)) {
+    for (const [k, val] of Object.entries(v.slutsatser)) {
+      if (!FORBUDNA_NYCKLAR.has(k) && typeof val === 'boolean') ut.slutsatser[k] = val;
+    }
+  }
+  if (arEnkeltObj(v.rutnat)) {
+    for (const [k, val] of Object.entries(v.rutnat)) {
+      if (!FORBUDNA_NYCKLAR.has(k) && (val === 1 || val === 2)) ut.rutnat[k] = val;
+    }
+  }
+  if (arEnkeltObj(v.kopplingar)) {
+    ut.kopplingar = {};
+    for (const [k, val] of Object.entries(v.kopplingar)) {
+      if (!FORBUDNA_NYCKLAR.has(k)) ut.kopplingar[k] = strLista(val);
+    }
+  }
+  ut.mek = arEnkeltObj(v.mek) ? saneraJson(v.mek) : {};
+  ut.anteckningar = typeof v.anteckningar === 'string' ? v.anteckningar : '';
+  ut.ledtradar = klampHeltal(v.ledtradar, 0, 3, 0);
+  ut.tid = klampHeltal(v.tid, 0, 1e9, 0);
+  ut.rum = typeof v.rum === 'string' ? v.rum : null;
+  if (arEnkeltObj(v.position) && Array.isArray(v.position.pos) && v.position.pos.length === 2) {
+    const x = Number(v.position.pos[0]), z = Number(v.position.pos[1]), t = Number(v.position.titta ?? 0);
+    if (Number.isFinite(x) && Number.isFinite(z) && Number.isFinite(t)) {
+      ut.position = { pos: [x, z], titta: t };
+    }
+  }
+  if (arEnkeltObj(v.basta)) {
+    ut.basta = {
+      glas: klampHeltal(v.basta.glas, 0, 3, 0),
+      poang: klampHeltal(v.basta.poang, 0, 100, 0),
+    };
+  }
+  if (arEnkeltObj(v.resultat)) {
+    const r = v.resultat;
+    ut.resultat = {
+      losta: !!r.losta,
+      poang: klampHeltal(r.poang, 0, 100, 0),
+      glas: klampHeltal(r.glas, 0, 3, 0),
+      bevisRatt: !!r.bevisRatt,
+      hurRatt: r.hurRatt === null || r.hurRatt === undefined ? null : !!r.hurRatt,
+      bevis: strLista(r.bevis),
+      hur: typeof r.hur === 'string' ? r.hur : null,
+      ledtradar: klampHeltal(r.ledtradar, 0, 3, 0),
+      fel: strLista(r.fel),
+      tid: klampHeltal(r.tid, 0, 1e9, 0),
+      visad: !!r.visad,
+    };
+  }
+  if (v.rutnatLost !== undefined) ut.rutnatLost = !!v.rutnatLost;
+  if (Number.isFinite(Number(v.slutsatsFel)) && v.slutsatsFel !== undefined && v.slutsatsFel !== null) {
+    ut.slutsatsFel = klampHeltal(v.slutsatsFel, 0, 1e6, 0);
+  }
+  return ut;
+}
 
 export function las() {
   if (data) return data;
-  try { data = JSON.parse(localStorage.getItem(NYCKEL)) || tomt(); } catch { data = tomt(); }
-  data.fall ||= {}; data.installningar ||= tomt().installningar;
+  let rad = null;
+  try { rad = JSON.parse(localStorage.getItem(NYCKEL)); } catch { rad = null; }
+  const nytt = tomt();
+  if (arEnkeltObj(rad)) {
+    if (arEnkeltObj(rad.fall)) {
+      for (const [id, v] of Object.entries(rad.fall)) {
+        if (FORBUDNA_NYCKLAR.has(id) || !arEnkeltObj(v)) continue;
+        nytt.fall[id] = saneraFall(v);
+      }
+    }
+    nytt.installningar = saneraInstallningar(rad.installningar);
+  }
+  data = nytt;
   return data;
 }
 export function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(las())); } catch (e) { console.warn('Kunde inte spara', e); } }
@@ -19,7 +130,12 @@ export function fallData(id) {
   const d = las();
   d.fall[id] ||= { ...nyUtredning(), basta: null };
   const f = d.fall[id];
-  f.material ||= []; f.slutsatser ||= {}; f.mek ||= {}; f.fynd ||= []; f.inspekterade ||= []; f.fel ||= [];
+  if (!Array.isArray(f.material)) f.material = [];
+  if (!arEnkeltObj(f.slutsatser)) f.slutsatser = {};
+  if (!arEnkeltObj(f.mek)) f.mek = {};
+  if (!Array.isArray(f.fynd)) f.fynd = [];
+  if (!Array.isArray(f.inspekterade)) f.inspekterade = [];
+  if (!Array.isArray(f.fel)) f.fel = [];
   return f;
 }
 export function borjaOm(id) {
@@ -62,21 +178,19 @@ function tolkaSparning(kod) {
   }
   let obj;
   try { obj = JSON.parse(jsonStr); } catch { throw new Error('Kunde inte läsa sparkoden. Kontrollera att hela koden kom med.'); }
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj) || !obj.fall || typeof obj.fall !== 'object' || Array.isArray(obj.fall)) {
+  if (!arEnkeltObj(obj) || !arEnkeltObj(obj.fall)) {
     throw new Error('Sparkoden saknar giltig speldata.');
   }
   const nytt = tomt();
   for (const [id, v] of Object.entries(obj.fall)) {
-    if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('Sparkoden har ogiltigt format.');
-    nytt.fall[id] = { ...nyUtredning(), basta: null, ...v };
+    if (FORBUDNA_NYCKLAR.has(id) || !arEnkeltObj(v)) throw new Error('Sparkoden har ogiltigt format.');
+    nytt.fall[id] = saneraFall(v);
   }
-  if (obj.installningar && typeof obj.installningar === 'object' && !Array.isArray(obj.installningar)) {
-    nytt.installningar = { ...nytt.installningar, ...obj.installningar };
-  }
+  nytt.installningar = saneraInstallningar(obj.installningar);
   const varden = Object.values(nytt.fall);
   const antalFall = varden.filter((f) => f.status !== 'ny' || f.basta).length;
   const losta = varden.filter((f) => !!f.basta).length;
-  const glas = varden.reduce((s, f) => s + (f.basta?.glas || 0), 0);
+  const glas = varden.reduce((s, f) => s + klampHeltal(f.basta?.glas, 0, 3, 0), 0);
   return { nytt, sammanfattning: { antalFall, losta, glas } };
 }
 

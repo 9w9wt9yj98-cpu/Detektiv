@@ -3,6 +3,7 @@
 import * as THREE from '../../vendor/three/three.module.min.js';
 import { mat, box, cyl, sph, massing, slaIhop, MORKTRA } from './foremal/grund.js';
 import * as T from './texturer.js';
+import { VERKLIG } from './stil.js';
 
 const INGEN_TRAFF = () => {};
 const DORR_HAL_BREDD = 1.02;
@@ -225,38 +226,40 @@ export function byggTrappa(scen, koppling, pA, pB, { rumUppe: rumA, rumNere: rum
   const trappNosMat = arSten ? mat('#5d5852', { glans: 0.82 }) : mat('#3e2614', { glans: 0.45 });
   const takMat = arSten ? mat('#9e9890', { map: T.puts('#8a857d'), glans: 0.94 }) : mat('#ffffff', { map: T.tak() });
   const lopareTex = T.trapplopare();
-  const lopMatMedV = (vLen) => {
-    const tex = lopareTex.clone();
-    tex.repeat.set(1, Math.max(0.15, vLen / 0.8));
-    tex.needsUpdate = true;
-    return mat('#ffffff', { map: tex, glans: 0.94 });
-  };
+  const lopMat = harLopare ? mat('#ffffff', { map: lopareTex, glans: 0.94 }) : null;
+  const lopGeo = (b, vLen) => uvRekt(new THREE.PlaneGeometry(b, vLen), 0, 1, 0, Math.max(0.15, vLen / 0.8), 1, 1);
   const mMat = arSten ? mat('#2b2c30', { glans: 0.42, metall: 0.65 }) : massing();
   const listMat = arSten ? mat('#25262a', { glans: 0.45, metall: 0.6 }) : mat('#3a2412');
   const stenMeshar = [];
 
   // 1. Övre vilplan
-  const uppeGolvMat = golvTypUppe === 'sten' || golvTypUppe === 'jarn' || arSten
-    ? mat('#ffffff', { map: T.sten([bredd / 1.2, vilUppe / 1.2]), glans: 0.85 })
-    : mat('#ffffff', { map: T.traGolv((typeof rumUppe?.golv === 'string' ? rumUppe.golv : rumUppe?.golv?.farg) || '#6b4a2c', [bredd / 2.2, vilUppe / 2.2]), glans: 0.5 });
+  const uppeFarg = (typeof rumUppe?.golv === 'string' ? rumUppe.golv : rumUppe?.golv?.farg) || '#6b4a2c';
+  const uppeSten = golvTypUppe === 'sten' || golvTypUppe === 'jarn' || arSten;
+  const uppeGolvMat = VERKLIG && golvTypUppe !== 'sno'
+    ? mat(uppeSten ? '#7a756c' : uppeFarg, { glans: uppeSten ? 0.85 : 0.5 })
+    : uppeSten
+      ? mat('#ffffff', { map: T.sten([bredd / 1.2, vilUppe / 1.2]), glans: 0.85 })
+      : mat('#ffffff', { map: T.traGolv(uppeFarg, [bredd / 2.2, vilUppe / 2.2]), glans: 0.5 });
   const uppeGolv = box(g, bredd + 0.08, 0.14, vilUppe + 0.06, uppeGolvMat, 0, yUppe - 0.07, smyg + vilUppe / 2);
   const lopBredd = Math.min(0.72, bredd * 0.52);
   if (harLopare) {
-    const lopUppe = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, vilUppe + 0.02), lopMatMedV(vilUppe + 0.02));
+    const lopUppe = new THREE.Mesh(lopGeo(lopBredd, vilUppe + 0.02), lopMat);
     lopUppe.rotation.x = -Math.PI / 2;
     lopUppe.position.set(0, yUppe + 0.006, smyg + vilUppe / 2);
     g.add(lopUppe);
   }
 
   // 2. Nedre vilplan
-  const nereGolvMat = golvTypNere === 'tra' && !arSten
-    ? mat('#ffffff', { map: T.traGolv((typeof rumNere?.golv === 'string' ? rumNere.golv : rumNere?.golv?.farg) || '#5a3e26', [bredd / 2.2, vilNere / 2.2]), glans: 0.5 })
-    : mat('#ffffff', { map: T.sten([bredd / 1.2, vilNere / 1.2]), glans: 0.85 });
+  const nereFarg = (typeof rumNere?.golv === 'string' ? rumNere.golv : rumNere?.golv?.farg) || '#5a3e26';
+  const nereTra = golvTypNere === 'tra' && !arSten;
+  const nereGolvMat = VERKLIG && golvTypNere !== 'sno'
+    ? mat(nereTra ? nereFarg : '#7a756c', { glans: nereTra ? 0.5 : 0.85 })
+    : nereTra
+      ? mat('#ffffff', { map: T.traGolv(nereFarg, [bredd / 2.2, vilNere / 2.2]), glans: 0.5 })
+      : mat('#ffffff', { map: T.sten([bredd / 1.2, vilNere / 1.2]), glans: 0.85 });
   const nereGolv = box(g, bredd + 0.08, 0.14, vilNere + 0.06, nereGolvMat, 0, yNere - 0.07, totalL - smyg - vilNere / 2);
 
   // 3. Riktiga trappsteg med trappnos (och sömlös löpare + mässingsstång med fästen)
-  const lopStegMat = harLopare ? lopMatMedV(stegDjup + 0.02) : null;
-  const lopSattMat = harLopare ? lopMatMedV(stegHojd + 0.01) : null;
   for (let i = 0; i < stegAntal; i++) {
     const z0 = stegStart + i * stegDjup;
     const yTopp = yUppe - (i + 1) * stegHojd;
@@ -266,11 +269,11 @@ export function byggTrappa(scen, koppling, pA, pB, { rumUppe: rumA, rumNere: rum
     const nosM = box(g, bredd + 0.04, 0.036, stegDjup + 0.03, trappNosMat, 0, yTopp - 0.018, z0 + stegDjup / 2 + 0.01);
     if (arSten) stenMeshar.push({ mesh: stegM, nos: false }, { mesh: nosM, nos: true });
     if (harLopare) {
-      const lp = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegDjup + 0.02), lopStegMat);
+      const lp = new THREE.Mesh(lopGeo(lopBredd, stegDjup + 0.02), lopMat);
       lp.rotation.x = -Math.PI / 2;
       lp.position.set(0, yTopp + 0.006, z0 + stegDjup / 2);
       g.add(lp);
-      const ls = new THREE.Mesh(new THREE.PlaneGeometry(lopBredd, stegHojd + 0.01), lopSattMat);
+      const ls = new THREE.Mesh(lopGeo(lopBredd, stegHojd + 0.01), lopMat);
       ls.position.set(0, yTopp + stegHojd / 2, z0 + 0.008);
       g.add(ls);
       const stang = cyl(g, 0.008, 0.008, lopBredd + 0.08, mMat, 0, yTopp + 0.012, z0 + 0.012, 6);

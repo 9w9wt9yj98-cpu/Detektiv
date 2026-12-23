@@ -8,7 +8,7 @@ export async function visaPresentation(app, id) {
   const st = fallData(id);
   const pagar = st.status === 'pagaende';
   const klar = st.status === 'lost' || st.status === 'misslyckad';
-  app.innerHTML = `<div class="sida presentation" style="--accent:${f.meta.accentfarg}">
+  app.innerHTML = `<div class="sida presentation" style="--accent:${esc(f.meta.accentfarg)}">
     <a class="tillbaka" href="#/">‹ Fallmenyn</a>
     <div class="omslag" style="background-image:url('${esc(f.intro.bild || f.meta.omslag)}')"><div class="omslag-titel"><span>Fall ${f.nummer}</span><h1>${esc(f.meta.titel)}</h1></div></div>
     <article class="papperskort">
@@ -18,7 +18,7 @@ export async function visaPresentation(app, id) {
       <details class="sa-loser-du-ruta"${installningar().saLoserDuSett ? '' : ' open'}><summary>Så löser du ett fall</summary>${saLoserDuLista()}</details>
       <h2>Personer</h2>
       <ul class="personer">${f.personer.map((p) => `<li>${medaljong(p)}<div><strong>${esc(p.namn)}</strong> <em>${esc(p.roll)}</em><br><span>${esc(p.beskrivning || '')}</span></div></li>`).join('')}</ul>
-      ${st.basta ? `<p class="basta">Ditt bästa resultat: ${glasRad(st.basta.glas, 3, 20)} (${st.basta.poang} poäng)</p>` : ''}
+      ${st.basta ? `<p class="basta">Ditt bästa resultat: ${glasRad(st.basta.glas, 3, 20)} (${Number(st.basta.poang) || 0} poäng)</p>` : ''}
       <div class="knappkolumn">
         ${klar ? `<a class="knapp sekundar" href="#/fall/${id}/upplosning">Läs upplösningen igen</a>` : ''}
         <button class="knapp massing stor" id="start">${pagar ? 'Fortsätt utredningen' : klar ? 'Spela fallet igen' : 'Börja utredningen'}</button>

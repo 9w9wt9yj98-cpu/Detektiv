@@ -13,14 +13,14 @@ const lista = (dir, filter) => {
   ga(join(rot, dir));
   return ut.sort();
 };
-// Appkärnan (~1,3 MB) förhandscachas vid installation; modeller, texturer, omslag och enskilda fall-JSON cachas vid användning.
+// Appkärnan och samtliga fall-JSON förhandscachas vid installation; modeller, texturer och omslag cachas vid användning.
 const filer = [
   './', './index.html', './manifest.webmanifest',
   ...lista('css', /\.css$/),
   ...lista('js', /\.js$/),
   './vendor/three/three.module.min.js',
   ...lista('vendor/three/addons', /\.js$/),
-  './fall/index.json',
+  ...lista('fall', /\.json$/),
   ...lista('ikoner', /\.png$/),
 ];
 
