@@ -727,7 +727,7 @@ Utförd utifrån den tekniska granskningen av hela kodbasen, uppdelad i Etapp 1 
   - *Offline-PWA (`sw.js`, `verktyg/release.mjs`):* service workern returnerar nätsvar direkt endast när `svar?.ok` och faller annars tillbaka till cachad kopia (med reserv till nätsvaret om inget finns cachat). Samtliga `fall/*.json` förhandscachas nu så att alla 11 fall fungerar offline direkt efter installation. Service worker bumpad till `detektiv-v59` (71 kärnfiler, `detektiv-resurser-v2`).
   - *Unika SVG-ID:n (`js/mekaniker/bildjamforelse.js`):* `ritaFoto()` fick `{ medDefs = true }`; `.bildjamf` renderar nu en enda dold `<svg class="bj-defs">` och skickar `{ medDefs: false }` till varje foto så att inga duplicerade ID:n uppstår i DOM:en.
 
-## Etapp 3: Arkitekturstädning och avduplicering i 3D-lagret (december 2026) – väntar på beslut
+## Etapp 3: Arkitekturstädning och avduplicering i 3D-lagret (december 2026) – godkänt av Martin (#41)
 
 Refaktorering utan beteendeförändring för att ta bort duplicerad logik och död kod som identifierades i den tekniska granskningen:
 
@@ -735,4 +735,14 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
 - **Avduplicerad rumsbyggnad i `Rum3D` (`js/tre/motor3d.js`):** gemensamma hjälpmetoder `skapaGolvMat()`, `byggTakEllerHimmel()` (inkl. `kron`-listerna för rum med `tak === false`), `beraknaPrefabBox()`, `laggKollision()`, `skapaMarkor()`, `kopplaStamningOchModell()`, `skapaSno()` och `sattSkuggEgenskaper()` delas nu mellan `ladda()`, `laddaHus()`, `skuggor()` och `skuggorHus()`.
 - **Städning i `js/vyer/utredning.js`:** tog bort oanvända `harHus`-variabeln, slog ihop två identiska `ds`-grenar vid dörröppning och samlade `ljud.spelaRum()` efter `if/else` i `laddaRum()`.
 - **Service worker:** bumpad till `detektiv-v60` (72 kärnfiler inkl. `js/tre/hjalp.js`, `detektiv-resurser-v2`).
+
+## Synliga dörrblad och handtag på delade dörrar (december 2026) – väntar på beslut
+
+Åtgärdar buggen där `Serveringsdörren` (och övriga delade dörrar samt trappdörrar sedda från andra sidan) saknade både dörrblad och mässingshandtag:
+
+- **Orsak:** i `laddaHus()` (`js/tre/motor3d.js`) byggdes det delade dörrbladet (`blad`) som barn till det rum som ägde `svang_in` (t.ex. `matsalen:tillbaka` i fall 1), medan motsatta sidan (t.ex. `koksgangen:saldorr`) byggdes med `utanBlad: true`. När dörren var stängd dolde `uppdateraSynlighet()` grannrummets `grupp` — och därmed försvann hela dörrbladet med speglar, nyckelhål och handtag på alla 14 delade `typ: "dorr"`-kopplingar samt stängda trappdörrar sedda genom trapphuset.
+- **Åtgärd (`js/tre/motor3d.js`):** ny hjälpfunktion `lossaBlad(bInfo)` i `laddaHus()` flyttar delade dörrblad och trappdörrblad till egna ankargrupper direkt under `scen` med bevarad världstransform (`bInfo.grupp.matrixWorld.decompose(...)`). `husKopplingar` lagrar `bladAnkare` för `typ: "dorr"` och `ankA`/`ankB` för `typ: "trappa"`. `uppdateraSynlighet()` visar `bladAnkare` när något av de två anslutande rummen är synligt och `ankA`/`ankB` när trapphuset eller ägarrummet är synligt.
+- **Service worker:** bumpad till `detektiv-v61` (72 kärnfiler, `detektiv-resurser-v2`).
+- **Verifiering:** Playwright i verklig stil (`fall1` `Serveringsdörren` inkl. närbild och klicktest som skakar dörren och öppnar modalen, `fall1` trappdörr, `fall2` `d3`/`restdorr`, `fall8` galleriet inkl. att avlägsna dörrar förblir dolda, 0 konsol-/HTTP-fel) samt `node test/framkomlighet.mjs` (11/11 fall ✓).
+
 
