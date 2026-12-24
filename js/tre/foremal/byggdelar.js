@@ -59,7 +59,7 @@ function dorr(d) {
     if (d.oppen) blad.rotation.y = -(d.oppen === true ? 0.9 : d.oppen);
   }
   if (d.morker && !d.genomgang) plan(g, 1.02, 2.25, mat('#0e0904'), 0, 1.125, 0.005);
-  return { grupp: g, blad, kollision: false };
+  return { grupp: g, blad, kollision: false, haloPos: new THREE.Vector3(0, 1.3, 0.12) };
 }
 
 function kallardorr(d, ctx) {
