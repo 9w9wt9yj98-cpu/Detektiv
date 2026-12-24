@@ -28,7 +28,7 @@ export class Rum3D {
     this._lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._stegFas = 0; this._stegNr = 0; this._gangVikt = 0; this._miljoRorelse = null; this.golvTyp = 'tra';
     this._golvY = 0; this.husLage = false; this.aktivtRumId = null;
-    this._iTrappa = false; this.husKopplingar = [];
+    this._iTrappa = false; this.husKopplingar = []; this._husLjus = [];
     this.husRum = new Map(); this.golvZoner = []; this.dorrar = new Map();
     this.fokus = null; this.onRam = null; this._v = new THREE.Vector3();
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -533,6 +533,27 @@ export class Rum3D {
       return rm.grupp.localToWorld(new THREE.Vector3(lx, 0, lz));
     };
 
+    // Flytta rummens och trapphusets PointLight till scenrot (med bevarad världskoordinat) och styr dem via
+    // intensity i stället för visible. Annars ändras NUM_POINT_LIGHTS varje gång en dörr öppnas eller stängs,
+    // vilket tvingar Three.js att synkront kompilera om alla shaders i scenen (flera sekunders frysning på mobil).
+    const lossaLjus = (rot, rumId, trappGrupp = null) => {
+      const funna = [];
+      rot.traverse((o) => { if (o.isPointLight) funna.push(o); });
+      for (const l of funna) {
+        l.updateMatrixWorld(true);
+        const wp = new THREE.Vector3();
+        l.getWorldPosition(wp);
+        l.position.copy(wp);
+        scen.add(l);
+        l.userData.basStyrka = l.intensity;
+        l.userData.rumId = rumId;
+        l.userData.trappGrupp = trappGrupp;
+        l.userData.aktiv = true;
+        this._husLjus.push(l);
+      }
+    };
+    for (const [rumId, rm] of this.husRum) lossaLjus(rm.grupp, rumId);
+
     // Flytta delade/trappans dörrblad till scenrot under ett eget ankare med samma världstransform som karmen,
     // så att stängda dörrblad syns och går att klicka på även när grannrummet bakom är dolt av portalsynligheten.
     const lossaBlad = (bInfo) => {
@@ -553,6 +574,7 @@ export class Rum3D {
       if (k.typ === 'trappa') {
         const rmA = this.husRum.get(k.fran.rum), rmB = this.husRum.get(k.till.rum);
         const tr = byggTrappa(scen, k, pA, pB, { rumUppe: rmA.rum, rumNere: rmB.rum });
+        lossaLjus(tr.grupp, null, tr.grupp);
         if (VERKLIG && tr.ytor) modeller.push(forbattraTrappa(tr.ytor, { aktiv }));
         this.golvZoner.push(...tr.zoner);
         const ankA = lossaBlad(dorrBlad.get(nA)), ankB = lossaBlad(dorrBlad.get(nB));
@@ -680,6 +702,13 @@ export class Rum3D {
         k.bladAnkare.visible = synliga.has(k.rumA) || synliga.has(k.rumB);
       }
     }
+    for (const l of this._husLjus) {
+      const synlig = l.userData.trappGrupp ? !!l.userData.trappGrupp.visible : synliga.has(l.userData.rumId);
+      if (l.userData.aktiv !== synlig) {
+        l.userData.aktiv = synlig;
+        l.intensity = synlig ? l.userData.basStyrka : 0;
+      }
+    }
   }
 
   aktiveraRum(rumId, { meddela = true, tyst = false } = {}) {
@@ -804,7 +833,30 @@ export class Rum3D {
     const meddela = setTimeout(() => { if (this._visning === nr) this.onMeddelande?.('Laddar rummet …'); }, 1200);
     const klar = this.modellerKlara.then(async () => {
       if (this.scen !== scen) return;
-      try { await this.renderer.compileAsync(scen, this.kamera); } catch { /* äldre webbläsare: kompileras vid första bilden */ }
+      if (this.husLage) {
+        for (const rm of this.husRum.values()) rm.grupp.visible = true;
+        for (const k of this.husKopplingar) {
+          if (k.trappGrupp) k.trappGrupp.visible = true;
+          if (k.ankA) k.ankA.visible = true;
+          if (k.ankB) k.ankB.visible = true;
+          if (k.bladAnkare) k.bladAnkare.visible = true;
+        }
+      }
+      try {
+        if (this.husLage) {
+          const dolda = [];
+          scen.traverse((o) => {
+            if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; dolda.push(o); }
+          });
+          // Rita en enda dold bildruta med alla rum synliga och utan frustum-culling så att Three.js
+          // kompilerar även transmission-/skugg-shaders och laddar upp alla texturer till GPU:n i förväg.
+          this.renderer.render(scen, this.kamera);
+          for (const o of dolda) o.frustumCulled = true;
+          this.uppdateraSynlighet();
+        } else {
+          await this.renderer.compileAsync(scen, this.kamera);
+        }
+      } catch { /* äldre webbläsare: kompileras vid första bilden */ }
     });
     await Promise.race([klar, new Promise((r) => setTimeout(r, MAX_VANTA))]);
     clearTimeout(meddela);
@@ -1219,7 +1271,7 @@ export class Rum3D {
       }
     }
     if (behovSynl) this.uppdateraSynlighet();
-    for (const f of this.flimmer) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
+    for (const f of this.flimmer) if (f.l.userData.aktiv !== false) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
     for (const fn of this.levande) fn(t, this.kamera.position, dt);
     const animeraSno = (sno) => {
       const a = sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = sno;
@@ -1290,7 +1342,7 @@ export class Rum3D {
     });
     this.interaktiva.clear(); this.flimmer = []; this.levande = []; this.kollisioner = []; this.sno = null;
     this.husLage = false; this.aktivtRumId = null; this._golvY = 0;
-    this._iTrappa = false; this.husKopplingar = [];
+    this._iTrappa = false; this.husKopplingar = []; this._husLjus = [];
     this.husRum.clear(); this.golvZoner = []; this.dorrar.clear();
     this._hemi = null; this._amb = null;
     this.scen = null;

@@ -736,7 +736,7 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
 - **Städning i `js/vyer/utredning.js`:** tog bort oanvända `harHus`-variabeln, slog ihop två identiska `ds`-grenar vid dörröppning och samlade `ljud.spelaRum()` efter `if/else` i `laddaRum()`.
 - **Service worker:** bumpad till `detektiv-v60` (72 kärnfiler inkl. `js/tre/hjalp.js`, `detektiv-resurser-v2`).
 
-## Synliga dörrblad och handtag på delade dörrar (december 2026) – väntar på beslut
+## Synliga dörrblad och handtag på delade dörrar (december 2026) – godkänt av Martin (#42)
 
 Åtgärdar buggen där `Serveringsdörren` (och övriga delade dörrar samt trappdörrar sedda från andra sidan) saknade både dörrblad och mässingshandtag:
 
@@ -745,4 +745,13 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
 - **Service worker:** bumpad till `detektiv-v61` (72 kärnfiler, `detektiv-resurser-v2`).
 - **Verifiering:** Playwright i verklig stil (`fall1` `Serveringsdörren` inkl. närbild och klicktest som skakar dörren och öppnar modalen, `fall1` trappdörr, `fall2` `d3`/`restdorr`, `fall8` galleriet inkl. att avlägsna dörrar förblir dolda, 0 konsol-/HTTP-fel) samt `node test/framkomlighet.mjs` (11/11 fall ✓).
 
+## Sänkt dörrmarkör och ingen frysning vid dörröppning (december 2026) – väntar på beslut
 
+Åtgärdar två saker som märks vid dörrar på mobil:
+
+- **Sänkt dörrmarkör (`js/tre/foremal/byggdelar.js`):** `dorr()` returnerar nu `haloPos: new THREE.Vector3(0, 1.3, 0.12)` i brösthöjd (samma höjd som `kupedorr()`), i stället för `1,95 m`, så att knappen **Öppna …** inte försvinner när man står tätt inpå dörren på mobil.
+- **Ingen frysning vid dörröppning (`js/tre/motor3d.js`):**
+  - *Orsak:* dels låg rummens och trapphusets `PointLight` inuti `rumGrupp`/`trappGrupp`, så när en dörr öppnades ändrades `NUM_POINT_LIGHTS` (t.ex. `2 → 4`) vilket tvingade Three.js att synkront kompilera om 23 shaders; dels laddades inte texturer och specialshaders (t.ex. `transmission`/skuggpass) i dolda rum upp till GPU:n förrän rummet blev synligt (`23 → 65` texturer, **6 904 ms** på första bildrutan vid öppning av `Serveringsdörren`).
+  - *Åtgärd:* `lossaLjus()` i `laddaHus()` flyttar husets `PointLight` till scenroten och `uppdateraSynlighet()` styr dem via `intensity` (`basStyrka`/`0`) så `NUM_POINT_LIGHTS` aldrig ändras (flimmrande ljus hoppas över när `aktiv === false`). `visaNarKlart()` ritar en enda dold uppvärmningsbildruta med alla rum synliga och `frustumCulled = false` innan portal-synligheten återställs, så att samtliga shaders och GPU-texturer är klara innan duken visas.
+- **Service worker:** bumpad till `detektiv-v62` (72 kärnfiler, `detektiv-resurser-v2`).
+- **Verifiering (Playwright, `halsbandet-pa-ekbacka` `saldorr`):** `PointLight` `7 → 7`, shader-program `37 → 37` (+0), GPU-texturer `113 → 113` (+0), första bildrutan vid dörröppning **`6 904 ms → 23,5 ms`**, `haloPos.y = 1,3 m` (öppna-knappen visas nu även `0,4 m` från dörren på mobil), 0 konsol-/HTTP-fel.
