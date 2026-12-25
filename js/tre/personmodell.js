@@ -48,6 +48,7 @@ function fargaMaterial(rot, def) {
   const harFarg = def.har || '#4a3420';
   const hudBas = def.hud || HUD[(def.seed || 0) % HUD.length];
 
+  const tygN = T.tygNormal();
   const klonade = new Map();
   const byt = (m) => {
     if (klonade.has(m)) return klonade.get(m);
@@ -56,18 +57,28 @@ function fargaMaterial(rot, def) {
     if (namn === 'rock') {
       nm.color.set(rockFarg);
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
+      nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'byxor') {
       nm.color.set(byxFarg);
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
+      nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'kjol') {
       nm.color.set(def.byxor || rockFarg);
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
+      nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'skjorta') {
       nm.color.set(skjortFarg);
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.92;
+      nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'slips') {
       nm.color.set(slipsFarg);
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.65;
+    } else if (namn === 'ogon') {
+      nm.roughness = 0.10; nm.metalness = 0.04;
+    } else if (namn === 'skor') {
+      nm.roughness = 0.34; nm.metalness = 0.06;
+    } else if (namn === 'knappar') {
+      nm.roughness = 0.28; nm.metalness = 0.65;
     } else if (namn === 'har') {
       nm.color.set(harFarg);
       nm.transparent = false;
@@ -278,36 +289,103 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
   // Liggande personer (t.ex. Johan på köksbänken eller offer) rör sig inte.
   if (pose === 'ligga') return null;
 
+  const spine1 = modell.getObjectByName('spine_01');
   const brost = modell.getObjectByName('spine_02');
+  const nacke = modell.getObjectByName('neck_01');
   const huvud = modell.getObjectByName('head');
+  const axL = modell.getObjectByName('clavicle_l');
+  const axR = modell.getObjectByName('clavicle_r');
+  const armL = modell.getObjectByName('upperarm_l');
+  const armR = modell.getObjectByName('upperarm_r');
+
+  const basSpine1 = spine1 ? spine1.quaternion.clone() : null;
   const basBrost = brost ? brost.quaternion.clone() : null;
+  const basNacke = nacke ? nacke.quaternion.clone() : null;
   const basHuvud = huvud ? huvud.quaternion.clone() : null;
+  const basAxL = axL ? axL.quaternion.clone() : null;
+  const basAxR = axR ? axR.quaternion.clone() : null;
+  const basArmL = armL ? armL.quaternion.clone() : null;
+  const basArmR = armR ? armR.quaternion.clone() : null;
+
   const qTmp = new THREE.Quaternion();
+  const qTmp2 = new THREE.Quaternion();
   const xAx = new THREE.Vector3(1, 0, 0);
   const yAx = new THREE.Vector3(0, 1, 0);
+  const zAx = new THREE.Vector3(0, 0, 1);
   const vLokal = new THREE.Vector3();
   const fas = (def.seed || 0) * 1.7;
-  let aktuellBlick = 0;
+  const arSittande = pose === 'sitta';
+  let aktuellYaw = 0;
+  let aktuellPitch = 0;
 
-  return (t, kameraPos) => {
-    // Subtil andning i bröstkorgen
+  return (t, kameraPos, dt = 0.016) => {
+    for (let o = g; o; o = o.parent) if (!o.visible) return;
+
+    // Naturlig tyngdöverföring och långsam livsrytm i bålen
+    if (spine1 && basSpine1) {
+      qTmp.setFromAxisAngle(zAx, Math.sin(t * 0.68 + fas) * (arSittande ? 0.008 : 0.016));
+      qTmp2.setFromAxisAngle(yAx, Math.cos(t * 0.42 + fas) * (arSittande ? 0.006 : 0.012));
+      spine1.quaternion.copy(basSpine1).multiply(qTmp).multiply(qTmp2);
+    }
+
+    // Subtil andning i bröstkorg, axlar och överarmar
+    const andning = Math.sin(t * 1.35 + fas);
     if (brost && basBrost) {
-      qTmp.setFromAxisAngle(xAx, Math.sin(t * 1.35 + fas) * 0.012);
+      qTmp.setFromAxisAngle(xAx, andning * 0.014);
       brost.quaternion.copy(basBrost).multiply(qTmp);
     }
-    // Huvudet vänder sig svagt mot spelaren när man står framför och nära
-    if (huvud && basHuvud && kameraPos) {
+    if (axL && basAxL) {
+      qTmp.setFromAxisAngle(zAx, -andning * 0.012);
+      axL.quaternion.copy(basAxL).multiply(qTmp);
+    }
+    if (axR && basAxR) {
+      qTmp.setFromAxisAngle(zAx, andning * 0.012);
+      axR.quaternion.copy(basAxR).multiply(qTmp);
+    }
+    if (armL && basArmL) {
+      qTmp.setFromAxisAngle(zAx, -Math.sin(t * 1.35 + fas - 0.35) * 0.014);
+      armL.quaternion.copy(basArmL).multiply(qTmp);
+    }
+    if (armR && basArmR) {
+      qTmp.setFromAxisAngle(zAx, Math.sin(t * 1.35 + fas - 0.35) * 0.014);
+      armR.quaternion.copy(basArmR).multiply(qTmp);
+    }
+
+    // Mänsklig blick delad mellan nacke (40 %) och huvud (60 %), med diskret utblick när man står längre bort
+    if ((nacke || huvud) && kameraPos) {
       vLokal.copy(kameraPos);
       g.worldToLocal(vLokal);
       const dist = Math.hypot(vLokal.x, vLokal.z);
-      let mal = 0;
-      if (dist < 4.0 && vLokal.z > 0.25) {
+      let malYaw, malPitch, malLut = 0;
+      if (dist < 4.2 && vLokal.z > 0.22) {
         const vinkel = Math.atan2(vLokal.x, vLokal.z);
-        mal = Math.max(-0.42, Math.min(0.42, vinkel * 0.55));
+        malYaw = Math.max(-0.48, Math.min(0.48, vinkel * 0.65));
+        const ogonY = arSittande ? 1.18 : 1.56;
+        const dy = Math.max(-0.8, Math.min(0.8, vLokal.y - ogonY));
+        malPitch = Math.max(-0.20, Math.min(0.20, -Math.atan2(dy, Math.max(0.6, dist)) * 0.55));
+      } else {
+        malYaw = Math.sin(t * 0.31 + fas) * 0.09 + Math.sin(t * 0.73 + fas * 1.4) * 0.05;
+        malPitch = Math.sin(t * 0.27 + fas * 0.9) * 0.025;
+        malLut = Math.sin(t * 0.38 + fas * 1.2) * 0.03;
       }
-      aktuellBlick += (mal - aktuellBlick) * 0.08;
-      qTmp.setFromAxisAngle(yAx, aktuellBlick);
-      huvud.quaternion.copy(basHuvud).multiply(qTmp);
+      const damp = 1 - Math.exp(-5 * Math.max(0.001, dt));
+      aktuellYaw += (malYaw - aktuellYaw) * damp;
+      aktuellPitch += (malPitch - aktuellPitch) * damp;
+
+      if (nacke && basNacke) {
+        qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.40);
+        qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.40);
+        nacke.quaternion.copy(basNacke).multiply(qTmp).multiply(qTmp2);
+      }
+      if (huvud && basHuvud) {
+        qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.60);
+        qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.60);
+        huvud.quaternion.copy(basHuvud).multiply(qTmp).multiply(qTmp2);
+        if (malLut) {
+          qTmp.setFromAxisAngle(zAx, malLut);
+          huvud.quaternion.multiply(qTmp);
+        }
+      }
     }
   };
 }

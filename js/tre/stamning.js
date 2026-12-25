@@ -4,6 +4,27 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 import * as T from './texturer.js';
 import { INGEN_TRAFF } from './hjalp.js';
 
+const rad = (g) => (g * Math.PI) / 180;
+const arSynlig = (obj) => {
+  for (let o = obj; o; o = o.parent) if (!o.visible) return false;
+  return true;
+};
+
+let snoVaderTex = null;
+let regnVaderTex = null;
+
+/** Rullar vädertexturerna för snö och regn över fönster en gång per bildruta (bara om de skapats). */
+export function uppdateraVaderTexturer(dt = 0.016) {
+  if (snoVaderTex) {
+    snoVaderTex.offset.x = (snoVaderTex.offset.x - dt * 0.52) % 1;
+    snoVaderTex.offset.y = (snoVaderTex.offset.y + dt * 0.26) % 1;
+  }
+  if (regnVaderTex) {
+    regnVaderTex.offset.x = (regnVaderTex.offset.x - dt * 0.14) % 1;
+    regnVaderTex.offset.y = (regnVaderTex.offset.y + dt * 1.15) % 1;
+  }
+}
+
 /** Svävande dammkorn i inomhusljus (verkliga stilen). Returnerar uppdaterare (t, kamera, dt). */
 export function byggDamm(scen, W, D, H, { mobil = false } = {}) {
   const N = mobil ? 42 : 70;
@@ -26,6 +47,7 @@ export function byggDamm(scen, W, D, H, { mobil = false } = {}) {
   pts.raycast = INGEN_TRAFF;
   scen.add(pts);
   return (t, _k, dt = 0.016) => {
+    if (!scen.visible) return;
     const a = geo.attributes.position, v = a.array;
     for (let i = 0; i < N; i++) {
       const f = fas[i];
@@ -42,7 +64,7 @@ export function byggDamm(scen, W, D, H, { mobil = false } = {}) {
   };
 }
 
-/** Levande lågor, glöd och stigande gnistor i eldstad, vedspis eller tänd kamin. */
+/** Levande lågor, glöd, stigande gnistor i eldstad samt svag ånga ur kopparkannan på vedspisen. */
 export function byggEld(def, grupp) {
   if (def.typ === 'eldstad') {
     const rot = new THREE.Group();
@@ -85,6 +107,7 @@ export function byggEld(def, grupp) {
 
     const fas = Math.random() * 10;
     return (t, _k, dt = 0.016) => {
+      if (!arSynlig(grupp)) return;
       const f1 = Math.sin(t * 9.5 + fas), f2 = Math.sin(t * 17.3 + fas * 1.7);
       yttre.scale.set(0.92 + f1 * 0.1, 0.85 + f2 * 0.18, 0.92 - f1 * 0.08);
       yttre.rotation.z = f1 * 0.09;
@@ -115,11 +138,48 @@ export function byggEld(def, grupp) {
     glod.scale.set(basS, basS * 0.75, 1);
     glod.raycast = INGEN_TRAFF;
     grupp.add(glod);
+
+    let angGeo = null, angFart = null;
+    const angN = 6;
+    if (ved && def.kanna !== false) {
+      const angPos = new Float32Array(angN * 3);
+      angFart = new Float32Array(angN);
+      for (let i = 0; i < angN; i++) {
+        angPos[i * 3] = 0.08 + (Math.random() - 0.5) * 0.04;
+        angPos[i * 3 + 1] = 0.94 + (i / angN) * 0.35;
+        angPos[i * 3 + 2] = (Math.random() - 0.5) * 0.04;
+        angFart[i] = 0.10 + Math.random() * 0.06;
+      }
+      angGeo = new THREE.BufferGeometry();
+      angGeo.setAttribute('position', new THREE.BufferAttribute(angPos, 3));
+      const anga = new THREE.Points(angGeo, new THREE.PointsMaterial({
+        color: '#e8ecee', map: T.snoflinga(), size: 0.065, transparent: true, opacity: 0.16,
+        depthWrite: false,
+      }));
+      anga.userData.ejSkugga = true;
+      anga.raycast = INGEN_TRAFF;
+      grupp.add(anga);
+    }
+
     const fas = Math.random() * 10;
-    return (t) => {
+    return (t, _k, dt = 0.016) => {
+      if (!arSynlig(grupp)) return;
       const p = 0.86 + 0.1 * Math.sin(t * 7.5 + fas) + 0.06 * Math.sin(t * 16 + fas);
       glod.material.opacity = 0.38 * p;
       glod.scale.set(basS * p, basS * 0.75 * p, 1);
+      if (angGeo) {
+        const a = angGeo.attributes.position, v = a.array;
+        for (let i = 0; i < angN; i++) {
+          v[i * 3 + 1] += angFart[i] * dt;
+          v[i * 3] += Math.sin(t * 2.2 + i * 1.4) * dt * 0.025;
+          if (v[i * 3 + 1] > 1.29) {
+            v[i * 3] = 0.08 + (Math.random() - 0.5) * 0.03;
+            v[i * 3 + 1] = 0.94;
+            v[i * 3 + 2] = (Math.random() - 0.5) * 0.03;
+          }
+        }
+        a.needsUpdate = true;
+      }
     };
   }
   return null;
@@ -145,5 +205,230 @@ export function byggFyrstrale(def, grupp) {
     nav.add(kon);
   }
   grupp.add(nav);
-  return (t) => { nav.rotation.y = t * 0.45; };
+  return (t) => {
+    if (!arSynlig(grupp)) return;
+    nav.rotation.y = t * 0.45;
+  };
+}
+
+const FONSTER_TYPER = new Set(['fonster', 'dagfonster', 'tagfonster', 'stormfonster', 'lanternglas', 'lucka']);
+
+/**
+ * Ger rummet levande detaljer i den verkliga stilen (efter inredRum så inga bounding boxes rubbas):
+ * - lampglorior som överlever GLB-utbyte och gatlyktans ljuskägla
+ * - rörlig snöyra/stormregn och diskret fjärrblixt bakom fönster
+ * - svalt månljus eller varmt dagsljus på golvet framför fönster (varmt mot kallt)
+ * - levande dansande ljuslågor, andande glorior och bris i öppna fönsters gardiner.
+ */
+export function byggRumLiv(mal, objPoster, rum, { mobil = false } = {}) {
+  const W = rum.bredd || 6, D = rum.djup || 6;
+  const blixtar = [];
+
+  const laggGloria = (x, y, z, skala, basOp) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: T.ljusgloria(), transparent: true, opacity: basOp, depthWrite: false, blending: THREE.AdditiveBlending,
+    }));
+    s.position.set(x, y, z);
+    s.scale.setScalar(skala);
+    s.userData.ejSkugga = true;
+    s.userData.gloria = true;
+    s.userData.basSkala = skala;
+    s.userData.basOp = basOp;
+    s.raycast = INGEN_TRAFF;
+    mal.add(s);
+    return s;
+  };
+
+  for (const { def, grupp } of objPoster) {
+    const [px, py = 0, pz] = def.pos || [0, 0, 0];
+
+    // A. Lampglorior som överlever GLB-utbyte + gatlyktans nedåtriktade ljuskägla
+    if (def.typ === 'ljuskrona') {
+      laggGloria(px, py - 0.55, pz, 0.95, 0.22);
+    } else if (def.typ === 'oljelampa' && def.modell) {
+      laggGloria(px, py + 0.28, pz, 0.26, 0.26);
+    } else if (def.typ === 'gaslykta') {
+      laggGloria(px, py + 3.08, pz, 0.85, 0.34);
+      const kon = new THREE.Mesh(
+        new THREE.ConeGeometry(1.55, 2.95, mobil ? 14 : 20, 1, true),
+        new THREE.MeshBasicMaterial({
+          map: T.ljuskon(), color: '#ffd492', transparent: true, opacity: 0.065,
+          depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        }),
+      );
+      kon.position.set(px, py + 1.52, pz);
+      kon.userData.ejSkugga = true;
+      kon.raycast = INGEN_TRAFF;
+      mal.add(kon);
+    }
+
+    // B. Rörligt fönsterväder och fönsterljus på golvet
+    if (!FONSTER_TYPER.has(def.typ)) continue;
+    const fg = new THREE.Group();
+    fg.position.copy(grupp.position);
+    fg.rotation.y = grupp.rotation.y;
+    fg.userData.ejSkugga = true;
+    fg.raycast = INGEN_TRAFF;
+    mal.add(fg);
+
+    const fw = def.typ === 'lanternglas' ? (def.langd || 3)
+      : def.typ === 'fonster' ? 1.3
+        : def.typ === 'tagfonster' ? (def.bredd || 0.9)
+          : def.typ === 'stormfonster' ? (def.bredd || 0.8)
+            : def.typ === 'lucka' ? (def.bredd || 0.9)
+              : (def.bredd || 1.0);
+    const fh = def.typ === 'lanternglas' ? (def.hojd || 1.8)
+      : def.typ === 'fonster' ? 1.7
+        : def.typ === 'tagfonster' ? (def.hojd || 0.75)
+          : def.typ === 'stormfonster' ? (def.hojd || 1.0)
+            : def.typ === 'lucka' ? (def.hojd || 1.2)
+              : (def.hojd || 1.3);
+    const fy0 = def.typ === 'lanternglas' ? (def.y0 ?? 0.95)
+      : def.typ === 'fonster' ? 0.9
+        : def.typ === 'tagfonster' || def.typ === 'stormfonster' ? (def.y0 ?? 1.0)
+          : (def.y0 ?? 0.9);
+    const fcy = fy0 + fh / 2;
+
+    if (def.typ === 'tagfonster' || def.typ === 'lucka') {
+      snoVaderTex ||= T.fonsterSno();
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw, fh),
+        new THREE.MeshBasicMaterial({ map: snoVaderTex, transparent: true, opacity: 0.68, depthWrite: false }),
+      );
+      m.position.set(0, fcy, 0.016);
+      m.userData.ejSkugga = true;
+      m.raycast = INGEN_TRAFF;
+      fg.add(m);
+    } else if (def.typ === 'stormfonster' || def.typ === 'lanternglas') {
+      regnVaderTex ||= T.fonsterRegn();
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw, fh),
+        new THREE.MeshBasicMaterial({ map: regnVaderTex, transparent: true, opacity: def.typ === 'lanternglas' ? 0.58 : 0.62, depthWrite: false }),
+      );
+      m.position.set(0, fcy, 0.016);
+      m.userData.ejSkugga = true;
+      m.raycast = INGEN_TRAFF;
+      fg.add(m);
+
+      const blixtMat = new THREE.MeshBasicMaterial({
+        color: '#b8d6ff', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      const bp = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), blixtMat);
+      bp.position.set(0, fcy, 0.018);
+      bp.userData.ejSkugga = true;
+      bp.raycast = INGEN_TRAFF;
+      fg.add(bp);
+      blixtar.push(blixtMat);
+    }
+
+    if (!def.dragen && rum.miljo !== 'ute' && def.typ !== 'lanternglas') {
+      const arDag = def.typ === 'dagfonster' && !def.natt;
+      const inX = Math.sin(grupp.rotation.y);
+      const inZ = Math.cos(grupp.rotation.y);
+      const rumUtrymme = Math.abs(inX) > Math.abs(inZ)
+        ? Math.max(0.4, (W / 2 - Math.abs(px)) + W * 0.45)
+        : Math.max(0.4, (D / 2 - Math.abs(pz)) + D * 0.45);
+      const maxDjup = Math.max(0.45, Math.min(1.45, rumUtrymme - 0.16, (Math.abs(inX) > Math.abs(inZ) ? W : D) - 0.35));
+      const golvLjus = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw * 1.15, maxDjup),
+        new THREE.MeshBasicMaterial({
+          map: T.fonsterLjus(),
+          color: arDag ? '#ffeac0' : '#82a8d8',
+          transparent: true,
+          opacity: arDag ? 0.15 : def.typ === 'tagfonster' ? 0.07 : 0.10,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      // rotation.x = -PI/2 lägger lokal +Y (v=1, ljusaste kanten av fonsterLjus) mot -Z (dikt mot fönstret vid z = 0.08).
+      golvLjus.rotation.x = -Math.PI / 2;
+      golvLjus.position.set(0, 0.006, 0.08 + maxDjup / 2);
+      golvLjus.userData.ejSkugga = true;
+      golvLjus.raycast = INGEN_TRAFF;
+      fg.add(golvLjus);
+
+      if (arDag) {
+        const strak = new THREE.Mesh(
+          new THREE.PlaneGeometry(fw * 0.92, 1.55),
+          new THREE.MeshBasicMaterial({
+            map: T.fonsterLjus(), color: '#ffeac0', transparent: true, opacity: 0.04,
+            depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+          }),
+        );
+        strak.rotation.x = -rad(46);
+        strak.position.set(0, Math.max(0.65, fcy - 0.55), 0.56);
+        strak.userData.ejSkugga = true;
+        strak.raycast = INGEN_TRAFF;
+        fg.add(strak);
+      }
+    }
+  }
+
+  // C. Samla levande flammor, glorior och gardiner i rummet
+  const flammor = [];
+  const glorior = [];
+  const gardiner = [];
+  let fi = 0, gi = 0, di = 0;
+  mal.traverse((o) => {
+    if (o.userData?.flamma) {
+      flammor.push({ o, bas: o.userData.basScale || [o.scale.x, o.scale.y, o.scale.z], fas: fi++ * 1.9 + 0.7 });
+    }
+    if (o.userData?.gloria) {
+      const m = o.material;
+      glorior.push({
+        o,
+        m,
+        basOp: o.userData.basOp ?? m?.opacity ?? 0.25,
+        basSkala: o.userData.basSkala ?? null,
+        fas: gi++ * 2.3 + 0.4,
+      });
+    }
+    if (o.userData?.gardinVind) {
+      gardiner.push({
+        o,
+        sida: o.userData.gardinVind,
+        basRotX: o.rotation.x,
+        basRotZ: o.rotation.z,
+        basPosZ: o.position.z,
+        fas: di++ * 1.7 + 0.3,
+      });
+    }
+  });
+
+  // D. Uppdaterare per bildruta (0 CPU i dolda rum)
+  return (t) => {
+    if (!mal.visible) return;
+
+    for (const f of flammor) {
+      if (!f.o.visible) continue;
+      const s1 = Math.sin(t * 7.8 + f.fas), s2 = Math.sin(t * 14.3 + f.fas * 1.7);
+      f.o.scale.set(f.bas[0] * (0.95 + s1 * 0.05), f.bas[1] * (0.90 + s2 * 0.14), f.bas[2] * (0.95 - s1 * 0.05));
+      f.o.rotation.z = s1 * 0.08 + s2 * 0.03;
+    }
+
+    for (const g of glorior) {
+      if (!g.o.visible) continue;
+      const p = 1 + 0.12 * Math.sin(t * 3.1 + g.fas) + 0.05 * Math.sin(t * 7.4 + g.fas * 1.5);
+      if (g.m) g.m.opacity = g.basOp * p;
+      if (g.basSkala) g.o.scale.setScalar(g.basSkala * (0.95 + 0.05 * p));
+    }
+
+    for (const gd of gardiner) {
+      if (!gd.o.visible) continue;
+      const w = Math.sin(t * 1.05 + gd.fas) * 0.65 + Math.sin(t * 2.15 + gd.fas * 1.4) * 0.35;
+      gd.o.rotation.x = gd.basRotX - (0.015 + w * 0.035);
+      gd.o.rotation.z = gd.basRotZ + gd.sida * w * 0.022;
+      gd.o.position.z = gd.basPosZ + (0.008 + w * 0.012);
+    }
+
+    if (blixtar.length) {
+      const cykel = (t + 4.5) % 18;
+      let styrka = 0;
+      if (cykel < 0.09) styrka = 1;
+      else if (cykel >= 0.15 && cykel < 0.25) styrka = 0.72;
+      else if (cykel >= 0.25 && cykel < 0.36) styrka = 0.72 * (1 - (cykel - 0.25) / 0.11);
+      const op = styrka * 0.24;
+      for (const bm of blixtar) bm.opacity = op;
+    }
+  };
 }

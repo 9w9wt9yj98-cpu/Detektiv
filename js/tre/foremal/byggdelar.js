@@ -22,6 +22,7 @@ function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
   const mesh = new THREE.Mesh(geo, tygMat);
   mesh.position.set(x, yMitt, z);
   g.add(mesh);
+  return mesh;
 }
 
 function dorr(d) {
@@ -144,8 +145,12 @@ function fonster(d) {
   };
   bage(-W / 2, false); bage(W / 2, !!d.oppet);
   const gard = mat('#d4c7ae', { glans: 0.94 });
-  gardinDraperi(g, -W / 2 - 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
-  gardinDraperi(g, W / 2 + 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
+  const gV = gardinDraperi(g, -W / 2 - 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
+  const gH = gardinDraperi(g, W / 2 + 0.24, 1.32, 0.145, 0.3, 2.48, gard, 5);
+  if (d.oppet) {
+    gV.renderOrder = 1; gV.userData.gardinVind = -1;
+    gH.renderOrder = 1; gH.userData.gardinVind = 1;
+  }
   const stang = cyl(g, 0.016, 0.016, W + 0.92, massing(), 0, 2.58, 0.155, 8);
   stang.rotation.z = Math.PI / 2;
   for (const sx of [-1, 1]) sph(g, 0.028, massing(), sx * (W / 2 + 0.47), 2.58, 0.155, 8);

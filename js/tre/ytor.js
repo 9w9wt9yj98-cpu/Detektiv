@@ -4,9 +4,11 @@
 // och matthetsvariation. Rummets färger behålls: golvtexturen färgas mot rummets golvfärg, och tapetens
 // mönster ligger kvar med putsens struktur under.
 import * as THREE from '../../vendor/three/three.module.min.js';
+import { DELADE } from './foremal/grund.js';
 
 const laddare = new THREE.TextureLoader();
 const cache = new Map();
+const deladTexCache = new Map();
 function tex(namn, { farg = false } = {}) {
   if (!cache.has(namn)) {
     const p = laddare.loadAsync(`texturer/${namn}.webp`).then((t) => {
@@ -22,6 +24,18 @@ function tex(namn, { farg = false } = {}) {
 }
 /** En kopia med egen upprepning; bilden delas (three.js laddar upp samma källa en gång). */
 function upprepad(t, rx, ry) { const k = t.clone(); k.repeat.set(rx, ry); k.userData = { ...(k.userData || {}), frigor: true }; k.needsUpdate = true; return k; }
+/** Delad PBR-texturkopia för cachade material i DELADE (frigörs inte i rensa()). */
+function deladUpprepad(t, namn, rx, ry) {
+  const nyckel = `${namn}|${rx}x${ry}`;
+  if (!deladTexCache.has(nyckel)) {
+    const k = t.clone();
+    k.repeat.set(rx, ry);
+    k.needsUpdate = true;
+    DELADE.add(k);
+    deladTexCache.set(nyckel, k);
+  }
+  return deladTexCache.get(nyckel);
+}
 
 // Golvsorter: textur, storlek i meter som texturen täcker, och texturens medelfärg (sRGB) för färgningen.
 const GOLV = {
@@ -179,6 +193,62 @@ export async function forbattraTrappa(ty, { aktiv = () => true } = {}) {
       const mNos = m.clone();
       mNos.color = new THREE.Color('#a8a298');
       for (const item of ty.stenMeshar) item.mesh.material = item.nos ? mNos : m;
+    }));
+  }
+  await Promise.all(jobb);
+  return aktiv();
+}
+
+/**
+ * Lägger befintliga PBR normal- och roughness-texturer (0 KB extra nedladdning) på dörrar,
+ * procedurellt möbelträ och gjutjärn/plåt som annars bara använder 2D-bumpMap.
+ */
+export async function forbattraDetaljer(rot, { aktiv = () => true } = {}) {
+  if (!rot) return false;
+  const dorrar = new Set(), tra = new Set(), jarn = new Set();
+  rot.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of [].concat(o.material || [])) {
+      if (!m || !m.isMeshStandardMaterial || m.userData?.pbrKlar || m.normalMap) continue;
+      if (m.map?.userData?.pbr === 'traDorr') dorrar.add(m);
+      else if (m.userData?.pbr === 'tra') tra.add(m);
+      else if (m.userData?.pbr === 'jarn') jarn.add(m);
+    }
+  });
+  const jobb = [];
+  if (dorrar.size || tra.size) {
+    jobb.push(Promise.all([tex('dark_wood_nor'), tex('dark_wood_rough')]).then(([n, r]) => {
+      if (!aktiv()) return;
+      for (const m of dorrar) {
+        m.normalMap = deladUpprepad(n, 'dark_wood_nor', 1, 2);
+        m.normalScale.set(0.45, 0.45);
+        m.roughnessMap = deladUpprepad(r, 'dark_wood_rough', 1, 2);
+        m.roughness = 0.80;
+        m.bumpMap = null;
+        m.userData.pbrKlar = true;
+        m.needsUpdate = true;
+      }
+      for (const m of tra) {
+        m.normalMap = deladUpprepad(n, 'dark_wood_nor', 1.5, 1.5);
+        m.normalScale.set(0.36, 0.36);
+        m.roughnessMap = deladUpprepad(r, 'dark_wood_rough', 1.5, 1.5);
+        m.roughness = 0.82;
+        m.userData.pbrKlar = true;
+        m.needsUpdate = true;
+      }
+    }));
+  }
+  if (jarn.size) {
+    jobb.push(Promise.all([tex('metal_plate_02_nor'), tex('metal_plate_02_rough')]).then(([n, r]) => {
+      if (!aktiv()) return;
+      for (const m of jarn) {
+        m.normalMap = deladUpprepad(n, 'metal_plate_02_nor', 1.5, 1.5);
+        m.normalScale.set(0.38, 0.38);
+        m.roughnessMap = deladUpprepad(r, 'metal_plate_02_rough', 1.5, 1.5);
+        m.roughness = Math.max(m.roughness, 0.78);
+        m.userData.pbrKlar = true;
+        m.needsUpdate = true;
+      }
     }));
   }
   await Promise.all(jobb);

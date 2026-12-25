@@ -7,10 +7,11 @@ import { VERKLIG } from './stil.js';
 // (t.ex. offline innan modellerna har cachats) står prefaberna kvar.
 const forbattraYtor = (...a) => import('./ytor.js').then((m) => m.forbattraYtor(...a)).catch((e) => { console.warn('Texturerna kunde inte laddas', e); return false; });
 const forbattraTrappa = (...a) => import('./ytor.js').then((m) => m.forbattraTrappa(...a)).catch((e) => { console.warn('Trapptexturerna kunde inte laddas', e); return false; });
+const forbattraDetaljer = (...a) => import('./ytor.js').then((m) => m.forbattraDetaljer(...a)).catch((e) => { console.warn('Detaljtexturerna kunde inte laddas', e); return false; });
 const ersattMedModell = (...a) => import('./modeller.js').then((m) => m.ersattMedModell(...a)).catch((e) => { console.warn('3D-modellerna kunde inte laddas', e); return false; });
 const ersattPerson = (...a) => import('./personmodell.js').then((m) => m.ersattPerson(...a)).catch((e) => { console.warn('Personmodellerna kunde inte laddas', e); return null; });
 import { Kontroller } from './kontroller.js';
-import { byggDamm, byggEld, byggFyrstrale } from './stamning.js';
+import { byggDamm, byggEld, byggFyrstrale, byggRumLiv, uppdateraVaderTexturer } from './stamning.js';
 import { inredRum } from './inredning.js';
 import { byggVaggarMedHal, byggDorrSmyg, byggTrappa } from './hus.js';
 import { INGEN_TRAFF, uvSkala } from './hjalp.js';
@@ -59,7 +60,7 @@ export class Rum3D {
     this.renderer.domElement.addEventListener('webglcontextrestored', () => {
       this.tappad = false;
       this.renderer.shadowMap.needsUpdate = true;
-      if (this._miljo) { this._miljo = null; if (this.scen && VERKLIG) this.scen.environment = this.miljoKarta(this._utomhus); }
+      if (this._miljo) { this._miljo = null; if (this.scen && VERKLIG) this.scen.environment = this.miljoKarta(this._miljoLage || (this._utomhus ? 'ute' : 'inne')); }
       if (this._startaIgen) { this._startaIgen = false; this.starta(); }
     });
     this.kamera = new THREE.PerspectiveCamera(68, 1, 0.05, 60);
@@ -239,8 +240,10 @@ export class Rum3D {
     const natt = !ute && !veranda && rum.tak === false;
     const fyll = !VERKLIG ? 1 : ute || veranda ? 0.72 : 0.52;
     if (VERKLIG) {
-      this._utomhus = ute || veranda; scen.environment = this.miljoKarta(this._utomhus);
-      scen.environmentIntensity = this._utomhus ? 0.28 : natt ? 0.14 : 0.68;
+      this._utomhus = ute || veranda;
+      this._miljoLage = this._utomhus ? 'ute' : natt ? 'natt' : 'inne';
+      scen.environment = this.miljoKarta(this._miljoLage);
+      scen.environmentIntensity = this._utomhus ? 0.28 : natt ? 0.34 : 0.68;
       this.renderer.toneMappingExposure = this._utomhus ? 0.94 : natt ? 1.04 : 1.14;
     }
     scen.add(new THREE.HemisphereLight(ljus.omgivning || (natt ? '#748db0' : '#f0d8b6'), natt ? '#121720' : '#23262e', (ljus.omgivning_styrka ?? (natt ? 0.42 : 0.48)) * fyll));
@@ -318,6 +321,7 @@ export class Rum3D {
     }
     // Geometri-medveten rumsdekoration (tavlor, speglar, hyllor, lampetter, växter, mattor och lister)
     modeller.push(...inredRum(scen, rum, { fallId, rumId, objPoster, interaktiva: this.interaktiva, kollisioner: this.kollisioner, mobil: this.mobil, aktiv }));
+    if (VERKLIG) this.levande.push(byggRumLiv(scen, objPoster, rum, { mobil: this.mobil }));
     // Snöfall eller inomhusdamm
     this.sno = null;
     if (rum.sno) {
@@ -331,6 +335,7 @@ export class Rum3D {
     this.anpassa();
     // Modellerna och texturerna laddas i bakgrunden; rummet går att använda med prefaberna under tiden.
     if (VERKLIG && !ute) modeller.push(forbattraYtor(ytor, rum, W, D, golvFarg, { aktiv }));
+    if (VERKLIG) modeller.push(forbattraDetaljer(scen, { aktiv }));
     this.modellerKlara = Promise.all(modeller).then(() => { if (aktiv()) this.renderer.shadowMap.needsUpdate = true; });
     if (VERKLIG) this.visaNarKlart(scen);
   }
@@ -493,6 +498,7 @@ export class Rum3D {
       }
 
       modeller.push(...inredRum(rumGrupp, rum, { fallId, rumId, objPoster, interaktiva: rumInteraktiva, kollisioner: rumKollisioner, mobil: this.mobil, husLage: true, aktiv }));
+      if (VERKLIG) this.levande.push(byggRumLiv(rumGrupp, objPoster, rum, { mobil: this.mobil }));
       let rumSno = null;
       if (rum.sno) {
         rumSno = this.skapaSno(rumGrupp, rum, W, D, H);
@@ -638,6 +644,8 @@ export class Rum3D {
 
     if (VERKLIG) {
       for (const y of allaYtor) modeller.push(forbattraYtor(y.ytor, y.rum, y.W, y.D, y.golvFarg, { aktiv }));
+      modeller.push(forbattraDetaljer(scen, { aktiv }));
+      if ([...this.husRum.values()].some((rm) => rm.rum.tak === false)) this.miljoKarta('natt');
     }
     this.modellerKlara = Promise.all(modeller).then(() => { if (aktiv()) this.renderer.shadowMap.needsUpdate = true; });
     if (VERKLIG) this.visaNarKlart(scen);
@@ -730,7 +738,9 @@ export class Rum3D {
       this.scen.fog.far = dimma[1] ?? (natt ? 32 : 26);
       const fyll = VERKLIG ? 0.52 : 1;
       if (VERKLIG) {
-        this.scen.environmentIntensity = natt ? 0.14 : 0.68;
+        this._miljoLage = natt ? 'natt' : 'inne';
+        this.scen.environment = this.miljoKarta(this._miljoLage);
+        this.scen.environmentIntensity = natt ? 0.34 : 0.68;
         this.renderer.toneMappingExposure = natt ? 1.04 : 1.14;
       }
       if (this._hemi) {
@@ -743,9 +753,12 @@ export class Rum3D {
         this._amb.intensity = (ljus.bas ?? (natt ? 0.10 : 0.14)) * fyll;
       }
     }
-    const karta = this.mobil ? 512 : 1024;
+    const karta = this.mobil ? 768 : 1024;
     let starkast = null;
-    for (const lp of rm.lampor) if (!starkast || lp.l.intensity > starkast.intensity) starkast = lp.l;
+    for (const lp of rm.lampor) {
+      const s = lp.l.userData.basStyrka ?? lp.l.intensity;
+      if (!starkast || s > (starkast.userData.basStyrka ?? starkast.intensity)) starkast = lp.l;
+    }
     for (const { l } of this.lampor) {
       l.castShadow = false;
       if (l !== starkast && l.shadow?.map) l.shadow.dispose();
@@ -862,6 +875,7 @@ export class Rum3D {
     clearTimeout(meddela);
     if (this._visning !== nr || this.scen !== scen) return;
     this._dold = false;
+    this._ramar = 0; this._fpsT = this.tid; this._langsam = 0;
     this.renderer.render(scen, this.kamera); // första bilden ritas medan duken fortfarande är osynlig
     requestAnimationFrame(() => { duk.style.transition = 'opacity .35s ease-out'; duk.style.opacity = '1'; });
   }
@@ -895,21 +909,54 @@ export class Rum3D {
    * indirekt ljus. Inomhus ett varmt rum med en taklampa och två fönsterljus, utomhus himmel och gräs.
    * Byggs en gång per sort och återanvänds mellan rummen.
    */
-  miljoKarta(ute) {
-    const nyckel = ute ? 'ute' : 'inne';
+  miljoKarta(lage) {
+    const nyckel = typeof lage === 'string' ? lage : lage ? 'ute' : 'inne';
     if (this._miljo?.[nyckel]) return this._miljo[nyckel];
     const s = new THREE.Scene(), delar = [];
-    const lagg = (geo, farg, styrka, pos, side = THREE.DoubleSide) => {
+    const lagg = (geo, farg, styrka, pos, side = THREE.DoubleSide, rot = null) => {
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(farg).multiplyScalar(styrka), side }));
-      if (pos) { m.position.set(...pos); m.lookAt(0, 0, 0); } s.add(m); delar.push(m);
+      if (pos) {
+        m.position.set(...pos);
+        if (rot) m.rotation.set(...rot);
+        else m.lookAt(0, 0, 0);
+      }
+      s.add(m); delar.push(m);
+      return m;
     };
-    lagg(new THREE.BoxGeometry(10, 6, 10), ute ? '#9cb2c4' : '#1e1a16', 1, null, THREE.BackSide);
-    if (ute) { lagg(new THREE.PlaneGeometry(9, 9), '#fff2d8', 4, [0, 2.9, 0]); lagg(new THREE.PlaneGeometry(10, 10), '#55703a', 1, [0, -2.9, 0]); }
-    else {
-      lagg(new THREE.PlaneGeometry(1.4, 1.4), '#ffcf90', 8.5, [0, 2.9, 0]);
-      lagg(new THREE.PlaneGeometry(1.4, 2.1), '#7b93ad', 2.4, [-4.9, 1.1, 0]);
-      lagg(new THREE.PlaneGeometry(1.2, 2.0), '#d8b68c', 1.5, [4.9, 1.1, 1]);
-      lagg(new THREE.PlaneGeometry(10, 10), '#14100c', 1, [0, -2.9, 0]);
+    if (nyckel === 'ute') {
+      lagg(new THREE.BoxGeometry(10, 6, 10), '#89a7c2', 1, null, THREE.BackSide);
+      lagg(new THREE.PlaneGeometry(10, 10), '#b8cde0', 1.35, [0, 2.9, 0]);
+      lagg(new THREE.CircleGeometry(1.1, 20), '#fff2d0', 7.5, [2.2, 2.1, -4.6]);
+      lagg(new THREE.PlaneGeometry(10, 1.4), '#e6dfc8', 1.35, [0, 0.35, -4.9]);
+      lagg(new THREE.PlaneGeometry(10, 1.4), '#d8d2be', 1.15, [0, 0.35, 4.9]);
+      lagg(new THREE.PlaneGeometry(10, 0.9), '#3b4e2f', 0.85, [0, -0.5, -4.85]);
+      lagg(new THREE.PlaneGeometry(10, 0.9), '#3d5130', 0.85, [0, -0.5, 4.85]);
+      lagg(new THREE.PlaneGeometry(10, 10), '#556e38', 0.95, [0, -2.9, 0]);
+    } else if (nyckel === 'natt') {
+      lagg(new THREE.BoxGeometry(10, 6, 10), '#0d1524', 1, null, THREE.BackSide);
+      lagg(new THREE.PlaneGeometry(10, 1.6), '#22324c', 1.1, [0, 0.1, -4.9]);
+      lagg(new THREE.PlaneGeometry(10, 1.6), '#1b283d', 0.95, [0, 0.1, 4.9]);
+      lagg(new THREE.CircleGeometry(1.3, 20), '#6d8cb8', 1.3, [-2.4, 2.2, -4.7]);
+      lagg(new THREE.CircleGeometry(0.48, 20), '#dceaff', 6.5, [-2.4, 2.2, -4.65]);
+      lagg(new THREE.CircleGeometry(0.55, 16), '#ffbe6e', 3.4, [4.6, 0.8, 1.2]);
+      lagg(new THREE.PlaneGeometry(10, 10), '#151920', 0.9, [0, -2.9, 0]);
+    } else {
+      // Varm herrgårdssalong: takkrona + gloria, eldstads-/lampettsken och kalla fönsterrutor med spröjs
+      lagg(new THREE.BoxGeometry(10, 6, 10), '#1f1914', 1, null, THREE.BackSide);
+      lagg(new THREE.PlaneGeometry(10, 10), '#35261a', 1.0, [0, 2.95, 0]);
+      lagg(new THREE.CircleGeometry(1.45, 20), '#ffcf8e', 2.4, [0, 2.88, 0]);
+      lagg(new THREE.CircleGeometry(0.62, 18), '#ffe2b0', 9.0, [0, 2.82, 0]);
+      // Två kalla månljusfönster med spröjs på västra väggen
+      for (const z of [-1.2, 1.2]) {
+        lagg(new THREE.PlaneGeometry(1.15, 1.9), '#7d9ab8', 2.8, [-4.88, 1.0, z]);
+        lagg(new THREE.PlaneGeometry(0.08, 1.9), '#1a1512', 1.0, [-4.82, 1.0, z]);
+        lagg(new THREE.PlaneGeometry(1.15, 0.08), '#1a1512', 1.0, [-4.82, 1.0, z]);
+      }
+      // Varma vägglampetter och eldstadsreflex på motsatt sida
+      lagg(new THREE.PlaneGeometry(1.4, 2.0), '#df9d5c', 2.2, [4.86, 0.9, 1.1]);
+      lagg(new THREE.CircleGeometry(0.65, 16), '#ffba6a', 3.6, [4.82, 1.35, -1.5]);
+      lagg(new THREE.PlaneGeometry(2.2, 1.2), '#a87c54', 1.3, [0, 0.8, -4.88]);
+      lagg(new THREE.PlaneGeometry(10, 10), '#1b130c', 0.95, [0, -2.9, 0]);
     }
     const pm = new THREE.PMREMGenerator(this.renderer);
     const t = pm.fromScene(s, 0.04).texture;
@@ -950,7 +997,7 @@ export class Rum3D {
    */
   skuggor(rum, W, D, H, utomhus) {
     const scen = this.scen;
-    const karta = this.mobil ? 512 : 1024;
+    const karta = this.mobil ? 768 : 1024;
     let kalla = null;
     if (this.sol) {
       kalla = this.sol;
@@ -1272,6 +1319,7 @@ export class Rum3D {
     }
     if (behovSynl) this.uppdateraSynlighet();
     for (const f of this.flimmer) if (f.l.userData.aktiv !== false) f.l.intensity = f.bas * (0.86 + 0.1 * Math.sin(t * 9 + f.fas) + 0.06 * Math.sin(t * 23 + f.fas * 2));
+    if (VERKLIG) uppdateraVaderTexturer(dt);
     for (const fn of this.levande) fn(t, this.kamera.position, dt);
     const animeraSno = (sno) => {
       const a = sno.pts.geometry.attributes.position, v = a.array, { W, D, H } = sno;
@@ -1305,19 +1353,21 @@ export class Rum3D {
       halo.position.y = halo.userData.y0 + (iFokus ? 0.035 : 0.015) * Math.sin(t * (iFokus ? 4 : 2) + halo.id);
     }
     this.onRam?.();
-    if (!this._dold) this.renderer.render(this.scen, this.kamera);
-    this._ramar++;
-    if (t - this._fpsT >= 1) {
-      this.fps = this._ramar / (t - this._fpsT); this._ramar = 0; this._fpsT = t; window.__fps = this.fps;
-      // Tre sekunder i rad under 24 bilder/s (äldre telefoner): sänk först pixeltätheten ett steg i taget,
-      // och stäng till sist av skuggorna.
-      this._langsam = this.fps < 24 ? this._langsam + 1 : 0;
-      if (this._langsam >= 3) {
-        this._langsam = 0;
-        if (this.pixelkvot > 1) { this.pixelkvot = Math.max(1, this.pixelkvot - 0.5); this.renderer.setPixelRatio(this.pixelkvot); this.anpassa(); }
-        else if (this.renderer.shadowMap.enabled) {
-          this.renderer.shadowMap.enabled = false; this.utanSkuggor = true;
-          this.scen.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; });
+    if (!this._dold) {
+      this.renderer.render(this.scen, this.kamera);
+      this._ramar++;
+      if (t - this._fpsT >= 1) {
+        this.fps = this._ramar / (t - this._fpsT); this._ramar = 0; this._fpsT = t; window.__fps = this.fps;
+        // Tre sekunder i rad under 24 bilder/s (äldre telefoner): sänk först pixeltätheten ett steg i taget,
+        // och stäng till sist av skuggorna.
+        this._langsam = this.fps < 24 ? this._langsam + 1 : 0;
+        if (this._langsam >= 3) {
+          this._langsam = 0;
+          if (this.pixelkvot > 1) { this.pixelkvot = Math.max(1, this.pixelkvot - 0.5); this.renderer.setPixelRatio(this.pixelkvot); this.anpassa(); }
+          else if (this.renderer.shadowMap.enabled) {
+            this.renderer.shadowMap.enabled = false; this.utanSkuggor = true;
+            this.scen.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; });
+          }
         }
       }
     }

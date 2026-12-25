@@ -17,13 +17,18 @@ export const DELADE = new WeakSet();
  * baserat material där `glans` (0 = spegelblankt, 1 = helt matt) och `metall` (0–1) styr ytan, och mönstrade
  * ytor får relief av sin egen textur.
  */
-export function mat(farg, { map = null, emissive = null, transparent = false, opacity = 1, side = THREE.FrontSide, glans = null, metall = 0 } = {}) {
-  const k = [farg, map?.uuid, emissive, transparent, opacity, side, glans, metall].join('|');
+export function mat(farg, { map = null, emissive = null, transparent = false, opacity = 1, side = THREE.FrontSide, glans = null, metall = 0, pbr = null } = {}) {
+  const k = [farg, map?.uuid, emissive, transparent, opacity, side, glans, metall, pbr].join('|');
   if (!matCache.has(k)) {
     let m;
     if (VERKLIG) {
       m = new THREE.MeshStandardMaterial({ color: farg, map, transparent, opacity, side, roughness: glans ?? (transparent ? 0.08 : 0.68), metalness: metall });
       if (map && !transparent) { m.bumpMap = map; m.bumpScale = 0.35; }
+      if (!transparent && !emissive) {
+        if (pbr) m.userData.pbr = pbr;
+        else if (!map && (farg === JARN || (metall >= 0.35 && metall <= 0.65 && (glans ?? 0.68) >= 0.45))) m.userData.pbr = 'jarn';
+        else if (!map && metall === 0 && (farg === TRA || farg === MORKTRA || farg === MAHOGNY)) m.userData.pbr = 'tra';
+      }
     } else m = new THREE.MeshLambertMaterial({ color: farg, map, transparent, opacity, side });
     if (emissive) { m.emissive = new THREE.Color(emissive); m.emissiveIntensity = 1; }
     if (transparent) m.depthWrite = false;

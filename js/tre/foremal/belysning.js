@@ -7,12 +7,18 @@ import * as T from '../texturer.js';
 function laga(g, x, y, z, r = 0.014, gloriaStorlek = 0.16) {
   const f = sph(g, r, flamma(), x, y, z, 8);
   f.scale.set(0.65, 1.6, 0.65);
+  f.renderOrder = 1;
+  f.userData.flamma = true;
+  f.userData.basScale = [0.65, 1.6, 0.65];
   const s = new THREE.Sprite(new THREE.SpriteMaterial({
     map: T.ljusgloria(), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   s.scale.setScalar(gloriaStorlek);
   s.position.set(x, y + r * 0.4, z);
   s.userData.ejSkugga = true;
+  s.userData.gloria = true;
+  s.userData.basSkala = gloriaStorlek;
+  s.userData.basOp = 0.36;
   s.raycast = () => {};
   g.add(s);
 }
@@ -78,6 +84,8 @@ function vagglampa(d, ctx) {
     );
     gloria.position.set(0, 0.06, 0.008);
     gloria.userData.ejSkugga = true;
+    gloria.userData.gloria = true;
+    gloria.userData.basOp = 0.24;
     gloria.raycast = () => {};
     g.add(gloria);
     ctx.ljus(g, new THREE.Vector3(0, 0.05, 0.3), d.farg || '#ffcf8a', d.styrka ?? 1.3, d.rackvidd ?? 5, !!d.flimrar);
