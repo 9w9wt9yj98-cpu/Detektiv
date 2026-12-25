@@ -745,7 +745,7 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
 - **Service worker:** bumpad till `detektiv-v61` (72 kärnfiler, `detektiv-resurser-v2`).
 - **Verifiering:** Playwright i verklig stil (`fall1` `Serveringsdörren` inkl. närbild och klicktest som skakar dörren och öppnar modalen, `fall1` trappdörr, `fall2` `d3`/`restdorr`, `fall8` galleriet inkl. att avlägsna dörrar förblir dolda, 0 konsol-/HTTP-fel) samt `node test/framkomlighet.mjs` (11/11 fall ✓).
 
-## Sänkt dörrmarkör och ingen frysning vid dörröppning (december 2026) – väntar på beslut
+## Sänkt dörrmarkör och ingen frysning vid dörröppning (december 2026) – godkänt av Martin (#43)
 
 Åtgärdar två saker som märks vid dörrar på mobil:
 
@@ -755,3 +755,19 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
   - *Åtgärd:* `lossaLjus()` i `laddaHus()` flyttar husets `PointLight` till scenroten och `uppdateraSynlighet()` styr dem via `intensity` (`basStyrka`/`0`) så `NUM_POINT_LIGHTS` aldrig ändras (flimmrande ljus hoppas över när `aktiv === false`). `visaNarKlart()` ritar en enda dold uppvärmningsbildruta med alla rum synliga och `frustumCulled = false` innan portal-synligheten återställs, så att samtliga shaders och GPU-texturer är klara innan duken visas.
 - **Service worker:** bumpad till `detektiv-v62` (72 kärnfiler, `detektiv-resurser-v2`).
 - **Verifiering (Playwright, `halsbandet-pa-ekbacka` `saldorr`):** `PointLight` `7 → 7`, shader-program `37 → 37` (+0), GPU-texturer `113 → 113` (+0), första bildrutan vid dörröppning **`6 904 ms → 23,5 ms`**, `haloPos.y = 1,3 m` (öppna-knappen visas nu även `0,4 m` från dörren på mobil), 0 konsol-/HTTP-fel.
+
+## Grafiskt lyft och levande 3D-värld (december 2026) – väntar på beslut
+
+Lyfter realismen och livskänslan i `VERKLIG` stil med **0 KB extra filnedladdningar**, bibehållen snabb dörröppning och oförändrad `?stil=vanlig`:
+
+- **PBR-detaljer på dörrar, trä och gjutjärn (`js/tre/texturer.js`, `js/tre/foremal/grund.js`, `js/tre/ytor.js`):** `traDorr()`, procedurellt möbelträ (`TRA`/`MORKTRA`/`MAHOGNY`) och gjutjärn/plåt (`JARN`/metalliska spisar och kaminer) märks med `userData.pbr` och får befintliga `dark_wood_nor`/`rough` resp. `metal_plate_02_nor`/`rough` via nya `forbattraDetaljer()` och en delad `DELADE`-texturcache (frigörs ej i `rensa()`).
+- **Hörn-AO och sammanslagna kontaktskuggor (`js/tre/inredning.js`, `js/tre/texturer.js`):** golv-/tak-AO höjd till `0.30`, vertikal hörn-AO dikt mot tapeten ovanför bröstpanelen i inomhusrum, samt nya `skuggaRekt()` och `byggKontaktskuggor()` som slår ihop mjuka kontaktskuggor under golvmöbler till **ett enda ritanrop per rum**.
+- **Levande ljus, fönsterväder, fönsterljus & vind (`js/tre/stamning.js`, `js/tre/foremal/belysning.js`, `js/tre/foremal/byggdelar.js`):**
+  - Dansande individuella lågor (`renderOrder = 1`, `userData.flamma`) och andande lampglorior (även lampetter och GLB-ersatta ljuskronor/oljelampor) samt mjuk nedåtriktad ljuskägla under `gaslykta`.
+  - Rörlig vinddriven snöyra (`fonsterSno()`) i `tagfonster`/`lucka` och piskande stormregn (`fonsterRegn()`) + återhållsam dubbelblixt i `stormfonster`/`lanternglas`, scrollade en gång per bildruta av `uppdateraVaderTexturer(dt)`.
+  - Mjukt golvsken (`fonsterLjus()`) framför fönster (svalt mån-/snöljus på natten, varmt dagsljus + svagt ljusstråk på dagen), bris i öppna fönsters gardiner och stillsam ånga ur kopparkannan på `vedspis`. Samtliga uppdaterare hoppar över dolda rum.
+- **Mer realistiska och levande karaktärer (`js/tre/personmodell.js`):** procedurell kypert-/ylle-normalmap (`tygNormal()`) på `rock`/`byxor`/`kjol`/`skjorta`, blankare `ogon` (`roughness = 0.10`), `skor` (`0.34`) och `knappar` (`0.28`, `metalness = 0.65`), samt tyngdöverföring (`spine_01`), andning i bröst/axlar/överarmar, delad nack-/huvudblick (`40/60`) med pitch mot spelaren och diskret utblick när man står längre bort.
+- **3-läges HDRI, skarpare mobilskuggor & dold-FPS-fix (`js/tre/motor3d.js`):** `miljoKarta()` har nu tre rikare miljöer (`inne`, `natt`, `ute`), `aktiveraRum()` växlar miljö per rum och jämför `basStyrka`, mobilskuggkartan höjd `512 → 768`, och `loop()`/`visaNarKlart()` mäter och nedgraderar inte längre FPS/skuggor medan duken är dold under laddning (`_dold = true`).
+- **Service worker:** bumpad till `detektiv-v63` (72 kärnfiler, `detektiv-resurser-v2`).
+- **Verifiering (Playwright i verklig stil + 6 manuellt granskade skärmbilder):** dörrbenchmark `halsbandet-pa-ekbacka` `saldorr`: `PointLight` `7 → 7`, shader-program **`40 → 40` (+0)**, GPU-texturer **`115 → 115` (+0)**, första bildruta **`25,0 ms`**; PBR-kartor (`dorrNor: 30`, `traNor: 18`, `jarnNor: 4` i Fall 6 / `7` i Fall 11), `tygNor`, `ogonRough: 0.1`, animerade lågor/gardiner/snöyra/regn/karaktärer, natt-HDRI i Fall 5 och 0 konsol-/HTTP-fel.
+

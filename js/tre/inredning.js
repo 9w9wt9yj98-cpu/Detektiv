@@ -270,6 +270,8 @@ function byggLampett() {
     new THREE.MeshBasicMaterial({ map: T.ljusgloria(), transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending }),
   );
   gloria.position.set(0, 0.055, 0.008);
+  gloria.userData.gloria = true;
+  gloria.userData.basOp = 0.22;
   g.add(gloria);
   skuggaDekor(g, false);
   ejKlickbar(g);
@@ -315,7 +317,9 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
   const g = new THREE.Group();
   const aoGrupp = new THREE.Group();
   const aoTex = T.aoRemsa();
-  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.24, depthWrite: false });
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.30, depthWrite: false });
+  const harHornAo = rum.tak !== false && rum.miljo !== 'ute' && rum.miljo !== 'veranda';
+  const hornAoMat = harHornAo ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.24, depthWrite: false }) : null;
   const panFarg = rum.panel && typeof rum.panel === 'string' ? rum.panel : rum.panelfarg || '#4a2e18';
   const listFarg = '#' + new THREE.Color(panFarg).multiplyScalar(0.65).getHexString();
   const listMat = mat(listFarg);
@@ -376,6 +380,33 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
       takAo.position.set(0, H - 0.005, 0.12);
       vaggAo.add(takAo);
     }
+    // Vertikal hörn-AO dikt mot tapeten (ovanför bröstpanelen när sådan finns, som redan har egna hörnlister).
+    // aoRemsa() har mörk kant vid lokal +Y (v=1): rotation.z = +PI/2 lägger +Y mot -X, -PI/2 lägger +Y mot +X.
+    if (hornAoMat) {
+      const hornBredd = 0.32;
+      const zHorn = 0.006;
+      const yStart = harPanel ? 0.92 : 0;
+      const hHorn = Math.max(0.2, H - yStart);
+      const yMid = yStart + hHorn / 2;
+      const inv = wMeta.id === 'S' || wMeta.id === 'W';
+      const tacker = (uMin, uMax) => golvBlock.some(([ba, bb]) => ba <= uMax && bb >= uMin);
+      const vMin = inv ? wMeta.L / 2 - 0.35 : -wMeta.L / 2;
+      const vMax = inv ? wMeta.L / 2 : -wMeta.L / 2 + 0.35;
+      if (!tacker(vMin, vMax)) {
+        const van = new THREE.Mesh(new THREE.PlaneGeometry(hHorn, hornBredd), hornAoMat);
+        van.rotation.z = Math.PI / 2;
+        van.position.set(-wMeta.L / 2 + hornBredd / 2, yMid, zHorn);
+        vaggAo.add(van);
+      }
+      const hMin = inv ? -wMeta.L / 2 : wMeta.L / 2 - 0.35;
+      const hMax = inv ? -wMeta.L / 2 + 0.35 : wMeta.L / 2;
+      if (!tacker(hMin, hMax)) {
+        const hog = new THREE.Mesh(new THREE.PlaneGeometry(hHorn, hornBredd), hornAoMat);
+        hog.rotation.z = -Math.PI / 2;
+        hog.position.set(wMeta.L / 2 - hornBredd / 2, yMid, zHorn);
+        vaggAo.add(hog);
+      }
+    }
     if (harPanel) {
       for (const [a, b] of friaSpan(-lHalv, lHalv, brostBlock)) {
         const seg = b - a;
@@ -407,13 +438,59 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
   scen.add(aoGrupp);
 }
 
+const SKIP_SKUGGA = new Set([
+  'person', 'matta', 'dorr', 'kallardorr', 'kupedorr', 'mellandorr',
+  'fonster', 'dagfonster', 'tagfonster', 'stormfonster', 'lanternglas', 'lucka',
+  'racke', 'kuliss', 'rida', 'panelhal', 'bjork', 'stolpe',
+  'fotspar', 'span', 'golvmarke', 'trampad_sno', 'snodriva', 'taeckt', 'byggplast',
+]);
+
+/** Slår ihop mjuka rektangulära kontaktskuggor under golvmöbler till ett enda ritanrop per rum. */
+function byggKontaktskuggor(scen, rum, objPoster) {
+  if (!VERKLIG || rum.miljo === 'ute') return;
+  const W = rum.bredd, D = rum.djup;
+  const golvTyp = typeof rum.golv === 'object' ? rum.golv.typ : 'tra';
+  const op = golvTyp === 'sno' ? 0.20 : 0.34;
+  const pos = [], uvs = [], idx = [];
+  let n = 0;
+  for (const { def, box: b } of objPoster) {
+    if (!b || b.isEmpty() || SKIP_SKUGGA.has(def.typ)) continue;
+    if (b.min.y >= 0.08 || b.max.y <= 0.24) continue;
+    const w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+    if (w < 0.24 || d < 0.24 || w > 5.6 || d > 5.6) continue;
+    const x0 = Math.max(-W / 2 + 0.02, b.min.x - 0.10);
+    const x1 = Math.min(W / 2 - 0.02, b.max.x + 0.10);
+    const z0 = Math.max(-D / 2 + 0.02, b.min.z - 0.10);
+    const z1 = Math.min(D / 2 - 0.02, b.max.z + 0.10);
+    if (x1 - x0 < 0.12 || z1 - z0 < 0.12) continue;
+    const y = 0.003;
+    pos.push(x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
+    uvs.push(0, 0, 1, 0, 1, 1, 0, 1);
+    const v = n * 4;
+    idx.push(v, v + 2, v + 1, v, v + 3, v + 2);
+    n++;
+  }
+  if (!n) return;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: T.skuggaRekt(), transparent: true, opacity: op, depthWrite: false }));
+  m.userData.ejSkugga = true;
+  m.raycast = INGEN_TRAFF;
+  scen.add(m);
+}
+
 /**
  * Inreder ett 3D-rum utifrån dess tema, storlek och befintliga föremål.
  * Returnerar en lista av Promise-jobb som `Rum3D.visaNarKlart` väntar in innan rummet visas.
  */
 export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [], interaktiva = new Map(), kollisioner = [], mobil = false, husLage = false, aktiv = () => true } = {}) {
   const profil = rumProfil(fallId, rumId, rum);
-  if (!profil) return [];
+  if (!profil) {
+    byggKontaktskuggor(scen, rum, objPoster);
+    return [];
+  }
 
   const jobb = [];
   const W = rum.bredd, D = rum.djup, H = rum.hojd || 3;
@@ -428,10 +505,11 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
     { id: 'E', axis: 'z', perp: 'x', wallPos: W / 2, normalDir: -1, ry: -Math.PI / 2, L: D },
   ];
 
-  // 1. Lister (golv, bröst och hörn)
+  // 1. Lister (golv, bröst och hörn) samt kontaktskuggor under möbler
   if (!profil.ingaLister) {
     byggLister(scen, rum, vaggMeta, objPoster, rum.panel !== false);
   }
+  byggKontaktskuggor(scen, rum, objPoster);
 
   // 2. Väggdekorationer (tavlor, speglar, vägghyllor, lampetter)
   const konstLista = [...(KONST[profil.tema] || KONST.hem)];

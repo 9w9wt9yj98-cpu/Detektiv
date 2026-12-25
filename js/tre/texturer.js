@@ -6,7 +6,7 @@ const canvasCache = new Map();
 const kvant = (v) => Math.max(0.5, Math.round(v * 2) / 2);
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-function skapa(nyckel, w, h, rita, { upprepa = [1, 1] } = {}) {
+function skapa(nyckel, w, h, rita, { upprepa = [1, 1], farg = true } = {}) {
   const ux = kvant(upprepa[0]), uy = kvant(upprepa[1]);
   const ck = `${nyckel}|${w}|${h}`;
   const k = `${ck}|${ux}x${uy}`;
@@ -18,7 +18,7 @@ function skapa(nyckel, w, h, rita, { upprepa = [1, 1] } = {}) {
     const g = c.getContext('2d');
     rita(g, w, h);
     base = new THREE.CanvasTexture(c);
-    base.colorSpace = THREE.SRGBColorSpace;
+    base.colorSpace = farg ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     base.wrapS = base.wrapT = THREE.RepeatWrapping;
     base.anisotropy = 4;
     canvasCache.set(ck, base);
@@ -1235,7 +1235,7 @@ export function kartong(farg = '#9a7650') {
 
 /** Stående träådring för dörrblad och karmar. */
 export function traDorr(farg = '#4a2c16') {
-  return skapa('tradorr' + farg, 256, 512, (g, w, h) => {
+  const t = skapa('tradorr' + farg, 256, 512, (g, w, h) => {
     const r = rng(191 + farg.charCodeAt(1) * 7);
     const bas = new THREE.Color(farg);
     g.fillStyle = farg; g.fillRect(0, 0, w, h);
@@ -1258,6 +1258,8 @@ export function traDorr(farg = '#4a2c16') {
     g.fillStyle = sg; g.fillRect(0, 0, w, h);
     gravyr(g, w, h, 0.03, 193);
   });
+  t.userData = { ...(t.userData || {}), pbr: 'traDorr' };
+  return t;
 }
 
 /** Mjuk radiell ljusgloria för väggsken bakom lampetter och vägglampor. */
@@ -1376,4 +1378,151 @@ export function tyg(farg = '#d4c7ae') {
     }
     gravyr(g, w, h, 0.035, 231);
   }, { upprepa: [2, 3] });
+}
+
+/** Mjuk rundad rektangulär kontaktskugga under möbler (slås ihop i ett ritanrop per rum). */
+export function skuggaRekt() {
+  return skapa('skuggarekt', 128, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const id = g.createImageData(w, h);
+    const d = id.data;
+    const smoothstep = (a, b, x) => {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let y = 0; y < h; y++) {
+      const ny = Math.abs((y + 0.5) / h * 2 - 1);
+      for (let x = 0; x < w; x++) {
+        const nx = Math.abs((x + 0.5) / w * 2 - 1);
+        // Mjuk superellips (rundad rektangel) med ~22 % uttoning runt kanten
+        const dx = Math.max(0, nx - 0.36) / 0.64;
+        const dy = Math.max(0, ny - 0.36) / 0.64;
+        const dist = Math.hypot(dx, dy);
+        const a = (1 - smoothstep(0.0, 1.0, dist)) * 0.72;
+        const i = (y * w + x) * 4;
+        d[i] = 8; d[i + 1] = 6; d[i + 2] = 4; d[i + 3] = Math.round(a * 255);
+      }
+    }
+    g.putImageData(id, 0, 0);
+  });
+}
+
+/** Sömlös tangent-space normal map med fin vävd ylle-/kypertstruktur för karaktärers kläder. */
+export function tygNormal() {
+  return skapa('tygnormal', 128, 128, (g, w, h) => {
+    const id = g.createImageData(w, h);
+    const d = id.data;
+    const r = rng(307);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const twill = Math.sin(((x + y) % 8) / 8 * Math.PI * 2);
+        const varp = Math.sin((x % 4) / 4 * Math.PI * 2) * 0.55;
+        const inslag = Math.sin((y % 4) / 4 * Math.PI * 2) * 0.55;
+        const brus = (r() - 0.5) * 0.25;
+        const gx = Math.max(-14, Math.min(14, Math.round((twill * 0.65 + varp + brus) * 9)));
+        const gy = Math.max(-14, Math.min(14, Math.round((-twill * 0.45 + inslag + brus) * 9)));
+        const i = (y * w + x) * 4;
+        d[i] = 128 + gx;
+        d[i + 1] = 128 + gy;
+        d[i + 2] = 255;
+        d[i + 3] = 255;
+      }
+    }
+    g.putImageData(id, 0, 0);
+  }, { upprepa: [12, 12], farg: false });
+}
+
+/** Sömlös genomskinlig textur med vinddriven snöyra att rulla över tågfönster och luckor. */
+export function fonsterSno() {
+  return skapa('fonstersno', 256, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const r = rng(311);
+    const ritaSomo = (x, y, fn) => {
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+        if (x + ox < -30 || x + ox > w + 30 || y + oy < -30 || y + oy > h + 30) continue;
+        fn(x + ox, y + oy);
+      }
+    };
+    // Tunna sneda vindstreck
+    g.lineCap = 'round';
+    for (let i = 0; i < 36; i++) {
+      const x = r() * w, y = r() * h, len = 10 + r() * 18;
+      const a = 0.08 + r() * 0.14;
+      g.strokeStyle = `rgba(220,235,252,${a})`;
+      g.lineWidth = 0.8 + r() * 0.9;
+      ritaSomo(x, y, (px, py) => {
+        g.beginPath(); g.moveTo(px, py); g.lineTo(px + len, py + len * 0.45); g.stroke();
+      });
+    }
+    // Mjuka suddiga flingor
+    for (let i = 0; i < 110; i++) {
+      const x = r() * w, y = r() * h, rad = 1.2 + r() * 3.0;
+      const a = 0.25 + r() * 0.50;
+      ritaSomo(x, y, (px, py) => {
+        const gr = g.createRadialGradient(px, py, 0, px, py, rad);
+        gr.addColorStop(0, `rgba(236,244,255,${a})`);
+        gr.addColorStop(1, 'rgba(220,235,252,0)');
+        g.fillStyle = gr;
+        g.beginPath(); g.arc(px, py, rad, 0, Math.PI * 2); g.fill();
+      });
+    }
+  });
+}
+
+/** Sömlös genomskinlig textur med snedställda stormregnstreck och glesa droppar på glas. */
+export function fonsterRegn() {
+  return skapa('fonsterregn', 256, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const r = rng(317);
+    const ritaSomo = (x, y, fn) => {
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+        if (x + ox < -30 || x + ox > w + 30 || y + oy < -40 || y + oy > h + 40) continue;
+        fn(x + ox, y + oy);
+      }
+    };
+    g.lineCap = 'round';
+    for (let i = 0; i < 72; i++) {
+      const x = r() * w, y = r() * h, len = 14 + r() * 24;
+      const a = 0.14 + r() * 0.24;
+      g.strokeStyle = `rgba(195,216,238,${a})`;
+      g.lineWidth = 0.7 + r() * 0.8;
+      ritaSomo(x, y, (px, py) => {
+        g.beginPath(); g.moveTo(px, py); g.lineTo(px + len * 0.20, py + len); g.stroke();
+      });
+    }
+    for (let i = 0; i < 24; i++) {
+      const x = r() * w, y = r() * h, rx = 0.9 + r() * 1.1;
+      ritaSomo(x, y, (px, py) => {
+        g.fillStyle = `rgba(215,232,250,${0.18 + r() * 0.22})`;
+        g.beginPath(); g.ellipse(px, py, rx, rx * 1.9, 0.18, 0, Math.PI * 2); g.fill();
+      });
+    }
+  });
+}
+
+/** Mjuk fönsterljus-gradient för golvsken och svaga ljusstråk (ljusast vid övre kant y=0, spröjskors i mitten). */
+export function fonsterLjus() {
+  return skapa('fonsterljus', 64, 128, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const id = g.createImageData(w, h);
+    const d = id.data;
+    const smoothstep = (a, b, x) => {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let y = 0; y < h; y++) {
+      const v = (y + 0.5) / h; // 0 vid fönstret, 1 längst in i rummet
+      const fram = Math.pow(1 - v, 1.55) * smoothstep(0.0, 0.10, v);
+      const tvars = 1 - 0.34 * Math.exp(-Math.pow((v - 0.44) / 0.032, 2));
+      for (let x = 0; x < w; x++) {
+        const u = (x + 0.5) / w;
+        const kant = 1 - smoothstep(0.55, 1.0, Math.abs(u * 2 - 1));
+        const mitt = 1 - 0.42 * Math.exp(-Math.pow((u - 0.5) / 0.038, 2));
+        const a = Math.max(0, Math.min(1, fram * kant * mitt * tvars));
+        const i = (y * w + x) * 4;
+        d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; d[i + 3] = Math.round(a * 255);
+      }
+    }
+    g.putImageData(id, 0, 0);
+  });
 }
