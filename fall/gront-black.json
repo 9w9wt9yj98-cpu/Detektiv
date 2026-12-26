@@ -805,7 +805,7 @@
               "antal": 3,
               "interaktiv": {
                 "namn": "Ett ritblock på en däcksstol",
-                "text": "Ett ritblock med rutat papper ligger kvar på en däcksstol – av det slag ingenjörer och ritare använder. Översta bladet är tomt. Ett blad är utrivet, och den slitna kanten passar precis mot brevets. Inget namn på pärmen.",
+                "text": "Ett ritblock med rutat papper ligger kvar på en däcksstol. Översta bladet är tomt. Ett blad är utrivet, och den slitna kanten passar precis mot brevets. Inget namn på pärmen.",
                 "ger_fynd": "f-ritblocket"
               }
             },
@@ -1204,7 +1204,7 @@
       "galler": [
         "oskar"
       ],
-      "text": "Ett ritblock med rutat papper av det slag ingenjörer använder ligger på en däcksstol. Ett blad är utrivet, och kanten passar mot brevets."
+      "text": "Ett ritblock med rutat papper ligger på en däcksstol. Ett blad är utrivet, och kanten passar mot brevets."
     },
     {
       "id": "f-livbaten",
@@ -1276,6 +1276,10 @@
       "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?",
       "alternativ": [
         {
+          "text": "Att det kom från bläckhornet i salongen.",
+          "svar": "Bläckhornet i salongen har svart bläck."
+        },
+        {
           "text": "Att bläcket kom från hytt 4, där flaskan står.",
           "ratt": true
         },
@@ -1301,6 +1305,10 @@
         {
           "text": "Ur det rutade ritblocket som låg på däcksstolen.",
           "ratt": true
+        },
+        {
+          "text": "Ur purserns bok, där ett blad är bortrivet.",
+          "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"
         }
       ],
       "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."
@@ -1342,6 +1350,10 @@
       ],
       "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?",
       "alternativ": [
+        {
+          "text": "Nej – hon bor förut om stewarden och kunde inte passera.",
+          "svar": "Hytt 3 ligger akter om stewarden. Hon kunde nå dörren. Något annat stämmer inte."
+        },
         {
           "text": "Ja – hon bor akter om stewarden och har ett motiv.",
           "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"

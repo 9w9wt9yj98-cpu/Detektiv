@@ -205,13 +205,13 @@ fall["fynd"] = [
   {"id": "f-trappan", "titel": "Källartrappan", "ikon": "🪜", "typ": "nyckel", "text": "1968 gick den enda trappan ner till källaren rakt bakom receptionsdisken, där nattportiern satt."},
   {"id": "f-snickarbok", "titel": "Snickarboken", "ikon": "🔨", "typ": "nyckel", "galler": ["claes"], "text": "Den 20 februari 1968, tre dagar efter försvinnandet, spikades den lösa panelen i skidrummet – beställt av herr Claes."},
   {"id": "f-fotot", "titel": "Personalfotot", "ikon": "🖼️", "typ": "stod", "galler": ["claes"], "text": "På personalfotot från julen 1967 står Claes Rydén med armen om Birgit Hallström, som har sin röda anorak på sig."},
-  {"id": "f-bara-claes", "titel": "Bara Claes gick ner", "ikon": "🛎️", "typ": "nyckel", "galler": ["claes", "per", "holst", "ester"], "text": "Sune satt bakom disken hela natten. Efter Birgit 21.55 gick bara Claes ner i källaren. Han kom upp 22.20, andfådd och med snö i håret – fast skiddörren var låst och varuintaget bommat inifrån."},
+  {"id": "f-bara-claes", "titel": "Sunes natt bakom disken", "ikon": "🛎️", "typ": "nyckel", "galler": ["claes", "per", "holst", "ester"], "text": "Sune satt bakom disken från halv tio till sju. Birgit gick ner i källaren 21.55, och strax efter gick herr Claes ner. Han kom upp 22.20, andfådd och med snö i håret. Ingen annan använde trappan."},
   {"id": "f-per-alibi", "titel": "Hjort i baren", "ikon": "🍺", "typ": "nyckel", "galler": ["per"], "text": "Per Hjort satt vid bardisken 21.45–23.30. Hans notor är kvitterade 21.50, 22.15 och 22.50."},
   {"id": "f-ester-alibi", "titel": "Fru Rydéns bridge", "ikon": "🃏", "typ": "nyckel", "galler": ["ester"], "text": "Fru Rydén spelade bridge med tre gäster 21.30–23.15. Protokollet är signerat av alla fyra."},
   {"id": "f-holst-alibi", "titel": "Direktörens telefonsamtal", "ikon": "☎️", "typ": "nyckel", "galler": ["holst"], "text": "Direktör Holst talade i telefon med Göteborg 21.50–22.25. Telefonisten i Storlien kopplade samtalet och minns att det var han."},
-  {"id": "f-dorren", "titel": "Ingen gick ut genom skiddörren", "ikon": "🚫", "typ": "nyckel", "galler": ["claes"], "text": "Skiddörren låstes med kistlås 21.50 och nyckeln låg i Sunes ficka. Claes kan inte ha sett Birgit gå ut den vägen 22.10, eller öppnat dörren och ropat."},
+  {"id": "f-dorren", "titel": "Skiddörrens nyckel", "ikon": "🚫", "typ": "nyckel", "galler": ["claes"], "text": "Skiddörren låstes med kistlås 21.50 och nyckeln låg i Sunes ficka. Claes säger att han såg Birgit gå ut den vägen 22.10."},
   {"id": "f-anoraken", "titel": "Den röda anoraken", "ikon": "🧥", "typ": "nyckel", "galler": ["claes"], "text": "Den röda anorak som Claes såg Birgit gå ut i låg vikt i hennes resväska bakom panelen."},
-  {"id": "f-skidorna", "titel": "Hon gick aldrig ut", "ikon": "🎿", "typ": "nyckel", "text": "Skidorna och pjäxorna låg bakom panelen, och Birgit hittades i tofflor. Hon gick aldrig ut på skidor."},
+  {"id": "f-skidorna", "titel": "Skidorna och tofflorna", "ikon": "🎿", "typ": "nyckel", "text": "Skidorna och pjäxorna låg bakom panelen, och Birgit hittades i kofta och tofflor."},
   {"id": "f-klockan", "titel": "Klockan gick rätt", "ikon": "🕰️", "typ": "nyckel", "galler": ["holst"], "text": "Direktören sa att receptionsklockan gick före – men han hade själv kontrollerat den mot Fröken Ur klockan sex samma kväll. Den gick rätt."},
   {"id": "f-forlovade", "titel": "Förlovade i hemlighet", "ikon": "💍", "typ": "stod", "galler": ["claes"], "text": "Birgits brev visar att hon och Claes var förlovade – och att hon tänkte lämna honom med morgontåget.", "forklaring": "Motivet: Birgit tänkte bryta förlovningen och resa sin väg."},
   {"id": "f-per-ljog", "titel": "Grälet i baren", "ikon": "🗯️", "typ": "avledande", "galler": ["per"], "text": "Per Hjort sa att han inte pratade med Birgit, men de grälade vid bardisken klockan nio.", "forklaring": "Hjort ville att hon skulle stanna säsongen ut och skämdes över grälet. Från kvart i tio satt han i baren hela kvällen."},
@@ -224,12 +224,14 @@ fall["slutsatser"] = [
     {"text": "Ja – hon gick ut men vände tillbaka i snöstormen.", "svar": "I tofflor och kofta, utan anorak? Hon gick aldrig ut på skidor."}],
    "slutsats": "Birgit gick aldrig ut på skidor. Någon gömde hennes skidor, pjäxor och väska för att det skulle se ut som en skidtur."},
   {"id": "s-dorren", "kraver": ["f-dorren"], "fraga": "Kunde Birgit ha gått ut genom skiddörren klockan tio över tio?", "alternativ": [
+    {"text": "Nej – dörren var igenspikad under hela vintern.", "svar": "Läs vad Sune gjorde med dörren tio i tio."},
     {"text": "Ja – dörren kan mycket väl ha stått olåst den kvällen.", "svar": "Sune låste den med kistlås tio i tio och hade nyckeln i fickan."},
     {"text": "Nej – den var låst med kistlås och nyckeln hos Sune.", "ratt": True}],
    "slutsats": "Ingen gick ut genom skiddörren efter 21.50. Den som sa sig ha sett det ljög."},
   {"id": "s-klockan", "kraver": ["f-klockan"], "fraga": "Direktören sa 1968 att portierpojken hade läst fel på klockan. Stämmer det?", "alternativ": [
     {"text": "Nej – Holst hade kontrollerat klockan samma kväll.", "ratt": True},
-    {"text": "Ja – receptionsklockan gick före under hela vintern.", "svar": "Holst kontrollerade den själv mot Fröken Ur klockan sex samma kväll."}],
+    {"text": "Ja – receptionsklockan gick före under hela vintern.", "svar": "Holst kontrollerade den själv mot Fröken Ur klockan sex samma kväll."},
+    {"text": "Nej – Sune ställde den efter radion klockan tio.", "svar": "Någon annan kontrollerade den, tidigare på kvällen. Läs klockboken."}],
    "slutsats": "Receptionsklockan gick rätt. Sunes tider från 1968 stämmer."},
   {"id": "s-kallaren", "kraver": ["f-bara-claes", "f-trappan"], "efter": ["s-gickut"], "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Hur kom den andra personen dit ner?", "alternativ": [
     {"text": "Obemärkt – vem som helst kunde smita ner för trappan.", "svar": "Källartrappan gick rakt bakom receptionen, där Sune satt hela natten."},
@@ -237,15 +239,18 @@ fall["slutsatser"] = [
     {"text": "Nerför trappan, förbi Sune – som såg vem det var.", "ratt": True}],
    "slutsats": "Den som var i källaren med Birgit gick nerför trappan, förbi Sune. Ut kom man genom varuintaget, vars bom var avlyft på morgonen."},
   {"id": "s-per", "kraver": ["f-per-ljog", "f-per-alibi"], "efter": ["s-kallaren"], "fraga": "Per Hjort ljög om grälet. Kan han ha något med försvinnandet att göra?", "alternativ": [
-    {"text": "Nej – han satt vid bardisken från 21.45 till 23.30.", "ratt": True},
+    {"text": "Nej – han talade i telefon med Göteborg.", "svar": "Det var direktör Holst. Var satt Hjort?"},
+    {"text": "Nej – någon annan kan intyga var han satt hela tiden.", "ratt": True},
     {"text": "Ja – han grälade med henne och ljög sedan om saken.", "svar": "Grälet var klockan nio. Var satt han efter kvart i tio?"}],
    "slutsats": "Hjort ljög om grälet av skam. Han satt vid bardisken hela kvällen."},
   {"id": "s-ovriga", "kraver": ["f-holst-alibi", "f-ester-alibi"], "efter": ["s-kallaren"], "fraga": "Direktören och fru Rydén tog andra i försvar 1968. Kan någon av dem ha gjort det?", "alternativ": [
+    {"text": "Nej – båda spelade bridge i salongen hela kvällen.", "svar": "Bara den ena av dem. Var var den andra?"},
     {"text": "Ja – båda var på hotellet och hade skäl att tysta henne.", "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit var i källaren?"},
     {"text": "Nej – båda hade alibin och gick aldrig ner i källaren.", "ratt": True}],
    "slutsats": "Varken direktör Holst eller fru Rydén var i källaren."},
   {"id": "s-panelen", "kraver": ["f-snickarbok", "f-fyndet"], "fraga": "Vad berättar snickarboken om panelen som skidorna låg bakom?", "alternativ": [
     {"text": "Att någon beställde arbetet tre dagar efteråt.", "ratt": True},
+    {"text": "Att nattportieren lät spika den i maj.", "svar": "Läs datumet och namnet i snickarboken en gång till."},
     {"text": "Att snickaren lagade den på eget bevåg.", "svar": "Snickarboken säger vem som beställde arbetet."}],
    "slutsats": "Den 20 februari 1968 spikades panelen igen på beställning, med Birgits skidor och väska bakom."},
 ]

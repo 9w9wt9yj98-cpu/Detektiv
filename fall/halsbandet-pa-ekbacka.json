@@ -161,7 +161,7 @@
               "valt": true,
               "interaktiv": {
                 "namn": "Den vältade vasen",
-                "text": "En porslinsvas ligger omkullvält på fönsterbordet. Vattnet har runnit ut åt rummet till, och de avbrutna blommorna ligger innanför fönstret – vasen knuffades inifrån, inte av någon som klättrade in.",
+                "text": "En porslinsvas ligger omkullvält på fönsterbordet. Vattnet har runnit ut åt rummet till, och de avbrutna blommorna ligger innanför fönstret.",
                 "ger_fynd": "f-vas"
               },
               "modell": {
@@ -1046,7 +1046,7 @@
       "id": "f-vas",
       "titel": "Vältad vas",
       "ikon": "🏺",
-      "text": "Vasen vid fönstret är vält inifrån; vattnet har runnit in mot rummet.",
+      "text": "Vasen vid fönstret är vält. Vattnet och blommorna ligger inåt rummet.",
       "typ": "stod",
       "forklaring": "Vasen och det öppna fönstret var en kuliss: tjuven knuffade omkull vasen och öppnade fönstret inifrån för att det skulle se ut som ett inbrott."
     },

@@ -929,7 +929,7 @@
               },
               "interaktiv": {
                 "namn": "Fotogenkannor",
-                "text": "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet – i biträdets egen stuga, inte i fyrens förråd. Båda är tomma.",
+                "text": "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet innanför dörren. Båda är tomma.",
                 "ger_fynd": "f-fotogen-stuga"
               }
             },
@@ -1269,7 +1269,7 @@
               },
               {
                 "id": "l-0400",
-                "text": "04.00  Uppdragning  – H.W.   [blåsvart bläck; handstilen liknar Holgers men lutar åt andra hållet]",
+                "text": "04.00  Uppdragning  – H.W.   [blåsvart bläck]",
                 "stil": "blacke"
               },
               {
@@ -1594,7 +1594,7 @@
       "titel": "Blåmärken efter grepp",
       "ikon": "✋",
       "typ": "nyckel",
-      "text": "Holger har blåmärken på båda överarmarna efter ett hårt grepp. Han föll inte av sig själv."
+      "text": "Holger har blåmärken på båda överarmarna efter ett hårt grepp."
     },
     {
       "id": "f-elof-hjalp",
@@ -1624,7 +1624,7 @@
       "galler": [
         "johan"
       ],
-      "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det – än mindre gå i en spiraltrappa."
+      "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det."
     },
     {
       "id": "f-johan-koket",
@@ -1759,7 +1759,7 @@
     },
     {
       "id": "f-dagbok-logn",
-      "titel": "Visslingen som aldrig hördes",
+      "titel": "Visslingen vid fyra",
       "ikon": "📔",
       "typ": "nyckel",
       "galler": [
@@ -1811,6 +1811,10 @@
           "svar": "Blåmärken på båda överarmarna efter ett hårt grepp? Någon höll i honom."
         },
         {
+          "text": "Ja – blåmärkena kom när han slog i trappstegen.",
+          "svar": "Båda överarmarna, som efter ett hårt grepp? Så ser det inte ut efter ett fall."
+        },
+        {
           "text": "Nej – blåmärkena visar ett hårt grepp. Någon knuffade honom.",
           "ratt": true
         }
@@ -1851,7 +1855,11 @@
       "fraga": "Kan doktor Lagerkvist ha varit i tornet 03.20?",
       "alternativ": [
         {
-          "text": "Nej – han slog märken 03.15 och 03.30; vägen tar 20 min.",
+          "text": "Nej – han säger själv att han var kvar på stationen.",
+          "svar": "Hans ord räcker inte. Finns det något på stationen som bevisar det?"
+        },
+        {
+          "text": "Nej – han hann inte dit och tillbaka mellan märkena.",
           "ratt": true
         },
         {
@@ -1870,6 +1878,10 @@
       "ger_fynd": "f-signe-alibi",
       "fraga": "Signe ville bli fri. Kan hon ha gjort det?",
       "alternativ": [
+        {
+          "text": "Nej – hon sov ända tills hon hittade honom vid sex.",
+          "svar": "Hon var uppe 03.20 – det säger både hon och Johan. Men kom hon ut?"
+        },
         {
           "text": "Ja – det oavsända brevet ger henne ett starkt motiv.",
           "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."
@@ -1895,6 +1907,10 @@
         {
           "text": "Ja – ingen vet ju säkert vem främlingen egentligen är.",
           "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."
+        },
+        {
+          "text": "Nej – han låg medvetslös efter förlisningen.",
+          "svar": "Han låg vaken hela natten, det säger han själv. Något annat hindrar honom."
         }
       ],
       "slutsats": "Johan kan inte gå. Han kan uteslutas."
@@ -1943,6 +1959,10 @@
       ],
       "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?",
       "alternativ": [
+        {
+          "text": "Klockan i tornet gick fel, så båda skrev fel tid.",
+          "svar": "Dunsen 03.20 hördes i två olika hus, och ingen av dem gick efter tornets klocka."
+        },
         {
           "text": "Någon vill att det ska se ut som om han levde.",
           "ratt": true

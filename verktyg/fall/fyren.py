@@ -110,7 +110,7 @@ stugan = {"id": "stugan", "namn": "Biträdesstugan", "mekanik": "scen", "payload
     obj("dagboken", "liggare", [-1.05, 0.75, -1.2], storlek=[0.34, 0.24], farg="#1e1a18", interaktiv=ia("Elofs dagbok", "En svart dagbok, prydligt förd med reservoarpenna. Ett bokmärke ligger vid natten mot den fjortonde.", material=["dok-dagbok"])),
     obj("pennan", "skrivdon", [-0.65, 0.75, -1.25], interaktiv=ia("Reservoarpennan", "En fin reservoarpenna med guldnäbb och ett bläckhorn med blåsvart bläck. På pennan är ingraverat: ”Till E.G. från redaktionen, 1928”.", "f-pennan")),
     obj("lampa", "oljelampa", [-1.25, 0.75, -1.3], ljus=True, styrka=2.0, modell=LAMPA),
-    obj("kannor", "fotogen", [1.0, 0, 1.2], antal=2, modell=KANNOR, interaktiv=ia("Fotogenkannor", "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet – i biträdets egen stuga, inte i fyrens förråd. Båda är tomma.", "f-fotogen-stuga")),
+    obj("kannor", "fotogen", [1.0, 0, 1.2], antal=2, modell=KANNOR, interaktiv=ia("Fotogenkannor", "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet innanför dörren. Båda är tomma.", "f-fotogen-stuga")),
     obj("fonster", "stormfonster", [0.0, 0, -1.69], bredd=0.8, hojd=0.9, y0=1.0, ram="#d8ccb0"),
     obj("bok", "anteckningsbok", [-0.6, 0.75, -1.05], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
     obj("dorr", "dorr", [-0.8, 0, 1.69], rot=180, farg="#4a3a2a", gar_till="tornet", interaktiv=ia("Ut", "Tillbaka till tornet.")),
@@ -152,7 +152,7 @@ dokument = {"id": "dokumenten", "namn": "Dokumenten", "mekanik": "dokument", "pa
       S("22.00  Uppdragning. Storm SV 9, sikt dålig.  – H.W.", "l-2200", "blyerts"),
       S("00.00  Uppdragning. Storm tilltagande.  – H.W.", "l-0000", "blyerts"),
       S("02.00  Uppdragning.  – H.W.", "l-0200", "blyerts"),
-      S("04.00  Uppdragning  – H.W.   [blåsvart bläck; handstilen liknar Holgers men lutar åt andra hållet]", "l-0400", "blacke"),
+      S("04.00  Uppdragning  – H.W.   [blåsvart bläck]", "l-0400", "blacke"),
       S("06.00  Fyrmästaren funnen död i trappan. Uppdragning.  – E.G.", "l-0600", "blyerts")]},
     {"id": "dok-dagbok", "titel": "Elof Granaths dagbok", "underrubrik": "13–14 oktober 1931", "ikon": "📔", "stil": "hand", "stycken": [
       S("Jag sitter med min blåsvarta reservoarpenna från redaktionen – den enda på ön – och försöker samla tankarna.", "d-penna"),
@@ -201,10 +201,10 @@ dokument = {"id": "dokumenten", "namn": "Dokumenten", "mekanik": "dokument", "pa
 fall["moment"] = [tornet, lanternan, koket, stugan, stationen, dokument]
 
 fall["fynd"] = [
-  {"id": "f-blamarken", "titel": "Blåmärken efter grepp", "ikon": "✋", "typ": "nyckel", "text": "Holger har blåmärken på båda överarmarna efter ett hårt grepp. Han föll inte av sig själv."},
+  {"id": "f-blamarken", "titel": "Blåmärken efter grepp", "ikon": "✋", "typ": "nyckel", "text": "Holger har blåmärken på båda överarmarna efter ett hårt grepp."},
   {"id": "f-elof-hjalp", "titel": "Elof har lagt fram papperen", "ikon": "📦", "typ": "bakgrund", "galler": ["elof"], "text": "Elof har lagt fram alla papper åt dig – och sin egen dagbok."},
   {"id": "f-anmalan", "titel": "Holgers anmälan", "ikon": "📝", "typ": "stod", "galler": ["elof"], "text": "Holger tänkte anmäla sitt biträde för att sextio liter fotogen saknades."},
-  {"id": "f-johan-ben", "titel": "Johans brutna ben", "ikon": "🦴", "typ": "nyckel", "galler": ["johan"], "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det – än mindre gå i en spiraltrappa."},
+  {"id": "f-johan-ben", "titel": "Johans brutna ben", "ikon": "🦴", "typ": "nyckel", "galler": ["johan"], "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det."},
   {"id": "f-johan-koket", "titel": "Ingen gick genom köket", "ikon": "🚪", "typ": "nyckel", "galler": ["signe"], "text": "Johan låg vaken i köket, den enda vägen ut ur bostaden. Efter att Holger gått upp i tornet vid tio gick ingen ut förrän vid sex – Signe kom bara ut och tittade efter dunsen."},
   {"id": "f-duns-signe", "titel": "Signe hörde dunsen 03.20", "ikon": "🔊", "typ": "nyckel", "text": "Signe vaknade av en duns och gick ut i köket. Klockan på byrån visade 03.20."},
   {"id": "f-signe-brev", "titel": "”Snart är jag fri”", "ikon": "✉️", "typ": "avledande", "galler": ["signe"], "text": "Ett oavsänt brev från Signe till en man i Norrtälje.", "forklaring": "Signe tänkte lämna Holger – ett motiv, men hon gick aldrig ut genom köket den natten."},
@@ -220,7 +220,7 @@ fall["fynd"] = [
   {"id": "f-04-black", "titel": "04-raden är skriven med bläck", "ikon": "🖋️", "typ": "nyckel", "text": "Loggboken förs alltid med blyerts. 04-anteckningen är skriven med blåsvart bläck."},
   {"id": "f-forfalskad", "titel": "Signaturen är förfalskad", "ikon": "✒️", "typ": "nyckel", "text": "Holger var död kl. 04. ”Uppdragning – H.W.” skrevs av någon annan för att han skulle verka leva."},
   {"id": "f-elofs-penna", "titel": "Elofs penna", "ikon": "🖋️", "typ": "nyckel", "galler": ["elof"], "text": "Den enda reservoarpennan på ön är Elofs, enligt hans egen dagbok. 04-raden är skriven med bläck."},
-  {"id": "f-dagbok-logn", "titel": "Visslingen som aldrig hördes", "ikon": "📔", "typ": "nyckel", "galler": ["elof"], "text": "Elof skriver att Holger visslade i tornet vid fyra. Holger var död sedan 03.20."},
+  {"id": "f-dagbok-logn", "titel": "Visslingen vid fyra", "ikon": "📔", "typ": "nyckel", "galler": ["elof"], "text": "Elof skriver att Holger visslade i tornet vid fyra. Holger var död sedan 03.20."},
   {"id": "f-elof-ljuger", "titel": "”Holger lånade pennan”", "ikon": "🗣️", "typ": "stod", "galler": ["elof"], "text": "Elof påstår att Holger lånade hans penna. En död man lånar ingen penna."},
   {"id": "f-lagerkvist-alibi", "titel": "Doktorn kunde inte gå ifrån", "ikon": "⏱️", "typ": "nyckel", "galler": ["lagerkvist"], "text": "Märkena 03.15 och 03.30: fram och tillbaka till tornet tar 20 minuter. Doktorn kan inte ha varit i tornet 03.20."},
   {"id": "f-signe-alibi", "titel": "Signe gick inte ut i natt", "ikon": "🚪", "typ": "nyckel", "galler": ["signe"], "text": "Johan, en främling utan skäl att skydda henne, låg vaken i köket. Signe gick inte ut förrän vid sex."},
@@ -229,6 +229,7 @@ fall["fynd"] = [
 fall["slutsatser"] = [
   {"id": "s-knuff", "kraver": ["f-blamarken"], "fraga": "Föll fyrmästaren av sig själv?", "alternativ": [
     {"text": "Ja – trappan är brant och han var inte ung, som Elof skriver.", "svar": "Blåmärken på båda överarmarna efter ett hårt grepp? Någon höll i honom."},
+    {"text": "Ja – blåmärkena kom när han slog i trappstegen.", "svar": "Båda överarmarna, som efter ett hårt grepp? Så ser det inte ut efter ett fall."},
     {"text": "Nej – blåmärkena visar ett hårt grepp. Någon knuffade honom.", "ratt": True}],
    "slutsats": "Holger föll inte. Någon grep tag i honom och knuffade honom i trappan."},
   {"id": "s-dodstid", "kraver": ["f-duns-signe", "f-duns-lagerkvist"], "ger_fynd": "f-dodstid", "fraga": "När föll Holger?", "alternativ": [
@@ -237,16 +238,19 @@ fall["slutsatser"] = [
     {"text": "Strax före sex, då Signe hittade honom.", "svar": "Doktorn skriver att kroppen var kall och att döden inträffat några timmar före sex."}],
    "slutsats": "Signe i bostaden och doktorn på stationen hörde dunsen, oberoende av varandra, 03.20. Då föll Holger."},
   {"id": "s-lagerkvist", "kraver": ["f-barograf", "f-gangvag"], "ger_fynd": "f-lagerkvist-alibi", "fraga": "Kan doktor Lagerkvist ha varit i tornet 03.20?", "alternativ": [
-    {"text": "Nej – han slog märken 03.15 och 03.30; vägen tar 20 min.", "ratt": True},
+    {"text": "Nej – han säger själv att han var kvar på stationen.", "svar": "Hans ord räcker inte. Finns det något på stationen som bevisar det?"},
+    {"text": "Nej – han hann inte dit och tillbaka mellan märkena.", "ratt": True},
     {"text": "Ja – han hade motiv och hörde dunsen över viken.", "svar": "Räkna: märken 03.15 och 03.30, tio minuter dit och tio tillbaka."}],
    "slutsats": "Doktorn kan inte ha varit i tornet 03.20 – och inte heller vid fyra (märken 03.45, 04.00 och 04.15)."},
   {"id": "s-signe", "kraver": ["f-johan-koket", "f-signe-brev"], "ger_fynd": "f-signe-alibi", "fraga": "Signe ville bli fri. Kan hon ha gjort det?", "alternativ": [
+    {"text": "Nej – hon sov ända tills hon hittade honom vid sex.", "svar": "Hon var uppe 03.20 – det säger både hon och Johan. Men kom hon ut?"},
     {"text": "Ja – det oavsända brevet ger henne ett starkt motiv.", "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."},
     {"text": "Nej – Johan låg vaken i köket, enda vägen ut till sex.", "ratt": True}],
    "slutsats": "Signe har motiv men gick inte ut förrän vid sex. Johan är en främling utan skäl att ljuga för henne."},
   {"id": "s-johan", "kraver": ["f-johan-ben"], "fraga": "Johan är en främling som flöt i land. Kan han ha gjort det?", "alternativ": [
     {"text": "Nej – med ett spjälat ben går han inte upp i trappan.", "ratt": True},
-    {"text": "Ja – ingen vet ju säkert vem främlingen egentligen är.", "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."}],
+    {"text": "Ja – ingen vet ju säkert vem främlingen egentligen är.", "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."},
+    {"text": "Nej – han låg medvetslös efter förlisningen.", "svar": "Han låg vaken hela natten, det säger han själv. Något annat hindrar honom."}],
    "slutsats": "Johan kan inte gå. Han kan uteslutas."},
   {"id": "s-vem", "kraver": ["f-uppdragen", "f-klev-over", "f-04-black", "f-elofs-penna", "f-dodstid"], "efter": ["s-dodstid"], "fraga": "Raden ”H.W.” kl. 04.00 är skriven med bläck. Vad säger den?", "alternativ": [
     {"text": "Att Holger levde vid fyra och gjorde en sista anteckning.", "svar": "Holger låg död i trappan sedan 03.20."},
@@ -255,6 +259,7 @@ fall["slutsatser"] = [
     {"text": "Att fyren slocknade och att raden skrevs dagen därpå.", "svar": "Fyren lyste hela natten, så någon drog verkligen upp urverket vid fyra."}],
    "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur – med bläck."},
   {"id": "s-berattare", "kraver": ["f-dagbok-logn", "f-forfalskad"], "efter": ["s-vem"], "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?", "alternativ": [
+    {"text": "Klockan i tornet gick fel, så båda skrev fel tid.", "svar": "Dunsen 03.20 hördes i två olika hus, och ingen av dem gick efter tornets klocka."},
     {"text": "Någon vill att det ska se ut som om han levde.", "ratt": True},
     {"text": "Ett ljud i stormen lurade den som skrev.", "svar": "Ett ljud som råkar passa exakt med en förfalskad rad i loggboken?"}],
    "slutsats": "Dagboken och loggboken berättar samma lögn."},

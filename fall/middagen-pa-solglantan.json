@@ -787,7 +787,7 @@
       "id": "f-ingen-reste",
       "titel": "Ingen reste sig",
       "ikon": "🪑",
-      "text": "Alla vittnen är eniga: ingen reste sig under förrätten. Bara den som satt direkt till överstens vänster (plats 4) kunde nå glaset.",
+      "text": "Alla vittnen är eniga: ingen reste sig under förrätten.",
       "typ": "nyckel"
     },
     {
@@ -996,15 +996,15 @@
       ],
       "fraga": "Läkaren hade digitalis i väskan. Gör det läkaren skyldig?",
       "alternativ": [
-        {
+    {
           "text": "Ja – läkaren hade både kunskapen och giftet i sin väska.",
           "svar": "Kunskap och medel räcker inte. Kunde läkaren nå glaset från sin plats?"
         },
-        {
+    {"text": "Nej – väskan stod låst under hela middagen.", "svar": "Väskan stod öppen vid dörren, och alla gick förbi den. Titta på bordsplaceringen i stället."},
+    {
           "text": "Nej – läkaren satt på plats 2 och nådde inte glaset.",
           "ratt": true
-        }
-      ],
+        }],
       "slutsats": "Läkaren är ett villospår: plats 2 är för långt från glaset."
     }
   ]

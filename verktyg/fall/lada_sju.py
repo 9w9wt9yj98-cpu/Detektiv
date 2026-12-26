@@ -73,7 +73,7 @@ ritkontor = {"id": "ritkontoret", "namn": "Ritkontoret", "mekanik": "scen", "pay
     obj("klockan", "vaggur", [0.35, 1.95, -2.58], tid=KVALL, modell=VAGGKLOCKA),
     obj("ritbordet", "ritbord", [-0.3, 0, -1.35], lyser=True),
     obj("lillabordet", "bord", [1.25, 0, -2.0], storlek=[0.7, 0.72, 0.5], modell=SKRIVBORD, interaktiv=ia("Det lilla bordet",
-        "Ett litet sidobord mellan ritbordet och ritningsskåpet. I bordsskivan sitter fyra färska hål efter häftstift, i en rektangel precis så stor som ett maskinskrivet ark. Någon har nålat fast papper här, ett i taget.", "f-haftstift")),
+        "Ett litet sidobord mellan ritbordet och ritningsskåpet. I bordsskivan sitter fyra färska hål efter häftstift, i en rektangel precis så stor som ett maskinskrivet ark.", "f-haftstift")),
     obj("ladan", "ritningsskap", [2.5, 0, -1.83], forseglad=7, bruten=True, interaktiv=ia("Låda sju",
         "Ritningsskåpets sjunde låda står på glänt. Förseglingsremsan – en pappersremsa klistrad över springan, till höger om handtaget – är avsliten på mitten. På bitarna står H.F., skrivet med blyerts. I lådan ligger mappen ”Transportplan mars–april. Hemlig” kvar. Den har åtta maskinskrivna blad, men de ligger i fel ordning: sidan 5 överst. Ingenting fattas.", "f-ladan")),
     obj("falk", "person", [2.75, 0, -0.6], rot=-55, rock="#4a4a44", byxor="#3a3a36", slips="#2a2a3a", har="#6a5a3a", glasogon=True, seed=61,
@@ -114,7 +114,7 @@ disp = {"id": "disponenten", "namn": "Disponentens rum", "mekanik": "scen", "las
         interaktiv=ia("Herr Kessler", "Otto Kessler bugar lätt. ”Jag kom med tåget tolv och femtiotvå, tillsammans med Herr Disponenten. Jag väntade i ritkontoret från halv fyra till kvart över fyra, det är riktigt. Jag satt på stolen vid ritbordet och läste min tidning. Skåpet rörde jag inte. Kvart över fyra hämtade Herr Disponenten mig, och då kom den unga damen tillbaka med sina pärmar.”", "f-kessler-vantade")),
     obj("stol1", "fatolj", [-2.1, 0, -0.9], rot=60, modell=FATOLJ),
     obj("portfoljen", "vaska", [-2.1, 0.42, -0.9], interaktiv=ia("Herr Kesslers portfölj",
-        "Portföljen står öppen på fåtöljen; herr Kessler har själv bett er titta. Överst ligger en Leica i läderfodral. Räkneverket står på 3. ”Stationen, laven och hotellet”, säger han. ”Minnen.” Strand har redan gått igenom portföljen och rockfickorna: det finns ingen annan film. ”Vi framkallar den här. Men tre bilder räcker inte till åtta blad.”", "f-kessler-kamera")),
+        "Portföljen står öppen på fåtöljen; herr Kessler har själv bett er titta. Överst ligger en Leica i läderfodral. Räkneverket står på 3. ”Stationen, laven och hotellet”, säger han. ”Minnen.” Strand har redan gått igenom portföljen och rockfickorna: det finns ingen annan film. ”Vi framkallar den här.”", "f-kessler-kamera")),
     obj("elsa", "person", [1.5, 0, -0.3], rot=-40, kon="k", rock="#6a3a2a", har="#2a1a10", seed=65,
         interaktiv=ia("Fotograf Holm", "Elsa Holm har lagt upp sina kopior på bordet och slår upp sin plåtjournal. ”Jag skriver upp varje plåt, och kopiorna gjorde jag i bolagets mörkrum i källaren nu i kväll. Kvart över nio tog jag ritkontoret, med fröken Lindgren vid ritbordet. Sedan gick ingenjör Falk och jag raka vägen till laven och åkte ned – jag tog sex plåtar där nere. Vi kom upp halv tolv och gick tillsammans tillbaka hit, och tjugo i tolv tog jag ritkontoret en gång till. Jag rörde ingenting; jag tog det som det stod, fast det var mörkt där inne. Fröken Lindgren var på väg ut på lunch och ville inte vara med. Varsågod, ta dem.”",
           "f-fotojournal", ["bild-a", "bild-b"])),
@@ -202,11 +202,11 @@ bilder = {"id": "bilderna", "namn": "Fotografierna", "mekanik": "bildjamforelse"
 fall["moment"] = [ritkontor, disp, backen, bilder]
 
 fall["fynd"] = [
-  {"id": "f-ladan", "titel": "Låda sju", "ikon": "🗄️", "typ": "bakgrund", "text": "Förseglingsremsan på låda sju är avsliten; den satt till höger om handtaget, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning. Någon har haft planen framme utan att ta den."},
+  {"id": "f-ladan", "titel": "Låda sju", "ikon": "🗄️", "typ": "bakgrund", "text": "Förseglingsremsan på låda sju är avsliten; den satt till höger om handtaget, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning."},
   {"id": "f-falk-remsa", "titel": "Falks försegling", "ikon": "✍️", "typ": "nyckel", "text": "Ingenjör Falk förseglade låda sju kl. 08.30, med remsan till vänster om handtaget som alltid, och skrev H.F. på den med bläck. Kl. 16.30 fann han den avsliten."},
   {"id": "f-maj-ensam", "titel": "Fröken Lindgrens förmiddag", "ikon": "📐", "typ": "nyckel", "galler": ["maj", "storm"], "text": "Maj Lindgren säger att hon satt i ritkontoret hela förmiddagen, från nio till kvart i tolv, och att ingen rörde skåpet. Bara Storm var inne, en minut, med ved."},
-  {"id": "f-kameran", "titel": "Reprokameran", "ikon": "📷", "typ": "nyckel", "galler": ["maj", "falk"], "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20: åtta bilder har tagits i dag, och filmen är utbytt. Planen har åtta blad."},
-  {"id": "f-haftstift", "titel": "Hålen i det lilla bordet", "ikon": "📌", "typ": "stod", "text": "I det lilla bordet intill ritbordet sitter fyra färska hål efter häftstift, i en rektangel så stor som ett maskinskrivet ark. Papper har nålats fast där, ett i taget."},
+  {"id": "f-kameran", "titel": "Reprokameran", "ikon": "📷", "typ": "nyckel", "galler": ["maj", "falk"], "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20: åtta bilder har tagits i dag, och filmen är utbytt."},
+  {"id": "f-haftstift", "titel": "Hålen i det lilla bordet", "ikon": "📌", "typ": "stod", "text": "I det lilla bordet intill ritbordet sitter fyra färska hål efter häftstift, i en rektangel så stor som ett maskinskrivet ark."},
   {"id": "f-kvittot", "titel": "Postkvittot", "ikon": "📮", "typ": "stod", "galler": ["maj"], "text": "I fröken Lindgrens kappficka ligger ett kvitto på ett rekommenderat brev, inlämnat i dag kl. 12.10, till fru A. Hansen i Charlottenberg vid norska gränsen."},
   {"id": "f-fotojournal", "titel": "Fotografens plåtjournal", "ikon": "📓", "typ": "bakgrund", "text": "Elsa Holm fotograferade ritkontoret kl. 09.15, 11.40, 15.20 och 16.35. Efter den första bilden gick hon och ingenjör Falk raka vägen till laven, och de kom tillbaka tillsammans först 11.40. Då var fröken Lindgren på väg ut på lunch."},
   {"id": "f-taget", "titel": "Tåget från Örebro", "ikon": "🚂", "typ": "nyckel", "galler": ["kessler"], "text": "Disponent Brandel och herr Kessler kom till Storberget med tåget från Örebro kl. 12.52. Biljetterna är klippta i dag."},
@@ -215,11 +215,11 @@ fall["fynd"] = [
   {"id": "f-kessler-kamera", "titel": "Kesslers Leica", "ikon": "🎞️", "typ": "avledande", "galler": ["kessler"], "text": "Herr Kessler har en Leica i portföljen. Räkneverket står på 3, och han har ingen annan film med sig.", "forklaring": "Tre bilder räcker inte till åtta blad, och planen kopierades med kontorets egen kamera – medan Kessler satt på tåget."},
   {"id": "f-nedfart", "titel": "Nedfartsboken", "ikon": "⛏️", "typ": "nyckel", "galler": ["falk", "elsa"], "text": "Spelstyrarens bok: ingenjör Falk och fotograf Holm åkte ned i gruvan kl. 09.30 och kom upp kl. 11.30. Det finns ingen annan väg upp – stegvägen är igenisad."},
   {"id": "f-storm", "titel": "Storm med veden", "ikon": "🪵", "typ": "nyckel", "galler": ["storm", "maj"], "text": "Vaktmästare Storm bar in ved kl. 10.30 och var inne en minut. Fröken Lindgren stod då vid det lilla bordet, och mörkläggningsgardinen var nerdragen. Storm har inga nycklar till skåpen i ritkontoret."},
-  {"id": "f-omforseglad", "titel": "Remsan har bytt sida", "ikon": "🔁", "typ": "nyckel", "text": "På bilden 09.15 sitter remsan till vänster om handtaget, på bilden 11.40 till höger. Låda sju öppnades och förseglades om mellan 09.15 och 11.40."},
+  {"id": "f-omforseglad", "titel": "Remsan har bytt sida", "ikon": "🔁", "typ": "nyckel", "text": "På bilden 09.15 sitter remsan till vänster om handtaget, på bilden 11.40 till höger."},
   {"id": "f-bruten-sent", "titel": "Remsan avsliten på eftermiddagen", "ikon": "✂️", "typ": "stod", "text": "På bilden 15.20 är remsan hel, på bilden 16.35 avsliten. Den slets av efter 15.20, och Falk fann den avsliten 16.30."},
   {"id": "f-ved", "titel": "Vedlåren fylldes", "ikon": "🔥", "typ": "stod", "galler": ["storm"], "text": "Vedlåren var tom 09.15 och full 11.40. Någon bar in ved under förmiddagen, som Storm säger."},
-  {"id": "f-gardin", "titel": "Gardinen nere på förmiddagen", "ikon": "🪟", "typ": "stod", "text": "Kl. 11.40 var mörkläggningsgardinen nerdragen, fast det var ljust ute. Ingen såg in i ritkontoret från gruvbacken."},
-  {"id": "f-lampan", "titel": "Lampan över det lilla bordet", "ikon": "💡", "typ": "stod", "text": "Kl. 11.40 var ritbordslampan vriden så att den lyste rakt ned på det lilla bordet – där häftstiftshålen sitter."},
+  {"id": "f-gardin", "titel": "Gardinen nere på förmiddagen", "ikon": "🪟", "typ": "stod", "text": "Kl. 11.40 var mörkläggningsgardinen nerdragen, fast det var ljust ute."},
+  {"id": "f-lampan", "titel": "Lampan över det lilla bordet", "ikon": "💡", "typ": "stod", "text": "Kl. 11.40 var ritbordslampan vriden så att den lyste rakt ned på det lilla bordet."},
   {"id": "f-brottstid", "titel": "Planen kopierades på förmiddagen", "ikon": "⏱️", "typ": "nyckel", "text": "Falk satte remsan till vänster kl. 08.30, och där satt den 09.15. Kl. 11.40 satt en ny remsa till höger. Låda sju öppnades mellan 09.15 och 11.40."},
   {"id": "f-iscensatt", "titel": "Eftermiddagen var en kuliss", "ikon": "🎭", "typ": "stod", "text": "Remsan slets av mellan 16.15 och 16.30, och bladen lades i oordning, för att det skulle se ut som om lådan öppnades på eftermiddagen – när herr Kessler hade suttit ensam i ritkontoret."},
 ]
@@ -236,6 +236,7 @@ fall["slutsatser"] = [
     {"text": "Någon öppnade lådan igen för att kopiera fler blad.", "svar": "Räkneverket visar åtta bilder, och planen har åtta blad. Allt var redan kopierat."}],
    "slutsats": "Remsan satt hel när Kessler gick 16.15 och var avsliten 16.30. Under den kvarten slet någon av den och rörde om bladen, så att misstanken skulle falla på eftermiddagen och herr Kessler."},
   {"id": "s-kessler", "kraver": ["f-taget", "f-kessler-kamera"], "efter": ["s-nar"], "fraga": "Herr Kessler har en kamera och satt ensam i ritkontoret. Kan han ha kopierat planen?", "alternativ": [
+    {"text": "Nej – han hade ingen kamera med sig.", "svar": "Han har en Leica i portföljen. Men var var han på förmiddagen?"},
     {"text": "Ja – han hade både gott om tid och en egen kamera.", "svar": "På eftermiddagen, ja. Men när öppnades lådan första gången – och var var han då?"},
     {"text": "Nej – lådan öppnades innan hans tåg kom kl. 12.52.", "ratt": True}],
    "slutsats": "Kessler kan uteslutas. Han satt på tåget från Örebro när lådan öppnades."},
@@ -251,7 +252,8 @@ fall["slutsatser"] = [
    "slutsats": "Planen fotograferades blad för blad med reprokameran. Den som gjorde det hade nyckel till kameraskåpet."},
   {"id": "s-storm", "kraver": ["f-storm", "f-kameran"], "efter": ["s-nar"], "fraga": "Vaktmästare Storm var i ritkontoret på förmiddagen. Kan han ha gjort det?", "alternativ": [
     {"text": "Ja – han var inne i rummet just vid halv elva.", "svar": "En minut, med en vedkorg. Och med vilken kamera?"},
-    {"text": "Nej – bara en minut inne och saknar kameranyckel.", "ratt": True}],
+    {"text": "Nej – bara en minut inne och saknar kameranyckel.", "ratt": True},
+    {"text": "Nej – han var nere i gruvan hela förmiddagen.", "svar": "Han bar in ved halv elva. Något annat hindrar honom."}],
    "slutsats": "Storm kan uteslutas. Han bar in ved och gick, och kameraskåpet kan han inte öppna."},
   {"id": "s-maj", "kraver": ["f-maj-ensam"], "efter": ["s-nar", "s-kamera"], "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Stämmer det med fotografierna?", "alternativ": [
     {"text": "Nej – remsan på lådan bytte sida under den tiden.", "ratt": True},

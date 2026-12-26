@@ -144,7 +144,7 @@
               "tom": true,
               "interaktiv": {
                 "namn": "Glasmontern",
-                "text": "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. Det här låset har öppnats med nyckel. På sammetsbädden står Polaris stativ tomt.",
+                "text": "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. På sammetsbädden står Polaris stativ tomt.",
                 "ger_fynd": "f-monter"
               }
             },
@@ -191,7 +191,7 @@
               ],
               "interaktiv": {
                 "namn": "Den krossade väggklockan",
-                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret – troligen i brådskan när tjuven klättrade ut – och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
+                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
                 "ger_fynd": "f-klockan"
               }
             },
@@ -1462,17 +1462,17 @@
   "fynd": [
     {
       "id": "f-monter",
-      "titel": "Montern öppnad med nyckel",
+      "titel": "Monterns lås",
       "ikon": "🔑",
       "typ": "nyckel",
-      "text": "Monterns lås är öppnat utan en repa – med nyckel. Polaris är borta."
+      "text": "Monterns lås är öppnat, utan en repa och utan märke efter dyrk. Polaris är borta."
     },
     {
       "id": "f-luckan",
       "titel": "Luckan bruten utifrån",
       "ikon": "🪵",
       "typ": "bakgrund",
-      "text": "Fönsterluckan mot gränden är uppbruten med ett järn. Tjuven klättrade in den vägen."
+      "text": "Fönsterluckan mot gränden är uppbruten med ett järn."
     },
     {
       "id": "f-klockan",
@@ -1580,7 +1580,7 @@
       "galler": [
         "rapp"
       ],
-      "text": "I Rapps fuktiga rockuppslag sitter färska ekspån – samma sort som på Fältskogs verkstadsgolv."
+      "text": "I uppslagen på Rapps fuktiga vinterrock sitter ljusa, färska ekspån."
     },
     {
       "id": "f-rapp-ej-butik",
@@ -1738,7 +1738,11 @@
       "fraga": "Karl ljög om var han var. Betyder det att han är tjuven?",
       "alternativ": [
         {
-          "text": "Nej – kl. 22.40 var han 20 min bort och hann inte dit.",
+          "text": "Nej – han satt på Den Gyldene Freden hela kvällen.",
+          "svar": "Det var just det han ljög om. Läs pantlåneliggaren."
+        },
+        {
+          "text": "Nej – han var någon annanstans, för långt bort.",
           "ratt": true
         },
         {
@@ -1788,6 +1792,10 @@
           "ratt": true
         },
         {
+          "text": "Att han var där i eftermiddags, före stängning.",
+          "svar": "Kassaboken nämner honom inte, och själv säger han att han inte varit där på sex år."
+        },
+        {
           "text": "Ingenting – sådana ekspån finns lite varstans i staden.",
           "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
         }
@@ -1809,6 +1817,10 @@
         {
           "text": "Hon tappade den vid sitt besök i butiken kl. 17.00.",
           "ratt": true
+        },
+        {
+          "text": "Tjuven lade dit den för att peka ut henne.",
+          "svar": "Hon säger själv att hon tappade den. Finns det något som bekräftar när?"
         }
       ],
       "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."

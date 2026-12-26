@@ -19,8 +19,8 @@ S = lambda text, id=None, stil=None: {k: v for k, v in {"id": id, "text": text, 
 # TIDSLINJE (svensk normaltid, 14 november 1906 – stjärntid = normaltid + 3h 30m):
 # Gångtider (minuter):
 #   kupolen–raknekammaren 2, raknekammaren–verkstaden 1, kupolen–verkstaden 3,
-#   raknekammaren–portstugan 4, verkstaden–portstugan 4, kupolen–portstugan 6,
-#   portstugan–paviljongen 5, raknekammaren–paviljongen 9, verkstaden–paviljongen 9,
+#   raknekammaren–portstugan 4, verkstaden–portstugan 5, kupolen–portstugan 6,
+#   portstugan–paviljongen 5, raknekammaren–paviljongen 9, verkstaden–paviljongen 10,
 #   kupolen–paviljongen 11.
 # Brottstid: 22.15–22.17 i kupolen (kronografen stannad 01.46 stjärntid = 22.16 normaltid).
 # - Torsten Rydberg: 21.45 kupolen (pass slut 01.15 stj.) -> 21.55 portstugan -> 22.05–22.40 paviljongen (schack med Åström). OMÖJLIG.
@@ -49,13 +49,13 @@ fall = {
     "kraver_rang": 0,
     "accentfarg": "#2b3e58",
     "omslag": "bilder/fall12/observatoriet.jpg",
-    "mal": "Ta reda på vem som dödade professor Söderberg – och avslöja klocktricket",
+    "mal": "Ta reda på vem som dödade professor Söderberg – och när",
     "handledning_mal": "kroppen",
   },
   "intro": {
     "rubrik": "Uppsala astronomiska observatorium. 14 november 1906.",
-    "text": "En klar, kall novembernatt i Observatorieparken. Kupolens springa står öppen mot stjärnhimlen, och det stora mässingsteleskopet pekar mot norr. Men vid kvart i elva finner förste assistenten professor Henrik Söderberg död på kupolgolvet, med teleskopets avlyfta mässingsmotvikt bredvid sig.\n\nKommissarie August Strand – nio år äldre sedan urmakeriet i Gamla stan, och nu i Uppsala på universitetets begäran – kliver in i kupolen och stannar vid det höga pendeluret med mässingsskylten STJÄRNTID.\n\n”Här inne går uret tre och en halv timme före stan”, säger Strand lugnt. ”Någon har räknat med att ingen skulle kolla både papperen och minuterna. Läs dokumenten, räkna om tiden – och pröva var och en på tidslinjen.”",
-    "uppdrag": "Vem dödade professor Söderberg – och hur avslöjas förfalskningen i kupolen?",
+    "text": "En klar, kall novembernatt i Observatorieparken. Kupolens springa står öppen mot stjärnhimlen, och det stora mässingsteleskopet pekar mot norr. Men vid kvart i elva finner förste assistenten professor Henrik Söderberg död på kupolgolvet, med teleskopets avlyfta mässingsmotvikt bredvid sig.\n\nKommissarie August Strand – nio år äldre sedan urmakeriet i Gamla stan, och nu i Uppsala på universitetets begäran – kliver in i kupolen och stannar vid det höga pendeluret med mässingsskylten STJÄRNTID.\n\n”Här inne går uret efter stjärnorna, inte efter stan”, säger Strand lugnt. ”Börja där. Och lita inte på ett enda klockslag förrän ni vet vilken klocka det kommer från.”",
+    "uppdrag": "Vem dödade professor Söderberg – och exakt när?",
     "bild": "bilder/fall12/observatoriet.jpg",
     "berattare": "Kommissarie August Strand",
   },
@@ -95,7 +95,7 @@ kupolen = {
       obj("kupolvalv", "kupolvalv", [0, 0, 0], bredd=6.2, djup=6.2, hojd=4.0, kollision=False),
       obj("teleskop", "teleskop", [0.1, 0, -0.3], motvikt=False,
           interaktiv=ia("Refraktorteleskopet",
-              "Det stora mässingsteleskopet pekar upp genom den smala kupolspringan mot norr. Kupolen är fyra meter hög med släta järnväggar – ingen kan klättra in genom springan utifrån. På motviktsstången gapar den nedre haken tom.",
+              "Det stora mässingsteleskopet pekar upp genom den smala kupolspringan mot norr. Kupolen är fyra meter hög med släta järnväggar. På motviktsstången gapar den nedre haken tom.",
               "f-kupolspringan")),
       obj("kroppen", "taeckt", [-1.6, 0, -1.5], rot=55, farg="#4c4a46",
           interaktiv=ia("Professor Henrik Söderberg",
@@ -159,7 +159,7 @@ raknekammaren = {
               "f-kva", ["dok-kva"])),
       obj("skiss", "papper", [-1.7, 0.76, -1.35], antal=2,
           interaktiv=ia("Strands skiss över gångtiderna",
-              "Kommissarie Strand har gått sträckorna med fickur tillsammans med vaktmästaren: kupolen–räknekammaren 2 minuter, räknekammaren–verkstaden 1, kupolen–verkstaden 3, räknekammaren–portvaktsstugan 4, verkstaden–portvaktsstugan 4, kupolen–portvaktsstugan 6, portvaktsstugan–paviljongen 5, räknekammaren–paviljongen 9, verkstaden–paviljongen 9 och kupolen–paviljongen 11. Tidslinjen är nu redo i anteckningsboken.",
+              "Kommissarie Strand har gått sträckorna med fickur tillsammans med vaktmästaren: kupolen–räknekammaren 2 minuter, räknekammaren–verkstaden 1, kupolen–verkstaden 3, räknekammaren–portvaktsstugan 4, verkstaden–portvaktsstugan 5, kupolen–portvaktsstugan 6, portvaktsstugan–paviljongen 5, räknekammaren–paviljongen 9, verkstaden–paviljongen 10 och kupolen–paviljongen 11. Tidslinjen är nu redo i anteckningsboken.",
               "f-gangtider")),
       obj("nystrombord", "bord", [2.05, 0, -1.5], storlek=[1.35, 0.76, 0.7], modell=BORD),
       obj("avhandling", "papper", [1.8, 0.76, -1.5],
@@ -168,12 +168,12 @@ raknekammaren = {
               "f-avhandling", ["dok-avhandling"])),
       obj("penna", "skrivdon", [2.35, 0.76, -1.55],
           interaktiv=ia("Det blågröna bläckhornet",
-              "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. Ingen annan på observatoriet använder sådant bläck.",
+              "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. På de andra borden står svart bläck.",
               "f-blagront-horn")),
       obj("klarabord", "bord", [-2.05, 0, 1.45], storlek=[1.35, 0.76, 0.7], modell=BORD),
       obj("mikroskop", "mikroskop", [-2.35, 0.76, 1.42],
           interaktiv=ia("Plåtmätmikroskopet och plåt 47",
-              "Under mässingsmikroskopet ligger glasplåt nr 47 – en knivskarp kometstrimma i glasemulsionen. Plåten är hel och orörd; mordet handlade inte om att förstöra plåten.",
+              "Under mässingsmikroskopet ligger glasplåt nr 47 – en knivskarp kometstrimma i glasemulsionen. Plåten är hel och orörd.",
               "f-plat47")),
       obj("klara_brev", "papper", [-1.72, 0.76, 1.52],
           interaktiv=ia("Klaras utkast till rektor",
@@ -185,7 +185,7 @@ raknekammaren = {
               material=["dok-nystrom", "k-nystrom-pastar"])),
       obj("klara", "person", [-1.1, 0, 0.85], rot=60, kon="k", rock="#2a3a4a", har="#5c3c24", seed=43,
           interaktiv=ia("Klara Almqvist",
-              "Klara rättar till sin penna. ”Ja, jag var bitter över komet 1906-c – jag hittade den på plåt 47, inte professorn. Docent Nyström kom in hit fem i tio och satt vid sitt bord när jag gick ut fem över tio. Jag gick över parken till meteorologiska paviljongen och jämförde refraktionstabellen med kandidat Åström mellan 22.14 och 22.24. När jag gick var docenten ensam kvar här nere vid kupoltrappan.”",
+              "Klara rättar till sin penna. ”Ja, jag var bitter över komet 1906-c – jag hittade den på plåt 47, inte professorn. Docent Nyström kom in hit fem i tio och satt vid sitt bord när jag gick ut fem över tio. Jag gick över parken till meteorologiska paviljongen och jämförde refraktionstabellen med kandidat Åström mellan 22.14 och 22.24. När jag gick satt han kvar vid sitt bord. Och när jag kom tillbaka, en bit efter halv elva, satt han där med rocken på.”",
               "f-klara-nystrom", ["k-nystrom-rak", "k-klara-pastar"])),
       obj("bokhylla", "bokhylla", [-3.22, 0, 0.0], rot=90, storlek=[1.5, 2.2]),
       obj("normalur", "vaggur", [3.48, 2.0, -1.5], rot=-90, tid=[23, 5],
@@ -232,7 +232,7 @@ verkstaden = {
       obj("kamin", "kamin", [-1.85, 0, -1.8], hojd=3.0, lyser=True, styrka=1.2),
       obj("ekstrom", "person", [0.85, 0, 0.45], rot=-135, rock="#3c342a", byxor="#2c2824", har="#969288", skagg=True, seed=44,
           interaktiv=ia("Konrad Ekström",
-              "Instrumentmakaren torkar olja av knogarna och ser butter ut. ”Ja, vi grälade om objektivet – 1 400 kronor är en förmögenhet! Men jag rörde aldrig gubben. Jag stod här vid svarven från tio i tio ända till ungefär kvart över tio – jag har ingen klocka vid svarven – och först efter det gick jag bort till paviljongen för att hämta en sprucken termometer.”",
+              "Instrumentmakaren torkar olja av knogarna och ser butter ut. ”Ja, vi grälade om objektivet – 1 400 kronor är en förmögenhet! Men jag rörde aldrig gubben. Jag stod här vid svarven från tio i tio ända till ungefär kvart över tio – jag har ingen klocka vid svarven – och först efter det gick jag ut genom räknekammaren, förbi docenten vid hans bord, och bort till paviljongen för att hämta en sprucken termometer.”",
               material=["k-ekstrom-pastar"])),
       obj("fonster", "dagfonster", [0.2, 0, 2.39], rot=180, natt=True),
       obj("l1", "vagglampa", [0.65, 2.1, -2.38], styrka=1.5, rackvidd=6),
@@ -288,7 +288,7 @@ dokument = {
   "id": "dokumenten", "namn": "Dokumenten", "mekanik": "dokument",
   "payload": {
     "visning": "dokument",
-    "kort_instruktion": "Granska dokumenten och avslöja klocktricket och förfalskningen i journalen.",
+    "kort_instruktion": "Läs dokumenten mot varandra. Allt går inte ihop.",
     "instruktion": "Läs noga och jämför stjärntid med normaltid. Tryck på två stycken – eller ett stycke och ett fynd – som motsäger varandra eller tillsammans avslöjar ett viktigt samband, och tryck Invänd! Fel kostar ingenting.",
     "fel_text": "De två kan mycket väl stämma samtidigt. Titta på stjärntiden (+3 t. 30 m.), kronografens stopp, bläcket och vädret.",
     "fynd_valbara": [
@@ -320,7 +320,7 @@ dokument = {
       ]},
       {"id": "dok-avhandling", "titel": "Docent Nyströms korrektur", "underrubrik": "Särtryck med marginalanteckningar", "stil": "tryck", "stycken": [
         S("Tabell IV, 18 mars 1905: mätning av β Orionis kl. 11.40 stjärntid vid 14° höjd (en stjärna som den natten sedan länge gått ned bakom Uppsalas horisont).", "av-horisont"),
-        S("I marginalen står färska rättelser i framåtlutad stil med blågrönt anilinbläck – exakt samma nyans som Nyströms reservoarpenna på bordet.", "av-penna"),
+        S("I marginalen står färska rättelser i framåtlutad stil med blågrönt anilinbläck.", "av-penna"),
       ]},
       {"id": "dok-nystrom", "titel": "Docent Nyströms förklaring", "underrubrik": "Upptagen av kommissarie Strand", "stil": "hand", "stycken": [
         S("Jag satt ensam i räknekammaren från 22.05 till 22.40 och läste korrektur, och gick upp i kupolen först 22.45.", "ny-alibi"),
@@ -390,11 +390,11 @@ tidslinje = {
       ["raknekammaren", "verkstaden", 1],
       ["kupolen", "verkstaden", 3],
       ["raknekammaren", "portstugan", 4],
-      ["verkstaden", "portstugan", 4],
+      ["verkstaden", "portstugan", 5],
       ["kupolen", "portstugan", 6],
       ["portstugan", "paviljongen", 5],
       ["raknekammaren", "paviljongen", 9],
-      ["verkstaden", "paviljongen", 9],
+      ["verkstaden", "paviljongen", 10],
       ["kupolen", "paviljongen", 11],
     ],
     "kort": [
@@ -414,7 +414,7 @@ tidslinje = {
       K("k-ekstrom-port1", "ekstrom", "portstugan", "22.12", "Ut genom grinden", kalla="portvaktsloggen", text="Blom loggade Ekström vid grinden redan 22.12."),
       K("k-ekstrom-pav", "ekstrom", "paviljongen", "22.18", "Hämtar termometer", till="22.25", kalla="kandidat Åström", text="Hämtade sprucken termometer hos Åström 22.18–22.25."),
 
-      K("k-nystrom-rak", "nystrom", "raknekammaren", "21.55", "Läser korrektur", till="22.05", kalla="Klara Almqvist", text="Satt i räknekammaren tills Klara gick 22.05 – sedan ensam."),
+      K("k-nystrom-rak", "nystrom", "raknekammaren", "21.55", "Läser korrektur", till="22.05", kalla="Klara Almqvist", text="Satt vid sitt bord i räknekammaren när Klara gick 22.05."),
       K("k-nystrom-pastar", "nystrom", "raknekammaren", "22.05", "”Ensam vid bordet till 22.40”", typ="pastaende", till="22.40", kalla="Nyström själv", text="Nyström påstår att han aldrig lämnade räknekammaren före 22.40."),
       K("k-nystrom-port", "nystrom", "portstugan", "22.28", "Frågar om telegrafbudet", kalla="portvaktsloggen", text="Blom loggade Nyström vid portstugan 22.28."),
       K("k-nystrom-fynd", "nystrom", "kupolen", "22.45", "Slår larm från kupolen", kalla="vaktmästare Blom", text="Ropade från kupoltrappan 22.45 att professorn var död."),
@@ -450,28 +450,28 @@ fall["moment"] = [kupolen, raknekammaren, verkstaden, portstugan, dokument, tids
 fall["fynd"] = [
   {"id": "f-kroppen", "titel": "Professor Söderberg", "typ": "nyckel", "text": "Professorn hittades död vid teleskopets fot med sin svarta blyertspenna kvar i bröstfickan."},
   {"id": "f-motvikt", "titel": "Mässingsmotvikten", "typ": "nyckel", "text": "Teleskopets avlyfta mässingsmotvikt ligger på golvet med blod på kanten. Samma motvikt driver kronografen."},
-  {"id": "f-kupolspringan", "titel": "Ingen väg utifrån", "typ": "stod", "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar. Enda vägen in i kupolen är trappan från räknekammaren."},
+  {"id": "f-kupolspringan", "titel": "Kupolspringan", "typ": "stod", "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar. Enda vägen in i kupolen är trappan från räknekammaren."},
   {"id": "f-stjarnur", "titel": "Stjärnuret", "typ": "bakgrund", "text": "Pendeluret i kupolen går efter stjärntid och är kopplat till kronografen."},
   {"id": "f-kronograf", "titel": "Bläckfläcken på 01.46", "typ": "nyckel", "text": "Kronografens trumma tvärstannade med en tjock bläckfläck på sekundstrecket 01.46 stjärntid."},
   {"id": "f-lakare", "titel": "Stadsläkarens bedömning", "typ": "nyckel", "text": "Ett enda slag bakifrån med motvikten, ingen olycka. Döden inträffade mellan 21.45 och 22.45 normaltid."},
   {"id": "f-gangtider", "titel": "Gångtiderna i parken", "typ": "bakgrund", "text": "Strand och vaktmästaren har mätt varje gångväg mellan kupolen, räknekammaren, verkstaden, portstugan och paviljongen."},
   {"id": "f-kva", "titel": "Anmälan till Vetenskapsakademien", "typ": "nyckel", "galler": ["nystrom"], "text": "I Söderbergs låsta låda låg ett utkast till Vetenskapsakademien: docent Nyströms avhandling från 1905 bygger på påhittade stjärnpassager under horisonten. Söderberg hade redan förvarnat honom i kväll.", "forklaring": "Skulle ha kostat Nyström både karriär och professur redan nästa morgon."},
   {"id": "f-avhandling", "titel": "Korrekturen med horisontfel", "typ": "stod", "galler": ["nystrom"], "text": "Nyströms korrektur har färska rättelser i blågrönt anilinbläck – och anger en stjärna som i mars redan gått ned bakom horisonten."},
-  {"id": "f-blagront-horn", "titel": "Det blågröna bläckhornet", "typ": "nyckel", "galler": ["nystrom"], "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. Ingen annan på observatoriet använder sådant bläck."},
-  {"id": "f-plat47", "titel": "Glasplåt 47 oskadd", "typ": "stod", "text": "Kometplåten ligger hel under mikroskopet i räknekammaren – mordet gällde inte att förstöra glasplåten."},
+  {"id": "f-blagront-horn", "titel": "Det blågröna bläckhornet", "typ": "nyckel", "galler": ["nystrom"], "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. På de andra borden står svart bläck."},
+  {"id": "f-plat47", "titel": "Glasplåt 47 oskadd", "typ": "stod", "text": "Kometplåten ligger hel under mikroskopet i räknekammaren."},
   {"id": "f-klara-motiv", "titel": "Klaras protest mot professorn", "typ": "avledande", "galler": ["klara"], "text": "Klara ville protestera hos rektor för att Söderberg tänkte utelämna hennes namn ur kometkungörelsen.", "forklaring": "Ett tydligt motiv – men hon befann sig i paviljongen med Åström 22.14–22.24."},
-  {"id": "f-klara-nystrom", "titel": "Ensam vid kupoltrappan", "typ": "nyckel", "galler": ["nystrom"], "text": "När Klara lämnade räknekammaren kl. 22.05 blev docent Nyström ensam kvar nere vid foten av kupoltrappan."},
+  {"id": "f-klara-nystrom", "titel": "Docenten vid bordet", "typ": "nyckel", "galler": ["nystrom"], "text": "Klara lämnade räknekammaren kl. 22.05. Då satt docent Nyström kvar vid sitt bord. När hon kom tillbaka efter halv elva satt han där med rocken på."},
   {"id": "f-svarv", "titel": "Oljig trasa vid svarven", "typ": "avledande", "galler": ["ekstrom"], "text": "Vid Ekströms svarv ligger en oljedränkt trasa och färska mässingsspån, men inget blod.", "forklaring": "Helt vanlig maskinolja från kvällens arbete."},
   {"id": "f-ekstrom-motiv", "titel": "Det kasserade objektivet", "typ": "avledande", "galler": ["ekstrom"], "text": "Söderberg hade underkänt Ekströms objektiv och vägrat betala 1 400 kr.", "forklaring": "Ett ekonomiskt motiv – men gångtiderna utesluter Ekström helt."},
   {"id": "f-portlogg", "titel": "Portvaktsloggen", "typ": "nyckel", "text": "Bloms portlogg i svensk normaltid: Rydberg 21.55, Klara 22.09 & 22.29, Ekström 22.12, Nyström 22.28."},
   {"id": "f-blom", "titel": "Vaktmästarens iakttagelser", "typ": "stod", "text": "Blom såg Klara till 22.05, Ekström i verkstaden till 22.00 och docent Nyström vid grinden 22.28."},
   {"id": "f-rydberg-motiv", "titel": "Det nekade stipendiet", "typ": "avledande", "galler": ["rydberg"], "text": "Professorn hade just nekat Rydberg ett resestipendium.", "forklaring": "Rydberg spelade schack med Åström 22.05–22.40."},
-  {"id": "f-astrom-vader", "titel": "Molnfri stjärnhimmel", "typ": "nyckel", "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00 – det drog aldrig in några moln vid 22.40."},
+  {"id": "f-astrom-vader", "titel": "Molnfri stjärnhimmel", "typ": "nyckel", "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00."},
   # Fynd från Dokumenten
   {"id": "f-kronograf-stopp", "titel": "Motvikten stannade kronografen", "typ": "nyckel", "text": "När mässingsmotvikten lyftes av som mordvapen stannade kronograftrumman omedelbart kl. 01.46 stjärntid."},
   {"id": "f-omrakning", "titel": "01.46 stjärntid = 22.16 normaltid", "typ": "nyckel", "text": "Med 3 timmar och 30 minuters skillnad motsvarar kronografens stopp 01.46 exakt kl. 22.16 svensk normaltid."},
-  {"id": "f-forfalskad-rad", "titel": "Förfalskad rad i journalen", "typ": "nyckel", "galler": ["nystrom"], "text": "Journalraden ”02.10 Moln drar in – H.S.” (22.40 normaltid) är förfalskad efter mordet för att flytta dödstiden framåt."},
-  {"id": "f-blagront-black", "titel": "Blågrönt bläck i kupolen", "typ": "nyckel", "galler": ["nystrom"], "text": "Den förfalskade 02.10-raden är skriven med samma blågröna anilinbläck som docent Nyströms reservoarpenna."},
+  {"id": "f-forfalskad-rad", "titel": "Förfalskad rad i journalen", "typ": "nyckel", "galler": ["nystrom"], "text": "Journalraden ”02.10 Moln drar in – H.S.” (22.40 normaltid) skrevs när professorn redan var död."},
+  {"id": "f-blagront-black", "titel": "Blågrönt bläck i kupolen", "typ": "nyckel", "galler": ["nystrom"], "text": "Den sista journalraden är skriven med blågrönt anilinbläck, inte med blyerts."},
   {"id": "f-nystrom-forsvar", "titel": "Åberopar sin egen förfalskning", "typ": "nyckel", "galler": ["nystrom"], "text": "Nyström pekar själv på 02.10-raden som bevis för att professorn levde 22.40 – men den raden var förfalskad."},
   {"id": "f-nystrom-logn-penna", "titel": "Lögnen om den lånade pennan", "typ": "stod", "galler": ["nystrom"], "text": "Nyström skyller bläcket på att professorn skulle ha lånat hans penna kl. 22.40 – men professorn var redan död och skrev med blyerts."},
   # Fynd från Slutsatser & Tidslinjen
@@ -511,7 +511,7 @@ fall["slutsatser"] = [
    "fraga": "Vad var det verkliga motivet bakom mordet?",
    "alternativ": [
      {"text": "Att stjäla eller krossa glasplåt 47 med den nya kometupptäckten.", "svar": "Glasplåt 47 ligger helt oskadd under mikroskopet i räknekammaren."},
-     {"text": "Att hindra en anmälan om påhittade mätvärden till Vetenskapsakademien nästa morgon.", "ratt": True},
+     {"text": "Att hindra en anmälan om fusk till Vetenskapsakademien.", "ratt": True},
      {"text": "En bitter hämnd för det indragna resestipendiet dagen innan.", "svar": "Rydberg spelade schack i paviljongen – titta i professorns låsta skrivbordslåda."}],
    "slutsats": "Mordet skulle stoppa en anmälan om forskningsfusk som skulle skickas nästa morgon."},
   {"id": "s-rydberg-klara", "kraver": ["f-rydberg-omojlig", "f-klara-omojlig"], "efter": ["s-brottstid"],
@@ -541,7 +541,7 @@ fall["slutsatser"] = [
 fall["losning"] = {
   "skyldig": "nystrom",
   "hur": "trappan-klocktrick",
-  "hur_text": "När Klara gick kl. 22.05 blev docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 – nervös över om kvällens telegrafbud redan stängt, och för att samtidigt synas på annat håll.",
+  "hur_text": "Klara gick kl. 22.05, och några minuter senare gick Ekström förbi på väg ut. Sedan var docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 – nervös över om kvällens telegrafbud redan stängt, och för att samtidigt synas på annat håll.",
   "bevisgrupper": [
     ["f-nystrom-hinner", "f-blagront-black"],
     ["f-nystrom-hinner", "f-nystrom-ljog"],
@@ -565,9 +565,9 @@ fall["losning"] = {
 fall["anklagelse"] = {
   "hur_fraga": "Hur gick mordet och villospåret till?",
   "hur_alternativ": [
-    {"id": "trappan-klocktrick", "text": "Uppför trappan 22.16, slog med motvikten och skrev falsk 02.10-rad"},
-    {"id": "utifran", "text": "Klättrade in utifrån genom den öppna kupolspringan omkring kl. 22.40"},
-    {"id": "forstora-plat", "text": "Försökte stjäla eller förstöra glasplåt 47 under en häftig uppgörelse"},
+    {"id": "trappan-klocktrick", "text": "Uppför trappan före 22.16, och skrev 02.10-raden efteråt"},
+    {"id": "utifran", "text": "Uppför trappan 22.40, strax efter att professorn skrivit 02.10-raden"},
+    {"id": "forstora-plat", "text": "Väntade i kupolen från 21.45 och slog till när kronografen stannat"},
     {"id": "olycka", "text": "Ingen – professorn halkade själv vid teleskopet och slog i motvikten"},
   ],
   "hur_kravs": False,
@@ -585,7 +585,7 @@ fall["ledtradar"] = [
 ]
 
 fall["aterkoppling"] = {
-  "ratt": "”Stjärnorna ljuger aldrig – men det gör människor som försöker lura klockan”, säger kommissarie Strand lågt. Docent Erik Nyström blev ensam vid kupoltrappan kl. 22.05. När han lyfte av teleskopets mässingsmotvikt kl. 22.16 stannade kronografen på sekunden vid 01.46 stjärntid. För att flytta dödstiden framåt skrev han den falska 02.10-raden med sin egen blågröna reservoarpenna och gick ned till portvakten kl. 22.28 – men både bläcket, portloggen och minuterna fällde honom.",
+  "ratt": "”Stjärnorna ljuger aldrig – men det gör människor som försöker lura klockan”, säger kommissarie Strand lågt. Docent Erik Nyström blev ensam vid kupoltrappan strax före tio över tio. När han lyfte av teleskopets mässingsmotvikt kl. 22.16 stannade kronografen på sekunden vid 01.46 stjärntid. För att flytta dödstiden framåt skrev han den falska 02.10-raden med sin egen blågröna reservoarpenna och gick ned till portvakten kl. 22.28 – men både bläcket, portloggen och minuterna fällde honom.",
   "fel": {
     "klara": "Klara hade skäl att vara arg över komet 1906-c – men både portloggen och kandidat Åström visar att hon satt i paviljongen 22.14–22.24.",
     "ekstrom": "Ekström ljög om tre minuter och grälade om objektivet, men från portvaktsstugan kl. 22.12 hinner ingen till kupolen kl. 22.16 och sedan till paviljongen 22.18.",
@@ -597,7 +597,7 @@ fall["aterkoppling"] = {
     {"text": "Den 14 november ligger stjärntiden 3 timmar och 30 minuter före normaltid: 01.46 stjärntid = exakt 22.16 svensk normaltid.", "fynd": ["f-omrakning", "f-lakare", "f-brottstid"]},
     {"text": "Journalraden ”02.10 Moln drar in – H.S.” (22.40 normaltid) var förfalskad efter mordet – himlen var helt molnfri och bläcket kommer från docent Nyströms blågröna reservoarpenna.", "fynd": ["f-forfalskad-rad", "f-blagront-black", "f-astrom-vader", "f-nystrom-forsvar"]},
     {"text": "Rydberg (22.05–22.40) och Klara (22.14–22.24) satt hos Åström i paviljongen. Ekström stod vid portstugan 22.12 och i paviljongen 22.18 – gångtiderna utesluter honom helt.", "fynd": ["f-rydberg-omojlig", "f-klara-omojlig", "f-ekstrom-omojlig"]},
-    {"text": "Docent Nyström blev ensam vid kupoltrappan kl. 22.05, ljög om att han aldrig lämnade räknekammaren (Blom såg honom 22.28) och är den ende som hinner till kupolen 22.16.", "fynd": ["f-klara-nystrom", "f-nystrom-ljog", "f-nystrom-hinner"]},
+    {"text": "Docent Nyström blev ensam vid kupoltrappan när Klara och Ekström hade gått, ljög om att han aldrig lämnade räknekammaren (Blom såg honom 22.28) och är den ende som hinner till kupolen 22.16.", "fynd": ["f-klara-nystrom", "f-nystrom-ljog", "f-nystrom-hinner"]},
     {"text": "Motivet låg i Söderbergs låsta låda: nästa morgon tänkte professorn anmäla Nyströms påhittade stjärnpassager från 1905 till Vetenskapsakademien.", "fynd": ["f-kva", "f-avhandling"]},
   ],
 }

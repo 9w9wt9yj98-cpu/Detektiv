@@ -277,7 +277,7 @@
               "natt": true,
               "interaktiv": {
                 "namn": "Fönstret mot terrassen",
-                "text": "Fönstret är stängt och haspat inifrån. Snön ligger orörd på det yttre blecket, och nedanför är det sex meter ner till terrassen. Ingen har kommit in den här vägen i kväll.",
+                "text": "Fönstret är stängt och haspat inifrån. Snön ligger orörd på det yttre blecket, och nedanför är det sex meter ner till terrassen.",
                 "ger_fynd": "f-fonstret"
               }
             },
@@ -2226,7 +2226,7 @@
       "titel": "Fönstret mot terrassen",
       "ikon": "❄️",
       "typ": "stod",
-      "text": "Bibliotekets fönster är haspat inifrån, och snön utanför är orörd. Ingen kom in utifrån."
+      "text": "Bibliotekets fönster är haspat inifrån, och snön utanför är orörd."
     },
     {
       "id": "f-gangtider",
@@ -2282,13 +2282,13 @@
     },
     {
       "id": "f-branda",
-      "titel": "Den brända växeln",
+      "titel": "Resterna i spisen",
       "ikon": "🔥",
       "typ": "nyckel",
       "galler": [
         "ekwall"
       ],
-      "text": "I rökrummets öppna spis ligger nybrända rester av en bankväxel på 20 000 kr med en bit av grevens namnteckning."
+      "text": "I rökrummets öppna spis ligger nybrända rester av ett tjockt papper: ”… VÄXEL … 20 000 …” och en bit av en namnteckning, ”…d Vinge”."
     },
     {
       "id": "f-brottstid",
@@ -2494,11 +2494,15 @@
       "fraga": "Axel ljög om rökrummet och har spelskulder. Är han gärningsmannen?",
       "alternativ": [
         {
+          "text": "Nej – han satt kvar i rökrummet till halv tolv.",
+          "svar": "Hovmästaren såg honom gå därifrån 23.05. Vad gjorde han sedan?"
+        },
+        {
           "text": "Ja – den som ljuger om kvällen har något att dölja.",
           "svar": "Han hade något att dölja – men var befann han sig 23.16?"
         },
         {
-          "text": "Nej – polka till 23.14, sedan kadrilj 23.14–23.22.",
+          "text": "Nej – han var kvar på dansgolvet när det hände.",
           "ratt": true
         }
       ],
@@ -2515,12 +2519,16 @@
       "fraga": "Greven ville skicka bort fröken Sand efter ett gräl i höstas. Kan hon ha gjort det?",
       "alternativ": [
         {
-          "text": "Nej – 23.10 låg hon i gästflygeln, 8 minuter bort.",
+          "text": "Nej – hon var för långt bort för att hinna fram.",
           "ratt": true
         },
         {
           "text": "Ja – hon gick ensam upp från balsalen strax före elva.",
           "svar": "Ensam, ja – men kammarjungfrun såg henne i sängen 23.10."
+        },
+        {
+          "text": "Nej – hon dansade kadriljen i balsalen 23.14.",
+          "svar": "Det gjorde hon inte. Fråga kammarjungfrun var hon var."
         }
       ],
       "slutsats": "Fröken Sand hann inte: 23.10 låg hon i gästflygeln, åtta minuter från biblioteket."
@@ -2541,7 +2549,11 @@
           "svar": "Motiv är inget bevis. Var stod han 23.16?"
         },
         {
-          "text": "Nej – han var vid fyrverkeriet med Holgersson då.",
+          "text": "Nej – han stod vid orkestern ända till tolvslaget.",
+          "svar": "Kapellmästaren säger att han gick ut strax före elva. Vart?"
+        },
+        {
+          "text": "Nej – han hade sällskap ute på terrassen.",
           "ratt": true
         }
       ],
@@ -2558,6 +2570,10 @@
       ],
       "fraga": "Ryttmästaren säger att han satt i rökrummet till halv tolv. Stämmer det?",
       "alternativ": [
+        {
+          "text": "Nej – hovmästaren såg honom gå därifrån 23.05.",
+          "svar": "Det var Axel som gick 23.05. Ryttmästaren satt kvar då."
+        },
         {
           "text": "Nej – 23.24 dansade han vals med fröken Linde.",
           "ratt": true

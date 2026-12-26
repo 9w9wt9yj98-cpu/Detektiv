@@ -165,11 +165,11 @@ fall["fynd"] = [
   {"id": "f-konkurs", "titel": "Konkursprotokollet", "ikon": "📜", "typ": "stod", "galler": ["ahl"], "text": "Berg drev 1932 trävaruhandeln Ahl & Söner i konkurs. Namnet Ahl är understruket.", "forklaring": "Motivet: Berg ruinerade fru Ahls make. Det bevisar inget ensamt, men förklarar varför."},
   {"id": "f-tidtabell", "titel": "Stoppet i Boden", "ikon": "🚉", "typ": "bakgrund", "text": "Tåget stod i Boden 01.10–01.25 och höll tiden."},
   {"id": "f-fotspar", "titel": "Våta fotspår", "ikon": "👢", "typ": "avledande", "galler": ["lind"], "text": "Snöiga stövelspår går från vagnsdörren fram till kupé 3.", "forklaring": "Spåren är konduktör Linds egna: strax efter sex kom han in från plattformen, där han skottat snö, och gick raka vägen till kupé 3 för att väcka Berg."},
-  {"id": "f-duns", "titel": "Dunsen kl. 01.25", "ikon": "🔊", "typ": "nyckel", "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25 – mitt i läkarens tidsfönster."},
+  {"id": "f-duns", "titel": "Dunsen kl. 01.25", "ikon": "🔊", "typ": "nyckel", "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25."},
   {"id": "f-sundin-alibi", "titel": "Sundin satt kvar", "ikon": "🍽️", "typ": "nyckel", "galler": ["sundin"], "text": "Servitör Olsson: Sundin satt vid bord 4 i restaurangvagnen hela natten och lämnade den aldrig."},
   {"id": "f-notan", "titel": "Notorna vid bord 4", "ikon": "🧾", "typ": "stod", "galler": ["sundin"], "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4 – kvitterade vid bordet."},
   {"id": "f-ahl-kedja", "titel": "Fru Ahls kedja", "ikon": "🔗", "typ": "nyckel", "galler": ["ahl"], "text": "Konduktör Lind såg kl. 06.15 hur fru Ahl själv hakade av säkerhetskedjan på kupé 2 – inifrån. Hennes dörr var hakad inifrån när han kom, fönstret är fastfruset och väggen mot den tomma kupé 1 saknar dörr."},
-  {"id": "f-ahl-vaken", "titel": "Fru Ahl var vaken", "ikon": "🏮", "typ": "nyckel", "galler": ["ahl"], "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden. Hon var vaken under stoppet – och dunsen hördes när tåget lämnade Boden."},
+  {"id": "f-ahl-vaken", "titel": "Lyktan i Boden", "ikon": "🏮", "typ": "nyckel", "galler": ["ahl"], "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden."},
   {"id": "f-sundin-motiv", "titel": "Sundin ljög om Berg", "ikon": "🃏", "typ": "avledande", "galler": ["sundin"], "text": "Sundin sa att han knappt kände Berg – men han var skyldig honom 300 kronor.", "forklaring": "Sundin ljög av skam, inte av skuld. Han lämnade aldrig restaurangvagnen."},
   {"id": "f-sundin-patiens", "titel": "Patiensen", "ikon": "🂡", "typ": "bakgrund", "galler": ["sundin"], "text": "Sundin spelade inte kort med konduktören hela natten – under stoppet i Boden lade han patiens, inför Olsson.", "forklaring": "En oskyldig felsägning: Sundin mindes fel, men Olsson såg honom hela tiden."}
 ]
@@ -187,16 +187,19 @@ fall["slutsatser"] = [
     {"text": "Den måste ha stannat kvar i kupé 2 ända till morgonen.", "ratt": True}],
    "slutsats": "Den som gick genom mellandörren blev kvar i kupé 2 till morgonen."},
   {"id": "s-vaken", "kraver": ["f-ahl-vaken", "f-duns", "f-dodstid"], "efter": ["s-kupe2"], "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?", "alternativ": [
-    {"text": "Nej – hon minns lyktan i Boden, precis före dunsen.", "ratt": True},
+    {"text": "Nej – hon säger att det var dunsen som väckte henne.", "svar": "Det har hon inte sagt. Läs hennes utsagor en gång till."},
+    {"text": "Nej – hon har berättat något som bara en vaken kan veta.", "ratt": True},
     {"text": "Ja – ingen annan har sett henne vaken under resan.", "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."}],
    "slutsats": "Fru Ahl sov inte hela natten. Hon minns stoppet i Boden, som slutade kl. 01.25."},
   {"id": "s-sundin", "kraver": ["f-sundin-alibi"], "efter": ["s-utvag"], "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?", "alternativ": [
+    {"text": "Nej – han spelade kort med konduktören hela natten.", "svar": "Så säger han själv. Men konduktören var ute i Boden, och då lade Sundin patiens."},
     {"text": "Ja – han hade motiv och ljög om att han kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
-    {"text": "Nej – Olsson såg honom i restaurangvagnen hela natten.", "ratt": True}],
+    {"text": "Nej – ett vittne utan skäl att ljuga hade ögonen på honom.", "ratt": True}],
    "slutsats": "Sundin har ett oberoende alibi från Olsson. Hans lögn handlade om skam, inte om mord."},
   {"id": "s-lind", "kraver": ["u-lind-perrong", "f-kedja"], "efter": ["s-utvag"], "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?", "alternativ": [
     {"text": "Nej – nyckeln hjälper inte mot en kedja hakad inifrån.", "ratt": True},
-    {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."}],
+    {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."},
+    {"text": "Nej – han lämnade aldrig restaurangvagnen den natten.", "svar": "Jo, han var ute på perrongen i Boden. Något annat hindrar honom."}],
    "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."}
 ]
 

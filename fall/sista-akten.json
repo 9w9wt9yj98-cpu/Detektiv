@@ -663,7 +663,7 @@
               "hojd": 2.8,
               "interaktiv": {
                 "namn": "Nagelbänken",
-                "text": "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret. En lina som är belagd på en nagel lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av.",
+                "text": "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret.",
                 "ger_fynd": "f-lina"
               }
             },
@@ -951,7 +951,7 @@
               "rot": 200,
               "interaktiv": {
                 "namn": "Sufflörsexemplaret",
-                "text": "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3, som om någon har tappat det i brådskan. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.” Det finns ingen ändring från generalrepetitionen i går.",
+                "text": "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.” Det finns ingen ändring från generalrepetitionen i går.",
                 "ger_fynd": "f-exemplaret"
               }
             },
@@ -1814,7 +1814,7 @@
       "titel": "Lina 7",
       "ikon": "🪢",
       "typ": "nyckel",
-      "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. En belagd lina lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av."
+      "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. De nio andra sitter belagda i åttor med låsslag."
     },
     {
       "id": "f-korschema",
@@ -1859,7 +1859,7 @@
       "galler": [
         "wall"
       ],
-      "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet – sufflösens egen väg. Från scenen kommer ingen ner i luckan under föreställning utan att publiken ser det."
+      "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet. Från scenen kommer ingen ner i luckan under föreställning utan att publiken ser det."
     },
     {
       "id": "f-scenlucka",
@@ -2039,6 +2039,10 @@
       "fraga": "Kalle har nyckel och kan linorna bättre än någon. Kan han ha gjort det?",
       "alternativ": [
         {
+          "text": "Nej – brandvakten såg honom uppe på lindraget.",
+          "svar": "Brandvakten såg honom komma ner 21.12. Var var han sedan?"
+        },
+        {
           "text": "Nej – inspicienten såg honom vid regnmaskinen då.",
           "ratt": true
         },
@@ -2062,6 +2066,10 @@
         {
           "text": "Ja – sufflösen lämnar aldrig sin lucka i akt två.",
           "svar": "Vad hände när Ågren tappade repliken kl. 21.30?"
+        },
+        {
+          "text": "Ja – hon sufflerade Ågren när han kom av sig.",
+          "svar": "Läs vad inspicienten skrev i körboken kl. 21.30."
         },
         {
           "text": "Nej – luckan var mörk och tom när Ågren kom av sig.",
@@ -2103,6 +2111,10 @@
       ],
       "fraga": "Märta ljög om att hon satt i logen, och hon får rollen om fru Sterner faller bort. Kan hon ha gjort det?",
       "alternativ": [
+        {
+          "text": "Nej – hon satt i sin loge under hela andra akten.",
+          "svar": "Det var just det hon ljög om."
+        },
         {
           "text": "Ja – hon hade ett starkt motiv och ljög om logen.",
           "svar": "Var stod hon när hon ljög om var hon var?"

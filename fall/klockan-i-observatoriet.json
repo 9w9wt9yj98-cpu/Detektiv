@@ -21,13 +21,13 @@
     "kraver_rang": 0,
     "accentfarg": "#2b3e58",
     "omslag": "bilder/fall12/observatoriet.jpg",
-    "mal": "Ta reda på vem som dödade professor Söderberg – och avslöja klocktricket",
+    "mal": "Ta reda på vem som dödade professor Söderberg – och när",
     "handledning_mal": "kroppen"
   },
   "intro": {
     "rubrik": "Uppsala astronomiska observatorium. 14 november 1906.",
-    "text": "En klar, kall novembernatt i Observatorieparken. Kupolens springa står öppen mot stjärnhimlen, och det stora mässingsteleskopet pekar mot norr. Men vid kvart i elva finner förste assistenten professor Henrik Söderberg död på kupolgolvet, med teleskopets avlyfta mässingsmotvikt bredvid sig.\n\nKommissarie August Strand – nio år äldre sedan urmakeriet i Gamla stan, och nu i Uppsala på universitetets begäran – kliver in i kupolen och stannar vid det höga pendeluret med mässingsskylten STJÄRNTID.\n\n”Här inne går uret tre och en halv timme före stan”, säger Strand lugnt. ”Någon har räknat med att ingen skulle kolla både papperen och minuterna. Läs dokumenten, räkna om tiden – och pröva var och en på tidslinjen.”",
-    "uppdrag": "Vem dödade professor Söderberg – och hur avslöjas förfalskningen i kupolen?",
+    "text": "En klar, kall novembernatt i Observatorieparken. Kupolens springa står öppen mot stjärnhimlen, och det stora mässingsteleskopet pekar mot norr. Men vid kvart i elva finner förste assistenten professor Henrik Söderberg död på kupolgolvet, med teleskopets avlyfta mässingsmotvikt bredvid sig.\n\nKommissarie August Strand – nio år äldre sedan urmakeriet i Gamla stan, och nu i Uppsala på universitetets begäran – kliver in i kupolen och stannar vid det höga pendeluret med mässingsskylten STJÄRNTID.\n\n”Här inne går uret efter stjärnorna, inte efter stan”, säger Strand lugnt. ”Börja där. Och lita inte på ett enda klockslag förrän ni vet vilken klocka det kommer från.”",
+    "uppdrag": "Vem dödade professor Söderberg – och exakt när?",
     "bild": "bilder/fall12/observatoriet.jpg",
     "berattare": "Kommissarie August Strand"
   },
@@ -150,7 +150,7 @@
               "motvikt": false,
               "interaktiv": {
                 "namn": "Refraktorteleskopet",
-                "text": "Det stora mässingsteleskopet pekar upp genom den smala kupolspringan mot norr. Kupolen är fyra meter hög med släta järnväggar – ingen kan klättra in genom springan utifrån. På motviktsstången gapar den nedre haken tom.",
+                "text": "Det stora mässingsteleskopet pekar upp genom den smala kupolspringan mot norr. Kupolen är fyra meter hög med släta järnväggar. På motviktsstången gapar den nedre haken tom.",
                 "ger_fynd": "f-kupolspringan"
               }
             },
@@ -509,7 +509,7 @@
               "antal": 2,
               "interaktiv": {
                 "namn": "Strands skiss över gångtiderna",
-                "text": "Kommissarie Strand har gått sträckorna med fickur tillsammans med vaktmästaren: kupolen–räknekammaren 2 minuter, räknekammaren–verkstaden 1, kupolen–verkstaden 3, räknekammaren–portvaktsstugan 4, verkstaden–portvaktsstugan 4, kupolen–portvaktsstugan 6, portvaktsstugan–paviljongen 5, räknekammaren–paviljongen 9, verkstaden–paviljongen 9 och kupolen–paviljongen 11. Tidslinjen är nu redo i anteckningsboken.",
+                "text": "Kommissarie Strand har gått sträckorna med fickur tillsammans med vaktmästaren: kupolen–räknekammaren 2 minuter, räknekammaren–verkstaden 1, kupolen–verkstaden 3, räknekammaren–portvaktsstugan 4, verkstaden–portvaktsstugan 5, kupolen–portvaktsstugan 6, portvaktsstugan–paviljongen 5, räknekammaren–paviljongen 9, verkstaden–paviljongen 10 och kupolen–paviljongen 11. Tidslinjen är nu redo i anteckningsboken.",
                 "ger_fynd": "f-gangtider"
               }
             },
@@ -558,7 +558,7 @@
               ],
               "interaktiv": {
                 "namn": "Det blågröna bläckhornet",
-                "text": "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. Ingen annan på observatoriet använder sådant bläck.",
+                "text": "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. På de andra borden står svart bläck.",
                 "ger_fynd": "f-blagront-horn"
               }
             },
@@ -590,7 +590,7 @@
               ],
               "interaktiv": {
                 "namn": "Plåtmätmikroskopet och plåt 47",
-                "text": "Under mässingsmikroskopet ligger glasplåt nr 47 – en knivskarp kometstrimma i glasemulsionen. Plåten är hel och orörd; mordet handlade inte om att förstöra plåten.",
+                "text": "Under mässingsmikroskopet ligger glasplåt nr 47 – en knivskarp kometstrimma i glasemulsionen. Plåten är hel och orörd.",
                 "ger_fynd": "f-plat47"
               }
             },
@@ -650,7 +650,7 @@
               "seed": 43,
               "interaktiv": {
                 "namn": "Klara Almqvist",
-                "text": "Klara rättar till sin penna. ”Ja, jag var bitter över komet 1906-c – jag hittade den på plåt 47, inte professorn. Docent Nyström kom in hit fem i tio och satt vid sitt bord när jag gick ut fem över tio. Jag gick över parken till meteorologiska paviljongen och jämförde refraktionstabellen med kandidat Åström mellan 22.14 och 22.24. När jag gick var docenten ensam kvar här nere vid kupoltrappan.”",
+                "text": "Klara rättar till sin penna. ”Ja, jag var bitter över komet 1906-c – jag hittade den på plåt 47, inte professorn. Docent Nyström kom in hit fem i tio och satt vid sitt bord när jag gick ut fem över tio. Jag gick över parken till meteorologiska paviljongen och jämförde refraktionstabellen med kandidat Åström mellan 22.14 och 22.24. När jag gick satt han kvar vid sitt bord. Och när jag kom tillbaka, en bit efter halv elva, satt han där med rocken på.”",
                 "ger_fynd": "f-klara-nystrom",
                 "ger_material": [
                   "k-nystrom-rak",
@@ -949,7 +949,7 @@
               "seed": 44,
               "interaktiv": {
                 "namn": "Konrad Ekström",
-                "text": "Instrumentmakaren torkar olja av knogarna och ser butter ut. ”Ja, vi grälade om objektivet – 1 400 kronor är en förmögenhet! Men jag rörde aldrig gubben. Jag stod här vid svarven från tio i tio ända till ungefär kvart över tio – jag har ingen klocka vid svarven – och först efter det gick jag bort till paviljongen för att hämta en sprucken termometer.”",
+                "text": "Instrumentmakaren torkar olja av knogarna och ser butter ut. ”Ja, vi grälade om objektivet – 1 400 kronor är en förmögenhet! Men jag rörde aldrig gubben. Jag stod här vid svarven från tio i tio ända till ungefär kvart över tio – jag har ingen klocka vid svarven – och först efter det gick jag ut genom räknekammaren, förbi docenten vid hans bord, och bort till paviljongen för att hämta en sprucken termometer.”",
                 "ger_material": [
                   "k-ekstrom-pastar"
                 ]
@@ -1269,7 +1269,7 @@
       "mekanik": "dokument",
       "payload": {
         "visning": "dokument",
-        "kort_instruktion": "Granska dokumenten och avslöja klocktricket och förfalskningen i journalen.",
+        "kort_instruktion": "Läs dokumenten mot varandra. Allt går inte ihop.",
         "instruktion": "Läs noga och jämför stjärntid med normaltid. Tryck på två stycken – eller ett stycke och ett fynd – som motsäger varandra eller tillsammans avslöjar ett viktigt samband, och tryck Invänd! Fel kostar ingenting.",
         "fel_text": "De två kan mycket väl stämma samtidigt. Titta på stjärntiden (+3 t. 30 m.), kronografens stopp, bläcket och vädret.",
         "fynd_valbara": [
@@ -1386,7 +1386,7 @@
               },
               {
                 "id": "av-penna",
-                "text": "I marginalen står färska rättelser i framåtlutad stil med blågrönt anilinbläck – exakt samma nyans som Nyströms reservoarpenna på bordet."
+                "text": "I marginalen står färska rättelser i framåtlutad stil med blågrönt anilinbläck."
               }
             ]
           },
@@ -1684,7 +1684,7 @@
           [
             "verkstaden",
             "portstugan",
-            4
+            5
           ],
           [
             "kupolen",
@@ -1704,7 +1704,7 @@
           [
             "verkstaden",
             "paviljongen",
-            9
+            10
           ],
           [
             "kupolen",
@@ -1860,7 +1860,7 @@
             "typ": "fakta",
             "till": "22.05",
             "kalla": "Klara Almqvist",
-            "text": "Satt i räknekammaren tills Klara gick 22.05 – sedan ensam."
+            "text": "Satt vid sitt bord i räknekammaren när Klara gick 22.05."
           },
           {
             "id": "k-nystrom-pastar",
@@ -1990,7 +1990,7 @@
     },
     {
       "id": "f-kupolspringan",
-      "titel": "Ingen väg utifrån",
+      "titel": "Kupolspringan",
       "typ": "stod",
       "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar. Enda vägen in i kupolen är trappan från räknekammaren."
     },
@@ -2044,13 +2044,13 @@
       "galler": [
         "nystrom"
       ],
-      "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. Ingen annan på observatoriet använder sådant bläck."
+      "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. På de andra borden står svart bläck."
     },
     {
       "id": "f-plat47",
       "titel": "Glasplåt 47 oskadd",
       "typ": "stod",
-      "text": "Kometplåten ligger hel under mikroskopet i räknekammaren – mordet gällde inte att förstöra glasplåten."
+      "text": "Kometplåten ligger hel under mikroskopet i räknekammaren."
     },
     {
       "id": "f-klara-motiv",
@@ -2064,12 +2064,12 @@
     },
     {
       "id": "f-klara-nystrom",
-      "titel": "Ensam vid kupoltrappan",
+      "titel": "Docenten vid bordet",
       "typ": "nyckel",
       "galler": [
         "nystrom"
       ],
-      "text": "När Klara lämnade räknekammaren kl. 22.05 blev docent Nyström ensam kvar nere vid foten av kupoltrappan."
+      "text": "Klara lämnade räknekammaren kl. 22.05. Då satt docent Nyström kvar vid sitt bord. När hon kom tillbaka efter halv elva satt han där med rocken på."
     },
     {
       "id": "f-svarv",
@@ -2117,7 +2117,7 @@
       "id": "f-astrom-vader",
       "titel": "Molnfri stjärnhimmel",
       "typ": "nyckel",
-      "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00 – det drog aldrig in några moln vid 22.40."
+      "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00."
     },
     {
       "id": "f-kronograf-stopp",
@@ -2138,7 +2138,7 @@
       "galler": [
         "nystrom"
       ],
-      "text": "Journalraden ”02.10 Moln drar in – H.S.” (22.40 normaltid) är förfalskad efter mordet för att flytta dödstiden framåt."
+      "text": "Journalraden ”02.10 Moln drar in – H.S.” (22.40 normaltid) skrevs när professorn redan var död."
     },
     {
       "id": "f-blagront-black",
@@ -2147,7 +2147,7 @@
       "galler": [
         "nystrom"
       ],
-      "text": "Den förfalskade 02.10-raden är skriven med samma blågröna anilinbläck som docent Nyströms reservoarpenna."
+      "text": "Den sista journalraden är skriven med blågrönt anilinbläck, inte med blyerts."
     },
     {
       "id": "f-nystrom-forsvar",
@@ -2317,7 +2317,7 @@
           "svar": "Glasplåt 47 ligger helt oskadd under mikroskopet i räknekammaren."
         },
         {
-          "text": "Att hindra en anmälan om påhittade mätvärden till Vetenskapsakademien nästa morgon.",
+          "text": "Att hindra en anmälan om fusk till Vetenskapsakademien.",
           "ratt": true
         },
         {
@@ -2411,7 +2411,7 @@
   "losning": {
     "skyldig": "nystrom",
     "hur": "trappan-klocktrick",
-    "hur_text": "När Klara gick kl. 22.05 blev docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 – nervös över om kvällens telegrafbud redan stängt, och för att samtidigt synas på annat håll.",
+    "hur_text": "Klara gick kl. 22.05, och några minuter senare gick Ekström förbi på väg ut. Sedan var docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 – nervös över om kvällens telegrafbud redan stängt, och för att samtidigt synas på annat håll.",
     "bevisgrupper": [
       [
         "f-nystrom-hinner",
@@ -2462,15 +2462,15 @@
     "hur_alternativ": [
       {
         "id": "trappan-klocktrick",
-        "text": "Uppför trappan 22.16, slog med motvikten och skrev falsk 02.10-rad"
+        "text": "Uppför trappan före 22.16, och skrev 02.10-raden efteråt"
       },
       {
         "id": "utifran",
-        "text": "Klättrade in utifrån genom den öppna kupolspringan omkring kl. 22.40"
+        "text": "Uppför trappan 22.40, strax efter att professorn skrivit 02.10-raden"
       },
       {
         "id": "forstora-plat",
-        "text": "Försökte stjäla eller förstöra glasplåt 47 under en häftig uppgörelse"
+        "text": "Väntade i kupolen från 21.45 och slog till när kronografen stannat"
       },
       {
         "id": "olycka",
@@ -2513,7 +2513,7 @@
     }
   ],
   "aterkoppling": {
-    "ratt": "”Stjärnorna ljuger aldrig – men det gör människor som försöker lura klockan”, säger kommissarie Strand lågt. Docent Erik Nyström blev ensam vid kupoltrappan kl. 22.05. När han lyfte av teleskopets mässingsmotvikt kl. 22.16 stannade kronografen på sekunden vid 01.46 stjärntid. För att flytta dödstiden framåt skrev han den falska 02.10-raden med sin egen blågröna reservoarpenna och gick ned till portvakten kl. 22.28 – men både bläcket, portloggen och minuterna fällde honom.",
+    "ratt": "”Stjärnorna ljuger aldrig – men det gör människor som försöker lura klockan”, säger kommissarie Strand lågt. Docent Erik Nyström blev ensam vid kupoltrappan strax före tio över tio. När han lyfte av teleskopets mässingsmotvikt kl. 22.16 stannade kronografen på sekunden vid 01.46 stjärntid. För att flytta dödstiden framåt skrev han den falska 02.10-raden med sin egen blågröna reservoarpenna och gick ned till portvakten kl. 22.28 – men både bläcket, portloggen och minuterna fällde honom.",
     "fel": {
       "klara": "Klara hade skäl att vara arg över komet 1906-c – men både portloggen och kandidat Åström visar att hon satt i paviljongen 22.14–22.24.",
       "ekstrom": "Ekström ljög om tre minuter och grälade om objektivet, men från portvaktsstugan kl. 22.12 hinner ingen till kupolen kl. 22.16 och sedan till paviljongen 22.18.",
@@ -2555,7 +2555,7 @@
         ]
       },
       {
-        "text": "Docent Nyström blev ensam vid kupoltrappan kl. 22.05, ljög om att han aldrig lämnade räknekammaren (Blom såg honom 22.28) och är den ende som hinner till kupolen 22.16.",
+        "text": "Docent Nyström blev ensam vid kupoltrappan när Klara och Ekström hade gått, ljög om att han aldrig lämnade räknekammaren (Blom såg honom 22.28) och är den ende som hinner till kupolen 22.16.",
         "fynd": [
           "f-klara-nystrom",
           "f-nystrom-ljog",

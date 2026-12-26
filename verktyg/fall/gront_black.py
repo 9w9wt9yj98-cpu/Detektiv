@@ -118,7 +118,7 @@ dack = {"id": "dacket", "namn": "Promenaddäcket", "mekanik": "scen", "last_upp_
         "Livbåt 2 står på sina klossar vid relingen. Det är hit pengarna ska läggas ”före Motala”. Ännu ligger ingenting i den – och från salongens fönster syns båten hela tiden.", "f-livbaten")),
     obj("dackstol1", "dacksstol", [-2.4, 0, -1.6], rot=20),
     obj("ritblocket", "papper", [-2.36, 0.35, -1.5], antal=3, interaktiv=ia("Ett ritblock på en däcksstol",
-        "Ett ritblock med rutat papper ligger kvar på en däcksstol – av det slag ingenjörer och ritare använder. Översta bladet är tomt. Ett blad är utrivet, och den slitna kanten passar precis mot brevets. Inget namn på pärmen.", "f-ritblocket")),
+        "Ett ritblock med rutat papper ligger kvar på en däcksstol. Översta bladet är tomt. Ett blad är utrivet, och den slitna kanten passar precis mot brevets. Inget namn på pärmen.", "f-ritblocket")),
     obj("dackstol2", "dacksstol", [-0.6, 0, 1.6], rot=160, farg="#7a3a2e"),
     obj("manuset", "papper", [-0.57, 0.35, 1.5], interaktiv=ia("Maskinskrivna sidor",
         "Några maskinskrivna sidor ligger hopvikta på en däcksstol: ”Olyckan i Lövsund – vad konsul Wahlgren aldrig berättade.” Rent maskinskrivet, utan en enda handskriven rad.", "f-manuset")),
@@ -166,7 +166,7 @@ fall["fynd"] = [
   {"id": "f-stewarden", "titel": "Stewarden vid trappan", "ikon": "🪑", "typ": "nyckel", "text": "Nattstewarden satt vid trappan mellan hytt 2 och 3 från 00.30 till 07.00. Ingen kom ned för trappan och ingen passerade honom i korridoren. Akter om honom ligger hytt 3, 4 och 5."},
   {"id": "f-sidan", "titel": "Hyttlistan bortriven", "ikon": "📕", "typ": "bakgrund", "text": "Bladet med hyttlistan är bortrivet ur purserns bok, och pursern är i land och kommer ombord igen först i Motala. Vem som bor var får pusslas ihop av vad passagerarna och stewarden säger."},
   {"id": "f-ett-gront", "titel": "En enda flaska grönt bläck", "ikon": "🧪", "typ": "nyckel", "text": "Ombord finns bara svart bläck och det passagerarna har med sig. Den enda flaskan grönt bläck står på hyllan i hytt 4, som är låst när passageraren inte är där."},
-  {"id": "f-ritblocket", "titel": "Ritblocket", "ikon": "📐", "typ": "nyckel", "galler": ["oskar"], "text": "Ett ritblock med rutat papper av det slag ingenjörer använder ligger på en däcksstol. Ett blad är utrivet, och kanten passar mot brevets."},
+  {"id": "f-ritblocket", "titel": "Ritblocket", "ikon": "📐", "typ": "nyckel", "galler": ["oskar"], "text": "Ett ritblock med rutat papper ligger på en däcksstol. Ett blad är utrivet, och kanten passar mot brevets."},
   {"id": "f-livbaten", "titel": "Livbåt 2", "ikon": "🛶", "typ": "bakgrund", "text": "Livbåt 2, där pengarna ska läggas, syns hela tiden från salongens fönster. Ännu ligger ingenting i den."},
   {"id": "f-manuset", "titel": "Rut Malms artikel", "ikon": "📰", "typ": "avledande", "galler": ["rut"], "text": "Maskinskrivna sidor om olyckan i Lövsund: ”vad konsul Wahlgren aldrig berättade”.", "forklaring": "Rut Malm vet om olyckan och skriver om den – öppet, under eget namn och på maskin. Ett motiv att granska konsuln, inte att pressa honom på pengar."},
   {"id": "f-hyttlistan", "titel": "Hyttlistan", "ikon": "🛏️", "typ": "nyckel", "galler": ["teodor", "gerda", "rut", "oskar"], "text": "Hytt 1: Teodor Kask, kyrkoherde, svart bläck. Hytt 2: Gerda Lilja, sjuksköterska, blyerts. Hytt 3: Rut Malm, journalist, skrivmaskin. Hytt 4: Oskar Ring, ingenjör, grönt bläck."},
@@ -180,12 +180,14 @@ fall["slutsatser"] = [
     {"text": "Från hytt 3 eller hytt 4, akter om stewarden.", "ratt": True}],
    "slutsats": "Brevskrivaren bor i hytt 3 eller 4. Bara därifrån når man konsulns dörr utan att passera stewarden."},
   {"id": "s-blacket", "kraver": ["f-brevet", "f-ett-gront"], "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?", "alternativ": [
+    {"text": "Att det kom från bläckhornet i salongen.", "svar": "Bläckhornet i salongen har svart bläck."},
     {"text": "Att bläcket kom från hytt 4, där flaskan står.", "ratt": True},
     {"text": "Ingenting – vem som helst kan ha lånat bläcket.", "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."}],
    "slutsats": "Bläcket kom från hytt 4 – den enda flaskan ombord stod där inne bakom låst dörr."},
   {"id": "s-papperet", "kraver": ["f-brevet", "f-ritblocket"], "fraga": "Varifrån kommer papperet brevet är skrivet på?", "alternativ": [
     {"text": "Från salongens skrivbord med tryckt vinjett.", "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."},
-    {"text": "Ur det rutade ritblocket som låg på däcksstolen.", "ratt": True}],
+    {"text": "Ur det rutade ritblocket som låg på däcksstolen.", "ratt": True},
+    {"text": "Ur purserns bok, där ett blad är bortrivet.", "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"}],
    "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."},
   {"id": "s-hytt4", "kraver": ["f-hyttlistan"], "efter": ["s-vagen", "s-blacket"], "fraga": "Vad måste stämma på brevskrivaren?", "alternativ": [
     {"text": "Hytt akter om stewarden och en egen skrivmaskin.", "svar": "Brevet är skrivet för hand, med grönt bläck – inte på maskin."},
@@ -193,6 +195,7 @@ fall["slutsatser"] = [
     {"text": "Hytt förut om stewarden och tillgång till det gröna bläcket.", "svar": "Därifrån måste man gå förbi stewarden, och ingen gick förbi honom."}],
    "slutsats": "Brevskrivaren bor akter om stewarden och kommer åt det gröna bläcket. Båda måste stämma på samma person."},
   {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
+    {"text": "Nej – hon bor förut om stewarden och kunde inte passera.", "svar": "Hytt 3 ligger akter om stewarden. Hon kunde nå dörren. Något annat stämmer inte."},
     {"text": "Ja – hon bor akter om stewarden och har ett motiv.", "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"},
     {"text": "Nej – inget grönt bläck och inte hennes ritblock.", "ratt": True}],
    "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och saknar både grönt bläck och ingenjörsblocket."},

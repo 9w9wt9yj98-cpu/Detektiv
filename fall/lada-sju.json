@@ -216,7 +216,7 @@
               },
               "interaktiv": {
                 "namn": "Det lilla bordet",
-                "text": "Ett litet sidobord mellan ritbordet och ritningsskåpet. I bordsskivan sitter fyra färska hål efter häftstift, i en rektangel precis så stor som ett maskinskrivet ark. Någon har nålat fast papper här, ett i taget.",
+                "text": "Ett litet sidobord mellan ritbordet och ritningsskåpet. I bordsskivan sitter fyra färska hål efter häftstift, i en rektangel precis så stor som ett maskinskrivet ark.",
                 "ger_fynd": "f-haftstift"
               }
             },
@@ -588,7 +588,7 @@
               ],
               "interaktiv": {
                 "namn": "Herr Kesslers portfölj",
-                "text": "Portföljen står öppen på fåtöljen; herr Kessler har själv bett er titta. Överst ligger en Leica i läderfodral. Räkneverket står på 3. ”Stationen, laven och hotellet”, säger han. ”Minnen.” Strand har redan gått igenom portföljen och rockfickorna: det finns ingen annan film. ”Vi framkallar den här. Men tre bilder räcker inte till åtta blad.”",
+                "text": "Portföljen står öppen på fåtöljen; herr Kessler har själv bett er titta. Överst ligger en Leica i läderfodral. Räkneverket står på 3. ”Stationen, laven och hotellet”, säger han. ”Minnen.” Strand har redan gått igenom portföljen och rockfickorna: det finns ingen annan film. ”Vi framkallar den här.”",
                 "ger_fynd": "f-kessler-kamera"
               }
             },
@@ -1330,7 +1330,7 @@
       "titel": "Låda sju",
       "ikon": "🗄️",
       "typ": "bakgrund",
-      "text": "Förseglingsremsan på låda sju är avsliten; den satt till höger om handtaget, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning. Någon har haft planen framme utan att ta den."
+      "text": "Förseglingsremsan på låda sju är avsliten; den satt till höger om handtaget, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning."
     },
     {
       "id": "f-falk-remsa",
@@ -1359,14 +1359,14 @@
         "maj",
         "falk"
       ],
-      "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20: åtta bilder har tagits i dag, och filmen är utbytt. Planen har åtta blad."
+      "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20: åtta bilder har tagits i dag, och filmen är utbytt."
     },
     {
       "id": "f-haftstift",
       "titel": "Hålen i det lilla bordet",
       "ikon": "📌",
       "typ": "stod",
-      "text": "I det lilla bordet intill ritbordet sitter fyra färska hål efter häftstift, i en rektangel så stor som ett maskinskrivet ark. Papper har nålats fast där, ett i taget."
+      "text": "I det lilla bordet intill ritbordet sitter fyra färska hål efter häftstift, i en rektangel så stor som ett maskinskrivet ark."
     },
     {
       "id": "f-kvittot",
@@ -1455,7 +1455,7 @@
       "titel": "Remsan har bytt sida",
       "ikon": "🔁",
       "typ": "nyckel",
-      "text": "På bilden 09.15 sitter remsan till vänster om handtaget, på bilden 11.40 till höger. Låda sju öppnades och förseglades om mellan 09.15 och 11.40."
+      "text": "På bilden 09.15 sitter remsan till vänster om handtaget, på bilden 11.40 till höger."
     },
     {
       "id": "f-bruten-sent",
@@ -1479,14 +1479,14 @@
       "titel": "Gardinen nere på förmiddagen",
       "ikon": "🪟",
       "typ": "stod",
-      "text": "Kl. 11.40 var mörkläggningsgardinen nerdragen, fast det var ljust ute. Ingen såg in i ritkontoret från gruvbacken."
+      "text": "Kl. 11.40 var mörkläggningsgardinen nerdragen, fast det var ljust ute."
     },
     {
       "id": "f-lampan",
       "titel": "Lampan över det lilla bordet",
       "ikon": "💡",
       "typ": "stod",
-      "text": "Kl. 11.40 var ritbordslampan vriden så att den lyste rakt ned på det lilla bordet – där häftstiftshålen sitter."
+      "text": "Kl. 11.40 var ritbordslampan vriden så att den lyste rakt ned på det lilla bordet."
     },
     {
       "id": "f-brottstid",
@@ -1568,6 +1568,10 @@
       "fraga": "Herr Kessler har en kamera och satt ensam i ritkontoret. Kan han ha kopierat planen?",
       "alternativ": [
         {
+          "text": "Nej – han hade ingen kamera med sig.",
+          "svar": "Han har en Leica i portföljen. Men var var han på förmiddagen?"
+        },
+        {
           "text": "Ja – han hade både gott om tid och en egen kamera.",
           "svar": "På eftermiddagen, ja. Men när öppnades lådan första gången – och var var han då?"
         },
@@ -1646,6 +1650,10 @@
         {
           "text": "Nej – bara en minut inne och saknar kameranyckel.",
           "ratt": true
+        },
+        {
+          "text": "Nej – han var nere i gruvan hela förmiddagen.",
+          "svar": "Han bar in ved halv elva. Något annat hindrar honom."
         }
       ],
       "slutsats": "Storm kan uteslutas. Han bar in ved och gick, och kameraskåpet kan han inte öppna."

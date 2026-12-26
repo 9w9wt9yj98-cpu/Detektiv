@@ -111,7 +111,7 @@ lindrag = {"id": "lindraget", "namn": "Lindraget", "mekanik": "scen", "last_upp_
     # Samma väderstreck som scenen: järnstegen kommer upp vid z = -1,4 (som på scenen), spiraltrappan går i ett eget trapphus bakom fondväggen (z < -3,2)
     obj("racket", "racke", [0.75, 0, 0], rot=90, langd=9.6),
     obj("nagelbanken", "nagelbank", [-1.3, 0, 1.3], rot=90, langd=3.0, antal=10, tom=[6], hojd=2.8, interaktiv=ia("Nagelbänken",
-        "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret. En lina som är belagd på en nagel lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av.", "f-lina")),
+        "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret.", "f-lina")),
     obj("penna", "skrivdon", [-0.85, 0.0, 2.1], blackhorn=False, penna="blyerts", interaktiv=ia("En blyertspenna",
         "En kort gul blyertspenna ligger på golvet framför nagelbänken. Den är tuggad i änden.", "f-penna")),
     obj("schemat", "tavelkarta", [-1.285, 1.45, 3.7], rot=90, storlek=[0.6, 0.7], textstorlek=24,
@@ -143,7 +143,7 @@ undre = {"id": "undre", "namn": "Undre maskineriet", "mekanik": "scen", "last_up
         "En kort stege leder upp i sufflörluckan, rakt ovanför. Det är sufflösens egen väg: hon går ner hit och upp i luckan, och kommer upp på samma sätt.", "f-lucktrappa")),
     obj("hyllan", "hylla", [1.6, 0, 3.55], rot=180, storlek=[1.0]),
     obj("exemplaret", "liggare", [0.45, 0.0, 3.15], rot=200, interaktiv=ia("Sufflörsexemplaret",
-        "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3, som om någon har tappat det i brådskan. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.” Det finns ingen ändring från generalrepetitionen i går.", "f-exemplaret")),
+        "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.” Det finns ingen ändring från generalrepetitionen i går.", "f-exemplaret")),
     obj("spar", "fotspar", [0, 0, 0], kollision=False, punkter=[[0.0, 3.3], [-0.9, 1.9], [-1.9, 0.2], [-2.7, -1.3], [-3.1, -2.1]], interaktiv=ia("Spår i dammet",
         "Färska spår i dammet går från stegen under sufflörluckan fram till spiraltrappan, och tillbaka. Små skor med låg klack.", "f-spar")),
     obj("trappan", "spiraltrappa", [-3.65, 0, -3.0], radie=0.75, hojd=2.3, gar_till="lindraget", interaktiv=ia("Spiraltrappan", "Spiraltrappan i trapphuset bakom fondväggen. Den går förbi scenen utan någon dörr dit och upp till lindraget.")),
@@ -237,12 +237,12 @@ fall["fynd"] = [
   {"id": "f-persson", "titel": "Brandvakten vid stegen", "ikon": "🧯", "typ": "nyckel", "galler": ["marta"], "text": "Brandman Persson satt vid järnstegen hela kvällen. Kalle kom ner kl. 21.12; efter det gick ingen upp eller ner. Märta Hallin stod bredvid Persson i kulissen från 21.20 tills ridån gick ner."},
   {"id": "f-kalle-alibi", "titel": "Kalle vid regnmaskinen", "ikon": "🌧️", "typ": "nyckel", "galler": ["kalle"], "text": "Inspicienten: Kalle stod vid regnmaskinen, en meter från hennes pulpet, från 21.20 tills ridån gick ner. Hon gav honom signalerna själv."},
   {"id": "f-wern-alibi", "titel": "Wern på rad 7", "ikon": "💺", "typ": "nyckel", "galler": ["wern"], "text": "Regissör Wern satt på rad 7, mitt framför dig, hela andra akten. Han satt kvar ända tills sandsäcken föll."},
-  {"id": "f-lina", "titel": "Lina 7", "ikon": "🪢", "typ": "nyckel", "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. En belagd lina lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av."},
+  {"id": "f-lina", "titel": "Lina 7", "ikon": "🪢", "typ": "nyckel", "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. De nio andra sitter belagda i åttor med låsslag."},
   {"id": "f-korschema", "titel": "Körschemat", "ikon": "🗒️", "typ": "stod", "text": "Inga linkörningar mellan 21.12 och 21.45 – lindraget var tomt under scen 2:3. Körningarna görs på replik: man ser inte scengolvet därifrån, men hör varje ord."},
   {"id": "f-penna", "titel": "Blyertspennan", "ikon": "✏️", "typ": "stod", "galler": ["wall"], "text": "En kort gul blyertspenna, tuggad i änden, låg på golvet framför nagelbänken."},
   {"id": "f-trappa", "titel": "Spiraltrappan", "ikon": "🌀", "typ": "nyckel", "text": "Utom järnstegen från scenen leder bara spiraltrappan upp till lindraget – från undre maskineriet. I dammet på trappan syns färska spår."},
   {"id": "f-maskindorr", "titel": "Dörren till maskineriet", "ikon": "🔐", "typ": "nyckel", "galler": ["kalle", "wall"], "text": "Dörren mellan logekorridoren och undre maskineriet är låst och oskadad. Nycklar finns bara hos scenmästaren och sufflösen."},
-  {"id": "f-lucktrappa", "titel": "Stegen till luckan", "ikon": "🪜", "typ": "nyckel", "galler": ["wall"], "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet – sufflösens egen väg. Från scenen kommer ingen ner i luckan under föreställning utan att publiken ser det."},
+  {"id": "f-lucktrappa", "titel": "Stegen till luckan", "ikon": "🪜", "typ": "nyckel", "galler": ["wall"], "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet. Från scenen kommer ingen ner i luckan under föreställning utan att publiken ser det."},
   {"id": "f-scenlucka", "titel": "Scenluckorna", "ikon": "🔩", "typ": "stod", "text": "Scenens två luckor är fastskruvade underifrån med dammiga vingmuttrar, och dekorens möbler står ovanpå. Ingen har öppnat dem i kväll."},
   {"id": "f-spar", "titel": "Spåren i dammet", "ikon": "👞", "typ": "stod", "text": "Färska spår i dammet går från stegen under sufflörluckan till spiraltrappan och tillbaka. Små skor med låg klack."},
   {"id": "f-exemplaret", "titel": "Sufflörsexemplaret", "ikon": "📕", "typ": "nyckel", "galler": ["wall"], "text": "Sufflösens manus låg tappat vid stegens fot. Där står vid repliken ”Nu eller aldrig, Henrik!”: ”V. vid krysset.” Ändringen från generalrepetitionen finns inte med."},
@@ -271,11 +271,13 @@ fall["slutsatser"] = [
     {"text": "Bara den med nyckel, eller genom sufflörluckan.", "ratt": True}],
    "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel eller genom sufflörluckan."},
   {"id": "s-kalle", "kraver": ["f-kalle-alibi"], "efter": ["s-undre"], "fraga": "Kalle har nyckel och kan linorna bättre än någon. Kan han ha gjort det?", "alternativ": [
+    {"text": "Nej – brandvakten såg honom uppe på lindraget.", "svar": "Brandvakten såg honom komma ner 21.12. Var var han sedan?"},
     {"text": "Nej – inspicienten såg honom vid regnmaskinen då.", "ratt": True},
     {"text": "Ja – han har nyckeln och slog själv fast knuten.", "svar": "Var befann han sig kl. 21.32?"}],
    "slutsats": "Kalle kan uteslutas. Han stod vid regnmaskinen under inspicientens ögon."},
   {"id": "s-lucka", "kraver": ["f-wall-borta"], "efter": ["s-undre"], "fraga": "Fru Wall säger att hon satt i sufflörluckan hela akten. Stämmer det?", "alternativ": [
     {"text": "Ja – sufflösen lämnar aldrig sin lucka i akt två.", "svar": "Vad hände när Ågren tappade repliken kl. 21.30?"},
+    {"text": "Ja – hon sufflerade Ågren när han kom av sig.", "svar": "Läs vad inspicienten skrev i körboken kl. 21.30."},
     {"text": "Nej – luckan var mörk och tom när Ågren kom av sig.", "ratt": True}],
    "slutsats": "Sufflörluckan var tom när Ågren kom av sig kl. 21.30. Fru Walls uppgift stämmer inte."},
   {"id": "s-krysset", "kraver": ["f-sandsack", "f-tejpen", "f-genrep", "f-exemplaret"], "fraga": "Sandsäcken föll på kritkrysset – fru Sterners plats fram till i går. Vem trodde fortfarande att hon stod där?", "alternativ": [
@@ -284,6 +286,7 @@ fall["slutsatser"] = [
     {"text": "Regissören, som inte minns var han placerade henne.", "svar": "Det var Wern själv som flyttade henne."}],
    "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset."},
   {"id": "s-marta", "kraver": ["f-marta-ljog", "f-rollistan"], "fraga": "Märta ljög om att hon satt i logen, och hon får rollen om fru Sterner faller bort. Kan hon ha gjort det?", "alternativ": [
+    {"text": "Nej – hon satt i sin loge under hela andra akten.", "svar": "Det var just det hon ljög om."},
     {"text": "Ja – hon hade ett starkt motiv och ljög om logen.", "svar": "Var stod hon när hon ljög om var hon var?"},
     {"text": "Nej – brandvakten såg henne i kulissen från 21.20.", "ratt": True}],
    "slutsats": "Märta ljög för att hon inte fick stå i kulissen – men just där såg brandvakten henne hela tiden."}

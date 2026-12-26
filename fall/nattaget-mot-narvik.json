@@ -1331,7 +1331,7 @@
       "titel": "Dunsen kl. 01.25",
       "ikon": "🔊",
       "typ": "nyckel",
-      "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25 – mitt i läkarens tidsfönster."
+      "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25."
     },
     {
       "id": "f-sundin-alibi",
@@ -1365,13 +1365,13 @@
     },
     {
       "id": "f-ahl-vaken",
-      "titel": "Fru Ahl var vaken",
+      "titel": "Lyktan i Boden",
       "ikon": "🏮",
       "typ": "nyckel",
       "galler": [
         "ahl"
       ],
-      "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden. Hon var vaken under stoppet – och dunsen hördes när tåget lämnade Boden."
+      "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden."
     },
     {
       "id": "f-sundin-motiv",
@@ -1464,7 +1464,11 @@
       "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?",
       "alternativ": [
         {
-          "text": "Nej – hon minns lyktan i Boden, precis före dunsen.",
+          "text": "Nej – hon säger att det var dunsen som väckte henne.",
+          "svar": "Det har hon inte sagt. Läs hennes utsagor en gång till."
+        },
+        {
+          "text": "Nej – hon har berättat något som bara en vaken kan veta.",
           "ratt": true
         },
         {
@@ -1485,11 +1489,15 @@
       "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?",
       "alternativ": [
         {
+          "text": "Nej – han spelade kort med konduktören hela natten.",
+          "svar": "Så säger han själv. Men konduktören var ute i Boden, och då lade Sundin patiens."
+        },
+        {
           "text": "Ja – han hade motiv och ljög om att han kände Berg.",
           "svar": "Ett motiv är inget bevis. Var befann han sig?"
         },
         {
-          "text": "Nej – Olsson såg honom i restaurangvagnen hela natten.",
+          "text": "Nej – ett vittne utan skäl att ljuga hade ögonen på honom.",
           "ratt": true
         }
       ],
@@ -1513,6 +1521,10 @@
         {
           "text": "Ja – med huvudnyckeln kommer man in i varje kupé.",
           "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."
+        },
+        {
+          "text": "Nej – han lämnade aldrig restaurangvagnen den natten.",
+          "svar": "Jo, han var ute på perrongen i Boden. Något annat hindrar honom."
         }
       ],
       "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."
