@@ -662,8 +662,8 @@
               ],
               "rot": 90,
               "tid": [
-                6,
-                55
+                7,
+                0
               ],
               "modell": {
                 "fil": "modeller/mantel_clock_01.glb",
@@ -1988,8 +1988,8 @@
       "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?",
       "alternativ": [
         {
-          "text": "Klockan i tornet gick fel, så båda skrev fel tid.",
-          "svar": "Dunsen 03.20 hördes i två olika hus, och ingen av dem gick efter tornets klocka."
+          "text": "Elof och Holger skrev raderna tillsammans.",
+          "svar": "Klockan fyra hade Holger varit död i fyrtio minuter."
         },
         {
           "text": "Någon vill att det ska se ut som om han levde.",
@@ -2110,7 +2110,7 @@
         "f-04-black",
         "dok-dagbok"
       ],
-      "text": "Pröva alla fyra på ön mot 03.20. En kan inte gå, en slog tidsmärken på stationen var femtonde minut, och en kunde bara gå ut genom köket, där någon låg vaken. Fråga dig också vem på ön som använder bläck, och vem som påstår sig ha hört Holger i livet vid fyratiden."
+      "text": "Pröva alla fyra på ön mot 03.20: vem kunde inte ta sig till tornet, och vad visar det? Fråga dig sedan vem på ön som använder bläck. Loggboken och en annan text låter Holger leva vid fyra – vem har skrivit den?"
     }
   ],
   "aterkoppling": {

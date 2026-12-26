@@ -1179,7 +1179,7 @@
               "seed": 45,
               "interaktiv": {
                 "namn": "Vaktmästare Oskar Blom",
-                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
+                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och strax före elva kom han springande hit och ropade att han hade hittat professorn död i kupolen kvart i elva.”",
                 "ger_fynd": "f-blom",
                 "ger_material": [
                   "k-klara-rak1",
@@ -1300,7 +1300,7 @@
               },
               {
                 "id": "i-journal",
-                "text": "§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan."
+                "text": "§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan (kronografens stift har eget köldbläck)."
               }
             ]
           },
@@ -1890,7 +1890,7 @@
             "titel": "Slår larm från kupolen",
             "typ": "fakta",
             "kalla": "vaktmästare Blom",
-            "text": "Ropade från kupoltrappan 22.45 att professorn var död."
+            "text": "Kom springande strax före elva: han hade hittat professorn död i kupolen kvart i elva."
           }
         ],
         "brott": {
@@ -2373,11 +2373,11 @@
           "svar": "Så säger han. Vad säger portloggen?"
         },
         {
-          "text": "Ja – han hann upp i kupolen innan han gick till grinden.",
+          "text": "Ja – han gick upp i kupolen innan han gick till grinden.",
           "svar": "Han var vid grinden 22.12. När stannade kronografen?"
         },
         {
-          "text": "Nej – han hann aldrig dit.",
+          "text": "Nej – han kan inte ha varit i kupolen då.",
           "ratt": true
         }
       ],
@@ -2512,7 +2512,7 @@
         "f-gangtider",
         "f-klara-nystrom"
       ],
-      "text": "Någon säger sig ha suttit stilla mellan 22.05 och 22.40. Jämför det med portloggen, och räkna gångtiden från kupolen till portvaktsstugan. Vad betyder rocken?"
+      "text": "Jämför det var och en säger om sin kväll med portloggen. Är det någon som säger sig ha suttit stilla? Räkna sedan gångtiden från kupolen till portvaktsstugan."
     }
   ],
   "aterkoppling": {

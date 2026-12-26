@@ -89,7 +89,7 @@ koket = {"id": "koket", "namn": "Fyrmästarbostadens kök", "mekanik": "scen", "
     obj("signe", "person", [-0.4, 0, -0.5], rot=25, kon="k", rock="#2a2a30", har="#8a6a4a", hatt="sjalett", hattfarg="#1a1a1e", seed=0,
         interaktiv=ia("Signe Wenngren", "Signe står vid spisen och vrider en handduk mellan händerna. Hon talar lågt och ser mot fönstret.", "f-duns-signe", ["dok-signe"])),
     obj("byra", "byra", [-1.89, 0, 0.6], rot=90, storlek=[1.0, 0.85, 0.45], modell={"fil": "modeller/gothic_commode_01.glb", "passa": "box", "pos": [0, -0.015, 0]}),
-    obj("klockan", "pendyl", [-1.89, 0.85, 0.3], rot=90, tid=[6, 55], modell={"fil": "modeller/mantel_clock_01.glb", "passa": "skala", "urtavla": {"nod": "mantel_clock_01_glass", "tid": [6, 55]}}),
+    obj("klockan", "pendyl", [-1.89, 0.85, 0.3], rot=90, tid=[7, 0], modell={"fil": "modeller/mantel_clock_01.glb", "passa": "skala", "urtavla": {"nod": "mantel_clock_01_glass", "tid": [6, 55]}}),
     obj("brevet", "papper", [-1.85, 0.85, 0.85], rot=90, interaktiv=ia("Ett brev på byrån", "På byrån ligger ett oavsänt brev i Signes handstil, adresserat till en man i Norrtälje. Det har legat undanstoppat i byrålådan.", "f-signe-brev", ["dok-brevet"])),
     obj("fonster", "stormfonster", [0.3, 0, -1.89], bredd=0.9, hojd=1.0, y0=1.0, ram="#e8e2d2"),
     obj("bord", "bord", [0.3, 0, 0.5], storlek=[1.0, 0.75, 0.7], farg="#8a6a44", duk=True, modell={"fil": "modeller/dining_table.glb", "passa": "box", "pos": [0, -0.008, 0], "behall": False}),
@@ -264,7 +264,7 @@ fall["slutsatser"] = [
     {"text": "Att fyren slocknade och att raden skrevs dagen därpå.", "svar": "Fyren lyste hela natten, så någon drog verkligen upp urverket vid fyra."}],
    "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur – med bläck."},
   {"id": "s-berattare", "kraver": ["f-dagbok-logn", "f-forfalskad"], "efter": ["s-vem"], "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?", "alternativ": [
-    {"text": "Klockan i tornet gick fel, så båda skrev fel tid.", "svar": "Dunsen 03.20 hördes i två olika hus, och ingen av dem gick efter tornets klocka."},
+    {"text": "Elof och Holger skrev raderna tillsammans.", "svar": "Klockan fyra hade Holger varit död i fyrtio minuter."},
     {"text": "Någon vill att det ska se ut som om han levde.", "ratt": True},
     {"text": "Ett ljud i stormen lurade den som skrev.", "svar": "Ett ljud som råkar passa exakt med en förfalskad rad i loggboken?"}],
    "slutsats": "Dagboken och loggboken berättar samma lögn."},
@@ -286,7 +286,7 @@ fall["anklagelse"] = {"hur_fraga": "Vad hände i tornet?", "hur_alternativ": [
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["dok-instruktion", "dok-loggbok", "f-duns-signe", "f-duns-lagerkvist"], "text": "Läs fyrinstruktionen och loggboken uppe i lanternan: vad säger instruktionen om urverket och om hur loggboken ska föras? Ta också reda på när dunsen hördes – i fyrmästarbostaden och på väderstationen."},
   {"niva": 2, "kostnad": 25, "kraver": ["dok-journal", "dok-fyndet", "f-duns-signe", "f-duns-lagerkvist", "f-dodstid", "f-uppdragen"], "text": "Hur länge går urverket – och slocknade fyren någon gång i natt? Tänk efter hur man tar sig upp till lanternan när det ligger någon i trappan. Titta sedan noga på 04-raden i loggboken – kan den vara skriven av den som signerat den?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-johan-ben", "f-johan-koket", "f-barograf", "f-04-black", "dok-dagbok"], "text": "Pröva alla fyra på ön mot 03.20. En kan inte gå, en slog tidsmärken på stationen var femtonde minut, och en kunde bara gå ut genom köket, där någon låg vaken. Fråga dig också vem på ön som använder bläck, och vem som påstår sig ha hört Holger i livet vid fyratiden."}]
+  {"niva": 3, "kostnad": 50, "kraver": ["f-johan-ben", "f-johan-koket", "f-barograf", "f-04-black", "dok-dagbok"], "text": "Pröva alla fyra på ön mot 03.20: vem kunde inte ta sig till tornet, och vad visar det? Fråga dig sedan vem på ön som använder bläck. Loggboken och en annan text låter Holger leva vid fyra – vem har skrivit den?"}]
 fall["aterkoppling"] = {
   "ratt": "Du lät dig inte förföras av en vänlig röst. Den som berättar en historia väljer vad som utelämnas. Elof glömde bara att hans egen penna skrev i bläck – och att en fyr med ett lik i trappan inte drar upp sig själv.",
   "efterord": "Det här fallet berättades av gärningsmannen. Brevet du fick, papperen som låg så prydligt framlagda, dagboken med visslingen vid fyra – allt var Elofs. Läs hans brev en gång till. Allt stod där.",

@@ -1322,15 +1322,15 @@
       "alternativ": [
         {
           "text": "Då har hon bara en granne.",
-          "svar": "Hytt 3 har en granne på var sida. Pröva dem i rutnätet."
+          "svar": "Hytt 3 har en granne på var sida. Vilka två måste det vara?"
         },
         {
-          "text": "Då bor ingen som skriver på maskin bredvid henne.",
+          "text": "Då måste kyrkoherden eller Rut Malm bo i ingenjörens hytt.",
           "ratt": true
         },
         {
           "text": "Då bor hon i samma hytt som ingenjören.",
-          "svar": "Ingenjören bor i hytt 4. Pröva vilka som då hamnar bredvid henne."
+          "svar": "Ingenjören bor i hytt 4. Vilka två måste bo på var sida om Gerda?"
         }
       ],
       "slutsats": "Gerda Lilja bor i hytt 2."
@@ -1458,7 +1458,7 @@
         "f-ett-gront",
         "f-ritblocket"
       ],
-      "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vem skriver då på maskin bredvid henne? När hon är på plats faller resten på plats en efter en."
+      "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vilka två måste då bo bredvid henne, och vem bor redan i hytt 4? När hon är på plats faller resten på plats en efter en."
     }
   ],
   "aterkoppling": {

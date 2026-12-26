@@ -841,3 +841,20 @@ Martin bad om högre svårighetsgrad, med poängavdrag för felgissningar. Beslu
 - **Hann eller hann inte?** På tidslinjen (fall 5, 8 och 12) avgör spelaren själv om personen kan ha varit på brottsplatsen innan motorn räknar. En felbedömning kostar 10 poäng, men fyndet kommer ändå, så ingen kan fastna. Att lägga kort fel och att invända fel är fortfarande gratis.
 - **Slutsatserna pekar inte längre ut den skyldige** i fall 2, 4 och 6–12 (och en mening i fall 5). Frågan stängs, men vem det handlar om får spelaren själv lägga ihop. Fall 1 och 3 är oförändrade. Lösningar, skyldiga, fynd och ledtrådar är oförändrade.
 - **Sparade spel:** felen sparas i det nya fältet `felsvar` (det gamla `slutsatsFel` användes aldrig och är borttaget). Felgissningar från före uppdateringen kostar ingenting, och lösta fall behåller sina förstoringsglas. Upplösningen visar antalet felgissningar.
+
+### Fynden beskriver, spelaren drar slutsatsen (samma dag) – på Martins begäran
+
+Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på svaren med hjälp av ledtrådarna. Regler för alla fall, även nya:
+
+- **Ett fynd säger vad man ser, inte vad det betyder.** Titlar och texter som drog slutsatsen är omskrivna, till exempel *Montern öppnad med nyckel* → *Monterns lås*, *Bara Claes gick ner* → *Sunes natt bakom disken* och *Remsan … till höger* (syns nu bara på fotografierna).
+- **Rätt svar anger slutsatsen, inte beviset.** Förut stod beviset ofta i svaret, så att man kunde känna igen det i stället för att tänka.
+- **Minst tre svar på varje fråga.** Ofta är ett av dem rätt slutsats av fel skäl. Varje fel svar ska gå att motbevisa med något i fallet, och återkopplingen säger var man ska titta, inte vad svaret är.
+- **Ingen fråga får innehålla svaret på en annan.**
+- Nya eller utbytta frågor: fröken Nyqvist (fall 2), advokaten på plats 4 (fall 3), när tjuven måste ha gått (fall 5), hur fyren kunde lysa hela natten (fall 6), varför säcken föll fel (fall 7), snön i håret (fall 9) och Gerda Lilja i hytt 3 (fall 10).
+- Ledtrådarna 2 och 3 ställer frågor i stället för att lösa fallet.
+
+**Rättade sakfel** (blindtest och granskning): tiden för konduktörens bultning och signerade i stället för kvitterade notor (fall 2); glasen ställdes fram när alla satt (fall 3); golvet ströddes nytt efter stängning (fall 5); vädret när spelaren kommer (fall 6); översten trodde att ledningen brast, och klockorna är jämförda (fall 8); stewardens huvudnyckel och alibi (fall 10); Storms replik om solen i ett norrfönster (fall 11); vaktmästare Bloms rundor, gångtiden från verkstaden (dörren går genom räknekammaren), Ekströms väg förbi docenten, Klaras återkomst, molnskalan och korrekturet (fall 12).
+
+`verktyg/spelarvy.mjs` visar nu svaren i samma blandade ordning som spelet.
+
+**Blindtest i två omgångar:** sex fristående testare utan facit. Första omgången (fyra testare, alla tolv fall) och andra (två testare, alla tolv, efter omskrivningen) löste varje fall rätt med säkerhet 5 av 5. I första omgången hade bara fall 8 en fråga på den svåraste nivån, i andra fall 3, 6, 8, 11 och 12; efter omskrivningen kräver de flesta frågor i fall 2, 4, 5, 8, 11 och 12 att man kopplar ihop minst två saker. Andra omgången hittade en fråga utan entydigt svar (Gerda Lilja, fall 10) och några fel svar som inte gick att motbevisa; de är rättade men inte blindtestade på nytt. **Kvar:** fall 9 är fortfarande lättast, eftersom Sunes berättelse pekar ut vem som gick ner i källaren.

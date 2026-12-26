@@ -237,7 +237,7 @@
               "antal": 150,
               "interaktiv": {
                 "namn": "Spånen på golvet",
-                "text": "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Jag sopade ut de gamla och strödde nytt när jag hade stängt klockan sex.”",
+                "text": "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Runt bänken och montern sopade jag ut de gamla och strödde nytt när jag hade stängt klockan sex.”",
                 "ger_fynd": "f-ekspan-golv"
               }
             },
@@ -1486,7 +1486,7 @@
       "titel": "Ekspån i verkstaden",
       "ikon": "🪵",
       "typ": "stod",
-      "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, sopade han ut de gamla och strödde nya."
+      "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, strödde han nya runt bänken och montern."
     },
     {
       "id": "f-handske",
@@ -1794,11 +1794,11 @@
         },
         {
           "text": "Att den var där i eftermiddags, före stängning.",
-          "svar": "Golvet sopades och ströddes nytt efter stängning. Spånen i rocken är färska."
+          "svar": "Runt montern ströddes nytt efter stängning. Spånen i rocken är färska."
         },
         {
-          "text": "Ingenting – sådana ekspån finns lite varstans i staden.",
-          "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
+          "text": "Att den har hängt med sedan hans tid i verkstaden.",
+          "svar": "Det är sex år sedan. Spånen är färska, och rocken är våt av kvällens snö."
         }
       ],
       "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."
@@ -1816,12 +1816,12 @@
           "svar": "Handsken var torr, och hon har ingen nyckel."
         },
         {
-          "text": "Hon tappade den vid sitt besök i butiken kl. 17.00.",
+          "text": "Hon tappade den vid sitt besök på eftermiddagen.",
           "ratt": true
         },
         {
-          "text": "Tjuven lade dit den för att peka ut henne.",
-          "svar": "Hon säger själv att hon tappade den. Finns det något som bekräftar när?"
+          "text": "Hon tappade den på väg till spårvagnen i kväll.",
+          "svar": "Handsken låg innanför dörren, och butiken stängde klockan sex."
         }
       ],
       "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."

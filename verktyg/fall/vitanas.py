@@ -106,7 +106,7 @@ galleri = {"id": "galleriet", "namn": "Porträttgalleriet", "mekanik": "scen", "
         "Strand har ritat en skiss över slottet och gått sträckorna med hovmästaren, med fickur, i rask takt. Balsalen–rökrummet 1 minut, rökrummet–biblioteket uppför östra trappan 3, balsalen–biblioteket uppför stora trappan och genom galleriet 4, balsalen–terrassen 1, terrassen–biblioteket 5, terrassen–rökrummet 2, balsalen–gästflygeln 4, gästflygeln–rökrummet 5 och gästflygeln–biblioteket 8. Snabbare än så går ingen, inte ens med brådska. Slottets klockor har han jämfört med sin egen: de går lika.", "f-gangtider")),
     obj("bok", "anteckningsbok", [1.0, 0.77, 5.25], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
     obj("stahl", "person", [-0.6, 0, -3.0], rot=170, rock="#1a1a22", byxor="#1a1a22", slips="#eeeeee", har="#cfcfcf", seed=22,
-        interaktiv=ia("Hovmästare Ståhl", "Hovmästare Ståhl står rak i ryggen, men händerna darrar. ”Jag bar in konjak till rökrummet fem i elva. Ryttmästaren och unge greven satt där. När jag kom tillbaka med vatten fem över gick unge greven just ut mot balsalen. Ryttmästaren satt kvar med tidningen. Från tio över elva stod jag själv i dörrarna mellan balsalen och galleriet med champagnen till tolvslaget – ingen gick in i galleriet förrän jag själv gick upp. Tjugo i tolv sa fröken Norén att biblioteket inte svarade. Jag gick upp genom galleriet för att påminna om talet – och fann honom kvart i tolv.”", ["f-hovmastaren", "f-galleriet"], ["k-axel-rok", "k-ekwall-rok"])),
+        interaktiv=ia("Hovmästare Ståhl", "Hovmästare Ståhl står rak i ryggen, men händerna darrar. ”Jag bar in konjak till rökrummet fem i elva. Ryttmästaren och unge greven satt där. När jag kom tillbaka med vatten fem över gick unge greven just ut mot balsalen. Ryttmästaren satt kvar med tidningen. Därifrån gick jag raka vägen till balsalen, och från sex över elva stod jag själv i dörrarna mellan balsalen och galleriet med champagnen till tolvslaget – ingen gick in i galleriet förrän jag själv gick upp. Tjugo i tolv sa fröken Norén att biblioteket inte svarade. Jag gick upp genom galleriet för att påminna om talet – och fann honom kvart i tolv.”", ["f-hovmastaren", "f-galleriet"], ["k-axel-rok", "k-ekwall-rok"])),
     obj("ingeborg", "person", [0.5, 0, 0.8], rot=-60, kon="k", rock="#2a2a3a", har="#5a4030", seed=23,
         interaktiv=ia("Fröken Sand", "Ingeborg Sand har en sjal om axlarna och är blek. ”Jag hade huvudvärk och gick upp till mitt rum i gästflygeln strax före elva. Där låg jag tills de kom och hämtade mig. Hulda kan intyga det.”", material=["k-ingeborg-pastar"])),
     obj("hulda", "person", [-0.4, 0, 1.7], rot=130, kon="k", rock="#2a2a2a", forklade=True, har="#7a5a3a", hatt="sjalett", hattfarg="#eeeeee", seed=24,
@@ -273,7 +273,7 @@ fall["fynd"] = [
   {"id": "f-fonstret", "titel": "Fönstret mot terrassen", "ikon": "❄️", "typ": "stod", "text": "Bibliotekets fönster är haspat inifrån, och snön utanför är orörd."},
   {"id": "f-gangtider", "titel": "Gångtiderna", "ikon": "🗺️", "typ": "bakgrund", "text": "Strand och hovmästaren har gått sträckorna med fickur. Snabbare än så går ingen."},
   {"id": "f-hovmastaren", "titel": "Hovmästarens konjak", "ikon": "🥃", "typ": "stod", "galler": ["axel", "ekwall"], "text": "Hovmästaren serverade ryttmästaren och Axel i rökrummet 22.55. Axel gick 23.05; ryttmästaren satt kvar ensam med tidningen."},
-  {"id": "f-galleriet", "titel": "Ingen genom galleriet", "ikon": "🍾", "typ": "nyckel", "text": "Från 23.10 stod hovmästaren i dörrarna mellan balsalen och galleriet. Ingen gick in i galleriet förrän han själv gick upp 23.40."},
+  {"id": "f-galleriet", "titel": "Ingen genom galleriet", "ikon": "🍾", "typ": "nyckel", "text": "Från 23.06 stod hovmästaren i dörrarna mellan balsalen och galleriet. Ingen gick in i galleriet förrän han själv gick upp 23.40."},
   {"id": "f-danslistan", "titel": "Danslistan", "ikon": "🎼", "typ": "bakgrund", "text": "Orkestern spelar efter klockan: polkan 23.08–23.14, kadriljen 23.14–23.22, valsen 23.24–23.30."},
   {"id": "f-balkortet", "titel": "Fröken Lindes balkort", "ikon": "💌", "typ": "nyckel", "galler": ["ekwall"], "text": "Fröken Linde dansade polkan med Axel och valsen 23.24 med ryttmästare Ekwall – som inte hade några handskar på sig."},
   {"id": "f-fyrverkeri", "titel": "Spåren vid fyrverkeriet", "ikon": "🎆", "typ": "stod", "galler": ["lunde"], "text": "Snön runt fyrverkeriet är nertrampad av två par stövlar."},
@@ -299,13 +299,13 @@ fall["slutsatser"] = [
     {"text": "Greven föll baklänges mot skrivbordet av sig själv.", "svar": "Fråga doktorn om slaget. Vart föll greven?"}],
    "slutsats": "Gärningspersonen kom inifrån slottet, genom galleriet eller östra trappan."},
   {"id": "s-vagen", "kraver": ["f-galleriet", "f-gangtider"], "efter": ["s-utifran"], "fraga": "Vilken väg tog gärningspersonen till biblioteket?", "alternativ": [
-    {"text": "Från balsalen upp genom det långa galleriet.", "svar": "Vem stod i dörrarna till galleriet från 23.10?"},
+    {"text": "Från balsalen upp genom det långa galleriet.", "svar": "Vem stod i dörrarna till galleriet från 23.06?"},
     {"text": "Över terrassen och in genom fönstret.", "svar": "Fönstret var haspat inifrån och snön utanför orörd."},
     {"text": "Uppför östra trappan från rökrummet.", "ratt": True}],
    "slutsats": "Den enda vägen till biblioteket som ingen bevakade var östra trappan – från rökrummet."},
   {"id": "s-motiv", "kraver": ["f-blocket", "f-noren", "f-branda"], "fraga": "Vad ville greven säga till överste Rehnberg?", "alternativ": [
     {"text": "Att godsförvaltaren hade fifflat med virkespriserna.", "svar": "Varför skulle greven ringa ett regemente om det? Läs blocket."},
-    {"text": "Att en av överstens egna hade förfalskat hans namn.", "ratt": True},
+    {"text": "Att någon hade förfalskat hans namn.", "ratt": True},
     {"text": "Att han själv inte kunde betala en växel.", "svar": "Läs blocket: är namnteckningen hans?"}],
    "slutsats": "Greven tänkte anmäla en förfalskad växel för översten i Ystad. Resterna av den ligger i rökrummets spis."},
   {"id": "s-handsken", "kraver": ["f-handsken", "f-balkortet"], "fraga": "En herrhandske låg under skrivbordet. Vems kan den vara?", "alternativ": [
@@ -351,7 +351,7 @@ fall["anklagelse"] = {"hur_fraga": "Hur kom gärningspersonen till biblioteket?"
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-journalen", "f-noren", "f-gangtider"], "text": "Börja med två frågor: exakt när dog greven, och hur långt är det mellan slottets rum? Telefonväxeln i köksflygeln och skissen i galleriet ger dig svaren. Lägg sedan tidskorten på tidslinjen."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-brottstid", "k-axel-kadrilj", "k-ingeborg-hulda1", "k-lunde-holgersson", "k-ekwall-vals"], "text": "Pröva var och en mot 23.16. Vilka har ett vittne som håller dem kvar någon annanstans – och vem var ensam, med en kort väg till biblioteket?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["k-ekwall-rok", "f-handsken", "f-balkortet", "f-branda"], "text": "Den som satt ensam kvar i rökrummet efter 23.05 hade östra trappan rakt upp till biblioteket. Vem dansade valsen 23.24 utan handskar – och vad ligger i rökrummets spis?"}]
+  {"niva": 3, "kostnad": 50, "kraver": ["k-ekwall-rok", "f-handsken", "f-balkortet", "f-branda"], "text": "Jämför handsken under skrivbordet med det fröken Linde berättar. Fråga dig också varför greven ringde just översten i Ystad. Och vem hade nytta av att papperet i rökrummets spis försvann?"}]
 fall["aterkoppling"] = {
   "ratt": "Ett stort hus har långa avstånd – men inte från alla rum. Ryttmästaren satt ensam i rökrummet med östra trappan rakt upp till biblioteket. Han hade skrivit grevens namn på en växel på 20 000 kr, och när greven ringde hans överste för att anmäla det gick han upp. Tillbaka i rökrummet brände han växeln i spisen och gick in och dansade valsen, som om ingenting hänt. Men den ena vita handsken låg kvar under skrivbordet.",
   "fel": {

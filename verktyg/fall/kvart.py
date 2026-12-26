@@ -44,7 +44,7 @@ urmakeriet = {"id": "urmakeriet", "namn": "Urmakeriet", "mekanik": "scen", "payl
     obj("krok", "skylt", [-0.4, 1.95, -2.185], text="⌀", storlek=[0.08, 0.08], textstorlek=40),
     obj("bank", "arbetsbank", [-2.15, 0, 0.6], rot=90, bredd=1.6, styrka=1.6),
     obj("span", "span", [-0.5, 0, -0.4], yta=[2.6, 3.0], antal=150, interaktiv=ia("Spånen på golvet",
-        "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Jag sopade ut de gamla och strödde nytt när jag hade stängt klockan sex.”", "f-ekspan-golv")),
+        "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Runt bänken och montern sopade jag ut de gamla och strödde nytt när jag hade stängt klockan sex.”", "f-ekspan-golv")),
     obj("handske", "handske", [1.4, 0, 1.55], rot=30, farg="#6a6070", interaktiv=ia("En handske",
         "En damhandske i grå mocka, med ett broderat L, ligger innanför dörren. Den är torr – ingen snö har smält på den.", "f-handske")),
     obj("disk", "skank", [1.6, 0, 0.3], rot=-90, storlek=[1.4, 0.95, 0.5], modell={"fil": "modeller/gothic_commode_01.glb", "passa": "box"}),
@@ -184,7 +184,7 @@ fall["fynd"] = [
   {"id": "f-monter", "titel": "Monterns lås", "ikon": "🔑", "typ": "nyckel", "text": "Monterns lås är öppnat, utan en repa och utan märke efter dyrk. Polaris är borta."},
   {"id": "f-luckan", "titel": "Luckan bruten utifrån", "ikon": "🪵", "typ": "bakgrund", "text": "Fönsterluckan mot gränden är uppbruten med ett järn."},
   {"id": "f-klockan", "titel": "Klockan stannade 22.47", "ikon": "🕰️", "typ": "nyckel", "text": "Väggklockan, som gick på sekunden, slets ned och stannade på 22.47."},
-  {"id": "f-ekspan-golv", "titel": "Ekspån i verkstaden", "ikon": "🪵", "typ": "stod", "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, sopade han ut de gamla och strödde nya."},
+  {"id": "f-ekspan-golv", "titel": "Ekspån i verkstaden", "ikon": "🪵", "typ": "stod", "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, strödde han nya runt bänken och montern."},
   {"id": "f-handske", "titel": "Fru Lindhs handske", "ikon": "🧤", "typ": "avledande", "galler": ["lindh"], "text": "En grå mockahandske med broderat L låg innanför dörren – torr, utan smält snö.", "forklaring": "Fru Lindh tappade den vid sitt besök kl. 17.00. Den var torr – den kom inte in med någon i snöyran i natt."},
   {"id": "f-lindh-kassabok", "titel": "Fru Lindh i kassaboken", "ikon": "📒", "typ": "bakgrund", "galler": ["lindh"], "text": "Kassaboken: fru Lindh var i butiken kl. 17.00 med sitt damur. Butiken stängde 18.00."},
   {"id": "f-nyckelinnehavare", "titel": "Tre nycklar", "ikon": "🗝️", "typ": "nyckel", "galler": ["faltskog", "karl", "rapp"], "text": "Nyckel till montern har bara Fältskog, gesällen Karl Ek och förre kompanjonen Rapp. Låset byttes aldrig."},
@@ -230,13 +230,13 @@ fall["slutsatser"] = [
    "slutsats": "Från urmakeriet är det 18 minuter hem. Den som kom hem 23.05 gick därifrån 22.47."},
   {"id": "s-span", "kraver": ["f-ekspan-golv", "f-ekspan-rapp", "f-rapp-ej-butik"], "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?", "alternativ": [
     {"text": "Att den har varit i verkstaden i kväll.", "ratt": True},
-    {"text": "Att den var där i eftermiddags, före stängning.", "svar": "Golvet sopades och ströddes nytt efter stängning. Spånen i rocken är färska."},
-    {"text": "Ingenting – sådana ekspån finns lite varstans i staden.", "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"}],
+    {"text": "Att den var där i eftermiddags, före stängning.", "svar": "Runt montern ströddes nytt efter stängning. Spånen i rocken är färska."},
+    {"text": "Att den har hängt med sedan hans tid i verkstaden.", "svar": "Det är sex år sedan. Spånen är färska, och rocken är våt av kvällens snö."}],
    "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."},
   {"id": "s-handske", "kraver": ["f-handske", "f-lindh-kassabok"], "fraga": "Varför låg fru Lindhs handske i butiken?", "alternativ": [
     {"text": "Hon tappade den när hon flydde efter inbrottet.", "svar": "Handsken var torr, och hon har ingen nyckel."},
-    {"text": "Hon tappade den vid sitt besök i butiken kl. 17.00.", "ratt": True},
-    {"text": "Tjuven lade dit den för att peka ut henne.", "svar": "Hon säger själv att hon tappade den. Finns det något som bekräftar när?"}],
+    {"text": "Hon tappade den vid sitt besök på eftermiddagen.", "ratt": True},
+    {"text": "Hon tappade den på väg till spårvagnen i kväll.", "svar": "Handsken låg innanför dörren, och butiken stängde klockan sex."}],
    "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."},
 ]
 

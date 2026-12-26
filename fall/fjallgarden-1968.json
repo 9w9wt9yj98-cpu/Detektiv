@@ -1360,7 +1360,7 @@
         "holst",
         "ester"
       ],
-      "text": "Sune satt bakom disken från halv tio till sju. Birgit gick ner i källaren 21.55, och strax efter gick herr Claes ner. Han kom upp 22.20, andfådd och med snö i håret. Ingen annan använde trappan."
+      "text": "Sune satt bakom disken från halv tio till sju. Birgit gick ner i källaren 21.55, och strax efter gick herr Claes ner. Han kom upp 22.20, andfådd och med snö i håret."
     },
     {
       "id": "f-per-alibi",
@@ -1536,8 +1536,8 @@
           "svar": "Sune var borta en enda gång, tio i tio. Birgit gick ner fem minuter senare."
         },
         {
-          "text": "Utifrån – genom varuintaget på sidan mot ån.",
-          "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."
+          "text": "Utifrån – genom skiddörren, strax efter tio.",
+          "svar": "Läs vad Sune gjorde med skiddörren tio i tio, och var nyckeln låg."
         },
         {
           "text": "Nerför trappan, mitt framför Sune.",
@@ -1694,7 +1694,7 @@
       },
       {
         "id": "rymde",
-        "text": "Hon gick ensam ut genom varuintaget och föll i forsen"
+        "text": "Hon tog skidorna ut genom varuintaget och gick vilse"
       }
     ],
     "hur_kravs": false,
@@ -1733,7 +1733,7 @@
         "f-holst-alibi",
         "f-ester-alibi"
       ],
-      "text": "Tre av de misstänkta har bridgeprotokoll, notor och en telefonlista som håller dem borta från källaren. Snö i håret, fast skiddörren var låst – vilken väg leder ut? Och jämför initialerna i snickarboken med Nils Strands anteckningar."
+      "text": "Pröva de fyra misstänkta en i taget mot tiden 21.55–22.20. Skiddörren var låst – vilken annan väg leder ut i snön? Och jämför initialerna i snickarboken med Nils Strands anteckningar."
     }
   ],
   "aterkoppling": {

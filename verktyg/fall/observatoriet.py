@@ -267,7 +267,7 @@ portstugan = {
       obj("bok", "anteckningsbok", [-2.42, 0.76, 0.75], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
       obj("blom", "person", [-1.5, 0, 0.85], rot=65, rock="#2e3438", byxor="#222628", hatt="mossa", hattfarg="#222628", har="#a8a49c", skagg=True, seed=45,
           interaktiv=ia("Vaktmästare Oskar Blom",
-              "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
+              "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och strax före elva kom han springande hit och ropade att han hade hittat professorn död i kupolen kvart i elva.”",
               "f-blom", ["k-klara-rak1", "k-ekstrom-verk1", "k-nystrom-fynd"])),
       obj("rydberg", "person", [1.9, 0, -0.55], rot=-55, rock="#36322c", byxor="#262420", har="#8a683a", seed=46,
           interaktiv=ia("Amanuens Torsten Rydberg",
@@ -299,7 +299,7 @@ dokument = {
       {"id": "dok-instruktion", "titel": "Ur- och kronografinstruktion", "underrubrik": "Uppsala observatorium (tryck)", "stil": "tryck", "stycken": [
         S("§ 3. Stjärnuret i kupolen går efter lokal stjärntid. Den 14 november 1906 ligger stjärntiden exakt 3 timmar och 30 minuter före svensk normaltid (22.00 normaltid = 01.30 stjärntid).", "i-stjarntid"),
         S("§ 5. Kronografens papperstrumma drives av teleskopets nedre mässingsmotvikt och stämplar varje sekund från stjärnuret. Lyftes motvikten av stannar trumman omedelbart och bläckstiftet lämnar en tung fläck vid exakt det klockslaget.", "i-kronograf"),
-        S("§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan.", "i-journal"),
+        S("§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan (kronografens stift har eget köldbläck).", "i-journal"),
       ]},
       {"id": "dok-kronograf", "titel": "Kronografens pappersremsa", "underrubrik": "Kupolen, 14 november 1906", "stil": "maskin", "stycken": [
         S("Tidsmarkeringar i stjärntid (utdrag): 01.15 (passbyte) · 01.30 · 01.38 · 01.44 · 01.46 [trumman tvärstannad – tung svart bläckfläck på sekundstrecket 01.46].", "kr-stopp"),
@@ -417,7 +417,7 @@ tidslinje = {
       K("k-nystrom-rak", "nystrom", "raknekammaren", "21.55", "Läser korrektur", till="22.05", kalla="Klara Almqvist", text="Satt vid sitt bord i räknekammaren när Klara gick 22.05."),
       K("k-nystrom-pastar", "nystrom", "raknekammaren", "22.05", "”Ensam vid bordet till 22.40”", typ="pastaende", till="22.40", kalla="Nyström själv", text="Nyström påstår att han aldrig lämnade räknekammaren före 22.40."),
       K("k-nystrom-port", "nystrom", "portstugan", "22.28", "Frågar om telegrafbudet", kalla="portvaktsloggen", text="Blom loggade Nyström vid portstugan 22.28."),
-      K("k-nystrom-fynd", "nystrom", "kupolen", "22.45", "Slår larm från kupolen", kalla="vaktmästare Blom", text="Ropade från kupoltrappan 22.45 att professorn var död."),
+      K("k-nystrom-fynd", "nystrom", "kupolen", "22.45", "Slår larm från kupolen", kalla="vaktmästare Blom", text="Kom springande strax före elva: han hade hittat professorn död i kupolen kvart i elva."),
     ],
     "brott": {
       "plats": "kupolen", "fran": "22.15", "till": "22.17",
@@ -514,8 +514,8 @@ fall["slutsatser"] = [
    "slutsats": "Både Rydberg (22.05–22.40) och Klara (22.14–22.24) satt hos kandidat Åström i paviljongen kl. 22.16."},
   {"id": "s-ekstrom", "kraver": ["f-ekstrom-ljog", "f-ekstrom-omojlig", "f-ekstrom-motiv"], "efter": ["s-brottstid"], "fraga": "Ekström grälade om 1 400 kr och angav fel tid för verkstaden. Är han mördaren?", "alternativ": [
     {"text": "Ja – han var kvar i verkstaden till kvart över tio.", "svar": "Så säger han. Vad säger portloggen?"},
-    {"text": "Ja – han hann upp i kupolen innan han gick till grinden.", "svar": "Han var vid grinden 22.12. När stannade kronografen?"},
-    {"text": "Nej – han hann aldrig dit.", "ratt": True}],
+    {"text": "Ja – han gick upp i kupolen innan han gick till grinden.", "svar": "Han var vid grinden 22.12. När stannade kronografen?"},
+    {"text": "Nej – han kan inte ha varit i kupolen då.", "ratt": True}],
    "slutsats": "Gångtiderna utesluter Ekström helt: från portstugan 22.12 når han kupolen tidigast 22.18, då han redan stod i paviljongen."},
   {"id": "s-nystrom", "kraver": ["f-nystrom-ljog", "f-nystrom-hinner", "f-klara-nystrom"], "efter": ["s-brottstid"], "fraga": "Docent Nyström säger att han satt i räknekammaren 22.05–22.40. Stämmer det?", "alternativ": [
     {"text": "Ja – fröken Almqvist såg honom sitta där och läsa.", "svar": "Hon gick därifrån 22.05. Vem såg honom efter det – och var?"},
@@ -568,7 +568,7 @@ fall["ledtradar"] = [
   {"niva": 2, "kostnad": 25, "kraver": ["f-brottstid", "f-gangtider", "f-portlogg"],
    "text": "När brottstiden är fastställd, lägg alla tidskort på Tidslinjen och pröva var och en mot kupolen. Två har vittne i paviljongen och en hinner inte på gångtiden – vem är den ende som har lucka nog?"},
   {"niva": 3, "kostnad": 50, "kraver": ["f-portlogg", "f-gangtider", "f-klara-nystrom"],
-   "text": "Någon säger sig ha suttit stilla mellan 22.05 och 22.40. Jämför det med portloggen, och räkna gångtiden från kupolen till portvaktsstugan. Vad betyder rocken?"},
+   "text": "Jämför det var och en säger om sin kväll med portloggen. Är det någon som säger sig ha suttit stilla? Räkna sedan gångtiden från kupolen till portvaktsstugan."},
 ]
 
 fall["aterkoppling"] = {

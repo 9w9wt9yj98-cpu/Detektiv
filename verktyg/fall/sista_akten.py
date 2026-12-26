@@ -271,7 +271,7 @@ fall["slutsatser"] = [
     {"text": "Bara den med nyckel, eller genom sufflörluckan.", "ratt": True}],
    "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel eller genom sufflörluckan."},
   {"id": "s-kalle", "kraver": ["f-kalle-alibi"], "efter": ["s-undre"], "fraga": "Kalle har nyckel och kan linorna bättre än någon. Kan han ha gjort det?", "alternativ": [
-    {"text": "Nej – brandvakten såg honom uppe på lindraget.", "svar": "Brandvakten såg honom komma ner 21.12. Var var han sedan?"},
+    {"text": "Nej – han satt hos brandvakten under hela akten.", "svar": "Bredvid brandvakten stod någon annan. Fråga inspicienten."},
     {"text": "Nej – han var kvar nere vid scenen.", "ratt": True},
     {"text": "Ja – han har nyckeln och slog själv fast knuten.", "svar": "Var befann han sig kl. 21.32?"}],
    "slutsats": "Kalle kan uteslutas. Han stod vid regnmaskinen under inspicientens ögon."},

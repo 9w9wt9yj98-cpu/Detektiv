@@ -681,7 +681,7 @@
               "seed": 22,
               "interaktiv": {
                 "namn": "Hovmästare Ståhl",
-                "text": "Hovmästare Ståhl står rak i ryggen, men händerna darrar. ”Jag bar in konjak till rökrummet fem i elva. Ryttmästaren och unge greven satt där. När jag kom tillbaka med vatten fem över gick unge greven just ut mot balsalen. Ryttmästaren satt kvar med tidningen. Från tio över elva stod jag själv i dörrarna mellan balsalen och galleriet med champagnen till tolvslaget – ingen gick in i galleriet förrän jag själv gick upp. Tjugo i tolv sa fröken Norén att biblioteket inte svarade. Jag gick upp genom galleriet för att påminna om talet – och fann honom kvart i tolv.”",
+                "text": "Hovmästare Ståhl står rak i ryggen, men händerna darrar. ”Jag bar in konjak till rökrummet fem i elva. Ryttmästaren och unge greven satt där. När jag kom tillbaka med vatten fem över gick unge greven just ut mot balsalen. Ryttmästaren satt kvar med tidningen. Därifrån gick jag raka vägen till balsalen, och från sex över elva stod jag själv i dörrarna mellan balsalen och galleriet med champagnen till tolvslaget – ingen gick in i galleriet förrän jag själv gick upp. Tjugo i tolv sa fröken Norén att biblioteket inte svarade. Jag gick upp genom galleriet för att påminna om talet – och fann honom kvart i tolv.”",
                 "ger_fynd": [
                   "f-hovmastaren",
                   "f-galleriet"
@@ -2251,7 +2251,7 @@
       "titel": "Ingen genom galleriet",
       "ikon": "🍾",
       "typ": "nyckel",
-      "text": "Från 23.10 stod hovmästaren i dörrarna mellan balsalen och galleriet. Ingen gick in i galleriet förrän han själv gick upp 23.40."
+      "text": "Från 23.06 stod hovmästaren i dörrarna mellan balsalen och galleriet. Ingen gick in i galleriet förrän han själv gick upp 23.40."
     },
     {
       "id": "f-danslistan",
@@ -2422,7 +2422,7 @@
       "alternativ": [
         {
           "text": "Från balsalen upp genom det långa galleriet.",
-          "svar": "Vem stod i dörrarna till galleriet från 23.10?"
+          "svar": "Vem stod i dörrarna till galleriet från 23.06?"
         },
         {
           "text": "Över terrassen och in genom fönstret.",
@@ -2449,7 +2449,7 @@
           "svar": "Varför skulle greven ringa ett regemente om det? Läs blocket."
         },
         {
-          "text": "Att en av överstens egna hade förfalskat hans namn.",
+          "text": "Att någon hade förfalskat hans namn.",
           "ratt": true
         },
         {
@@ -2690,7 +2690,7 @@
         "f-balkortet",
         "f-branda"
       ],
-      "text": "Den som satt ensam kvar i rökrummet efter 23.05 hade östra trappan rakt upp till biblioteket. Vem dansade valsen 23.24 utan handskar – och vad ligger i rökrummets spis?"
+      "text": "Jämför handsken under skrivbordet med det fröken Linde berättar. Fråga dig också varför greven ringde just översten i Ystad. Och vem hade nytta av att papperet i rökrummets spis försvann?"
     }
   ],
   "aterkoppling": {

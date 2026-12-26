@@ -256,9 +256,9 @@ fall["slutsatser"] = [
     {"text": "Nej – han var nere i gruvan hela förmiddagen.", "svar": "Han bar in ved halv elva. Något annat hindrar honom."}],
    "slutsats": "Storm kan uteslutas. Han bar in ved och gick, och kameraskåpet kan han inte öppna."},
   {"id": "s-maj", "kraver": ["f-maj-ensam"], "efter": ["s-nar", "s-kamera"], "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Stämmer det med fotografierna?", "alternativ": [
-    {"text": "Nej – någon öppnade en låda medan hon satt där.", "ratt": True},
+    {"text": "Nej – någon öppnade lådan medan hon satt där.", "ratt": True},
     {"text": "Ja – lådan kan inte ha öppnats före klockan tolv.", "svar": "Jämför bilderna 09.15 och 11.40."},
-    {"text": "Ja – någon smög in utan att hon märkte någonting.", "svar": "Åtta blad skulle nålas fast och fotograferas, tre meter från hennes stol."}],
+    {"text": "Ja – på bilden 11.40 är remsan hel och orörd.", "svar": "Hel är den. Men titta på vilken sida om handtaget den sitter."}],
    "slutsats": "Skåpet rördes under förmiddagen. Fröken Lindgrens uppgift stämmer inte med fotografierna."},
 ]
 

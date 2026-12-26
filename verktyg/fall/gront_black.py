@@ -190,9 +190,9 @@ fall["slutsatser"] = [
     {"text": "Purserns bok, där ett blad är bortrivet.", "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"}],
    "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."},
   {"id": "s-hytt4", "kraver": ["f-sidan"], "fraga": "Pröva Gerda Lilja i hytt 3 i rutnätet. Varför går det inte?", "alternativ": [
-    {"text": "Då har hon bara en granne.", "svar": "Hytt 3 har en granne på var sida. Pröva dem i rutnätet."},
-    {"text": "Då bor ingen som skriver på maskin bredvid henne.", "ratt": True},
-    {"text": "Då bor hon i samma hytt som ingenjören.", "svar": "Ingenjören bor i hytt 4. Pröva vilka som då hamnar bredvid henne."}],
+    {"text": "Då har hon bara en granne.", "svar": "Hytt 3 har en granne på var sida. Vilka två måste det vara?"},
+    {"text": "Då måste kyrkoherden eller Rut Malm bo i ingenjörens hytt.", "ratt": True},
+    {"text": "Då bor hon i samma hytt som ingenjören.", "svar": "Ingenjören bor i hytt 4. Vilka två måste bo på var sida om Gerda?"}],
    "slutsats": "Gerda Lilja bor i hytt 2."},
   {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
     {"text": "Nej – hon bor förut om stewarden och kunde inte passera.", "svar": "Titta i hyttlistan igen. Hon kunde nå dörren. Något annat stämmer inte."},
@@ -217,7 +217,7 @@ fall["anklagelse"] = {"hur_fraga": "Hur kom brevet under konsulns dörr?", "hur_
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-brevet", "f-stewarden", "f-akterdorr"], "text": "Börja med vägen till konsulns dörr: var satt stewarden, och vilka hytter når man utan att gå förbi honom? Titta sedan noga på brevet – vad är det skrivet med, och på?"},
   {"niva": 2, "kostnad": 25, "kraver": ["f-ett-gront", "f-sidan", "f-ritblocket"], "text": "Vilka hytter når konsulns dörr utan att någon går förbi stewarden, och i vilken hytt står bläcket? Lös sedan hyttlistan i anteckningsboken: vem bor var, och vem skriver med vad?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-sidan", "f-ett-gront", "f-ritblocket"], "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vem skriver då på maskin bredvid henne? När hon är på plats faller resten på plats en efter en."}]
+  {"niva": 3, "kostnad": 50, "kraver": ["f-sidan", "f-ett-gront", "f-ritblocket"], "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vilka två måste då bo bredvid henne, och vem bor redan i hytt 4? När hon är på plats faller resten på plats en efter en."}]
 fall["aterkoppling"] = {
   "ratt": "En korridor, en stol och en flaska bläck. Stewarden vid trappan stängde vägen för hytt 1 och 2, och av de två som bodde akter om honom skrev den ena allt på maskin. Den andra hade det gröna bläcket – och ett ritblock med ett blad för lite. Oskar Rings bror var arbetaren som dog i Lövsund. Pengarna skulle gå till änkan, sa han till Strand; konsulns ”ersättning” hade räckt till begravningen och inte mer.",
   "fel": {

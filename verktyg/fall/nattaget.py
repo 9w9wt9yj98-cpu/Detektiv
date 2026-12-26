@@ -194,7 +194,7 @@ fall["slutsatser"] = [
   {"id": "s-sundin", "kraver": ["f-sundin-alibi"], "efter": ["s-utvag"], "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?", "alternativ": [
     {"text": "Nej – han spelade kort med konduktören hela natten.", "svar": "Så säger han själv. Men konduktören var ute i Boden, och då lade Sundin patiens."},
     {"text": "Ja – han hade motiv och ljög om att han kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
-    {"text": "Nej – ett vittne utan skäl att ljuga hade ögonen på honom.", "ratt": True}],
+    {"text": "Nej – någon höll ögonen på honom hela natten.", "ratt": True}],
    "slutsats": "Sundin har ett oberoende alibi från Olsson. Hans lögn handlade om skam, inte om mord."},
   {"id": "s-lind", "kraver": ["u-lind-perrong", "f-kedja"], "efter": ["s-utvag"], "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?", "alternativ": [
     {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."},

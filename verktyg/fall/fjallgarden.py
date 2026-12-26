@@ -205,7 +205,7 @@ fall["fynd"] = [
   {"id": "f-trappan", "titel": "Källartrappan", "ikon": "🪜", "typ": "nyckel", "text": "1968 gick den enda trappan ner till källaren rakt bakom receptionsdisken, där nattportiern satt."},
   {"id": "f-snickarbok", "titel": "Snickarboken", "ikon": "🔨", "typ": "nyckel", "galler": ["claes"], "text": "Den 20 februari 1968, tre dagar efter försvinnandet, spikades den lösa panelen i skidrummet. Beställt av C. R."},
   {"id": "f-fotot", "titel": "Personalfotot", "ikon": "🖼️", "typ": "stod", "galler": ["claes"], "text": "På personalfotot från julen 1967 står Claes Rydén med armen om Birgit Hallström, som har sin röda anorak på sig."},
-  {"id": "f-bara-claes", "titel": "Sunes natt bakom disken", "ikon": "🛎️", "typ": "nyckel", "galler": ["claes", "per", "holst", "ester"], "text": "Sune satt bakom disken från halv tio till sju. Birgit gick ner i källaren 21.55, och strax efter gick herr Claes ner. Han kom upp 22.20, andfådd och med snö i håret. Ingen annan använde trappan."},
+  {"id": "f-bara-claes", "titel": "Sunes natt bakom disken", "ikon": "🛎️", "typ": "nyckel", "galler": ["claes", "per", "holst", "ester"], "text": "Sune satt bakom disken från halv tio till sju. Birgit gick ner i källaren 21.55, och strax efter gick herr Claes ner. Han kom upp 22.20, andfådd och med snö i håret."},
   {"id": "f-per-alibi", "titel": "Hjort i baren", "ikon": "🍺", "typ": "nyckel", "galler": ["per"], "text": "Per Hjort satt vid bardisken 21.45–23.30. Hans notor är kvitterade 21.50, 22.15 och 22.50."},
   {"id": "f-ester-alibi", "titel": "Fru Rydéns bridge", "ikon": "🃏", "typ": "nyckel", "galler": ["ester"], "text": "Fru Rydén spelade bridge med tre gäster 21.30–23.15. Protokollet är signerat av alla fyra."},
   {"id": "f-holst-alibi", "titel": "Direktörens telefonsamtal", "ikon": "☎️", "typ": "nyckel", "galler": ["holst"], "text": "Direktör Holst talade i telefon med Göteborg 21.50–22.25. Telefonisten i Storlien kopplade samtalet och minns att det var han."},
@@ -235,7 +235,7 @@ fall["slutsatser"] = [
    "slutsats": "Receptionsklockan gick rätt. Sunes tider från 1968 stämmer."},
   {"id": "s-kallaren", "kraver": ["f-bara-claes", "f-trappan"], "efter": ["s-gickut"], "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Hur kom den andra personen dit ner?", "alternativ": [
     {"text": "Nerför trappan, medan Sune var borta från disken.", "svar": "Sune var borta en enda gång, tio i tio. Birgit gick ner fem minuter senare."},
-    {"text": "Utifrån – genom varuintaget på sidan mot ån.", "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."},
+    {"text": "Utifrån – genom skiddörren, strax efter tio.", "svar": "Läs vad Sune gjorde med skiddörren tio i tio, och var nyckeln låg."},
     {"text": "Nerför trappan, mitt framför Sune.", "ratt": True}],
    "slutsats": "Den som var i källaren med Birgit gick nerför trappan, förbi Sune. Ut kom man genom varuintaget, vars bom var avlyft på morgonen."},
   {"id": "s-per", "kraver": ["f-per-ljog", "f-per-alibi"], "efter": ["s-kallaren"], "fraga": "Per Hjort ljög om grälet. Kan han ha något med försvinnandet att göra?", "alternativ": [
@@ -267,11 +267,11 @@ fall["anklagelse"] = {"hur_fraga": "Vad hände Birgit Hallström?", "hur_alterna
     {"id": "olycka", "text": "Hon gav sig ut på skidor i stormen och gick vilse"},
     {"id": "motte", "text": "Hon gick ut genom skiddörren och mötte någon ute"},
     {"id": "panelen", "text": "Skidorna gömdes bakom panelen som en falsk skidtur"},
-    {"id": "rymde", "text": "Hon gick ensam ut genom varuintaget och föll i forsen"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "rymde", "text": "Hon tog skidorna ut genom varuintaget och gick vilse"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-fyndet", "dok-fyndrapport", "dok-claes", "dok-obduktion"], "text": "Börja med att jämföra fyndet bakom panelen med det som sades 1968. Hur skulle Birgit ha gett sig ut i stormen – och i vad? Läs förteckningen, förhören och obduktionen bredvid varandra."},
   {"niva": 2, "kostnad": 25, "kraver": ["dok-sune68", "dok-sune26", "dok-holst", "dok-klockbok"], "text": "Om hon aldrig gick ut på skidor: vem påstod 1968 att han såg henne gå, och kunde det stämma med skiddörren? Varför trodde ingen på portierpojkens tider – och höll invändningen?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-bara-claes", "f-snickarbok", "f-per-alibi", "f-holst-alibi", "f-ester-alibi"], "text": "Tre av de misstänkta har bridgeprotokoll, notor och en telefonlista som håller dem borta från källaren. Snö i håret, fast skiddörren var låst – vilken väg leder ut? Och jämför initialerna i snickarboken med Nils Strands anteckningar."}]
+  {"niva": 3, "kostnad": 50, "kraver": ["f-bara-claes", "f-snickarbok", "f-per-alibi", "f-holst-alibi", "f-ester-alibi"], "text": "Pröva de fyra misstänkta en i taget mot tiden 21.55–22.20. Skiddörren var låst – vilken annan väg leder ut i snön? Och jämför initialerna i snickarboken med Nils Strands anteckningar."}]
 fall["aterkoppling"] = {
   "ratt": "Det tog femtioåtta år och en lös panel. Birgit gick aldrig ut i stormen: hennes skidor, pjäxor och röda anorak låg kvar bakom brädorna i skidrummet. Skiddörren var låst, receptionsklockan gick rätt, och den enda som gick ner i källaren efter henne var Claes Rydén – som hon tänkte lämna med morgontåget. Nils Strand hade rätt om tofflorna. Han fick bara aldrig se vad som låg bakom panelen.",
   "efterord": "Det här fallet utreddes två gånger. 1968 hade Nils Strand nästan allt – utom det som låg bakom panelen, och en åklagare som hellre trodde ägarfamiljen än en sextonårig portier. 2026 avgjordes det av samma papper, lästa med nya ögon. Claes Rydén, 82 år, erkände när Maja Strand lade fram förteckningen och Birgits brev. Brottet är preskriberat sedan länge, men Birgits syster fick till slut veta sanningen.",

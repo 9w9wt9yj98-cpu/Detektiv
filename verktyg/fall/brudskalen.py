@@ -196,7 +196,7 @@ fall["slutsatser"] = [
   {"id": "s-motiv", "kraver": ["f-forsakring"], "efter": ["s-vem"], "fraga": "Varför skulle någon låta en kopia försvinna mitt under festen?", "alternativ": [
     {"text": "För försäkringens skull.", "ratt": True},
     {"text": "För att sälja den på auktionen i Rättvik.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i papperen på kontoret."},
-    {"text": "För att i smyg ställa tillbaka den äkta skålen.", "svar": "Den äkta skålen har inte synts till sedan i morse. Titta i papperen på kontoret."}],
+    {"text": "För att dölja att den hade gått sönder.", "svar": "Skålen på bokhyllan i kontoret är hel. Titta i papperen intill."}],
    "slutsats": "Motivet är försäkringen, inte silvret: en anmäld stöld är värd 650 000 kr."}
 ]
 
