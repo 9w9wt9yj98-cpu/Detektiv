@@ -23,7 +23,7 @@ const SYNS_AVSTAND = 4.2, TONING = 0.8, MARKOR = 0.055;
 const rad = (g) => (g * Math.PI) / 180;
 const objektGerNagot = (def) => !!(def.interaktiv?.ger_fynd || def.interaktiv?.ger_material);
 const LJUD_BRASA = new Set(['eldstad', 'vedspis', 'kamin']);
-const LJUD_TICK = new Set(['vaggur', 'pendyl', 'urverk', 'barograf']);
+const LJUD_TICK = new Set(['vaggur', 'pendyl', 'urverk', 'barograf', 'stjarnur', 'kronograf']);
 const LJUD_FONSTER = new Set(['fonster', 'dagfonster', 'tagfonster', 'stormfonster', 'lanternglas', 'lucka']);
 
 export class Rum3D {
@@ -1302,8 +1302,12 @@ export class Rum3D {
       p.nara = d <= this.maxAvstand(p.def) + 0.2;
       if (!p.nara) continue;
       const v = this._v.copy(c).project(this.kamera);
-      if (v.z > 1 || Math.abs(v.x) > 0.48 || Math.abs(v.y) > 0.58) continue;
-      const s = Math.hypot(v.x * 1.75, v.y * 1.15) + d * 0.045 + (p.inspekterad && !p.def.funktion && !p.def.gar_till ? 0.25 : 0);
+      const minY = d < 2.3 ? -0.78 : -0.58;
+      if (v.z > 1 || Math.abs(v.x) > 0.48 || v.y < minY || v.y > 0.58) continue;
+      const straff = p.def.funktion === 'anteckningsbok' ? 0.22
+        : p.def.gar_till ? (p.inspekterad ? 0.16 : 0)
+        : (p.inspekterad ? 0.36 : 0);
+      const s = Math.hypot(v.x * 1.75, v.y * 1.15) + d * 0.045 + straff;
       if (s < bastS) { bastS = s; bast = p; }
     }
     if (bast !== this.fokus) {

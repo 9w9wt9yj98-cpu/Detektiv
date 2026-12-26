@@ -48,7 +48,7 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
     obj("portfolj", "resvaska", [-0.95, 0, -0.35], rot=90, interaktiv=ia("Bergs portfölj",
         "I portföljen ligger ett konkursprotokoll från 1932: trävaruhandeln Ahl & Söner i Sundsvall, försatt i konkurs på begäran av huvudborgenären – Anton Berg. Någon har strukit under namnet Ahl med blyerts.", "f-konkurs")),
     obj("mellandorr", "mellandorr", [-1.29, 0, 0.75], rot=90, interaktiv=ia("Mellandörren till kupé 2",
-        "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.", "f-mellandorr")),
+        "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Berg litade på kedjan mot korridoren och tycks inte ha brytt sig om vem som sov intill. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.", "f-mellandorr")),
     obj("vagg4", "tavla", [1.29, 1.38, 1.12], rot=-90, storlek=[0.5, 0.36], seed=74, interaktiv=ia("Väggen mot kupé 4",
         "Väggen mot kupé 4 är en hel mahognypanel med en liten tavla. Ingen dörr, ingen lucka – tavlan sitter fastskruvad.", "f-vagg4")),
     obj("korridordorr", "kupedorr", [0.45, 0, 1.59], rot=180, kedja="avklippt", gar_till="korridoren", interaktiv=ia("Korridordörren",
@@ -148,7 +148,7 @@ forhor = {"id": "forhoret", "namn": "Förhör", "mekanik": "forhor", "payload": 
   "motsagelser": [
     {"id": "m-ahl", "par": [["u-ahl-sov", "u-ahl-lykta"]], "ger_fynd": "f-ahl-vaken", "text": "Fru Ahl säger att hon sov oavbrutet – men hon minns stinsens lykta som lyste in ”ganska länge” under stoppet i Boden. Hon var vaken."},
     {"id": "m-sundin", "par": [["u-sun-kande", "f-skuldsedel"]], "ger_fynd": "f-sundin-motiv", "text": "Sundin påstår att han knappt kände Berg – men han var skyldig honom trehundra kronor."},
-    {"id": "m-kortspel", "par": [["u-sun-kort", "u-lind-perrong"]], "ger_fynd": "f-sundin-patiens", "text": "Sundin säger att han spelade kort med konduktören hela tiden – men Lind var ute på perrongen i Boden 01.10–01.25."}
+    {"id": "m-kortspel", "par": [["u-sun-kort", "u-lind-perrong"], ["u-sun-kort", "u-ols"]], "ger_fynd": "f-sundin-patiens", "text": "Sundin säger att han spelade kort med konduktören hela tiden – men Lind var ute på perrongen i Boden 01.10–01.25."}
   ],
   "fel_text": "Strand skakar på huvudet: ”De två kan mycket väl vara sanna samtidigt.” Ingen motsägelse – försök med något annat."
 }}
@@ -182,21 +182,21 @@ fall["slutsatser"] = [
     {"text": "Genom väggen till kupé 4.", "svar": "Väggen mot kupé 4 är en hel panel utan dörr."}],
    "slutsats": "Den enda vägen ut ur kupé 3 var mellandörren – in i kupé 2."},
   {"id": "s-kupe2", "kraver": ["f-ahl-kedja"], "efter": ["s-utvag"], "fraga": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15, fönstret är fastfruset och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?", "alternativ": [
-    {"text": "Den kunde gå vidare ut i korridoren.", "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."},
-    {"text": "Den måste ha stannat i kupé 2 – och där fanns bara fru Ahl.", "ratt": True},
-    {"text": "Det spelar ingen roll.", "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."}],
+    {"text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.", "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."},
+    {"text": "Det spelar ingen roll – båda kedjorna kan vara falska.", "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."},
+    {"text": "Den måste ha stannat i kupé 2, där bara fru Ahl fanns.", "ratt": True}],
    "slutsats": "Den som gick genom mellandörren stannade i kupé 2. Där fanns bara fru Ahl."},
   {"id": "s-vaken", "kraver": ["f-ahl-vaken", "f-duns", "f-dodstid"], "efter": ["s-kupe2"], "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?", "alternativ": [
-    {"text": "Ja – ingen har sett henne vaken.", "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."},
-    {"text": "Nej – hon minns lyktan i Boden, så hon var vaken under stoppet, som slutade med dunsen kl. 01.25.", "ratt": True}],
+    {"text": "Nej – hon minns lyktan i Boden, precis före dunsen.", "ratt": True},
+    {"text": "Ja – ingen annan har sett henne vaken under resan.", "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."}],
    "slutsats": "Fru Ahl ljuger om sömnen. Hon var vaken under stoppet i Boden, som slutade med dunsen kl. 01.25 – mitt i läkarens tidsfönster."},
   {"id": "s-sundin", "kraver": ["f-sundin-alibi"], "efter": ["s-utvag"], "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?", "alternativ": [
-    {"text": "Ja – han hade motiv och ljög om att han knappt kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
+    {"text": "Ja – han hade motiv och ljög om att han kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
     {"text": "Nej – Olsson såg honom i restaurangvagnen hela natten.", "ratt": True}],
    "slutsats": "Sundin har ett oberoende alibi från Olsson. Hans lögn handlade om skam, inte om mord."},
   {"id": "s-lind", "kraver": ["u-lind-perrong", "f-kedja"], "efter": ["s-utvag"], "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?", "alternativ": [
-    {"text": "Ja – med huvudnyckeln kommer man in var som helst.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."},
-    {"text": "Nej – nyckeln hjälper inte mot kedjan, och han var på perrongen när dunsen hördes.", "ratt": True}],
+    {"text": "Nej – nyckeln hjälper inte mot en kedja hakad inifrån.", "ratt": True},
+    {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."}],
    "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."}
 ]
 
@@ -209,10 +209,10 @@ fall["losning"] = {"skyldig": "ahl", "hur": "mellandorr", "hur_text": "Genom mel
     "lind": "Huvudnyckeln öppnar lås, inte säkerhetskedjor. Under stoppet var han på perrongen, och sedan gick han bakåt från främsta vagnen till restaurangvagnen – aldrig genom sovvagnen.",
     "olsson": "Han stod bakom disken i restaurangvagnen hela natten – och utan att passera två kedjor finns ingen väg in."}}
 fall["anklagelse"] = {"hur_fraga": "Hur tog sig gärningspersonen in och ut?", "hur_alternativ": [
-    {"id": "korridor", "text": "Genom korridordörren, med huvudnyckeln"},
-    {"id": "fonster", "text": "Genom fönstret, under stoppet i Boden"},
-    {"id": "mellandorr", "text": "Genom mellandörren från kupé 2, när tåget lämnade Boden"},
-    {"id": "olycka", "text": "Ingen – Berg föll och slog sig"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "korridor", "text": "Genom korridordörren, upplåst med huvudnyckeln"},
+    {"id": "fonster", "text": "Genom fönstret utifrån, under stoppet i Boden"},
+    {"id": "mellandorr", "text": "Genom mellandörren från kupé 2, vid avgången"},
+    {"id": "olycka", "text": "Ingen gjorde det – Berg föll och slog sig själv"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-kedja", "f-fonster-is", "f-vagg4", "f-mellandorr"], "text": "Börja med hur gärningspersonen kom ut ur kupé 3. Korridordörren var hakad inifrån – undersök de andra vägarna: fönstret, väggen mot kupé 4 och mellandörren."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-mellandorr", "f-ahl-kedja"], "text": "Om mellandörren var den enda vägen ut: vart ledde den, och gick det att ta sig vidare därifrån utan att lämna spår? Ta reda på hur det såg ut på andra sidan dörren i morse."},

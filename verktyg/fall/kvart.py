@@ -40,7 +40,7 @@ urmakeriet = {"id": "urmakeriet", "namn": "Urmakeriet", "mekanik": "scen", "payl
     obj("lucka", "lucka", [-1.2, 0, -2.19], interaktiv=ia("Fönsterluckan",
         "Luckan mot gränden är uppbruten utifrån med ett järn – träet är splittrat kring regeln, och snö har blåst in över golvet. Den som kom in här klättrade över fönsterbänken.", "f-luckan")),
     obj("vaggur", "vaggur", [-0.4, 0, -2.19], krossad=True, tid=[10, 47], interaktiv=ia("Den krossade väggklockan",
-        "Väggklockan har slitits ned från sin krok bredvid fönstret och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”", "f-klockan")),
+        "Väggklockan har slitits ned från sin krok bredvid fönstret – troligen i brådskan när tjuven klättrade ut – och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”", "f-klockan")),
     obj("krok", "skylt", [-0.4, 1.95, -2.185], text="⌀", storlek=[0.08, 0.08], textstorlek=40),
     obj("bank", "arbetsbank", [-2.15, 0, 0.6], rot=90, bredd=1.6, styrka=1.6),
     obj("span", "span", [-0.5, 0, -0.4], yta=[2.6, 3.0], antal=150, interaktiv=ia("Spånen på golvet",
@@ -208,32 +208,32 @@ fall["fynd"] = [
 
 fall["slutsatser"] = [
   {"id": "s-tid", "kraver": ["f-vaktaren", "f-grannen", "f-klockan"], "ger_fynd": "f-brottstid", "fraga": "När skedde inbrottet?", "alternativ": [
-    {"text": "Mellan 22.00 och 22.30.", "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."},
-    {"text": "Strax efter 22.45 – klockan stannade 22.47.", "ratt": True},
-    {"text": "Efter 23.00, när väktaren slog larm.", "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."},
-    {"text": "Det går inte att veta – klockan kan ha ställts om.", "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag. Tre oberoende källor säger samma sak."}],
+    {"text": "Strax efter 22.45 – väggklockan stannade på 22.47.", "ratt": True},
+    {"text": "Mellan 22.00 och 22.30, innan väktarens andra runda.", "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."},
+    {"text": "Efter 23.00, strax efter att nattväktaren slagit larm.", "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."},
+    {"text": "Det går inte att avgöra – klockan kan ha ställts om.", "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag. Tre oberoende källor säger samma sak."}],
    "slutsats": "Väktaren (hel 22.30, bruten 23.00), grannen (skräll strax efter 22.45) och klockan (22.47) säger samma sak: inbrottet skedde 22.45–22.47. Brottstiden syns nu på tidslinjen."},
   {"id": "s-nyckel", "kraver": ["f-monter", "f-nyckelinnehavare", "f-luckan"], "ger_fynd": "f-bara-nyckel", "fraga": "Luckan bröts upp, men montern öppnades med nyckel. Vem kan ha tagit kronometern?", "alternativ": [
-    {"text": "Vem som helst som tog sig in genom luckan.", "svar": "In kommer vem som helst – men monterns lås har inte en repa. Den som öppnade det hade nyckel."},
-    {"text": "Bara någon av de tre med nyckel: Fältskog, Karl Ek eller Rapp.", "ratt": True},
-    {"text": "Fru Lindh – hennes handske låg ju innanför dörren.", "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."}],
+    {"text": "Vem som helst som lyckades bryta upp fönsterluckan.", "svar": "In kommer vem som helst – men monterns lås har inte en repa. Den som öppnade det hade nyckel."},
+    {"text": "Fru Lindh, vars handske låg innanför butiksdörren.", "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."},
+    {"text": "Bara en av de tre med nyckel: Fältskog, Karl eller Rapp.", "ratt": True}],
    "slutsats": "Bara de tre nyckelinnehavarna kan ha öppnat montern: Fältskog, Karl Ek och Rapp. Luckan bröts nog upp för att det skulle se ut som ett vanligt inbrott."},
   {"id": "s-karl", "kraver": ["f-karl-ljuger", "f-karl-omojlig"], "efter": ["s-tid"], "fraga": "Karl ljög om var han var. Betyder det att han är tjuven?", "alternativ": [
-    {"text": "Ja – den som ljuger har något att dölja.", "svar": "Han hade något att dölja – men vad? Räkna på gångtiden från där han faktiskt var."},
-    {"text": "Nej – kl. 22.40 var han på Hornsgatan, 20 minuter bort. Han hann inte.", "ratt": True}],
+    {"text": "Nej – kl. 22.40 var han 20 min bort och hann inte dit.", "ratt": True},
+    {"text": "Ja – den som ljuger om kvällen har något att dölja.", "svar": "Han hade något att dölja – men vad? Räkna på gångtiden från där han faktiskt var."}],
    "slutsats": "Karl ljög av skam för pantsättningen, inte för stölden. Han kan inte ha varit i butiken 22.45."},
   {"id": "s-rapp", "kraver": ["f-rapp-lucka", "f-rapp-hinner"], "efter": ["s-tid"], "fraga": "Rapp kom hem 20 minuter senare än raka vägen. Vad räcker 20 minuter till?", "alternativ": [
-    {"text": "En promenad i snön – det säger ingenting.", "svar": "Kanske – men räkna på omvägen: gillet → urmakeriet → hem."},
-    {"text": "En omväg via urmakeriet: 6 + 18 minuter, plus några minuter vid montern.", "ratt": True},
-    {"text": "Han tog en droska och var hemma tidigare.", "svar": "Hustrun och köksuret säger 23.05 – inte tidigare."}],
+    {"text": "En långsam promenad i snön, vilket inte bevisar något.", "svar": "Kanske – men räkna på omvägen: gillet → urmakeriet → hem."},
+    {"text": "Omväg via butiken: 9 min extra gång plus 11 där.", "ratt": True},
+    {"text": "Han tog en droska och var hemma tidigare än han sade.", "svar": "Hustrun och köksuret säger 23.05 – inte tidigare."}],
    "slutsats": "Omvägen via Österlånggatan tar 24 minuter i stället för 15. Med några minuter vid montern kommer man hem precis 23.05."},
   {"id": "s-span", "kraver": ["f-ekspan-golv", "f-ekspan-rapp", "f-rapp-ej-butik"], "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?", "alternativ": [
-    {"text": "Ingenting – spån finns överallt.", "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"},
-    {"text": "Att han har varit i Fältskogs verkstad – i kväll.", "ratt": True}],
+    {"text": "Att han faktiskt var inne i Fältskogs verkstad i kväll.", "ratt": True},
+    {"text": "Ingenting – sådana ekspån finns lite varstans i staden.", "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"}],
    "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."},
   {"id": "s-handske", "kraver": ["f-handske", "f-lindh-kassabok"], "fraga": "Varför låg fru Lindhs handske i butiken?", "alternativ": [
-    {"text": "Hon tappade den under inbrottet.", "svar": "Handsken var torr, och hon har ingen nyckel."},
-    {"text": "Hon tappade den vid sitt besök kl. 17.00.", "ratt": True}],
+    {"text": "Hon tappade den när hon flydde efter inbrottet.", "svar": "Handsken var torr, och hon har ingen nyckel."},
+    {"text": "Hon tappade den vid sitt besök i butiken kl. 17.00.", "ratt": True}],
    "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."},
 ]
 
@@ -247,9 +247,9 @@ fall["losning"] = {"skyldig": "rapp", "hur": "omvag",
     "lindh": "Har ingen nyckel, och satt på spårvagnen till Skanstull 22.40–22.52. Handsken tappade hon kl. 17."}}
 fall["anklagelse"] = {"hur_fraga": "Hur gick det till?", "hur_alternativ": [
     {"id": "dyrk", "text": "Tjuven tog sig in genom luckan och dyrkade upp montern"},
-    {"id": "omvag", "text": "På väg hem från gillet: bröt upp luckan och öppnade montern med en gammal nyckel"},
+    {"id": "omvag", "text": "En omväg från gillet: bröt luckan, använde gammal nyckel"},
     {"id": "lanad", "text": "Tjuven lånade gesällens nyckel medan han satt på krogen"},
-    {"id": "efter", "text": "Efter elva, sedan väktaren gått förbi"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "efter", "text": "Efter klockan elva, sedan nattväktaren gått sin runda"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-vaktaren", "f-grannen", "f-klockan", "f-monter"], "text": "Börja med två frågor: när skedde inbrottet, och hur öppnades montern? Tiden får du fram ur nattväktarens rundor, grannens skräll och den krossade klockan på golvet. Titta också noga på monterns lås."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-nyckelinnehavare", "f-monter", "f-gangtider", "f-brottstid"], "text": "Om montern öppnades med nyckel: vilka kan ha gjort det, och var befann de sig vid brottstiden? Lägg deras tidskort på tidslinjen och pröva var och en – heldragna kort väger tyngre än personens eget påstående."},

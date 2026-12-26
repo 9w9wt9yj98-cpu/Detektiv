@@ -933,7 +933,7 @@
               "rot": 90,
               "interaktiv": {
                 "namn": "Silverskålen på bokhyllan",
-                "text": "Högst upp på bokhyllan, ovanför ögonhöjd, står en silverskål med två handtag. Kanten är slät och handtagen är släta – ingen buckla, inget S.",
+                "text": "Längst in bakom en pärm högst upp på bokhyllan, ovanför ögonhöjd, skymtar en blank silverskål med släta handtag – helt slät längs kanten.",
                 "ger_fynd": "f-kopian-hittad"
               }
             },
@@ -1425,16 +1425,16 @@
       "fraga": "Skålen på eftermiddagens bilder saknar bucklan och S:et. Vad betyder det?",
       "alternativ": [
         {
-          "text": "Någon har lagat bucklan under festen.",
+          "text": "Någon lagade bucklan under festen medan ingen såg.",
           "svar": "Bucklan saknas redan på bilden kl. 15.16, när gästerna klev in – och ett ingraverat S går inte att laga bort."
         },
         {
-          "text": "Det är en kopia. Den äkta skålen byttes ut mellan 09.10 och 15.16.",
-          "ratt": true
+          "text": "Bilderna är för suddiga för att avgöra saken säkert.",
+          "svar": "Handtagen syns tydligt på alla bilder – släta."
         },
         {
-          "text": "Bilderna är för dåliga för att säga något.",
-          "svar": "Handtagen syns tydligt på alla bilder – släta."
+          "text": "En kopia – den äkta byttes ut mellan 09.10 och 15.16.",
+          "ratt": true
         }
       ],
       "slutsats": "Skålen gästerna såg var en kopia. Den äkta försvann mellan 09.10 och 15.16 – innan festen ens börjat."
@@ -1480,12 +1480,12 @@
       "fraga": "Gunnar säger att han såg skålen ”med sin gamla buckla” kl. 16.30. Stämmer det?",
       "alternativ": [
         {
-          "text": "Ja – han känner väl sin egen skål.",
-          "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."
+          "text": "Nej – kl. 16.30 stod kopian utan buckla på skänken.",
+          "ratt": true
         },
         {
-          "text": "Nej. Kl. 16.30 stod kopian där, utan buckla. Han beskriver skålen han vet att den ska vara.",
-          "ratt": true
+          "text": "Ja – han känner sin egen skål bäst av alla på gården.",
+          "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."
         }
       ],
       "slutsats": "Gunnar ljuger om bucklan. Han visste inte att bilderna skulle avslöja bytet."
@@ -1501,11 +1501,11 @@
       "fraga": "Kopian försvann mellan 17.05 och 17.20. Stals brudskålen då?",
       "alternativ": [
         {
-          "text": "Ja – den togs från skänken under festen.",
+          "text": "Ja – den togs från skänken medan gästerna var där.",
           "svar": "Det som togs från skänken var bara kopian. Den äkta skålen var borta långt innan festen började."
         },
         {
-          "text": "Nej. Den ”stölden” var iscensatt – den äkta skålen var redan borta.",
+          "text": "Nej – den äkta skålen var redan borta före festen.",
           "ratt": true
         }
       ],
@@ -1522,12 +1522,12 @@
       "fraga": "Varför skulle någon ”stjäla” sin egen skål?",
       "alternativ": [
         {
-          "text": "För att sälja den till Mikael.",
-          "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."
+          "text": "För försäkringen – värdet höjdes nyss till 650 000 kr.",
+          "ratt": true
         },
         {
-          "text": "För försäkringspengarna: värdet höjdes nyss från 180 000 till 650 000 kr.",
-          "ratt": true
+          "text": "För att sälja skålen i smyg till Mikael under festen.",
+          "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."
         }
       ],
       "slutsats": "Motivet: försäkringen. Gunnar skulle få 650 000 kr för en skål han fortfarande hade kvar."
@@ -1597,15 +1597,15 @@
       },
       {
         "id": "vaska",
-        "text": "Den bars ut i en väska under festen"
+        "text": "Den bars ut i en väska när en av gästerna gick hem"
       },
       {
         "id": "byte",
-        "text": "Den byttes ut mot en kopia under dagen, innan gästerna kom"
+        "text": "Den byttes ut mot en kopia innan gästerna kom fram"
       },
       {
         "id": "fonster",
-        "text": "Någon lyfte ut den genom fönstret under kaffet"
+        "text": "Någon lyfte ut den genom fönstret under kaffepausen"
       }
     ],
     "hur_kravs": false,

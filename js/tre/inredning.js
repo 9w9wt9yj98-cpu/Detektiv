@@ -134,13 +134,13 @@ function rumProfil(fallId, rumId, rum) {
       ingaLister: true,
     };
   }
-  if (['tornet', 'lanternan', 'lindraget', 'undre', 'skidrummet'].includes(rumId)) return null;
+  if (['tornet', 'lanternan', 'lindraget', 'undre', 'skidrummet', 'kupolen'].includes(rumId)) return null;
 
   let tema = 'hem';
   if (['sovrummet', 'matsalen', 'biblioteket', 'galleriet', 'balsalen', 'rokrummet', 'disponenten'].includes(rumId)) tema = 'herrgard';
   else if (['scenen', 'logerna'].includes(rumId)) tema = 'teater';
   else if (['kupe3', 'korridoren', 'restaurangvagnen', 'salongen'].includes(rumId)) tema = 'resa';
-  else if (['urmakeriet', 'poliskammaren', 'stationen', 'vaxeln', 'arkivet', 'ritkontoret', 'kontoret'].includes(rumId)) tema = 'kontor';
+  else if (['urmakeriet', 'poliskammaren', 'stationen', 'vaxeln', 'arkivet', 'ritkontoret', 'kontoret', 'raknekammaren', 'verkstaden'].includes(rumId)) tema = 'kontor';
 
   const skyddaVagg = new Set();
   let ingenMatta = false, ingaHorn = false;

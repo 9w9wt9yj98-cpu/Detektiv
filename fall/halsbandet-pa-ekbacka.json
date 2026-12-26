@@ -869,7 +869,7 @@
               "antal": 3,
               "interaktiv": {
                 "namn": "Gästernas vittnesmål",
-                "text": "Konstapel Strand har tagit upp vittnesmål från gästerna. Samstämmigt: friherrinnan satt vid bordets ände hela middagen, från klockan åtta. Elsa Lund serverade förrätten, soppan och steken – kokerskan räckte in faten genom serveringsluckan – och lämnade inte salen förrän hon följde friherrinnan upp klockan nio. Gustav Wrede satt mitt emot friherrinnan och lämnade aldrig bordet. Holm gick ut genom serveringsdörren 20.30–20.40 – ”för att hämta 1919 års Bordeaux i källaren”, som han sa.",
+                "text": "Konstapel Strand har tagit upp vittnesmål från gästerna. Samstämmigt: friherrinnan satt vid bordets ände hela middagen, från det att de kom ner strax före åtta tills de gick upp klockan nio. Elsa Lund serverade förrätten, soppan och steken – kokerskan höll sig inne i köket utom synhåll från serveringstrappan och räckte in faten genom serveringsluckan – och Elsa lämnade inte salen förrän hon följde friherrinnan upp klockan nio. Gustav Wrede satt mitt emot friherrinnan och lämnade aldrig bordet. Holm gick ut genom serveringsdörren 20.30–20.40 – ”för att hämta 1919 års Bordeaux i källaren”, som han sa.",
                 "ger_fynd": [
                   "f-servering",
                   "f-holm-borta"
@@ -1118,7 +1118,7 @@
       "id": "f-servering",
       "titel": "Vid bordet hela tiden",
       "ikon": "🍲",
-      "text": "Gästerna: friherrinnan satt vid bordet och Elsa serverade i salen hela middagen. Klockan nio gick de upp tillsammans. Gustav lämnade aldrig bordet.",
+      "text": "Gästerna: friherrinnan satt vid bordet från strax före åtta och Elsa serverade i salen hela middagen. Klockan nio gick de upp tillsammans. Gustav lämnade aldrig bordet.",
       "typ": "nyckel",
       "galler": [
         "friherrinnan",
@@ -1158,7 +1158,7 @@
     "hur_alternativ": [
       {
         "id": "fonster",
-        "text": "Klättrade in genom fönstret under middagen"
+        "text": "Klättrade in genom fönstret under pågående middag"
       },
       {
         "id": "nyckel-2030",
@@ -1170,7 +1170,7 @@
       },
       {
         "id": "nyckel-efter",
-        "text": "Låste upp dörren med nyckel, efter kl. 21.00"
+        "text": "Låste upp dörren med nyckel, efter klockan 21.00"
       }
     ],
     "hur_kravs": false,
@@ -1258,7 +1258,7 @@
     }
   ],
   "aterkoppling": {
-    "ratt": "Elementärt! Fönstret var en kuliss. Ingen klättrar genom ett fönster utan att röra lövskräpet. Kvar fanns tre nycklar och bara en nyckelbärare som lämnade salen. Och vem går till källaren efter en flaska som redan står i skafferiet?",
+    "ratt": "Elementärt! Fönstret var en kuliss. Ingen klättrar genom ett fönster utan att röra lövskräpet. Kvar fanns tre nycklar och bara en nyckelbärare som lämnade salen. Och vem går till källaren efter en flaska som redan står i skafferiet? Trettio års tjänst och gamla spelskulder satte punkt för Holms heder.",
     "fel": {
       "gustav": "Gustav rodnar, men hur skulle han ha kommit in? Han har ingen nyckel och fönstret är orört.",
       "elsa": "Elsa har nyckel, men femton gäster såg henne servera soppan.",
@@ -1308,7 +1308,7 @@
         ]
       },
       {
-        "text": "Holm är skyldig. Halsbandet hittas i innerfickan på den livrérock han bar under middagen – inte i reservrocken i köksgången."
+        "text": "Holm är skyldig. Halsbandet hittas i innerfickan på den livrérock han bar under middagen – inte i reservrocken i köksgången. Skulder från spelbordet drev honom att chansa."
       }
     ]
   },
@@ -1321,15 +1321,15 @@
       "fraga": "Kom tjuven in genom fönstret?",
       "alternativ": [
         {
-          "text": "Ja – fönstret stod ju öppet.",
+          "text": "Ja – fönstret stod ju öppet när vi kom in i rummet.",
           "svar": "Ett öppet fönster bevisar ingenting. Titta på vad som ligger på det yttre fönsterblecket."
         },
         {
-          "text": "Nej – lövskräpet och dammet på blecket är orörda, och rabatten saknar fotspår.",
+          "text": "Nej – lövskräpet på blecket och rabatten är orörda.",
           "ratt": true
         },
         {
-          "text": "Det går inte att avgöra.",
+          "text": "Det går inte att avgöra enbart utifrån de spåren.",
           "svar": "Jo. Den som klättrar in genom ett fönster rör lövskräpet på blecket. Vad säger blecket?"
         }
       ],
@@ -1394,7 +1394,7 @@
       "efter": [
         "s-vilka"
       ],
-      "fraga": "Vem av de tre nyckelinnehavarna var borta från salen innan friherrinnan gick upp klockan nio?",
+      "fraga": "Vem av de tre nyckelinnehavarna var borta från salen under middagen (kl. 20–21)?",
       "alternativ": [
         {
           "text": "Friherrinnan.",
@@ -1423,15 +1423,15 @@
       "fraga": "Håller förklaringen om vinet i källaren?",
       "alternativ": [
         {
-          "text": "Ja – han kom ju tillbaka med en flaska.",
+          "text": "Ja – han gick ju ut för att hämta vinet i källaren.",
           "svar": "Titta på flaskan och läs källarboken. Var kom vinet egentligen ifrån?"
         },
         {
-          "text": "Nej – flaskan stod redan i skafferiet sedan kl. 15, och den är varken dammig eller kall.",
+          "text": "Nej – flaskan stod redan uppe sedan kl. 15, rumsvarm.",
           "ratt": true
         },
         {
-          "text": "Det går inte att veta.",
+          "text": "Det går inte att veta utan att fråga kokerskan först.",
           "svar": "Jämför källarboken med hur flaskan ser ut. En flaska direkt ur källaren är sval och dammig."
         }
       ],

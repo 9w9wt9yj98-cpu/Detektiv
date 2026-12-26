@@ -216,6 +216,24 @@
             "omslag": "bilder/fall11/ritkontoret.jpg",
             "accentfarg": "#5a3a2a"
           }
+        },
+        {
+          "nummer": 12,
+          "id": "klockan-i-observatoriet",
+          "fil": "klockan-i-observatoriet.json",
+          "meta": {
+            "titel": "Klockan i observatoriet",
+            "miljo": "Observatorium i Uppsala",
+            "epok": "1900-tal",
+            "langd": "lang",
+            "uppskattad_tid_min": [
+              20,
+              30
+            ],
+            "svarighet": 4,
+            "omslag": "bilder/fall12/observatoriet.jpg",
+            "accentfarg": "#2b3e58"
+          }
         }
       ]
     }

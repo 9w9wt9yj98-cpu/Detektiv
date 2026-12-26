@@ -1249,19 +1249,19 @@
       "fraga": "Varifrån kom den som sköt in brevet under konsulns dörr?",
       "alternativ": [
         {
-          "text": "Uppifrån, nerför trappan.",
+          "text": "Uppifrån, nerför trappan från salongen.",
           "svar": "Stewarden satt vid trappan hela natten. Ingen kom ned."
         },
         {
-          "text": "Utifrån, genom akterdörren.",
+          "text": "Utifrån, in genom den låsta akterdörren.",
           "svar": "Kaptenen låste den klockan tolv, och låset är oskadat."
         },
         {
-          "text": "Från hytt 1 eller 2.",
+          "text": "Från hytt 1 eller hytt 2 i förliga änden.",
           "svar": "Då hade brevskrivaren måst gå förbi stewarden vid trappan."
         },
         {
-          "text": "Från hytt 3 eller 4 – akter om stewarden.",
+          "text": "Från hytt 3 eller hytt 4, akter om stewarden.",
           "ratt": true
         }
       ],
@@ -1276,15 +1276,15 @@
       "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?",
       "alternativ": [
         {
-          "text": "Ingenting – vem som helst kan ha lånat bläck.",
-          "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."
+          "text": "Att bläcket kom från hytt 4, där flaskan står.",
+          "ratt": true
         },
         {
-          "text": "Att brevet skrevs i hytt 4, där den enda flaskan grönt bläck står.",
-          "ratt": true
+          "text": "Ingenting – vem som helst kan ha lånat bläcket.",
+          "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."
         }
       ],
-      "slutsats": "Brevet skrevs av den som bor i hytt 4 – där står det gröna bläcket."
+      "slutsats": "Bläcket kom från hytt 4 – den enda flaskan ombord stod där inne bakom låst dörr."
     },
     {
       "id": "s-papperet",
@@ -1295,11 +1295,11 @@
       "fraga": "Varifrån kommer papperet brevet är skrivet på?",
       "alternativ": [
         {
-          "text": "Från salongens skrivbord.",
+          "text": "Från salongens skrivbord med tryckt vinjett.",
           "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."
         },
         {
-          "text": "Ur ritblocket på däcket – rutat ritpapper av det slag ingenjörer använder.",
+          "text": "Ur det rutade ritblocket som låg på däcksstolen.",
           "ratt": true
         }
       ],
@@ -1317,15 +1317,15 @@
       "fraga": "Vem bor akter om stewarden och skriver med grönt bläck?",
       "alternativ": [
         {
-          "text": "Rut Malm i hytt 3.",
+          "text": "Rut Malm, i hytt 3.",
           "svar": "Hon bor akter om stewarden – men hon skriver allt på maskin."
         },
         {
-          "text": "Oskar Ring i hytt 4.",
+          "text": "Oskar Ring, i hytt 4.",
           "ratt": true
         },
         {
-          "text": "Gerda Lilja i hytt 2.",
+          "text": "Gerda Lilja, i hytt 2.",
           "svar": "Hytt 2 ligger förut om stewarden, och Gerda skriver med blyerts."
         }
       ],
@@ -1343,21 +1343,21 @@
       "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?",
       "alternativ": [
         {
-          "text": "Ja – hon bor akter om stewarden och har motiv.",
+          "text": "Ja – hon bor akter om stewarden och har ett motiv.",
           "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"
         },
         {
-          "text": "Nej – hon har inget grönt bläck. Den enda flaskan står i den låsta hytt 4.",
+          "text": "Nej – inget grönt bläck och inte hennes ritblock.",
           "ratt": true
         }
       ],
-      "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och har inget grönt bläck."
+      "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och saknar både grönt bläck och ingenjörsblocket."
     }
   ],
   "losning": {
     "skyldig": "oskar",
     "hur": "hytt4",
-    "hur_text": "Från hytt 4, akter om stewarden. Oskar Ring rev ett blad ur sitt ritblock, skrev brevet med sitt gröna bläck i tryckbokstäver och sköt in det under konsulns dörr, två steg bort – utan att passera stewarden vid trappan.",
+    "hur_text": "Från hytt 4, akter om stewarden. Oskar Ring rev ett blad ur sitt ritblock, skrev brevet med sitt gröna bläck i tryckbokstäver och sköt in det under konsulns dörr, två steg bort – utan att passera stewarden vid trappan. Hans bror var arbetaren som dog på konsulns sågverk.",
     "bevisgrupper": [
       [
         "f-hyttlistan",
@@ -1407,15 +1407,15 @@
       },
       {
         "id": "akter",
-        "text": "Någon kom in utifrån genom akterdörren"
+        "text": "Någon kom in utifrån genom akterdörren i natt"
       },
       {
         "id": "hytt4",
-        "text": "Från hytt 4, akter om stewarden, utan att passera honom"
+        "text": "Från hytt 4, utan att passera stewarden där"
       },
       {
         "id": "hytt2",
-        "text": "Från hytt 2, medan stewarden slumrade"
+        "text": "Från hytt 2, medan stewarden slumrade till"
       }
     ],
     "hur_kravs": false,

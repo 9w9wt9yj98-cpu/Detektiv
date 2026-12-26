@@ -111,7 +111,7 @@ lindrag = {"id": "lindraget", "namn": "Lindraget", "mekanik": "scen", "last_upp_
     # Samma väderstreck som scenen: järnstegen kommer upp vid z = -1,4 (som på scenen), spiraltrappan går i ett eget trapphus bakom fondväggen (z < -3,2)
     obj("racket", "racke", [0.75, 0, 0], rot=90, langd=9.6),
     obj("nagelbanken", "nagelbank", [-1.3, 0, 1.3], rot=90, langd=3.0, antal=10, tom=[6], hojd=2.8, interaktiv=ia("Nagelbänken",
-        "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret. En lina som är belagd på en nagel lossnar inte av sig själv: någon har lyft av den.", "f-lina")),
+        "Tio naglar. Nio linor sitter belagda i prydliga åttor med ett låsslag överst. Nagel 7 är tom – lina 7 bar sandsäcken rakt ovanför scenens mitt, och den har rusat upp genom blocket i taket och ligger nu nere på scenen. Ingenting här är avbrutet eller skuret. En lina som är belagd på en nagel lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av.", "f-lina")),
     obj("penna", "skrivdon", [-0.85, 0.0, 2.1], blackhorn=False, penna="blyerts", interaktiv=ia("En blyertspenna",
         "En kort gul blyertspenna ligger på golvet framför nagelbänken. Den är tuggad i änden.", "f-penna")),
     obj("schemat", "tavelkarta", [-1.285, 1.45, 3.7], rot=90, storlek=[0.6, 0.7], textstorlek=24,
@@ -220,7 +220,7 @@ forhor = {"id": "forhoret", "namn": "Förhör", "mekanik": "forhor", "payload": 
     {"id": "u-wern-erkann", "person": "wern", "titel": "Wern medger", "kraver": ["f-wern-ljog"], "text": "Nåja. Vi grälade om scen 2:3 – det var därför jag flyttade henne till tejpen i går, för husfridens skull. Men jag satt i salongen. Fråga vem ni vill."}
   ],
   "motsagelser": [
-    {"id": "m-wall", "par": [["u-wall-lucka", "f-korbok"], ["u-wall-lucka", "u-agren"]], "ger_fynd": "f-wall-borta", "text": "Fru Wall säger att hon inte lämnade luckan en sekund – men när Ågren tappade repliken kl. 21.30 var luckan mörk och tom, och ingen sufflerade."},
+    {"id": "m-wall", "par": [["u-wall-lucka", "f-korbok"], ["u-wall-lucka", "u-agren"], ["u-wall-lucka", "f-spar"], ["u-wall-lucka", "f-exemplaret"]], "ger_fynd": "f-wall-borta", "text": "Fru Wall säger att hon inte lämnade luckan en sekund – men när Ågren tappade repliken kl. 21.30 var luckan mörk och tom, och ingen sufflerade."},
     {"id": "m-marta", "par": [["u-marta-loge", "u-persson"], ["u-marta-loge", "f-persson"]], "ger_fynd": "f-marta-ljog", "text": "Märta säger att hon satt i logen – men brandman Persson såg henne i kulissen från 21.20 tills ridån gick ner."},
     {"id": "m-wern", "par": [["u-wern-viveka", "f-lappen"]], "ger_fynd": "f-wern-ljog", "text": "Wern säger att de aldrig har haft ett ont ord – men hans egen lapp under hennes spegel säger: ”Gör som jag säger eller gå.”"}
   ],
@@ -237,7 +237,7 @@ fall["fynd"] = [
   {"id": "f-persson", "titel": "Brandvakten vid stegen", "ikon": "🧯", "typ": "nyckel", "galler": ["marta"], "text": "Brandman Persson satt vid järnstegen hela kvällen. Kalle kom ner kl. 21.12; efter det gick ingen upp eller ner. Märta Hallin stod bredvid Persson i kulissen från 21.20 tills ridån gick ner."},
   {"id": "f-kalle-alibi", "titel": "Kalle vid regnmaskinen", "ikon": "🌧️", "typ": "nyckel", "galler": ["kalle"], "text": "Inspicienten: Kalle stod vid regnmaskinen, en meter från hennes pulpet, från 21.20 tills ridån gick ner. Hon gav honom signalerna själv."},
   {"id": "f-wern-alibi", "titel": "Wern på rad 7", "ikon": "💺", "typ": "nyckel", "galler": ["wern"], "text": "Regissör Wern satt på rad 7, mitt framför dig, hela andra akten. Han satt kvar ända tills sandsäcken föll."},
-  {"id": "f-lina", "titel": "Lina 7", "ikon": "🪢", "typ": "nyckel", "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. En belagd lina lossnar inte av sig själv: någon lyfte av den från nageln när sandsäcken föll."},
+  {"id": "f-lina", "titel": "Lina 7", "ikon": "🪢", "typ": "nyckel", "text": "Nagel 7 på nagelbänken är tom, och lina 7 ligger hel nere på scenen – varken skuren eller nött. En belagd lina lossnar inte av sig själv: någon löste upp låsslaget och lät linan löpa av."},
   {"id": "f-korschema", "titel": "Körschemat", "ikon": "🗒️", "typ": "stod", "text": "Inga linkörningar mellan 21.12 och 21.45 – lindraget var tomt under scen 2:3. Körningarna görs på replik: man ser inte scengolvet därifrån, men hör varje ord."},
   {"id": "f-penna", "titel": "Blyertspennan", "ikon": "✏️", "typ": "stod", "galler": ["wall"], "text": "En kort gul blyertspenna, tuggad i änden, låg på golvet framför nagelbänken."},
   {"id": "f-trappa", "titel": "Spiraltrappan", "ikon": "🌀", "typ": "nyckel", "text": "Utom järnstegen från scenen leder bara spiraltrappan upp till lindraget – från undre maskineriet. I dammet på trappan syns färska spår."},
@@ -256,40 +256,40 @@ fall["fynd"] = [
 
 fall["slutsatser"] = [
   {"id": "s-olycka", "kraver": ["f-lina", "u-kalle-knut"], "fraga": "Kan sandsäcken ha fallit av sig själv?", "alternativ": [
-    {"text": "Ja – linan gled av nageln.", "svar": "Kalle lade linan i åttor med ett låsslag. Den lossnar inte av sig själv – någon lyfte av den."},
-    {"text": "Ja – linan var nött och brast.", "svar": "Linan ligger hel på scenen, varken skuren eller nött."},
-    {"text": "Nej – någon lyfte av linan från nageln, uppe på lindraget, när sandsäcken föll kl. 21.32.", "ratt": True}],
+    {"text": "Ja – linan gled av nageln i mörkret av sig själv.", "svar": "Kalle lade linan i åttor med ett låsslag. Den lossnar inte av sig själv – någon löste upp låsslaget och lät linan löpa av."},
+    {"text": "Nej – någon löste upp låsslaget och lät den löpa.", "ratt": True},
+    {"text": "Ja – linan var sliten och gick helt av i blocket.", "svar": "Linan ligger hel på scenen, varken skuren eller nött."}],
    "slutsats": "Det var ingen olycka. Någon stod vid nagelbänken på lindraget kl. 21.32."},
   {"id": "s-vagen", "kraver": ["f-trappa", "f-persson"], "efter": ["s-olycka"], "fraga": "Hur kom gärningspersonen upp på lindraget?", "alternativ": [
-    {"text": "Uppför järnstegen från scenen.", "svar": "Brandman Persson satt vid stegen hela kvällen. Efter att Kalle kom ner kl. 21.12 gick ingen upp eller ner."},
-    {"text": "Den gömde sig där uppe redan i pausen.", "svar": "Kalle var på lindraget till 21.12, och då var det tomt. Efter det gick ingen upp för stegen."},
-    {"text": "Uppför spiraltrappan från undre maskineriet.", "ratt": True}],
+    {"text": "Uppför spiraltrappan ifrån det undre maskineriet.", "ratt": True},
+    {"text": "Uppför den synliga järnstegen bakom vänstra kulissen.", "svar": "Brandman Persson satt vid stegen hela kvällen. Efter att Kalle kom ner kl. 21.12 gick ingen upp eller ner."},
+    {"text": "Den gömde sig uppe på lindraget redan under pausen.", "svar": "Kalle var på lindraget till 21.12, och då var det tomt. Efter det gick ingen upp för stegen."}],
    "slutsats": "Ingen använde järnstegen. Vägen gick genom undre maskineriet och uppför spiraltrappan."},
   {"id": "s-undre", "kraver": ["f-maskindorr", "f-lucktrappa", "f-scenlucka"], "efter": ["s-vagen"], "fraga": "Vilka kunde ta sig in i undre maskineriet under andra akten?", "alternativ": [
-    {"text": "Vem som helst bakom scenen.", "svar": "Dörren från logekorridoren var låst och oskadad, och scenluckorna var fastskruvade."},
-    {"text": "Den som hade nyckel till dörren – Kalle och fru Wall – eller den som satt i sufflörluckan.", "ratt": True},
-    {"text": "Den som öppnade en scenlucka.", "svar": "Båda scenluckorna är fastskruvade underifrån, muttrarna är dammiga och dekorens möbler står ovanpå."}],
+    {"text": "Vem som helst som befann sig bakom kulisserna då.", "svar": "Dörren från logekorridoren var låst och oskadad, och scenluckorna var fastskruvade."},
+    {"text": "Den som lyfte upp en av luckorna i scengolvet då.", "svar": "Båda scenluckorna är fastskruvade underifrån, muttrarna är dammiga och dekorens möbler står ovanpå."},
+    {"text": "Nyckelägare (Kalle, Wall) eller via sufflörluckan.", "ratt": True}],
    "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel – Kalles eller fru Walls – eller genom sufflörluckan, där fru Wall satt."},
   {"id": "s-kalle", "kraver": ["f-kalle-alibi"], "efter": ["s-undre"], "fraga": "Kalle har nyckel och kan linorna bättre än någon. Kan han ha gjort det?", "alternativ": [
-    {"text": "Ja – han har nyckeln och slog själv knuten.", "svar": "Var befann han sig kl. 21.32?"},
-    {"text": "Nej – inspicienten såg honom vid regnmaskinen, en meter från sin pulpet, från 21.20 tills ridån gick ner.", "ratt": True}],
+    {"text": "Nej – inspicienten såg honom vid regnmaskinen då.", "ratt": True},
+    {"text": "Ja – han har nyckeln och slog själv fast knuten.", "svar": "Var befann han sig kl. 21.32?"}],
    "slutsats": "Kalle kan uteslutas. Han stod vid regnmaskinen under inspicientens ögon."},
   {"id": "s-lucka", "kraver": ["f-wall-borta"], "efter": ["s-undre"], "fraga": "Fru Wall säger att hon satt i sufflörluckan hela akten. Stämmer det?", "alternativ": [
-    {"text": "Ja – sufflösen sitter alltid i luckan.", "svar": "Vad hände när Ågren tappade repliken kl. 21.30?"},
-    {"text": "Nej – kl. 21.30 var luckan mörk och tom, och ingen sufflerade när Ågren tappade repliken.", "ratt": True}],
+    {"text": "Ja – sufflösen lämnar aldrig sin lucka i akt två.", "svar": "Vad hände när Ågren tappade repliken kl. 21.30?"},
+    {"text": "Nej – luckan var mörk och tom när Ågren kom av sig.", "ratt": True}],
    "slutsats": "Fru Wall lämnade luckan strax före 21.30 – just när någon gick genom undre maskineriet och uppför spiraltrappan."},
   {"id": "s-krysset", "kraver": ["f-sandsack", "f-tejpen", "f-genrep", "f-exemplaret"], "fraga": "Sandsäcken föll på kritkrysset – fru Sterners plats fram till i går. Vem trodde fortfarande att hon stod där?", "alternativ": [
-    {"text": "Alla i ensemblen.", "svar": "Alla i ensemblen var på generalrepetitionen när hon flyttades till tejpen."},
-    {"text": "Regissören.", "svar": "Det var Wern själv som flyttade henne."},
-    {"text": "Den som missade generalrepetitionen – vars manus fortfarande säger ”V. vid krysset”.", "ratt": True}],
+    {"text": "Den som missade generalrepetitionen och ändringen.", "ratt": True},
+    {"text": "Alla skådespelare som stod på scenen i andra akten.", "svar": "Alla i ensemblen var på generalrepetitionen när hon flyttades till tejpen."},
+    {"text": "Regissören, som inte minns var han placerade henne.", "svar": "Det var Wern själv som flyttade henne."}],
    "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset. Det var fru Wall – och hennes manus säger fortfarande ”V. vid krysset”."},
   {"id": "s-marta", "kraver": ["f-marta-ljog", "f-rollistan"], "fraga": "Märta ljög om att hon satt i logen, och hon får rollen om fru Sterner faller bort. Kan hon ha gjort det?", "alternativ": [
-    {"text": "Ja – hon hade motiv och ljög.", "svar": "Var stod hon när hon ljög om var hon var?"},
-    {"text": "Nej – hon stod i kulissen bredvid brandman Persson från 21.20, och hon var på generalrepetitionen.", "ratt": True}],
+    {"text": "Ja – hon hade ett starkt motiv och ljög om logen.", "svar": "Var stod hon när hon ljög om var hon var?"},
+    {"text": "Nej – brandvakten såg henne i kulissen från 21.20.", "ratt": True}],
    "slutsats": "Märta ljög för att hon inte fick stå i kulissen – men just där såg brandvakten henne hela tiden."}
 ]
 
-fall["losning"] = {"skyldig": "wall", "hur": "lucka", "hur_text": "Hon lämnade sufflörluckan strax före 21.30, gick ner för stegen genom undre maskineriet och uppför spiraltrappan till lindraget, och lyfte av lina 7 på repliken ”Nu eller aldrig, Henrik!”.",
+fall["losning"] = {"skyldig": "wall", "hur": "lucka", "hur_text": "Hon lämnade sufflörluckan strax före 21.30, gick ner för stegen genom undre maskineriet och uppför spiraltrappan till lindraget, och löste upp låsslaget så att lina 7 löpte av på repliken ”Nu eller aldrig, Henrik!”.",
   "bevisgrupper": [["f-wall-borta", "f-exemplaret"], ["f-wall-borta", "f-lucktrappa"], ["f-wall-borta", "f-genrep"], ["f-exemplaret", "f-lina", "f-trappa"], ["f-wall-borta", "f-penna"]],
   "uteslutningar": {"marta": ["f-persson", "f-genrep"], "wern": ["f-wern-alibi", "f-genrep"], "kalle": ["f-kalle-alibi", "f-genrep"]},
   "uteslutningar_text": {
@@ -297,23 +297,23 @@ fall["losning"] = {"skyldig": "wall", "hur": "lucka", "hur_text": "Hon lämnade 
     "wern": "Han satt på rad 7, mitt framför dig, hela akten. Och det var han själv som flyttade fru Sterner till tejpen.",
     "kalle": "Inspicienten såg honom vid regnmaskinen från 21.20 tills ridån gick ner. Och han var på generalrepetitionen."}}
 fall["anklagelse"] = {"hur_fraga": "Hur kom gärningspersonen åt sandsäcken?", "hur_alternativ": [
-    {"id": "stegen", "text": "Uppför järnstegen från scenen"},
-    {"id": "dorren", "text": "Genom dörren från logekorridoren, med scenmästarens nyckel"},
-    {"id": "lucka", "text": "Från sufflörluckan, genom undre maskineriet och uppför spiraltrappan"},
-    {"id": "olycka", "text": "Ingen – linan lossnade av sig själv"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "stegen", "text": "Uppför järnstegen från scenen, förbi brandvakten"},
+    {"id": "dorren", "text": "Genom dörren från logerna med scenmästarens nyckel"},
+    {"id": "lucka", "text": "Via sufflörluckan, maskineriet och spiraltrappan"},
+    {"id": "olycka", "text": "Ingen gjorde det – linan lossnade helt av sig själv"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-sandsack", "f-lina"], "text": "Börja med frågan om det var en olycka. Gå upp på lindraget och titta på linan och nageln som sandsäcken hängde i – och ta reda på vilka vägar som leder dit upp."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-trappa", "f-persson", "f-maskindorr", "f-lucktrappa"], "text": "Om någon stod vid nagelbänken kl. 21.32: vilken väg tog den upp, och vilka kunde över huvud taget ta sig in i undre maskineriet under akten? Ta sedan reda på var var och en av dem befann sig."},
   {"niva": 3, "kostnad": 50, "kraver": ["f-kalle-alibi", "f-genrep", "f-korbok", "f-exemplaret"], "text": "Scenmästaren syntes vid regnmaskinen hela tiden. Sandsäcken föll på det gamla kritkrysset – vem trodde fortfarande att fru Sterner stod där? Och vad hände när Ågren tappade repliken kl. 21.30?"}]
 fall["aterkoppling"] = {
-  "ratt": "Den som sitter i sufflörluckan ser allt och syns aldrig. Agnes Wall hade bott i sitt rum under taket i över trettio år, och nu skulle fru Sterner få henne utkastad till nyår. Strax före halv tio smög hon ner ur luckan, genom undre maskineriet och uppför spiraltrappan. Hon lyfte av lina 7 på repliken hon kunde utantill – men hennes manus visste inte att fru Sterner hade flyttats en meter vid generalrepetitionen, den enda kväll hon saknats. Ågren tappade repliken, och ingen viskade den till honom.",
+  "ratt": "Den som sitter i sufflörluckan ser allt och syns aldrig. Agnes Wall hade bott i sitt rum under taket i över trettio år, och nu skulle fru Sterner få henne utkastad till nyår. Strax före halv tio smög hon ner ur luckan, genom undre maskineriet och uppför spiraltrappan. Hon löste upp låsslaget och lät lina 7 löpa av på repliken hon kunde utantill – men hennes manus visste inte att fru Sterner hade flyttats en meter vid generalrepetitionen, den enda kväll hon saknats. Ågren tappade repliken, och ingen viskade den till honom.",
   "fel": {
     "marta": "Märta ljög om logen, men just därför har hon ett alibi: brandvakten såg henne i kulissen hela scenen. Och hon visste var fru Sterner skulle stå.",
     "wern": "Wern grälade med fru Sterner – men han satt framför dig på rad 7, och det var han som flyttade henne till tejpen.",
     "kalle": "Kalle har nyckeln och kan linorna, men inspicienten såg honom vid regnmaskinen hela tiden."},
   "fel_allman": "Kommissarie Strand rynkar pannan …",
   "forklaring_steg": [
-    {"text": "Lina 7 är hel och har lyfts av nageln. Det var ingen olycka – någon stod på lindraget kl. 21.32.", "fynd": ["f-lina", "f-sandsack"]},
+    {"text": "Lina 7 är hel och någon löste upp låsslaget och lät linan löpa av. Det var ingen olycka – någon stod på lindraget kl. 21.32.", "fynd": ["f-lina", "f-sandsack"]},
     {"text": "Brandvakten satt vid järnstegen, och efter 21.12 gick ingen upp. Den enda andra vägen är spiraltrappan från undre maskineriet.", "fynd": ["f-persson", "f-trappa"]},
     {"text": "Dörren till undre maskineriet var låst, och scenluckorna fastskruvade. In kom bara den som hade nyckel – Kalle eller fru Wall – eller den som satt i sufflörluckan.", "fynd": ["f-maskindorr", "f-scenlucka", "f-lucktrappa"]},
     {"text": "Kalle stod vid regnmaskinen under inspicientens ögon. Märta stod bredvid brandvakten, och Wern satt på rad 7.", "fynd": ["f-kalle-alibi", "f-marta-ljog", "f-wern-alibi"]},

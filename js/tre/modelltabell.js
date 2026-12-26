@@ -127,12 +127,16 @@ export function standardModell(def, { fallId = null, rumId = null } = {}) {
       };
     case 'bokhylla':
       // Sovrummets bokhylla har en viktig lucka i bokraden; kontorets bär kopian av brudskålen.
-      if ((fallId === 'nyarsnatten-pa-vitanas' && rumId === 'biblioteket') || (fallId === 'kvart-i-elva' && rumId === 'poliskammaren')) {
+      if ((fallId === 'nyarsnatten-pa-vitanas' && rumId === 'biblioteket')
+        || (fallId === 'kvart-i-elva' && rumId === 'poliskammaren')
+        || (fallId === 'klockan-i-observatoriet' && rumId === 'raknekammaren')) {
         return GOTISKT_SKAP;
       }
       return null;
     case 'hylla':
-      if ((fallId === 'fjallgarden-1968' && rumId === 'arkivet') || (fallId === 'sista-akten' && rumId === 'undre')) {
+      if ((fallId === 'fjallgarden-1968' && rumId === 'arkivet')
+        || (fallId === 'sista-akten' && rumId === 'undre')
+        || (fallId === 'klockan-i-observatoriet' && rumId === 'verkstaden')) {
         return STALHYLLA;
       }
       return null;

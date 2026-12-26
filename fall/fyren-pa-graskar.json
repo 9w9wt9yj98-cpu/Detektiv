@@ -663,7 +663,7 @@
               "rot": 90,
               "tid": [
                 6,
-                45
+                55
               ],
               "modell": {
                 "fil": "modeller/mantel_clock_01.glb",
@@ -672,7 +672,7 @@
                   "nod": "mantel_clock_01_glass",
                   "tid": [
                     6,
-                    45
+                    55
                   ]
                 }
               }
@@ -1116,7 +1116,7 @@
               "rot": -90,
               "tid": [
                 7,
-                5
+                0
               ],
               "farg": "#5a3a1a"
             },
@@ -1288,7 +1288,7 @@
             "stycken": [
               {
                 "id": "d-penna",
-                "text": "Jag skriver detta med min reservoarpenna, den enda på ön – en present från redaktionen när jag slutade på tidningen."
+                "text": "Jag sitter med min blåsvarta reservoarpenna från redaktionen – den enda på ön – och försöker samla tankarna."
               },
               {
                 "id": "d-grall",
@@ -1524,6 +1524,14 @@
               [
                 "d-penna",
                 "f-04-black"
+              ],
+              [
+                "l-0400",
+                "f-pennan"
+              ],
+              [
+                "f-04-black",
+                "f-pennan"
               ]
             ],
             "ger_fynd": "f-elofs-penna",
@@ -1543,6 +1551,10 @@
               [
                 "d-visslade",
                 "la-duns"
+              ],
+              [
+                "d-sov",
+                "d-visslade"
               ]
             ],
             "ger_fynd": "f-dagbok-logn",
@@ -1563,6 +1575,10 @@
               [
                 "e-lanat",
                 "i-blyerts"
+              ],
+              [
+                "e-lanat",
+                "l-0400"
               ]
             ],
             "ger_fynd": "f-elof-ljuger",
@@ -1835,12 +1851,12 @@
       "fraga": "Kan doktor Lagerkvist ha varit i tornet 03.20?",
       "alternativ": [
         {
-          "text": "Ja – han hade ett motiv och hörde dunsen.",
-          "svar": "Räkna: märken 03.15 och 03.30, tio minuter dit och tio tillbaka."
+          "text": "Nej – han slog märken 03.15 och 03.30; vägen tar 20 min.",
+          "ratt": true
         },
         {
-          "text": "Nej – han slog märken 03.15 och 03.30. Tornet och tillbaka tar 20 minuter.",
-          "ratt": true
+          "text": "Ja – han hade motiv och hörde dunsen över viken.",
+          "svar": "Räkna: märken 03.15 och 03.30, tio minuter dit och tio tillbaka."
         }
       ],
       "slutsats": "Doktorn kan inte ha varit i tornet 03.20 – och inte heller vid fyra (märken 03.45, 04.00 och 04.15)."
@@ -1855,11 +1871,11 @@
       "fraga": "Signe ville bli fri. Kan hon ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – brevet ger henne motiv.",
+          "text": "Ja – det oavsända brevet ger henne ett starkt motiv.",
           "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."
         },
         {
-          "text": "Nej – Johan låg vaken i köket, den enda vägen ut, och hon gick inte ut förrän vid sex.",
+          "text": "Nej – Johan låg vaken i köket, enda vägen ut till sex.",
           "ratt": true
         }
       ],
@@ -1873,12 +1889,12 @@
       "fraga": "Johan är en främling som flöt i land. Kan han ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – ingen vet vem han egentligen är.",
-          "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."
+          "text": "Nej – med ett spjälat ben går han inte upp i trappan.",
+          "ratt": true
         },
         {
-          "text": "Nej – med ett brutet ben kommer han inte upp i trappan.",
-          "ratt": true
+          "text": "Ja – ingen vet ju säkert vem främlingen egentligen är.",
+          "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."
         }
       ],
       "slutsats": "Johan kan inte gå. Han kan uteslutas."
@@ -1898,20 +1914,20 @@
       "fraga": "Vem drog upp urverket vid fyra och skrev ”H.W.” i loggboken med bläck?",
       "alternativ": [
         {
-          "text": "Holger själv.",
+          "text": "Holger själv, som en sista anteckning före fallet.",
           "svar": "Holger låg död i trappan sedan 03.20."
         },
         {
-          "text": "Signe.",
+          "text": "Signe, innan hon återvände in i fyrmästarbostaden.",
           "svar": "Signe gick inte ut genom köket förrän vid sex."
         },
         {
-          "text": "Doktor Lagerkvist.",
-          "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."
+          "text": "Elof – med sin egen blåsvarta reservoarpenna.",
+          "ratt": true
         },
         {
-          "text": "Elof – med sin egen reservoarpenna.",
-          "ratt": true
+          "text": "Doktor Lagerkvist, efter en snabb tur över viken.",
+          "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."
         }
       ],
       "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur med den enda reservoarpennan på ön – Elofs."
@@ -1928,12 +1944,12 @@
       "fraga": "Varför skriver Elof i sin dagbok att Holger visslade i tornet vid fyra?",
       "alternativ": [
         {
-          "text": "Han drömde det.",
-          "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"
+          "text": "För att Holger ska verka leva efter 03.20.",
+          "ratt": true
         },
         {
-          "text": "För att Holger ska verka leva efter 03.20 – samma lögn som i loggboken.",
-          "ratt": true
+          "text": "Han drömde ljudet i stormen och skrev ned det.",
+          "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"
         }
       ],
       "slutsats": "Dagboken och loggboken berättar samma lögn. Den som skickade dig papperen är den som skrev dem."
@@ -1993,15 +2009,15 @@
     "hur_alternativ": [
       {
         "id": "olycka",
-        "text": "Holger föll av sig själv i trappan – en olycka"
+        "text": "Holger föll av sig själv i trappan – ren olycka"
       },
       {
         "id": "knuff-04",
-        "text": "Holger knuffades vid uppdragningen kl. 04"
+        "text": "Holger knuffades i samband med uppdragningen kl. 04"
       },
       {
         "id": "knuff-0320",
-        "text": "Holger knuffades kl. 03.20 – loggboken förfalskades efteråt"
+        "text": "Knuffades kl. 03.20; loggboken förfalskades efteråt"
       },
       {
         "id": "galleri",

@@ -89,7 +89,7 @@ koket = {"id": "koket", "namn": "Fyrmästarbostadens kök", "mekanik": "scen", "
     obj("signe", "person", [-0.4, 0, -0.5], rot=25, kon="k", rock="#2a2a30", har="#8a6a4a", hatt="sjalett", hattfarg="#1a1a1e", seed=0,
         interaktiv=ia("Signe Wenngren", "Signe står vid spisen och vrider en handduk mellan händerna. Hon talar lågt och ser mot fönstret.", "f-duns-signe", ["dok-signe"])),
     obj("byra", "byra", [-1.89, 0, 0.6], rot=90, storlek=[1.0, 0.85, 0.45], modell={"fil": "modeller/gothic_commode_01.glb", "passa": "box", "pos": [0, -0.015, 0]}),
-    obj("klockan", "pendyl", [-1.89, 0.85, 0.3], rot=90, tid=[6, 45], modell={"fil": "modeller/mantel_clock_01.glb", "passa": "skala", "urtavla": {"nod": "mantel_clock_01_glass", "tid": [6, 45]}}),
+    obj("klockan", "pendyl", [-1.89, 0.85, 0.3], rot=90, tid=[6, 55], modell={"fil": "modeller/mantel_clock_01.glb", "passa": "skala", "urtavla": {"nod": "mantel_clock_01_glass", "tid": [6, 55]}}),
     obj("brevet", "papper", [-1.85, 0.85, 0.85], rot=90, interaktiv=ia("Ett brev på byrån", "På byrån ligger ett oavsänt brev i Signes handstil, adresserat till en man i Norrtälje. Det har legat undanstoppat i byrålådan.", "f-signe-brev", ["dok-brevet"])),
     obj("fonster", "stormfonster", [0.3, 0, -1.89], bredd=0.9, hojd=1.0, y0=1.0, ram="#e8e2d2"),
     obj("bord", "bord", [0.3, 0, 0.5], storlek=[1.0, 0.75, 0.7], farg="#8a6a44", duk=True, modell={"fil": "modeller/dining_table.glb", "passa": "box", "pos": [0, -0.008, 0], "behall": False}),
@@ -128,7 +128,7 @@ stationen = {"id": "stationen", "namn": "Väderstationen", "mekanik": "scen", "p
     obj("journalen", "liggare", [-0.35, 0.78, -1.2], storlek=[0.42, 0.3], farg="#3a3a2a", interaktiv=ia("Väderjournalen", "Doktorns journal, förd med vetenskaplig noggrannhet.", "f-gangvag", ["dok-journal"])),
     obj("lagerkvist", "person", [1.0, 0, 0.1], rot=-120, rock="#4a4a3a", byxor="#2a2a24", har="#c8c4b8", glasogon=True, skagg=True, seed=2,
         interaktiv=ia("Dr. Lagerkvist", "Doktorn putsar sina glasögon. ”Ni har väl läst min anteckning vid kroppen? Jag skrev den klockan halv sju, när Elof hade hämtat mig. Och nej, jag lämnade inte stationen den natten – stormvarning betyder observation var femtonde minut, och det har jag gjort i tjugo år.”", ["f-duns-lagerkvist", "f-grall"], ["dok-lagerkvist"])),
-    obj("barometer", "vaggur", [1.79, 1.1, -0.6], rot=-90, tid=[7, 5], farg="#5a3a1a"),
+    obj("barometer", "vaggur", [1.79, 1.1, -0.6], rot=-90, tid=[7, 0], farg="#5a3a1a"),
     obj("lampa", "oljelampa", [-0.6, 0.78, -1.3], ljus=True, styrka=2.0, modell=LAMPA),
     obj("fonster", "stormfonster", [-1.79, 0, -0.3], rot=90, bredd=0.8, hojd=0.9, y0=1.0, ram="#d8ccb0"),
     obj("bok", "anteckningsbok", [0.0, 0.78, -1.05], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
@@ -155,7 +155,7 @@ dokument = {"id": "dokumenten", "namn": "Dokumenten", "mekanik": "dokument", "pa
       S("04.00  Uppdragning  – H.W.   [blåsvart bläck; handstilen liknar Holgers men lutar åt andra hållet]", "l-0400", "blacke"),
       S("06.00  Fyrmästaren funnen död i trappan. Uppdragning.  – E.G.", "l-0600", "blyerts")]},
     {"id": "dok-dagbok", "titel": "Elof Granaths dagbok", "underrubrik": "13–14 oktober 1931", "ikon": "📔", "stil": "hand", "stycken": [
-      S("Jag skriver detta med min reservoarpenna, den enda på ön – en present från redaktionen när jag slutade på tidningen.", "d-penna"),
+      S("Jag sitter med min blåsvarta reservoarpenna från redaktionen – den enda på ön – och försöker samla tankarna.", "d-penna"),
       S("Doktorn och Holger grälade igen vid middagen, om var väderstationen skulle stå. Holger kan vara hård.", "d-grall"),
       S("Jag gick till kojs vid elva och sov tungt till sex, då Signes skrik väckte mig.", "d-sov"),
       S("Vid fyratiden vaknade jag kort av att Holger visslade uppe i tornet, som han alltid gör vid uppdragningen, och så somnade jag om.", "d-visslade"),
@@ -193,9 +193,9 @@ dokument = {"id": "dokumenten", "namn": "Dokumenten", "mekanik": "dokument", "pa
     {"id": "m-klev", "par": [["n-trappa", "f-uppdragen"], ["n-trappa", "l-0400"]], "ger_fynd": "f-klev-over", "text": "Den som drog upp urverket vid fyra gick uppför trappan – och klev över fyrmästaren utan att slå larm."},
     {"id": "m-blyerts", "par": [["i-blyerts", "l-0400"]], "ger_fynd": "f-04-black", "text": "Loggboken förs alltid med blyerts, eftersom bläck fryser. 04-anteckningen är skriven med blåsvart bläck – och handstilen lutar åt fel håll."},
     {"id": "m-forfalskad", "par": [["l-0400", "f-dodstid"], ["l-0400", "s-duns"], ["l-0400", "la-duns"]], "ger_fynd": "f-forfalskad", "text": "”04.00 Uppdragning – H.W.” Men Holger föll 03.20. Han kan inte ha skrivit raden. Signaturen är förfalskad."},
-    {"id": "m-penna", "par": [["d-penna", "l-0400"], ["d-penna", "f-04-black"]], "ger_fynd": "f-elofs-penna", "text": "Den enda reservoarpennan på ön är Elofs – det skriver han själv. 04-anteckningen är skriven med bläck."},
-    {"id": "m-visslade", "par": [["d-visslade", "f-dodstid"], ["d-visslade", "s-duns"], ["d-visslade", "la-duns"]], "ger_fynd": "f-dagbok-logn", "text": "Elof skriver att han hörde Holger vissla i tornet vid fyra. Men Holger låg död i trappan sedan 03.20. Det har Elof hittat på."},
-    {"id": "m-lanat", "kravs": False, "par": [["e-lanat", "f-dodstid"], ["e-lanat", "f-forfalskad"], ["e-lanat", "i-blyerts"]], "ger_fynd": "f-elof-ljuger", "text": "En död man lånar ingen penna – och Holger skrev alltid med blyerts. Elof ljuger."},
+    {"id": "m-penna", "par": [["d-penna", "l-0400"], ["d-penna", "f-04-black"], ["l-0400", "f-pennan"], ["f-04-black", "f-pennan"]], "ger_fynd": "f-elofs-penna", "text": "Den enda reservoarpennan på ön är Elofs – det skriver han själv. 04-anteckningen är skriven med bläck."},
+    {"id": "m-visslade", "par": [["d-visslade", "f-dodstid"], ["d-visslade", "s-duns"], ["d-visslade", "la-duns"], ["d-sov", "d-visslade"]], "ger_fynd": "f-dagbok-logn", "text": "Elof skriver att han hörde Holger vissla i tornet vid fyra. Men Holger låg död i trappan sedan 03.20. Det har Elof hittat på."},
+    {"id": "m-lanat", "kravs": False, "par": [["e-lanat", "f-dodstid"], ["e-lanat", "f-forfalskad"], ["e-lanat", "i-blyerts"], ["e-lanat", "l-0400"]], "ger_fynd": "f-elof-ljuger", "text": "En död man lånar ingen penna – och Holger skrev alltid med blyerts. Elof ljuger."},
   ]}}
 
 fall["moment"] = [tornet, lanternan, koket, stugan, stationen, dokument]
@@ -237,26 +237,26 @@ fall["slutsatser"] = [
     {"text": "Strax före sex, då Signe hittade honom.", "svar": "Doktorn skriver att kroppen var kall och att döden inträffat några timmar före sex."}],
    "slutsats": "Signe i bostaden och doktorn på stationen hörde dunsen, oberoende av varandra, 03.20. Då föll Holger."},
   {"id": "s-lagerkvist", "kraver": ["f-barograf", "f-gangvag"], "ger_fynd": "f-lagerkvist-alibi", "fraga": "Kan doktor Lagerkvist ha varit i tornet 03.20?", "alternativ": [
-    {"text": "Ja – han hade ett motiv och hörde dunsen.", "svar": "Räkna: märken 03.15 och 03.30, tio minuter dit och tio tillbaka."},
-    {"text": "Nej – han slog märken 03.15 och 03.30. Tornet och tillbaka tar 20 minuter.", "ratt": True}],
+    {"text": "Nej – han slog märken 03.15 och 03.30; vägen tar 20 min.", "ratt": True},
+    {"text": "Ja – han hade motiv och hörde dunsen över viken.", "svar": "Räkna: märken 03.15 och 03.30, tio minuter dit och tio tillbaka."}],
    "slutsats": "Doktorn kan inte ha varit i tornet 03.20 – och inte heller vid fyra (märken 03.45, 04.00 och 04.15)."},
   {"id": "s-signe", "kraver": ["f-johan-koket", "f-signe-brev"], "ger_fynd": "f-signe-alibi", "fraga": "Signe ville bli fri. Kan hon ha gjort det?", "alternativ": [
-    {"text": "Ja – brevet ger henne motiv.", "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."},
-    {"text": "Nej – Johan låg vaken i köket, den enda vägen ut, och hon gick inte ut förrän vid sex.", "ratt": True}],
+    {"text": "Ja – det oavsända brevet ger henne ett starkt motiv.", "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."},
+    {"text": "Nej – Johan låg vaken i köket, enda vägen ut till sex.", "ratt": True}],
    "slutsats": "Signe har motiv men gick inte ut förrän vid sex. Johan är en främling utan skäl att ljuga för henne."},
   {"id": "s-johan", "kraver": ["f-johan-ben"], "fraga": "Johan är en främling som flöt i land. Kan han ha gjort det?", "alternativ": [
-    {"text": "Ja – ingen vet vem han egentligen är.", "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."},
-    {"text": "Nej – med ett brutet ben kommer han inte upp i trappan.", "ratt": True}],
+    {"text": "Nej – med ett spjälat ben går han inte upp i trappan.", "ratt": True},
+    {"text": "Ja – ingen vet ju säkert vem främlingen egentligen är.", "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."}],
    "slutsats": "Johan kan inte gå. Han kan uteslutas."},
   {"id": "s-vem", "kraver": ["f-uppdragen", "f-klev-over", "f-04-black", "f-elofs-penna", "f-dodstid"], "efter": ["s-dodstid"], "fraga": "Vem drog upp urverket vid fyra och skrev ”H.W.” i loggboken med bläck?", "alternativ": [
-    {"text": "Holger själv.", "svar": "Holger låg död i trappan sedan 03.20."},
-    {"text": "Signe.", "svar": "Signe gick inte ut genom köket förrän vid sex."},
-    {"text": "Doktor Lagerkvist.", "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."},
-    {"text": "Elof – med sin egen reservoarpenna.", "ratt": True}],
+    {"text": "Holger själv, som en sista anteckning före fallet.", "svar": "Holger låg död i trappan sedan 03.20."},
+    {"text": "Signe, innan hon återvände in i fyrmästarbostaden.", "svar": "Signe gick inte ut genom köket förrän vid sex."},
+    {"text": "Elof – med sin egen blåsvarta reservoarpenna.", "ratt": True},
+    {"text": "Doktor Lagerkvist, efter en snabb tur över viken.", "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."}],
    "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur med den enda reservoarpennan på ön – Elofs."},
   {"id": "s-berattare", "kraver": ["f-dagbok-logn", "f-forfalskad"], "efter": ["s-vem"], "fraga": "Varför skriver Elof i sin dagbok att Holger visslade i tornet vid fyra?", "alternativ": [
-    {"text": "Han drömde det.", "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"},
-    {"text": "För att Holger ska verka leva efter 03.20 – samma lögn som i loggboken.", "ratt": True}],
+    {"text": "För att Holger ska verka leva efter 03.20.", "ratt": True},
+    {"text": "Han drömde ljudet i stormen och skrev ned det.", "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"}],
    "slutsats": "Dagboken och loggboken berättar samma lögn. Den som skickade dig papperen är den som skrev dem."},
 ]
 
@@ -269,9 +269,9 @@ fall["losning"] = {"skyldig": "elof", "hur": "knuff-0320",
     "johan": "Ett spjälat, brutet ben. Ingen tar sig upp i en spiraltrappa så.",
     "lagerkvist": "Tidsmärken 03.15 och 03.30, och tjugo minuter fram och tillbaka till tornet. Han var vid barografen hela natten."}}
 fall["anklagelse"] = {"hur_fraga": "Vad hände i tornet?", "hur_alternativ": [
-    {"id": "olycka", "text": "Holger föll av sig själv i trappan – en olycka"},
-    {"id": "knuff-04", "text": "Holger knuffades vid uppdragningen kl. 04"},
-    {"id": "knuff-0320", "text": "Holger knuffades kl. 03.20 – loggboken förfalskades efteråt"},
+    {"id": "olycka", "text": "Holger föll av sig själv i trappan – ren olycka"},
+    {"id": "knuff-04", "text": "Holger knuffades i samband med uppdragningen kl. 04"},
+    {"id": "knuff-0320", "text": "Knuffades kl. 03.20; loggboken förfalskades efteråt"},
     {"id": "galleri", "text": "Holger föll från galleriet i stormen och bars in"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["dok-instruktion", "dok-loggbok", "f-duns-signe", "f-duns-lagerkvist"], "text": "Läs fyrinstruktionen och loggboken uppe i lanternan: vad säger instruktionen om urverket och om hur loggboken ska föras? Ta också reda på när dunsen hördes – i fyrmästarbostaden och på väderstationen."},

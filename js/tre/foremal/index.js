@@ -11,3 +11,4 @@ import './slott.js';
 import './fjall.js';
 import './skepp.js';
 import './gruva.js';
+import './observatorium.js';
