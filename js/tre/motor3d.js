@@ -23,7 +23,7 @@ const SYNS_AVSTAND = 4.2, TONING = 0.8, MARKOR = 0.055;
 const rad = (g) => (g * Math.PI) / 180;
 const objektGerNagot = (def) => !!(def.interaktiv?.ger_fynd || def.interaktiv?.ger_material);
 const LJUD_BRASA = new Set(['eldstad', 'vedspis', 'kamin']);
-const LJUD_TICK = new Set(['vaggur', 'pendyl', 'urverk', 'barograf']);
+const LJUD_TICK = new Set(['vaggur', 'pendyl', 'urverk', 'barograf', 'stjarnur', 'kronograf']);
 const LJUD_FONSTER = new Set(['fonster', 'dagfonster', 'tagfonster', 'stormfonster', 'lanternglas', 'lucka']);
 
 export class Rum3D {
