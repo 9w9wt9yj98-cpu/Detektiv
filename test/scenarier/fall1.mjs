@@ -160,6 +160,8 @@ export async function ratt(browser, mobil = true) {
   const txt = await upplosning(p, 'f1-upplosning-ratt');
   assert.match(txt, /Fallet är löst/);
   assert.match(txt, /3 av 3/);
+  assert.match(txt, /100 av 100/); // övningsfall: felgissningen räknas men kostar inget
+  assert.match(txt, /1 \(övningsfall, inget avdrag\)/);
   await p.context().close();
   console.log('Fall 1: rätt lösning med slutsatser → 3 förstoringsglas ✓');
 }

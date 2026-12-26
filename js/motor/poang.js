@@ -1,6 +1,8 @@
 // Poäng och förstoringsglas enligt designförslaget (avsnitt 1.2 och 5.4).
 export const FEL_KOSTNAD = 30;
 export const MAX_FEL = 2;
+// Varje felaktigt svar under Slutsatser, och varje felbedömning när någon prövas på tidslinjen.
+export const GISSNING_KOSTNAD = 10;
 // Kraven är satta för tolv fall (högst 36 förstoringsglas).
 // Höj dem när fler fall kommer till – Mästerdetektiv ska kräva nästan fullt på alla fall.
 export const RANGER = [
@@ -11,8 +13,19 @@ export const RANGER = [
 export function ledtradKostnad(fall, antal) {
   return fall.ledtradar.slice(0, antal).reduce((s, l, i) => s + (l.kostnad ?? [10, 25, 50][i]), 0);
 }
+/** Vad en felgissning kostar i det här fallet. Fall 1 är övning: `meta.fria_gissningar`. */
+export function gissningKostnad(fall) { return fall.meta?.fria_gissningar ? 0 : GISSNING_KOSTNAD; }
+/** Antal felgissningar. `st.felsvar` = { frågans id: [felaktiga svar] }, så samma svar räknas bara en gång. */
+export function antalFelsvar(st) { return Object.values(st.felsvar || {}).reduce((s, l) => s + l.length, 0); }
+/** Skriver in en felgissning. Returnerar false om just det svaret redan är prövat. */
+export function noteraFelsvar(st, id, svar) {
+  const lista = ((st.felsvar ||= {})[id] ||= []);
+  if (lista.includes(String(svar))) return false;
+  lista.push(String(svar));
+  return true;
+}
 export function aktuellPoang(fall, st) {
-  return Math.max(0, 100 - ledtradKostnad(fall, st.ledtradar) - FEL_KOSTNAD * st.fel.length);
+  return Math.max(0, 100 - ledtradKostnad(fall, st.ledtradar) - FEL_KOSTNAD * st.fel.length - gissningKostnad(fall) * antalFelsvar(st));
 }
 export function bevisRatt(fall, bevis) {
   if (!bevis?.length) return false;
@@ -31,7 +44,7 @@ export function resultat(fall, st, { losta, hur, bevis }) {
     if (bRatt && hRatt !== false) glas += 1;
     glas = Math.min(3, glas);
   }
-  return { losta, poang: losta ? poang : 0, glas, bevisRatt: bRatt, hurRatt: hRatt, bevis: bevis || [], hur: hur || null, ledtradar: st.ledtradar, fel: st.fel.slice(), tid: st.tid };
+  return { losta, poang: losta ? poang : 0, glas, bevisRatt: bRatt, hurRatt: hRatt, bevis: bevis || [], hur: hur || null, ledtradar: st.ledtradar, felsvar: antalFelsvar(st), fel: st.fel.slice(), tid: st.tid };
 }
 /** Är fallet avslutat – löst, eller avslutat med upplösningen visad? */
 export function arAvslutat(data, id) {

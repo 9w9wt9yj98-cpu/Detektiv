@@ -6,6 +6,7 @@
 // prövningar, upptäckter i bildjämförelsen, rutnätets lösning och maskinläsbara regler, fyndens typ (t.ex. villospår)
 // och koppling till personer, och fynd som man bara får genom att lösa något (de beskrivs bara som "ett fynd från …").
 import { readFileSync } from 'node:fs';
+import { blanda } from '../js/vyer/gemensamt.js';
 
 const [id, flagga] = process.argv.slice(2);
 if (!id) { console.error('Användning: node verktyg/spelarvy.mjs <fall-id> [--slutsatser | --ledtradar]'); process.exit(1); }
@@ -54,7 +55,7 @@ if (flagga === '--slutsatser') {
   p('Frågorna visas för spelaren när de fynd de bygger på är hittade. Rätt svar visas inte här.');
   for (const s of f.slutsatser || []) {
     p(); p(`## ${s.fraga}`);
-    for (const [i, a] of (s.alternativ || []).entries()) p(`${'ABCDEFG'[i]}. ${a.text}`);
+    for (const [i, a] of blanda(s.alternativ || [], `${f.id}:${s.id}`).entries()) p(`${'ABCDEFG'[i]}. ${a.text}`);
   }
   console.log(ut.join('\n'));
   process.exit(0);
@@ -98,6 +99,7 @@ for (const m of f.moment) {
       if (o.gar_till) rad += ` – dörr till ${namnPa(o.gar_till)}`;
       if (ia.text) rad += `: ${ia.text}`;
       p(rad);
+      if (ia.kraver) p(`  - *Texten och fynden får spelaren först när spelaren har ${krav(ia.kraver)}. Innan dess: ${ia.last_text}*`);
       for (const g of [].concat(ia.ger_fynd || [])) { const x = fynd.get(g); p(`  - Ger fyndet **${x.titel}**: ${x.text}`); }
       for (const g of [].concat(ia.ger_material || ia.material || [])) if (dokument.has(g) || utsaga.has(g)) p(`  - Ger ${namnPa(g)} till anteckningsboken.`);
     }
@@ -139,5 +141,5 @@ for (const m of f.moment) {
 }
 p(); p('## Anklagelsen');
 p(`Spelaren väljer en av de misstänkta (${f.personer.filter((x) => x.misstankt).map((x) => x.namn).join(', ')}), högst ${f.anklagelse?.bevis_max ?? 3} fynd som bevis${f.anklagelse?.hur_fraga ? ` och svarar på ”${f.anklagelse.hur_fraga}”` : ''}.`);
-for (const a of f.anklagelse?.hur_alternativ || []) p(`- ${a.text}`);
+for (const a of blanda(f.anklagelse?.hur_alternativ || [], `${f.id}:hur`)) p(`- ${a.text}`);
 console.log(ut.join('\n'));

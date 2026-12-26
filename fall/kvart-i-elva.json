@@ -26,7 +26,7 @@
   },
   "intro": {
     "rubrik": "Österlånggatan, Stockholm. En snönatt i december 1897.",
-    "text": "Snön har fallit hela kvällen över Gamla stan. Strax efter elva bultar nattväktaren på hos polisen: Fältskogs urmakeri har haft inbrott. Fönsterluckan mot gränden är uppbruten, och ur glasmontern är kronometern Polaris borta – urmakare Fältskogs mästerverk, värt mer än ett hus på Söder.\n\nÖverkonstapel August Strand möter dig i den kalla butiken. ”Konstigt inbrott”, säger han och pekar med blyertspennan. ”Luckan är bruten – men montern är öppnad med nyckel, utan en repa. Och väggklockan där på golvet stannade när den föll.”\n\n”Det här är en fråga om minuter. Ta reda på när det hände, vem som kan ha varit här just då – och vem som bara säger det.”",
+    "text": "Snön har fallit hela kvällen över Gamla stan. Strax efter elva bultar nattväktaren på hos polisen: Fältskogs urmakeri har haft inbrott. Fönsterluckan mot gränden är uppbruten, och ur glasmontern är kronometern Polaris borta – urmakare Fältskogs mästerverk, värt mer än ett hus på Söder.\n\nÖverkonstapel August Strand möter dig i den kalla butiken. ”Konstigt inbrott”, säger han och pekar med blyertspennan. ”Luckan är bruten – men på montern finns inte en repa. Och väggklockan där på golvet stannade när den föll.”\n\n”Det här är en fråga om minuter. Ta reda på när det hände, vem som kan ha varit här just då – och vem som bara säger det.”",
     "uppdrag": "Vem stal kronometern – och hur hann tjuven?",
     "bild": "bilder/fall5/urmakeriet.jpg",
     "berattare": "Överkonstapel August Strand"
@@ -144,7 +144,7 @@
               "tom": true,
               "interaktiv": {
                 "namn": "Glasmontern",
-                "text": "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. Det här låset har öppnats med nyckel. På sammetsbädden står Polaris stativ tomt.",
+                "text": "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. På sammetsbädden står Polaris stativ tomt.",
                 "ger_fynd": "f-monter"
               }
             },
@@ -191,7 +191,7 @@
               ],
               "interaktiv": {
                 "namn": "Den krossade väggklockan",
-                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret – troligen i brådskan när tjuven klättrade ut – och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
+                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
                 "ger_fynd": "f-klockan"
               }
             },
@@ -237,7 +237,7 @@
               "antal": 150,
               "interaktiv": {
                 "namn": "Spånen på golvet",
-                "text": "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. Ekspån luktar gott och fastnar i allt – i sulor, i byxuppslag, i rockar.”",
+                "text": "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Runt bänken och montern sopade jag ut de gamla och strödde nytt när jag hade stängt klockan sex.”",
                 "ger_fynd": "f-ekspan-golv"
               }
             },
@@ -287,7 +287,7 @@
               "rot": -90,
               "interaktiv": {
                 "namn": "Kassaboken",
-                "text": "Dagens sista anteckningar i Fältskogs prydliga stil: ”Kl. 16.20 Hr Berg, ny fjäder 3 kr. Kl. 17.00 Fru Lindh, lagning av armbandsur, 2 kr. Stängt 18.00.”",
+                "text": "Dagens sista anteckningar i Fältskogs prydliga stil: ”Kl. 16.20 Hr Berg, ny fjäder 3 kr. Kl. 17.00 Fru Lindh, lagning av damur, 2 kr. Stängt 18.00.”",
                 "ger_fynd": "f-lindh-kassabok"
               }
             },
@@ -540,6 +540,7 @@
               ],
               "rot": -100,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#4a3a4a",
               "har": "#b0a8a0",
               "hatt": "sjalett",
@@ -828,6 +829,7 @@
               ],
               "rot": 60,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#8a8a90",
               "har": "#6a4a2a",
               "hatt": "hatt",
@@ -835,7 +837,7 @@
               "seed": 2,
               "interaktiv": {
                 "namn": "Fru Lindh",
-                "text": "Fru Lindh är upprörd. ”Er konstapel hämtade mig mitt i natten – för en handske! Ja, den är min. Jag var hos Fältskog klockan fem med mitt armbandsur och måste ha tappat den då. I kväll var jag hos min syster vid Slussen och åkte spårvagn hem. Nyckel? Till en monter? Vad skulle jag med en sådan till?”",
+                "text": "Fru Lindh är upprörd. ”Er konstapel hämtade mig mitt i natten – för en handske! Ja, den är min. Jag var hos Fältskog klockan fem med mitt damur och måste ha tappat den då. I kväll var jag hos min syster vid Slussen och åkte spårvagn hem. Nyckel? Till en monter? Vad skulle jag med en sådan till?”",
                 "ger_fynd": "f-lindh-utsaga"
               }
             },
@@ -1105,6 +1107,7 @@
               ],
               "rot": 30,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#5a3a3a",
               "har": "#7a6a5a",
               "forklade": true,
@@ -1207,7 +1210,7 @@
       "last_text": "Utan gångtider går det inte att räkna. Strand har en karta på poliskammaren.",
       "payload": {
         "kort_instruktion": "Lägg tidskorten på rätt person och pröva var och en mot brottstiden.",
-        "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd kan du pröva varje person mot den. Fel kostar ingenting.",
+        "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd avgör du själv om personen hann eller inte. Att lägga ett kort fel kostar ingenting, men en felbedömning kostar 10 poäng.",
         "fran": "22.00",
         "till": "23.30",
         "lucka_min": 15,
@@ -1462,17 +1465,17 @@
   "fynd": [
     {
       "id": "f-monter",
-      "titel": "Montern öppnad med nyckel",
+      "titel": "Monterns lås",
       "ikon": "🔑",
       "typ": "nyckel",
-      "text": "Monterns lås är öppnat utan en repa – med nyckel. Polaris är borta."
+      "text": "Monterns lås är öppnat, utan en repa och utan märke efter dyrk. Polaris är borta."
     },
     {
       "id": "f-luckan",
       "titel": "Luckan bruten utifrån",
       "ikon": "🪵",
       "typ": "bakgrund",
-      "text": "Fönsterluckan mot gränden är uppbruten med ett järn. Tjuven klättrade in den vägen."
+      "text": "Fönsterluckan mot gränden är uppbruten med ett järn."
     },
     {
       "id": "f-klockan",
@@ -1486,7 +1489,7 @@
       "titel": "Ekspån i verkstaden",
       "ikon": "🪵",
       "typ": "stod",
-      "text": "Fältskog strör ekspån på golvet mot halka. De fastnar i sulor, uppslag och rockar."
+      "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, strödde han nya runt bänken och montern."
     },
     {
       "id": "f-handske",
@@ -1507,7 +1510,7 @@
       "galler": [
         "lindh"
       ],
-      "text": "Kassaboken: fru Lindh var i butiken kl. 17.00 med sitt armbandsur. Butiken stängde 18.00."
+      "text": "Kassaboken: fru Lindh var i butiken kl. 17.00 med sitt damur. Butiken stängde 18.00."
     },
     {
       "id": "f-nyckelinnehavare",
@@ -1580,7 +1583,7 @@
       "galler": [
         "rapp"
       ],
-      "text": "I Rapps fuktiga rockuppslag sitter färska ekspån – samma sort som på Fältskogs verkstadsgolv."
+      "text": "I uppslagen på Rapps fuktiga vinterrock sitter ljusa, färska ekspån."
     },
     {
       "id": "f-rapp-ej-butik",
@@ -1683,20 +1686,20 @@
       "fraga": "När skedde inbrottet?",
       "alternativ": [
         {
-          "text": "Strax efter 22.45 – väggklockan stannade på 22.47.",
+          "text": "Strax efter kvart i elva.",
           "ratt": true
         },
         {
-          "text": "Mellan 22.00 och 22.30, innan väktarens andra runda.",
+          "text": "Mellan tio och halv elva, före väktarens andra runda.",
           "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."
         },
         {
-          "text": "Efter 23.00, strax efter att nattväktaren slagit larm.",
+          "text": "Efter klockan elva, när väktaren slagit larm.",
           "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."
         },
         {
           "text": "Det går inte att avgöra – klockan kan ha ställts om.",
-          "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag. Tre oberoende källor säger samma sak."
+          "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag."
         }
       ],
       "slutsats": "Väktaren (hel 22.30, bruten 23.00), grannen (skräll strax efter 22.45) och klockan (22.47) säger samma sak: inbrottet skedde 22.45–22.47. Brottstiden syns nu på tidslinjen."
@@ -1709,18 +1712,18 @@
         "f-luckan"
       ],
       "ger_fynd": "f-bara-nyckel",
-      "fraga": "Luckan bröts upp, men montern öppnades med nyckel. Vem kan ha tagit kronometern?",
+      "fraga": "Luckan bröts upp, men monterns lås är orört. Vem kan ha tagit kronometern?",
       "alternativ": [
         {
           "text": "Vem som helst som lyckades bryta upp fönsterluckan.",
-          "svar": "In kommer vem som helst – men monterns lås har inte en repa. Den som öppnade det hade nyckel."
+          "svar": "In kommer vem som helst – men hur öppnade den montern utan att lämna en repa?"
         },
         {
           "text": "Fru Lindh, vars handske låg innanför butiksdörren.",
-          "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."
+          "svar": "Handsken förklarar inte hur montern öppnades utan en repa."
         },
         {
-          "text": "Bara en av de tre med nyckel: Fältskog, Karl eller Rapp.",
+          "text": "Någon av dem som har nyckel till montern.",
           "ratt": true
         }
       ],
@@ -1738,7 +1741,11 @@
       "fraga": "Karl ljög om var han var. Betyder det att han är tjuven?",
       "alternativ": [
         {
-          "text": "Nej – kl. 22.40 var han 20 min bort och hann inte dit.",
+          "text": "Nej – han satt på Den Gyldene Freden hela kvällen.",
+          "svar": "Det var just det han ljög om. Läs pantlåneliggaren."
+        },
+        {
+          "text": "Nej – han var någon annanstans, för långt bort.",
           "ratt": true
         },
         {
@@ -1752,27 +1759,28 @@
       "id": "s-rapp",
       "kraver": [
         "f-rapp-lucka",
-        "f-rapp-hinner"
+        "f-rapp-hinner",
+        "f-gangtider"
       ],
       "efter": [
         "s-tid"
       ],
-      "fraga": "Rapp kom hem 20 minuter senare än raka vägen. Vad räcker 20 minuter till?",
+      "fraga": "Om Rapp tog vägen förbi urmakeriet: när måste han ha gått därifrån för att vara hemma 23.05?",
       "alternativ": [
         {
-          "text": "En långsam promenad i snön, vilket inte bevisar något.",
-          "svar": "Kanske – men räkna på omvägen: gillet → urmakeriet → hem."
+          "text": "Strax efter halv elva.",
+          "svar": "Hem är det 18 minuter. Då hade han varit hemma långt före elva."
         },
         {
-          "text": "Omväg via butiken: 9 min extra gång plus 11 där.",
+          "text": "Genast efter skrällen.",
           "ratt": true
         },
         {
-          "text": "Han tog en droska och var hemma tidigare än han sade.",
-          "svar": "Hustrun och köksuret säger 23.05 – inte tidigare."
+          "text": "När nattväktaren kom klockan elva.",
+          "svar": "Hem är det 18 minuter. Räkna framåt från elva."
         }
       ],
-      "slutsats": "Omvägen via Österlånggatan tar 24 minuter i stället för 15. Med några minuter vid montern kommer man hem precis 23.05."
+      "slutsats": "Från urmakeriet är det 18 minuter hem. Den som kom hem 23.05 gick därifrån 22.47."
     },
     {
       "id": "s-span",
@@ -1784,15 +1792,19 @@
       "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?",
       "alternativ": [
         {
-          "text": "Att han faktiskt var inne i Fältskogs verkstad i kväll.",
+          "text": "Att den har varit i verkstaden i kväll.",
           "ratt": true
         },
         {
-          "text": "Ingenting – sådana ekspån finns lite varstans i staden.",
-          "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
+          "text": "Att den var där i eftermiddags, före stängning.",
+          "svar": "Runt montern ströddes nytt efter stängning. Spånen i rocken är färska."
+        },
+        {
+          "text": "Att den har hängt med sedan hans tid i verkstaden.",
+          "svar": "Det är sex år sedan. Spånen är färska, och rocken är våt av kvällens snö."
         }
       ],
-      "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."
+      "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."
     },
     {
       "id": "s-handske",
@@ -1807,8 +1819,12 @@
           "svar": "Handsken var torr, och hon har ingen nyckel."
         },
         {
-          "text": "Hon tappade den vid sitt besök i butiken kl. 17.00.",
+          "text": "Hon tappade den vid sitt besök på eftermiddagen.",
           "ratt": true
+        },
+        {
+          "text": "Hon tappade den på väg till spårvagnen i kväll.",
+          "svar": "Handsken låg innanför dörren, och butiken stängde klockan sex."
         }
       ],
       "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."
@@ -1874,7 +1890,7 @@
       },
       {
         "id": "omvag",
-        "text": "En omväg från gillet: bröt luckan, använde gammal nyckel"
+        "text": "Tjuven bröt upp luckan men öppnade montern med egen nyckel"
       },
       {
         "id": "lanad",
@@ -1921,7 +1937,7 @@
         "k-rapp-hem",
         "f-ekspan-rapp"
       ],
-      "text": "Två av nyckelinnehavarna har vittnen eller papper som håller dem borta vid brottstiden – också den som ljög om krogen. Den tredje säger att han gick raka vägen hem, men hustrun och köksuret säger något annat. Vad räcker de extra minuterna till – och vad sitter i rocken på kroken?"
+      "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har flest minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."
     }
   ],
   "aterkoppling": {

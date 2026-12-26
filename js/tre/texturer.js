@@ -649,6 +649,54 @@ export function dagsljus() {
     gravyr(g, w, h, 0.05, 3);
   });
 }
+/** Park en vinternatt: himmel, granar och kala träd bakom ett järnstaket med snö på muren. En bild täcker 7 m × väggens höjd och går ihop i sidled. */
+export function park(himmel = '#0b111c') {
+  return skapa('park' + himmel, 1024, 512, (g, w, h) => {
+    const r = rng(41);
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, himmel); sky.addColorStop(0.55, '#1b2738'); sky.addColorStop(0.8, '#2f3f54'); sky.addColorStop(1, '#3b4a5d');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(225,235,255,${(0.15 + r() * 0.5).toFixed(2)})`; g.fillRect(r() * w, r() * h * 0.45, 1.6, 1.6); }
+    const tre = (rita) => { for (const dx of [-w, 0, w]) { g.save(); g.translate(dx, 0); rita(); g.restore(); } };
+    const mark = h * 0.80;
+    const gran = (x, hojd, farg, sno) => tre(() => {
+      const lager = 7;
+      for (let i = 0; i < lager; i++) {
+        const y = mark - hojd + (hojd * i) / lager, b = hojd * (0.05 + 0.028 * i), ny = y + (hojd / lager) * 1.5;
+        g.fillStyle = farg; g.beginPath(); g.moveTo(x, y); g.lineTo(x + b, ny); g.lineTo(x - b, ny); g.fill();
+        g.strokeStyle = sno; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, y + 2); g.lineTo(x - b * 0.86, ny - 3); g.stroke();
+      }
+    });
+    const lovtrad = (x, hojd, farg) => {
+      const grenar = [];
+      const gren = (x0, y0, v, l, b) => {
+        if (l < 9) return;
+        const x1 = x0 + Math.cos(v) * l, y1 = y0 + Math.sin(v) * l;
+        grenar.push([x0, y0, x1, y1, b]);
+        for (const s of [-1, 1]) gren(x1, y1, v + s * (0.28 + r() * 0.34), l * (0.66 + r() * 0.12), b * 0.66);
+      };
+      gren(x, mark, -Math.PI / 2 + (r() - 0.5) * 0.12, hojd * 0.31, 9);
+      tre(() => { g.strokeStyle = farg; g.lineCap = 'round'; for (const [a, b, c, d, e] of grenar) { g.lineWidth = Math.max(1, e); g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); } });
+    };
+    // Bakre skogsbryn, sedan större träd
+    for (let i = 0; i < 26; i++) gran((i + r() * 0.6) * (w / 26), h * (0.20 + r() * 0.14), '#1d2938', 'rgba(150,172,200,0.10)');
+    for (const [x, s] of [[0.10, 0.52], [0.44, 0.60], [0.80, 0.50]]) gran(w * x, h * s, '#111a22', 'rgba(190,208,230,0.30)');
+    lovtrad(w * 0.27, h * 0.66, '#0e141b'); lovtrad(w * 0.63, h * 0.62, '#10171f');
+    // Snömark, mur och järnstaket
+    const sno = g.createLinearGradient(0, mark - 8, 0, h);
+    sno.addColorStop(0, '#6c7f99'); sno.addColorStop(1, '#8b9db6');
+    g.fillStyle = sno; g.fillRect(0, mark - 6, w, h - mark + 6);
+    g.strokeStyle = '#0b0e12'; g.lineWidth = 4;
+    for (let x = 8; x < w; x += 16) { g.beginPath(); g.moveTo(x, h * 0.71); g.lineTo(x, h * 0.90); g.stroke(); g.fillStyle = '#0b0e12'; g.beginPath(); g.moveTo(x, h * 0.695); g.lineTo(x + 4, h * 0.715); g.lineTo(x - 4, h * 0.715); g.fill(); }
+    g.fillStyle = '#0b0e12'; g.fillRect(0, h * 0.735, w, 4); g.fillRect(0, h * 0.865, w, 4);
+    g.fillStyle = '#4a4d52'; g.fillRect(0, h * 0.895, w, h * 0.105);
+    for (let x = 0, i = 0; x < w; x += 64, i++) { g.fillStyle = i % 2 ? '#42454a' : '#54575c'; g.fillRect(x + 1, h * 0.905, 62, h * 0.095); }
+    g.fillStyle = '#c9d6e8'; g.beginPath(); g.moveTo(0, h * 0.905);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, h * (0.884 + 0.006 * Math.sin((x / w) * Math.PI * 8)));
+    g.lineTo(w, h * 0.905); g.fill();
+  });
+}
+
 /** Stående locklistpanel (faluröd fasad). */
 export function paneler(farg = '#8a2a1e') {
   return skapa('paneler' + farg, 256, 256, (g, w, h) => {

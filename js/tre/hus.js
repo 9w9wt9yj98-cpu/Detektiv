@@ -25,6 +25,8 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
           : T.tapet(rum.tapet?.grund, rum.tapet?.monster);
   const vskala = vtyp === 'fasad' ? [1 / 7, 1 / H] : vtyp === 'sten' ? [1 / 2.2, 1 / 2.2] : [1 / 1.1, 1 / 1.1];
   const tapet = mat('#ffffff', { map: vtex, glans: 0.92 });
+  // rum.vagg_sidor: enstaka väggar kan i stället visa en park, t.ex. { S: 'park' } i ett uterum vid ett hus.
+  const parkMat = Object.values(rum.vagg_sidor || {}).includes('park') ? new THREE.MeshBasicMaterial({ map: T.park(rum.bakgrund), fog: false }) : null;
   const pan = mat('#ffffff', { map: T.panel(rum.panel || '#5a3b22'), glans: 0.55 });
   const taklistMat = mat('#3a2412');
   if (vtyp === 'tapet' || vtyp === 'puts' || vtyp === 'fasad') { ytor.vagg = tapet; ytor.vaggTyp = vtyp; ytor.H = H; }
@@ -43,6 +45,9 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
       bredd: h.bredd ?? DORR_HAL_BREDD,
       hojd: Math.min(H - 0.05, h.hojd ?? DORR_HAL_HOJD),
     }));
+    const arPark = !!parkMat && rum.vagg_sidor[id] === 'park';
+    const vaggMat = arPark ? parkMat : tapet;
+    const [su, sv] = arPark ? [1 / 7, 1 / H] : vskala;
     const vaggGrupp = new THREE.Group();
     vaggGrupp.position.set(x, 0, z);
     vaggGrupp.rotation.y = ry;
@@ -52,21 +57,21 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
     // 1. Tapet-/väggdelar runt eventuella dörrhål
     for (const [a, b] of friaSegment(-L / 2, L / 2, halIntervall)) {
       const sw = b - a;
-      const geo = uvRekt(new THREE.PlaneGeometry(sw, H), a + L / 2, b + L / 2, 0, H, vskala[0], vskala[1]);
-      const m = new THREE.Mesh(geo, tapet);
+      const geo = uvRekt(new THREE.PlaneGeometry(sw, H), a + L / 2, b + L / 2, 0, H, su, sv);
+      const m = new THREE.Mesh(geo, vaggMat);
       m.position.set((a + b) / 2, H / 2, 0);
       vaggGrupp.add(m);
-      (ytor.vaggar ||= []).push(m);
+      if (!arPark) (ytor.vaggar ||= []).push(m);
     }
     for (const h of hal) {
       const oh = H - h.hojd;
       if (oh > 0.02) {
         const a = h.u - h.bredd / 2, b = h.u + h.bredd / 2;
-        const geo = uvRekt(new THREE.PlaneGeometry(b - a, oh), a + L / 2, b + L / 2, h.hojd, H, vskala[0], vskala[1]);
-        const m = new THREE.Mesh(geo, tapet);
+        const geo = uvRekt(new THREE.PlaneGeometry(b - a, oh), a + L / 2, b + L / 2, h.hojd, H, su, sv);
+        const m = new THREE.Mesh(geo, vaggMat);
         m.position.set(h.u, h.hojd + oh / 2, 0);
         vaggGrupp.add(m);
-        (ytor.vaggar ||= []).push(m);
+        if (!arPark) (ytor.vaggar ||= []).push(m);
       }
     }
 

@@ -1,7 +1,9 @@
 // Tidslinje: lägg tidskorten på rätt persons tidslinje. Motorn räknar gångtiderna mellan platserna,
-// visar när någon skulle behöva vara på två ställen samtidigt, och låter spelaren pröva varje person mot brottstiden.
+// visar när någon skulle behöva vara på två ställen samtidigt, och låter spelaren pröva varje person mot brottstiden: spelaren svarar själv ”hann” eller ”hann inte”, sedan
+// räknar motorn. En felbedömning kostar poäng.
 import { har, fyndMap, personMap } from '../motor/fall.js';
 import { vagTill, pekarText } from '../motor/vagledning.js';
+import { aktuellPoang, gissningKostnad, noteraFelsvar } from '../motor/poang.js';
 import { esc, medaljong, kartaIkon, klockaIkon, $, $$ } from '../vyer/gemensamt.js';
 
 /** "22.40" → minuter efter midnatt. Timmar före 12 räknas som efter midnatt (natten). */
@@ -78,7 +80,8 @@ export function rendera(sida, m, ctx) {
   const plats = (id) => p.platser?.[id] || id;
   const A = minuter(p.fran || '22.00'), B = minuter(p.till || '23.30');
   const pos = (t) => Math.max(0, Math.min(100, ((t - A) / (B - A)) * 100));
-  let vald = null, besked = null;
+  let vald = null, besked = null, bedoms = null; // bedoms = personen spelaren just nu ska bedöma
+  const kostnad = gissningKostnad(f);
   const brottKant = () => (p.brott?.kraver || []).every((id) => har(st, id));
 
   function bana(pid) {
@@ -124,8 +127,10 @@ export function rendera(sida, m, ctx) {
     let provKnapp = '';
     if (prov && p.brott) {
       const dar = esc(p.brott.fraga || 'på brottsplatsen'); // t.ex. ”i biblioteket”
-      if (provat) provKnapp = `<p class="tl-prov ${provat === 'mojlig' ? 'mojlig' : 'omojlig'}">${provat === 'mojlig' ? `✓ Det går ihop: personen kan ha varit ${dar}.` : `✗ Omöjligt: personen kan inte ha varit ${dar}.`}</p>`;
+      if (provat) provKnapp = `<p class="tl-prov ${provat === 'mojlig' ? 'mojlig' : 'omojlig'}">${provat === 'mojlig' ? `✓ Det går ihop: personen kan ha varit ${dar}.` : `✗ Omöjligt: personen kan inte ha varit ${dar}.`}</p>` + (st.felsvar?.[`${m.id}:${pid}`]?.length ? `<p class="tl-miss">Du bedömde fel${kostnad ? `: −${kostnad} poäng` : ''}.</p>` : '');
       else if (!brottKant()) provKnapp = `<p class="jf-okand">Fastställ brottstiden först (fliken Slutsatser), sedan kan du pröva varje person mot den.</p>`;
+      else if (bedoms === pid) provKnapp = `<div class="tl-bedom"><p><strong>Kan ${esc(pers[pid]?.namn || pid)} ha varit ${dar} ${esc(p.brott.fran)}–${esc(p.brott.till)}?</strong> Räkna på gångtiderna.${kostnad ? ` Fel kostar ${kostnad} poäng – du har ${aktuellPoang(f, st)} av 100.` : ''}</p>
+        <div class="knapprad"><button class="knapp liten massing" data-bedom="mojlig">Ja, hann dit</button><button class="knapp liten massing" data-bedom="omojlig">Nej, hann inte</button></div></div>`;
       else provKnapp = `<button class="knapp liten sekundar tl-provknapp" data-prova="${pid}">Pröva: ${esc(p.brott.fraga || 'vid brottsplatsen')} ${esc(p.brott.fran)}–${esc(p.brott.till)}?</button>`;
     }
     const pp = pers[pid] || { namn: pid };
@@ -165,6 +170,7 @@ export function rendera(sida, m, ctx) {
     $$('[data-lagg]', sida).forEach((b) => b.onclick = (e) => { e.stopPropagation(); lagg(b.dataset.lagg); });
     $$('[data-invand]', sida).forEach((b) => b.onclick = () => invand(b.dataset.invand));
     $$('[data-prova]', sida).forEach((b) => b.onclick = () => prova(b.dataset.prova));
+    $$('[data-bedom]', sida).forEach((b) => b.onclick = () => bedom(bedoms, b.dataset.bedom));
   }
   function behall(fn) { const y = sida.scrollTop; fn(); rita(); sida.scrollTop = y; }
   function lagg(pid) {
@@ -188,14 +194,25 @@ export function rendera(sida, m, ctx) {
     });
   }
   function prova(pid) {
-    const pr = p.prov.find((x) => x.person === pid);
     const ids = ms.placerade.filter((id) => kortMap[id]?.person === pid);
     const saknas = (p.kort || []).filter((k) => k.person === pid && k.typ !== 'pastaende' && !ids.includes(k.id));
     behall(() => {
       if (saknas.length) { besked = { ok: false, text: `Lägg först alla uppgifter om ${pers[pid]?.namn} från oberoende källor på tidslinjen${saknas.some((k) => !har(st, k.id)) ? ' – en del har du inte hittat än' : ''}.` }; return; }
+      besked = null;
+      bedoms = pid;
+    });
+  }
+  function bedom(pid, svar) {
+    const pr = p.prov.find((x) => x.person === pid);
+    if (!pr || ms.prov[pid]) return;
+    const ids = ms.placerade.filter((id) => kortMap[id]?.person === pid);
+    behall(() => {
       const r = analysera(p, ids, { hypotes: p.brott });
+      bedoms = null;
       ms.prov[pid] = r.mojlig ? 'mojlig' : 'omojlig';
-      besked = { ok: true, text: (r.mojlig ? pr.text_mojlig : pr.text_omojlig) || (r.mojlig ? 'Det går ihop.' : 'Omöjligt.') };
+      const ratt = svar === ms.prov[pid];
+      if (!ratt) noteraFelsvar(st, `${m.id}:${pid}`, svar);
+      besked = { ok: ratt, text: (ratt ? 'Rätt räknat. ' : `Fel bedömning.${kostnad ? ` −${kostnad} poäng.` : ''} `) + ((r.mojlig ? pr.text_mojlig : pr.text_omojlig) || (r.mojlig ? 'Det går ihop.' : 'Omöjligt.')) };
       ctx.spara();
       if (pr.ger_fynd && !st.fynd.includes(pr.ger_fynd)) ctx.geFynd(pr.ger_fynd);
     });

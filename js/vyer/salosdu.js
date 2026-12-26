@@ -4,7 +4,7 @@ import { esc, modal, lampa } from './gemensamt.js';
 export const STEG = [
   ['🔍', 'Undersök', 'Gå runt och tryck på allt som har ett ! ovanför – föremål, papper och personer. Det viktiga skrivs in i anteckningsboken, och räknaren Fynd visar hur mycket som är kvar.'],
   ['📖', 'Läs fynden', 'Leta efter det som inte går ihop: tider, vem som kunde vara var, vem som kunde komma åt vad – och vem som säger emot sig själv eller någon annan.'],
-  ['🧩', 'Koppla ihop i boken', 'Lös fallets pussel i anteckningsboken om det har ett (förhör, bilder, tidslinje …) och svara på frågorna under Slutsatser. De tar dig steg för steg.'],
+  ['🧩', 'Koppla ihop i boken', 'Lös fallets pussel i anteckningsboken om det har ett (förhör, bilder, tidslinje …) och svara på frågorna under Slutsatser. Gissa inte: fel svar kostar 10 poäng (utom i första fallet).'],
   ['⚖️', 'Anklaga', 'Välj den skyldige – och gärna upp till tre fynd som bevis: rätt bevis ger ett extra förstoringsglas. Kan du utesluta alla andra? Då är du säker. Du har två försök.'],
 ];
 

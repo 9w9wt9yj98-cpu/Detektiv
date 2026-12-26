@@ -14,7 +14,7 @@ fall = {"id": "kvart-i-elva", "version": 1,
    "uppskattad_tid_min": [15, 20], "svarighet": 3, "karnmekanik": "tidslinje", "bimekaniker": ["scen", "dokument"], "twist": None, "kraver_rang": 0,
    "accentfarg": "#2a3a5a", "omslag": "bilder/fall5/urmakeriet.jpg", "mal": "Ta reda på vem som stal kronometern Polaris", "handledning_mal": "monter"},
  "intro": {"rubrik": "Österlånggatan, Stockholm. En snönatt i december 1897.",
-   "text": "Snön har fallit hela kvällen över Gamla stan. Strax efter elva bultar nattväktaren på hos polisen: Fältskogs urmakeri har haft inbrott. Fönsterluckan mot gränden är uppbruten, och ur glasmontern är kronometern Polaris borta – urmakare Fältskogs mästerverk, värt mer än ett hus på Söder.\n\nÖverkonstapel August Strand möter dig i den kalla butiken. ”Konstigt inbrott”, säger han och pekar med blyertspennan. ”Luckan är bruten – men montern är öppnad med nyckel, utan en repa. Och väggklockan där på golvet stannade när den föll.”\n\n”Det här är en fråga om minuter. Ta reda på när det hände, vem som kan ha varit här just då – och vem som bara säger det.”",
+   "text": "Snön har fallit hela kvällen över Gamla stan. Strax efter elva bultar nattväktaren på hos polisen: Fältskogs urmakeri har haft inbrott. Fönsterluckan mot gränden är uppbruten, och ur glasmontern är kronometern Polaris borta – urmakare Fältskogs mästerverk, värt mer än ett hus på Söder.\n\nÖverkonstapel August Strand möter dig i den kalla butiken. ”Konstigt inbrott”, säger han och pekar med blyertspennan. ”Luckan är bruten – men på montern finns inte en repa. Och väggklockan där på golvet stannade när den föll.”\n\n”Det här är en fråga om minuter. Ta reda på när det hände, vem som kan ha varit här just då – och vem som bara säger det.”",
    "uppdrag": "Vem stal kronometern – och hur hann tjuven?", "bild": "bilder/fall5/urmakeriet.jpg", "berattare": "Överkonstapel August Strand"},
  "personer": [
    {"id": "faltskog", "namn": "Johan Fältskog", "roll": "Urmakare, ägare av butiken", "misstankt": T, "beskrivning": "Kom direkt från sin dotters bröllopsmiddag, fortfarande i frack."},
@@ -35,21 +35,21 @@ urmakeriet = {"id": "urmakeriet", "namn": "Urmakeriet", "mekanik": "scen", "payl
   "objekt": [
     obj("matta", "matta", [0.6, 0, 0.8], storlek=[1.6, 2.2], kollision=False),
     obj("monter", "monter", [0.3, 0, -0.5], tom=True, interaktiv=ia("Glasmontern",
-        "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. Det här låset har öppnats med nyckel. På sammetsbädden står Polaris stativ tomt.", "f-monter")),
+        "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. På sammetsbädden står Polaris stativ tomt.", "f-monter")),
     obj("insno", "snodriva", [-1.2, 0, -1.9], storlek=[0.8, 0.42], hojd=0.03),
     obj("lucka", "lucka", [-1.2, 0, -2.19], interaktiv=ia("Fönsterluckan",
         "Luckan mot gränden är uppbruten utifrån med ett järn – träet är splittrat kring regeln, och snö har blåst in över golvet. Den som kom in här klättrade över fönsterbänken.", "f-luckan")),
     obj("vaggur", "vaggur", [-0.4, 0, -2.19], krossad=True, tid=[10, 47], interaktiv=ia("Den krossade väggklockan",
-        "Väggklockan har slitits ned från sin krok bredvid fönstret – troligen i brådskan när tjuven klättrade ut – och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”", "f-klockan")),
+        "Väggklockan har slitits ned från sin krok bredvid fönstret och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”", "f-klockan")),
     obj("krok", "skylt", [-0.4, 1.95, -2.185], text="⌀", storlek=[0.08, 0.08], textstorlek=40),
     obj("bank", "arbetsbank", [-2.15, 0, 0.6], rot=90, bredd=1.6, styrka=1.6),
     obj("span", "span", [-0.5, 0, -0.4], yta=[2.6, 3.0], antal=150, interaktiv=ia("Spånen på golvet",
-        "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. Ekspån luktar gott och fastnar i allt – i sulor, i byxuppslag, i rockar.”", "f-ekspan-golv")),
+        "Golvet är strött med ljusa ekspån, från arbetsbänken och fram till montern och fönstret. Fältskog: ”Mot halkan, när kunderna drar in snö. De fastnar i allt. Runt bänken och montern sopade jag ut de gamla och strödde nytt när jag hade stängt klockan sex.”", "f-ekspan-golv")),
     obj("handske", "handske", [1.4, 0, 1.55], rot=30, farg="#6a6070", interaktiv=ia("En handske",
         "En damhandske i grå mocka, med ett broderat L, ligger innanför dörren. Den är torr – ingen snö har smält på den.", "f-handske")),
     obj("disk", "skank", [1.6, 0, 0.3], rot=-90, storlek=[1.4, 0.95, 0.5], modell={"fil": "modeller/gothic_commode_01.glb", "passa": "box"}),
     obj("kassabok", "liggare", [1.6, 0.95, 0.1], rot=-90, interaktiv=ia("Kassaboken",
-        "Dagens sista anteckningar i Fältskogs prydliga stil: ”Kl. 16.20 Hr Berg, ny fjäder 3 kr. Kl. 17.00 Fru Lindh, lagning av armbandsur, 2 kr. Stängt 18.00.”", "f-lindh-kassabok")),
+        "Dagens sista anteckningar i Fältskogs prydliga stil: ”Kl. 16.20 Hr Berg, ny fjäder 3 kr. Kl. 17.00 Fru Lindh, lagning av damur, 2 kr. Stängt 18.00.”", "f-lindh-kassabok")),
     obj("bok", "anteckningsbok", [1.6, 0.95, 0.65], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
     obj("urhylla", "urhylla", [1.2, 0, -2.19], bredd=1.6),
     obj("pendyl", "vaggur", [-2.49, 1.2, -1.2], rot=90, tid=[11, 52], farg="#3a2412"),
@@ -73,7 +73,7 @@ gatan = {"id": "gatan", "namn": "Österlånggatan", "mekanik": "scen", "payload"
     obj("skylt", "skylt", [-2.085, 2.65, 1.0], rot=90, text="J. FÄLTSKOG · URMAKARE", storlek=[1.3, 0.24], textstorlek=40, grund="#2a1a0e", farg="#e8c878"),
     obj("vaktaren", "person", [0.6, 0, 1.2], rot=200, rock="#2a3040", har="#5a4a3a", hatt="hatt", hattfarg="#1a1a1e", skagg=True, seed=2,
         interaktiv=ia("Nattväktare Holm", "Holm stampar av sig snön. ”Jag går samma runda varje natt, och jag känner på varenda lucka. Klockan tio var allt i ordning hos Fältskog. Halv elva också – jag minns att Storkyrkan slog medan jag stod här. Men klockan elva hängde luckan och slängde. Då slog jag larm.”", "f-vaktaren")),
-    obj("ekdahl", "person", [1.75, 0, -1.4], rot=-100, kon="k", rock="#4a3a4a", har="#b0a8a0", hatt="sjalett", hattfarg="#e8e0d0", seed=1,
+    obj("ekdahl", "person", [1.75, 0, -1.4], rot=-100, kon="k", kjol="lang", rock="#4a3a4a", har="#b0a8a0", hatt="sjalett", hattfarg="#e8e0d0", seed=1,
         interaktiv=ia("Fru Ekdahl", "Fru Ekdahl har en sjal över nattlinnet. ”Jag bor vägg i vägg. Jag låg och läste när Storkyrkan slog tre kvart – och strax efter, inte mer än en minut eller två, kom en skräll inifrån urmakeriet, som när något stort faller i golvet. Sedan var det tyst.”", "f-grannen")),
     obj("karl", "person", [-0.8, 0, -0.6], rot=120, rock="#3a3020", byxor="#2a2a24", har="#8a5a2a", hatt="mossa", hattfarg="#2a2a24", seed=3,
         interaktiv=ia("Karl Ek, gesäll", "Karl luktar punsch och ser inte på dig. ”Nyckeln? Den har jag här, i västfickan – den har inte lämnat mig. Jag satt på Den Gyldene Freden hela kvällen, från tio till halv tolv. Fråga vem som helst.”", material=["k-karl-pastar"])),
@@ -105,8 +105,8 @@ polis = {"id": "poliskammaren", "namn": "Poliskammaren", "mekanik": "scen", "las
     obj("karta", "tavelkarta", [0.2, 1.55, -1.89], storlek=[1.2, 0.8], textstorlek=19,
         text="GÅNGTIDER (minuter)  –  uppmätta av polisen\n\nGillets hus – urmakeriet ........ 6\nGillets hus – Rapps hem ......... 15\nUrmakeriet – Rapps hem .......... 18\nFreden – urmakeriet .............. 4\nFreden – pantlånekontoret ........ 16\nPantlånekontoret – urmakeriet ... 20\nGrand Hôtel – urmakeriet ......... 12\nSlussen – urmakeriet .............. 5",
         interaktiv=ia("Kartan med gångtider", "Strand har nålat upp en karta över Stockholm. ”Jag har låtit konstaplarna gå sträckorna i natt, i snön, i rask takt”, säger han. ”Tiderna stämmer – snabbare än så går ingen.” Nu kan du lägga upp tidslinjen i anteckningsboken.", "f-gangtider")),
-    obj("lindh", "person", [-1.4, 0, 0.4], rot=60, kon="k", rock="#8a8a90", har="#6a4a2a", hatt="hatt", hattfarg="#4a3a4a", seed=2,
-        interaktiv=ia("Fru Lindh", "Fru Lindh är upprörd. ”Er konstapel hämtade mig mitt i natten – för en handske! Ja, den är min. Jag var hos Fältskog klockan fem med mitt armbandsur och måste ha tappat den då. I kväll var jag hos min syster vid Slussen och åkte spårvagn hem. Nyckel? Till en monter? Vad skulle jag med en sådan till?”", "f-lindh-utsaga")),
+    obj("lindh", "person", [-1.4, 0, 0.4], rot=60, kon="k", kjol="lang", rock="#8a8a90", har="#6a4a2a", hatt="hatt", hattfarg="#4a3a4a", seed=2,
+        interaktiv=ia("Fru Lindh", "Fru Lindh är upprörd. ”Er konstapel hämtade mig mitt i natten – för en handske! Ja, den är min. Jag var hos Fältskog klockan fem med mitt damur och måste ha tappat den då. I kväll var jag hos min syster vid Slussen och åkte spårvagn hem. Nyckel? Till en monter? Vad skulle jag med en sådan till?”", "f-lindh-utsaga")),
     obj("strand", "person", [1.4, 0, 0.2], rot=-70, rock="#1e2433", har="#4a3a2a", hatt="mossa", hattfarg="#1e2433", seed=0, skagg=True,
         interaktiv=ia("Överkonstapel Strand", "”Allt jag har fått in i kväll ligger på bordet”, säger Strand. ”Liggare, intyg, protokoll. Vissa säger sanningen, några ljuger – men gångtiderna ljuger aldrig.”")),
     obj("pulpet", "pulpet", [1.7, 0, -1.4], rot=-30),
@@ -136,7 +136,7 @@ rapp = {"id": "rapps-hem", "namn": "Rapps kök", "mekanik": "scen", "last_upp_av
         "Rapps vinterrock hänger på kroken, ännu fuktig av snö. I rockuppslagen och i fickans söm sitter ljusa, färska ekspån.", "f-ekspan-rapp")),
     obj("rapp", "person", [0.9, 0, 0.6], rot=-140, rock="#3a3028", byxor="#2a2a24", har="#9a9086", skagg=True, seed=1,
         interaktiv=ia("Anders Rapp", "Rapp står vid köksbordet. ”Gillesmötet slutade halv elva och jag gick raka vägen hem, som alltid. Jag var hemma kvart i elva. Fältskogs butik? Där har jag inte satt min fot på sex år. Han stal Polaris från mig en gång – nu har någon stulit den från honom. Det kallar jag rättvisa.”", "f-rapp-ej-butik", ["k-rapp-pastar"])),
-    obj("hilma", "person", [-0.6, 0, -0.9], rot=30, kon="k", rock="#5a3a3a", har="#7a6a5a", forklade=True, seed=3,
+    obj("hilma", "person", [-0.6, 0, -0.9], rot=30, kon="k", kjol="lang", rock="#5a3a3a", har="#7a6a5a", forklade=True, seed=3,
         interaktiv=ia("Hilma Rapp", "Hilma ser på sin man och sedan på dig. ”Han kom hem fem över elva. Köksuret hade just slagit elva när jag lade in ved, och när han stod i dörren tittade jag på det: fem över. Varför skulle jag säga något annat?”", material=["k-rapp-hem"])),
     obj("hylla", "hylla", [1.99, 1.5, 0.9], rot=-90),
     obj("lampa", "oljelampa", [0.4, 0.76, -0.75], ljus=True, styrka=2.0, modell={"fil": "modeller/vintage_oil_lamp.glb", "passa": "skala", "skala": 0.7, "glas": ["vintage_oil_lamp_glass"]}),
@@ -150,7 +150,7 @@ tidslinje = {"id": "tidslinjen", "namn": "Tidslinjen", "mekanik": "tidslinje", "
   "last_text": "Utan gångtider går det inte att räkna. Strand har en karta på poliskammaren.",
   "payload": {
   "kort_instruktion": "Lägg tidskorten på rätt person och pröva var och en mot brottstiden.",
-  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd kan du pröva varje person mot den. Fel kostar ingenting.",
+  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd avgör du själv om personen hann eller inte. Att lägga ett kort fel kostar ingenting, men en felbedömning kostar 10 poäng.",
   "fran": "22.00", "till": "23.30", "lucka_min": 15,
   "personer": ["faltskog", "karl", "rapp", "lindh"],
   "platser": {"urmakeriet": "urmakeriet", "grand": "Grand Hôtel", "freden": "Den Gyldene Freden", "pant": "pantlånekontoret", "gillet": "gillets hus", "rapp_hem": "Rapps hem", "sparvagn": "Slussen (spårvagnen)"},
@@ -181,12 +181,12 @@ tidslinje = {"id": "tidslinjen", "namn": "Tidslinjen", "mekanik": "tidslinje", "
 fall["moment"] = [urmakeriet, gatan, polis, rapp, tidslinje]
 
 fall["fynd"] = [
-  {"id": "f-monter", "titel": "Montern öppnad med nyckel", "ikon": "🔑", "typ": "nyckel", "text": "Monterns lås är öppnat utan en repa – med nyckel. Polaris är borta."},
-  {"id": "f-luckan", "titel": "Luckan bruten utifrån", "ikon": "🪵", "typ": "bakgrund", "text": "Fönsterluckan mot gränden är uppbruten med ett järn. Tjuven klättrade in den vägen."},
+  {"id": "f-monter", "titel": "Monterns lås", "ikon": "🔑", "typ": "nyckel", "text": "Monterns lås är öppnat, utan en repa och utan märke efter dyrk. Polaris är borta."},
+  {"id": "f-luckan", "titel": "Luckan bruten utifrån", "ikon": "🪵", "typ": "bakgrund", "text": "Fönsterluckan mot gränden är uppbruten med ett järn."},
   {"id": "f-klockan", "titel": "Klockan stannade 22.47", "ikon": "🕰️", "typ": "nyckel", "text": "Väggklockan, som gick på sekunden, slets ned och stannade på 22.47."},
-  {"id": "f-ekspan-golv", "titel": "Ekspån i verkstaden", "ikon": "🪵", "typ": "stod", "text": "Fältskog strör ekspån på golvet mot halka. De fastnar i sulor, uppslag och rockar."},
+  {"id": "f-ekspan-golv", "titel": "Ekspån i verkstaden", "ikon": "🪵", "typ": "stod", "text": "Fältskog strör ekspån på golvet mot halka. Kl. 18, efter stängning, strödde han nya runt bänken och montern."},
   {"id": "f-handske", "titel": "Fru Lindhs handske", "ikon": "🧤", "typ": "avledande", "galler": ["lindh"], "text": "En grå mockahandske med broderat L låg innanför dörren – torr, utan smält snö.", "forklaring": "Fru Lindh tappade den vid sitt besök kl. 17.00. Den var torr – den kom inte in med någon i snöyran i natt."},
-  {"id": "f-lindh-kassabok", "titel": "Fru Lindh i kassaboken", "ikon": "📒", "typ": "bakgrund", "galler": ["lindh"], "text": "Kassaboken: fru Lindh var i butiken kl. 17.00 med sitt armbandsur. Butiken stängde 18.00."},
+  {"id": "f-lindh-kassabok", "titel": "Fru Lindh i kassaboken", "ikon": "📒", "typ": "bakgrund", "galler": ["lindh"], "text": "Kassaboken: fru Lindh var i butiken kl. 17.00 med sitt damur. Butiken stängde 18.00."},
   {"id": "f-nyckelinnehavare", "titel": "Tre nycklar", "ikon": "🗝️", "typ": "nyckel", "galler": ["faltskog", "karl", "rapp"], "text": "Nyckel till montern har bara Fältskog, gesällen Karl Ek och förre kompanjonen Rapp. Låset byttes aldrig."},
   {"id": "f-vaktaren", "titel": "Väktarens rundor", "ikon": "🏮", "typ": "nyckel", "text": "Nattväktaren: luckan var hel kl. 22.00 och 22.30, men uppbruten kl. 23.00."},
   {"id": "f-grannen", "titel": "Skrällen efter tre kvart", "ikon": "🔔", "typ": "nyckel", "text": "Fru Ekdahl hörde en skräll inifrån urmakeriet en minut eller två efter att Storkyrkan slagit tre kvart – strax efter 22.45."},
@@ -194,7 +194,7 @@ fall["fynd"] = [
   {"id": "f-lindh-utsaga", "titel": "Fru Lindhs kväll", "ikon": "🗣️", "typ": "bakgrund", "galler": ["lindh"], "text": "Fru Lindh: var i butiken kl. 17, åkte spårvagn hem från Slussen i kväll. Har ingen nyckel."},
   {"id": "f-motiv", "titel": "Ritningen till Polaris", "ikon": "📐", "typ": "stod", "galler": ["rapp"], "text": "Polaris konstruerades av Rapp och Fältskog tillsammans. Rapp har strukit över Fältskogs namn."},
   {"id": "f-kokur", "titel": "Köksuret går rätt", "ikon": "⏰", "typ": "stod", "galler": ["rapp"], "text": "Köksuret hos Rapps går på minuten rätt."},
-  {"id": "f-ekspan-rapp", "titel": "Spån i Rapps rock", "ikon": "🧥", "typ": "nyckel", "galler": ["rapp"], "text": "I Rapps fuktiga rockuppslag sitter färska ekspån – samma sort som på Fältskogs verkstadsgolv."},
+  {"id": "f-ekspan-rapp", "titel": "Spån i Rapps rock", "ikon": "🧥", "typ": "nyckel", "galler": ["rapp"], "text": "I uppslagen på Rapps fuktiga vinterrock sitter ljusa, färska ekspån."},
   {"id": "f-rapp-ej-butik", "titel": "”Inte på sex år”", "ikon": "🗣️", "typ": "stod", "galler": ["rapp"], "text": "Rapp säger att han inte har satt sin fot i Fältskogs butik på sex år."},
   {"id": "f-brottstid", "titel": "Brottstiden 22.45–22.47", "ikon": "⏱️", "typ": "nyckel", "text": "Väktaren, grannen och den stannade klockan pekar på samma tid: inbrottet skedde 22.45–22.47."},
   {"id": "f-bara-nyckel", "titel": "Bara en nyckelinnehavare", "ikon": "🗝️", "typ": "nyckel", "galler": ["lindh"], "text": "Luckan kan vem som helst bryta upp, men montern öppnades med nyckel. Bara Fältskog, Karl Ek och Rapp kan ha gjort det."},
@@ -208,32 +208,35 @@ fall["fynd"] = [
 
 fall["slutsatser"] = [
   {"id": "s-tid", "kraver": ["f-vaktaren", "f-grannen", "f-klockan"], "ger_fynd": "f-brottstid", "fraga": "När skedde inbrottet?", "alternativ": [
-    {"text": "Strax efter 22.45 – väggklockan stannade på 22.47.", "ratt": True},
-    {"text": "Mellan 22.00 och 22.30, innan väktarens andra runda.", "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."},
-    {"text": "Efter 23.00, strax efter att nattväktaren slagit larm.", "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."},
-    {"text": "Det går inte att avgöra – klockan kan ha ställts om.", "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag. Tre oberoende källor säger samma sak."}],
+    {"text": "Strax efter kvart i elva.", "ratt": True},
+    {"text": "Mellan tio och halv elva, före väktarens andra runda.", "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."},
+    {"text": "Efter klockan elva, när väktaren slagit larm.", "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."},
+    {"text": "Det går inte att avgöra – klockan kan ha ställts om.", "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag."}],
    "slutsats": "Väktaren (hel 22.30, bruten 23.00), grannen (skräll strax efter 22.45) och klockan (22.47) säger samma sak: inbrottet skedde 22.45–22.47. Brottstiden syns nu på tidslinjen."},
-  {"id": "s-nyckel", "kraver": ["f-monter", "f-nyckelinnehavare", "f-luckan"], "ger_fynd": "f-bara-nyckel", "fraga": "Luckan bröts upp, men montern öppnades med nyckel. Vem kan ha tagit kronometern?", "alternativ": [
-    {"text": "Vem som helst som lyckades bryta upp fönsterluckan.", "svar": "In kommer vem som helst – men monterns lås har inte en repa. Den som öppnade det hade nyckel."},
-    {"text": "Fru Lindh, vars handske låg innanför butiksdörren.", "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."},
-    {"text": "Bara en av de tre med nyckel: Fältskog, Karl eller Rapp.", "ratt": True}],
+  {"id": "s-nyckel", "kraver": ["f-monter", "f-nyckelinnehavare", "f-luckan"], "ger_fynd": "f-bara-nyckel", "fraga": "Luckan bröts upp, men monterns lås är orört. Vem kan ha tagit kronometern?", "alternativ": [
+    {"text": "Vem som helst som lyckades bryta upp fönsterluckan.", "svar": "In kommer vem som helst – men hur öppnade den montern utan att lämna en repa?"},
+    {"text": "Fru Lindh, vars handske låg innanför butiksdörren.", "svar": "Handsken förklarar inte hur montern öppnades utan en repa."},
+    {"text": "Någon av dem som har nyckel till montern.", "ratt": True}],
    "slutsats": "Bara de tre nyckelinnehavarna kan ha öppnat montern: Fältskog, Karl Ek och Rapp. Luckan bröts nog upp för att det skulle se ut som ett vanligt inbrott."},
   {"id": "s-karl", "kraver": ["f-karl-ljuger", "f-karl-omojlig"], "efter": ["s-tid"], "fraga": "Karl ljög om var han var. Betyder det att han är tjuven?", "alternativ": [
-    {"text": "Nej – kl. 22.40 var han 20 min bort och hann inte dit.", "ratt": True},
+    {"text": "Nej – han satt på Den Gyldene Freden hela kvällen.", "svar": "Det var just det han ljög om. Läs pantlåneliggaren."},
+    {"text": "Nej – han var någon annanstans, för långt bort.", "ratt": True},
     {"text": "Ja – den som ljuger om kvällen har något att dölja.", "svar": "Han hade något att dölja – men vad? Räkna på gångtiden från där han faktiskt var."}],
    "slutsats": "Karl ljög av skam för pantsättningen, inte för stölden. Han kan inte ha varit i butiken 22.45."},
-  {"id": "s-rapp", "kraver": ["f-rapp-lucka", "f-rapp-hinner"], "efter": ["s-tid"], "fraga": "Rapp kom hem 20 minuter senare än raka vägen. Vad räcker 20 minuter till?", "alternativ": [
-    {"text": "En långsam promenad i snön, vilket inte bevisar något.", "svar": "Kanske – men räkna på omvägen: gillet → urmakeriet → hem."},
-    {"text": "Omväg via butiken: 9 min extra gång plus 11 där.", "ratt": True},
-    {"text": "Han tog en droska och var hemma tidigare än han sade.", "svar": "Hustrun och köksuret säger 23.05 – inte tidigare."}],
-   "slutsats": "Omvägen via Österlånggatan tar 24 minuter i stället för 15. Med några minuter vid montern kommer man hem precis 23.05."},
+  {"id": "s-rapp", "kraver": ["f-rapp-lucka", "f-rapp-hinner", "f-gangtider"], "efter": ["s-tid"], "fraga": "Om Rapp tog vägen förbi urmakeriet: när måste han ha gått därifrån för att vara hemma 23.05?", "alternativ": [
+    {"text": "Strax efter halv elva.", "svar": "Hem är det 18 minuter. Då hade han varit hemma långt före elva."},
+    {"text": "Genast efter skrällen.", "ratt": True},
+    {"text": "När nattväktaren kom klockan elva.", "svar": "Hem är det 18 minuter. Räkna framåt från elva."}],
+   "slutsats": "Från urmakeriet är det 18 minuter hem. Den som kom hem 23.05 gick därifrån 22.47."},
   {"id": "s-span", "kraver": ["f-ekspan-golv", "f-ekspan-rapp", "f-rapp-ej-butik"], "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?", "alternativ": [
-    {"text": "Att han faktiskt var inne i Fältskogs verkstad i kväll.", "ratt": True},
-    {"text": "Ingenting – sådana ekspån finns lite varstans i staden.", "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"}],
-   "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."},
+    {"text": "Att den har varit i verkstaden i kväll.", "ratt": True},
+    {"text": "Att den var där i eftermiddags, före stängning.", "svar": "Runt montern ströddes nytt efter stängning. Spånen i rocken är färska."},
+    {"text": "Att den har hängt med sedan hans tid i verkstaden.", "svar": "Det är sex år sedan. Spånen är färska, och rocken är våt av kvällens snö."}],
+   "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."},
   {"id": "s-handske", "kraver": ["f-handske", "f-lindh-kassabok"], "fraga": "Varför låg fru Lindhs handske i butiken?", "alternativ": [
     {"text": "Hon tappade den när hon flydde efter inbrottet.", "svar": "Handsken var torr, och hon har ingen nyckel."},
-    {"text": "Hon tappade den vid sitt besök i butiken kl. 17.00.", "ratt": True}],
+    {"text": "Hon tappade den vid sitt besök på eftermiddagen.", "ratt": True},
+    {"text": "Hon tappade den på väg till spårvagnen i kväll.", "svar": "Handsken låg innanför dörren, och butiken stängde klockan sex."}],
    "slutsats": "Handsken är ett villospår: fru Lindh tappade den på eftermiddagen."},
 ]
 
@@ -247,13 +250,13 @@ fall["losning"] = {"skyldig": "rapp", "hur": "omvag",
     "lindh": "Har ingen nyckel, och satt på spårvagnen till Skanstull 22.40–22.52. Handsken tappade hon kl. 17."}}
 fall["anklagelse"] = {"hur_fraga": "Hur gick det till?", "hur_alternativ": [
     {"id": "dyrk", "text": "Tjuven tog sig in genom luckan och dyrkade upp montern"},
-    {"id": "omvag", "text": "En omväg från gillet: bröt luckan, använde gammal nyckel"},
+    {"id": "omvag", "text": "Tjuven bröt upp luckan men öppnade montern med egen nyckel"},
     {"id": "lanad", "text": "Tjuven lånade gesällens nyckel medan han satt på krogen"},
     {"id": "efter", "text": "Efter klockan elva, sedan nattväktaren gått sin runda"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-vaktaren", "f-grannen", "f-klockan", "f-monter"], "text": "Börja med två frågor: när skedde inbrottet, och hur öppnades montern? Tiden får du fram ur nattväktarens rundor, grannens skräll och den krossade klockan på golvet. Titta också noga på monterns lås."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-nyckelinnehavare", "f-monter", "f-gangtider", "f-brottstid"], "text": "Om montern öppnades med nyckel: vilka kan ha gjort det, och var befann de sig vid brottstiden? Lägg deras tidskort på tidslinjen och pröva var och en – heldragna kort väger tyngre än personens eget påstående."},
-  {"niva": 3, "kostnad": 50, "kraver": ["k-faltskog-grand", "k-karl-pant", "k-rapp-gillet", "k-rapp-hem", "f-ekspan-rapp"], "text": "Två av nyckelinnehavarna har vittnen eller papper som håller dem borta vid brottstiden – också den som ljög om krogen. Den tredje säger att han gick raka vägen hem, men hustrun och köksuret säger något annat. Vad räcker de extra minuterna till – och vad sitter i rocken på kroken?"}]
+  {"niva": 3, "kostnad": 50, "kraver": ["k-faltskog-grand", "k-karl-pant", "k-rapp-gillet", "k-rapp-hem", "f-ekspan-rapp"], "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har flest minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."}]
 fall["aterkoppling"] = {
   "ratt": "Rapp gav sig själv alibit ”kvart i elva”. Men den som går raka vägen kommer inte hem tjugo minuter för sent. De tjugo minuterna räckte precis till en omväg via Österlånggatan – och ekspånen följde med hem i rocken.",
   "efterord": "Polaris hittades i Rapps verkstadsskåp, inlindad i ett sämskskinn. ”Den var min”, sa han till Strand. ”Hälften av den, i alla fall.” Karl Ek fick tillbaka sin fars fickur – Fältskog löste ut det åt honom dagen efter. Och August Strand gick hem genom snön till sin hustru, som väntade deras första barn – en pojke som skulle döpas till Nils och en dag bli konstapel på Ekbacka.",

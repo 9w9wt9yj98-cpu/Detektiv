@@ -26,6 +26,8 @@ export async function laddaFall(id) {
 export function fyndMap(fall) { return Object.fromEntries(fall.fynd.map((f) => [f.id, f])); }
 export function personMap(fall) { return Object.fromEntries(fall.personer.map((p) => [p.id, p])); }
 export function arUpplast(moment, st) { return (moment.last_upp_av || []).every((id) => har(st, id)); }
+/** Ett föremål eller en person kan hålla inne med något: `interaktiv.kraver` = fynd/material som behövs först. */
+export function objektUpplast(def, st) { return [].concat(def.interaktiv?.kraver || []).every((id) => har(st, id)); }
 export function rumMoment(fall) { return fall.moment.filter((m) => m.mekanik === 'scen' && m.payload.visning === '3d'); }
 export function rutnatMoment(fall) { return fall.moment.filter((m) => m.mekanik === 'logikrutnat'); }
 export function fallTitel(fall) { return `Fall ${fall.nummer} – ${fall.meta.titel}`; }
@@ -64,7 +66,7 @@ export function kallor(fall) {
   const ut = {};
   for (const m of rumMoment(fall)) for (const o of m.payload.rum.objekt || []) {
     const g = objektGer(o);
-    for (const id of [...g.fynd, ...g.material]) (ut[id] ||= []).push({ rum: m.id, rumNamn: m.namn, rumI: rumI(m), rumTill: rumTill(m), objekt: o.id, objektNamn: o.interaktiv?.namn || o.id, person: o.typ === 'person', egen: arEgennamn(fall, o.interaktiv?.namn || o.id) });
+    for (const id of [...g.fynd, ...g.material]) (ut[id] ||= []).push({ rum: m.id, rumNamn: m.namn, rumI: rumI(m), rumTill: rumTill(m), objekt: o.id, objektNamn: o.interaktiv?.namn || o.id, person: o.typ === 'person', kraver: [].concat(o.interaktiv?.kraver || []), egen: arEgennamn(fall, o.interaktiv?.namn || o.id) });
   }
   Object.defineProperty(fall, '_kallor', { value: ut, enumerable: false });
   return ut;
@@ -75,11 +77,11 @@ export function har(st, id) { return st.fynd.includes(id) || (st.material || [])
 export function rakning(fall, st) {
   const k = kallor(fall);
   const perRum = {};
-  for (const m of rumMoment(fall)) perRum[m.id] = { namn: m.namn, i: rumI(m), total: 0, hittat: 0, upplast: arUpplast(m, st), moment: m };
+  for (const m of rumMoment(fall)) perRum[m.id] = { namn: m.namn, i: rumI(m), total: 0, hittat: 0, vantar: 0, upplast: arUpplast(m, st), moment: m };
   const sett = new Set();
   for (const [id, lista] of Object.entries(k)) {
     const hittad = har(st, id);
-    for (const rumId of new Set(lista.map((x) => x.rum))) { perRum[rumId].total++; if (hittad) perRum[rumId].hittat++; }
+    for (const rumId of new Set(lista.map((x) => x.rum))) { perRum[rumId].total++; if (hittad) perRum[rumId].hittat++; else if (lista.filter((x) => x.rum === rumId).every((x) => x.kraver.some((q) => !har(st, q)))) perRum[rumId].vantar++; }
     sett.add(id);
   }
   let total = 0, hittat = 0;

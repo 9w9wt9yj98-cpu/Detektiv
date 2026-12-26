@@ -831,3 +831,47 @@ Efter att en live-blindtestare spelade igenom *Klockan i observatoriet* i webbl�
   - *Samtliga fall:* utjämnade svarslängder och varierade positioner i `slutsatser` och `anklagelse.hur_alternativ` (utöver `blanda()` i motorn); `ankl-langst` minskades från `12/12` till `4/12` (enbart med 1–3 teckens marginal).
 - **Service worker:** bumpad till `detektiv-v66`.
 - **Verifiering:** `node --check` på samtliga ändrade JS-filer, `node verktyg/validera_fall.mjs` (12/12 giltiga), `node test/framkomlighet.mjs` (12/12 ✓), kontroll att ingen ledtråd innehåller gärningspersonens namn, Playwright (`STIL=vanlig TIDSFAKTOR=3`) genom samtliga 12 fall samt `fall12` i `verklig` stil (`UTAN_BILDER=1`) utan konsolfel, plus omtagen och visuellt kontrollerad `08_mobil_dokument.png`.
+
+## Svårare slutsatser och kostnad för felgissningar (december 2026) – Martins beslut 26 december
+
+Martin bad om högre svårighetsgrad, med poängavdrag för felgissningar. Beslutet ersätter ”Fel svar kostar inget” från vägledningen i oktober och tar vid där ”svårigheten höjs när spelet är klart i grunden” slutade.
+
+- **−10 poäng per felgissning** under Slutsatser (`GISSNING_KOSTNAD` i `js/motor/poang.js`). Två missar går bra; vid den tredje är poängen under 75 och ett förstoringsglas går förlorat. Fall 1 är övning (`meta.fria_gissningar`) och ger inget avdrag.
+- **Markera, sedan Svara.** Ett tryck på ett svar markerar det bara, så att ett feltryck i mobilen inte kostar poäng. Ett prövat fel svar stryks och kan inte kosta två gånger.
+- **Hann eller hann inte?** På tidslinjen (fall 5, 8 och 12) avgör spelaren själv om personen kan ha varit på brottsplatsen innan motorn räknar. En felbedömning kostar 10 poäng, men fyndet kommer ändå, så ingen kan fastna. Att lägga kort fel och att invända fel är fortfarande gratis.
+- **Slutsatserna pekar inte längre ut den skyldige** i fall 2, 4 och 6–12 (och en mening i fall 5). Frågan stängs, men vem det handlar om får spelaren själv lägga ihop. Fall 1 och 3 är oförändrade. Lösningar, skyldiga, fynd och ledtrådar är oförändrade.
+- **Sparade spel:** felen sparas i det nya fältet `felsvar` (det gamla `slutsatsFel` användes aldrig och är borttaget). Felgissningar från före uppdateringen kostar ingenting, och lösta fall behåller sina förstoringsglas. Upplösningen visar antalet felgissningar.
+
+### Fynden beskriver, spelaren drar slutsatsen (samma dag) – på Martins begäran
+
+Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på svaren med hjälp av ledtrådarna. Regler för alla fall, även nya:
+
+- **Ett fynd säger vad man ser, inte vad det betyder.** Titlar och texter som drog slutsatsen är omskrivna, till exempel *Montern öppnad med nyckel* → *Monterns lås*, *Bara Claes gick ner* → *Sunes natt bakom disken* och *Remsan … till höger* (syns nu bara på fotografierna).
+- **Rätt svar anger slutsatsen, inte beviset.** Förut stod beviset ofta i svaret, så att man kunde känna igen det i stället för att tänka.
+- **Minst tre svar på varje fråga.** Ofta är ett av dem rätt slutsats av fel skäl. Varje fel svar ska gå att motbevisa med något i fallet, och återkopplingen säger var man ska titta, inte vad svaret är.
+- **Ingen fråga får innehålla svaret på en annan.**
+- Nya eller utbytta frågor: fröken Nyqvist (fall 2), advokaten på plats 4 (fall 3), när tjuven måste ha gått (fall 5), hur fyren kunde lysa hela natten (fall 6), varför säcken föll fel (fall 7), snön i håret (fall 9) och Gerda Lilja i hytt 3 (fall 10).
+- Ledtrådarna 2 och 3 ställer frågor i stället för att lösa fallet.
+
+**Rättade sakfel** (blindtest och granskning): tiden för konduktörens bultning och signerade i stället för kvitterade notor (fall 2); glasen ställdes fram när alla satt (fall 3); golvet ströddes nytt efter stängning (fall 5); vädret när spelaren kommer (fall 6); översten trodde att ledningen brast, och klockorna är jämförda (fall 8); stewardens huvudnyckel och alibi (fall 10); Storms replik om solen i ett norrfönster (fall 11); vaktmästare Bloms rundor, gångtiden från verkstaden (dörren går genom räknekammaren), Ekströms väg förbi docenten, Klaras återkomst, molnskalan och korrekturet (fall 12).
+
+`verktyg/spelarvy.mjs` visar nu svaren i samma blandade ordning som spelet.
+
+**Blindtest i två omgångar:** sex fristående testare utan facit. Första omgången (fyra testare, alla tolv fall) och andra (två testare, alla tolv, efter omskrivningen) löste varje fall rätt med säkerhet 5 av 5. I första omgången hade bara fall 8 en fråga på den svåraste nivån, i andra fall 3, 6, 8, 11 och 12; efter omskrivningen kräver de flesta frågor i fall 2, 4, 5, 8, 11 och 12 att man kopplar ihop minst två saker. Andra omgången hittade en fråga utan entydigt svar (Gerda Lilja, fall 10) och några fel svar som inte gick att motbevisa; de är rättade men inte blindtestade på nytt. **Kvar:** fall 9 är fortfarande lättast, eftersom Sunes berättelse pekar ut vem som gick ner i källaren.
+
+### Fall 9: Sune håller inne med sitt vittnesmål (26 december 2026) – på Martins begäran
+
+- **Låst person:** Sune Lindberg berättar först när spelaren har visat att receptionsklockan gick rätt (fyndet *Klockan gick rätt*, som kräver både akten och klockboken). Han blev inte trodd 1968. Eftersom samma sak stod i hans gamla förhör är namnet nu överstruket i protokollet, och Nils Strands anteckning nämner inte längre initialerna. Spelaren kan misstänka rätt person tidigare, men måste lägga ihop flera papper.
+- **Ny möjlighet i motorn:** `interaktiv.kraver`, `last_text` och `upplast_text` på vilket föremål eller vilken person som helst. Lampans gratis tips och pekarna visar vägen till det som saknas, och validatorn kontrollerar att varje lås går att öppna.
+- **Rättat logikfel (från början):** direktören sa att klockan gick *före*. Då låstes dörren ännu tidigare, och det hjälpte inte Claes. Nu säger han att den gick *efter*, vilket är det som skulle ha räddat Claes historia.
+- **Övriga rättningar efter blindtesten:** bommen (fall 9), avtrycken krävs före dörrfrågan (fall 1), fru Ahls kedja (fall 2), Bertils beskrivning och vem som når glaset (fall 3), stegen och körschemat (fall 7), stewarden satt med ryggen åt hytt 3–5 (fall 10).
+- **Blindtest:** en fristående testare löste fallet (säkerhet 5 av 5), blev säker efter cirka 65 % av materialet i stället för cirka 40 % och förstod vad Sune ville ha. Rättningarna efter det testet är speltestade men inte blindtestade.
+
+### Skönhetsfel före sammanslagningen (26 december 2026) – godkänt av Martin (#47)
+
+- **Fall 12:** startvyn visar teleskopet, kroppen och motvikten i stället för en vägg. Gården vid portvaktsstugan är en vinterpark med järnstaket (`rum.vagg_sidor`, `T.park()`), och bara observatoriets egen vägg är fasad.
+- **Fotsida kjolar** (`kjol: "lang"`) för de åtta stående kvinnorna i fall 5 (1897), 8 (1912) och 12 (1906), i den verkliga stilen. Kvinnomodellens frisyr är fortfarande en page; en tidstypisk uppsättning kräver en ny modell.
+- **Kartan i mobilen:** när rumsnamnen inte får plats i läsbar storlek visas nummer, samma som i listan under.
+- **Fyndräknaren** på bokens ikon visar nu samma tal som ”Fynd x/y”.
+- **Text:** telefonsladden är avsliten (fall 8), så att det går ihop att samtalet bröts.
+- **Svårigheten** är lämnad som efter blindtesten: varje fall börjar med ett par lättare frågor och blir svårare, och Martin vill provspela först.

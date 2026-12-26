@@ -15,11 +15,11 @@ fall = {
    "uppskattad_tid_min": [10, 15], "svarighet": 2, "karnmekanik": "forhor", "bimekaniker": ["scen"], "twist": None, "kraver_rang": 0,
    "accentfarg": "#2e3a5a", "omslag": "bilder/fall2/sovvagnen.jpg", "mal": "Ta reda på vem som dödade grosshandlare Berg", "handledning_mal": "kroppen"},
  "intro": {"rubrik": "Nattåget Stockholm–Narvik. Februari 1934.",
-   "text": "Snöstormen har vräkt över Norrbotten hela natten. Du reser norrut med nattåget, och strax efter sex på morgonen bultar konduktör Lind på din dörr.\n\nGrosshandlare Anton Berg ligger död i kupé 3, med ett slag mot tinningen. Dörren mot korridoren var hakad med säkerhetskedjan inifrån – Lind fick klippa av kedjan för att komma in. Läkaren ombord bedömer att döden inträffade mellan klockan ett och två i natt.\n\nKriminalkonstapel Nils Strand, på väg till ett uppdrag i Narvik, står redan i kupédörren. ”Ett låst rum på ett tåg i full fart”, säger han. ”Någon här ombord vet mer än vad som har sagts hittills. Prata med dem – och lyssna efter det som inte går ihop.”",
+   "text": "Snöstormen har vräkt över Norrbotten hela natten. Du reser norrut med nattåget, och strax före halv sju på morgonen bultar konduktör Lind på din dörr.\n\nGrosshandlare Anton Berg ligger död i kupé 3, med ett slag mot tinningen. Dörren mot korridoren var hakad med säkerhetskedjan inifrån – Lind fick klippa av kedjan för att komma in. Läkaren ombord bedömer att döden inträffade mellan klockan ett och två i natt.\n\nKriminalkonstapel Nils Strand, på väg till ett uppdrag i Narvik, står redan i kupédörren. ”Ett låst rum på ett tåg i full fart”, säger han. ”Någon här ombord vet mer än vad som har sagts hittills. Prata med dem – och lyssna efter det som inte går ihop.”",
    "uppdrag": "Vem dödade grosshandlare Berg – och hur kom gärningspersonen ut ur kupén?", "bild": "bilder/fall2/sovvagnen.jpg", "berattare": "Kriminalkonstapel Nils Strand"},
  "personer": [
    {"id": "berg", "namn": "Anton Berg", "roll": "Grosshandlare, offret", "misstankt": False, "beskrivning": "Hård i affärer. Reste ensam i kupé 3."},
-   {"id": "ahl", "namn": "Margit Ahl", "roll": "Änka, kupé 2", "misstankt": T, "beskrivning": "Tystlåten, i sorgflor. Kupé 2 delar mellandörr med kupé 3."},
+   {"id": "ahl", "namn": "Margit Ahl", "roll": "Änka, kupé 2", "misstankt": T, "beskrivning": "Tystlåten, i sorgflor."},
    {"id": "sundin", "namn": "Erik Sundin", "roll": "Handelsresande, kupé 4", "misstankt": T, "beskrivning": "Pratsam försäljare och inbiten kortspelare."},
    {"id": "nyqvist", "namn": "Ingrid Nyqvist", "roll": "Lärarinna, kupé 5", "misstankt": T, "beskrivning": "Noggrann och vaken. Vet alltid vad klockan är."},
    {"id": "lind", "namn": "Lind", "roll": "Konduktör", "misstankt": T, "beskrivning": "Har huvudnyckel till alla kupéer. Var ute på perrongen i Boden."},
@@ -40,7 +40,7 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
         "Fönstret är fastfruset. Isen sitter obruten i alla fogar, och snön ligger orörd mot glaset. Det här fönstret har inte öppnats i natt – det går inte ens att rubba.", "f-fonster-is")),
     obj("koj", "koj", [0.85, 0, -0.45], langd=1.82),
     obj("kroppen", "taeckt", [0.85, 0.55, -0.45], interaktiv=ia("Grosshandlare Berg",
-        "Anton Berg ligger under en filt på kojen – Lind fann honom på golvet, och doktorn har lagt upp honom. Ett hårt slag mot vänster tinning. Doktor Wiklund, som reser i andra vagnen, har skrivit på en lapp: ”Döden inträffade mellan kl. 01.00 och 02.00. Slaget kommer från ett tungt föremål, inte från ett fall. Inga tecken på kamp.”", "f-dodstid")),
+        "Anton Berg ligger under en filt på kojen – Lind fann honom på golvet, och doktorn har lagt upp honom. Ett hårt slag mot vänster tinning. Doktor Wiklund, som reser i andra vagnen, har skrivit på en lapp: ”Döden inträffade mellan kl. 01.00 och 02.00. Slaget kommer från ett tungt föremål, inte från ett fall. Han föll där han stod. Inga tecken på kamp.”", "f-dodstid")),
     obj("bord", "bord", [-0.62, 0, -1.3], storlek=[0.7, 0.7, 0.42], modell={"fil": "modeller/classic_nightstand_01.glb", "passa": "box"}),
     obj("planboken", "papper", [-0.78, 0.7, -1.32], antal=2, interaktiv=ia("Bergs plånbok",
         "Bergs plånbok ligger uppslagen på bordet. Bland sedlarna finns en skuldsedel: ”Skyldig A. Berg trehundra kronor. Stockholm den 14 februari. /E. Sundin”", "f-skuldsedel")),
@@ -48,7 +48,7 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
     obj("portfolj", "resvaska", [-0.95, 0, -0.35], rot=90, interaktiv=ia("Bergs portfölj",
         "I portföljen ligger ett konkursprotokoll från 1932: trävaruhandeln Ahl & Söner i Sundsvall, försatt i konkurs på begäran av huvudborgenären – Anton Berg. Någon har strukit under namnet Ahl med blyerts.", "f-konkurs")),
     obj("mellandorr", "mellandorr", [-1.29, 0, 0.75], rot=90, interaktiv=ia("Mellandörren till kupé 2",
-        "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Berg litade på kedjan mot korridoren och tycks inte ha brytt sig om vem som sov intill. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.", "f-mellandorr")),
+        "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.", "f-mellandorr")),
     obj("vagg4", "tavla", [1.29, 1.38, 1.12], rot=-90, storlek=[0.5, 0.36], seed=74, interaktiv=ia("Väggen mot kupé 4",
         "Väggen mot kupé 4 är en hel mahognypanel med en liten tavla. Ingen dörr, ingen lucka – tavlan sitter fastskruvad.", "f-vagg4")),
     obj("korridordorr", "kupedorr", [0.45, 0, 1.59], rot=180, kedja="avklippt", gar_till="korridoren", interaktiv=ia("Korridordörren",
@@ -109,7 +109,7 @@ rest = {"id": "restaurangvagnen", "namn": "Restaurangvagnen", "mekanik": "scen",
     obj("olsson", "person", [0.55, 0, -3.3], rot=0, rock="#e8e2d2", byxor="#1a1a20", forklade=True, slips="#1a1a20", har="#2a2018", seed=2,
         interaktiv=ia("Servitör Olsson", "Olsson torkar glas bakom disken. Han har inte sovit en blund.", "f-sundin-alibi", ["u-ols"])),
     obj("notor", "papper", [-0.45, 1.05, -2.95], antal=3, interaktiv=ia("Olssons notor",
-        "Nattens notor från bord 4: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50. Varje rad är kvitterad av servitören när den bars fram.", "f-notan")),
+        "Nattens notor från bord 4: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50. Varje rad är signerad av servitören när den bars fram.", "f-notan")),
     obj("bv1", "bord", [-0.95, 0, -0.6], storlek=[0.75, 0.75, 0.62], modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
     obj("bank1", "sittbank", [-0.95, 0, 0.05], rot=180, bredd=0.9),
     obj("bok", "anteckningsbok", [-0.95, 0.75, -0.6], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
@@ -141,7 +141,7 @@ forhor = {"id": "forhoret", "namn": "Förhör", "mekanik": "forhor", "payload": 
     {"id": "u-sun-kande", "person": "sundin", "titel": "Sundin om Berg", "text": "Berg? Honom kände jag knappt. Vi hälsade på perrongen i Stockholm, det är allt."},
     {"id": "u-sun-erkann", "person": "sundin", "titel": "Sundin medger skulden", "kraver": ["f-sundin-motiv"], "text": "Nåja … jag förlorade trehundra kronor till honom på kortspel i Stockholm. Jag skäms. Men jag har inte rest mig från det här bordet i natt – fråga servitören!"},
     {"id": "u-sun-patiens", "person": "sundin", "titel": "Sundin om stoppet", "kraver": ["f-sundin-patiens"], "text": "Konduktören gick ut när vi stod i Boden, ja, det hade jag glömt. Jag lade patiens tills han kom tillbaka. Olsson stod där bakom disken hela tiden."},
-    {"id": "u-ols", "person": "olsson", "titel": "Olsson om herr Sundin", "text": "Herr Sundin satt vid bord 4 hela natten. Han lämnade aldrig vagnen, inte ens när konduktören gick ut i Boden. Jag höll ögonen på honom – han hade tre obetalda notor."},
+    {"id": "u-ols", "person": "olsson", "titel": "Olsson om herr Sundin", "text": "Herr Sundin satt vid bord 4 hela natten. Han lämnade aldrig vagnen, inte ens när konduktören gick ut i Boden. Jag höll ögonen på honom – han hade obetalda notor."},
     {"id": "u-lind-perrong", "person": "lind", "titel": "Lind om stoppet", "text": "Jag var ute på perrongen i Boden från 01.10 till 01.25. Jag hoppade på i främsta vagnen när vi rullade och gick bakåt genom postvagnen. Strax efter halv två var jag tillbaka hos herr Sundin – genom sovvagnen gick jag inte."},
     {"id": "u-lind-kedja", "person": "lind", "titel": "Lind om morgonen", "text": "Strax efter sex skottade jag snö på plattformen bakom vagnen och gick sedan in genom bakdörren, raka vägen till kupé 3 – herr Berg hade bett att bli väckt i god tid före Narvik. Klockan 06.10 fick jag klippa kedjan till kupé 3. Fem minuter senare knackade jag på hos fru Ahl – och såg själv hur hon hakade av sin egen säkerhetskedja inifrån. Jag såg mig om där inne: fönstret var fastfruset som alla andra, och mot kupé 1 finns bara en hel vägg. Den kupén har stått tom och låst hela resan."}
   ],
@@ -160,16 +160,16 @@ fall["fynd"] = [
   {"id": "f-fonster-is", "titel": "Fastfruset fönster", "ikon": "❄️", "typ": "nyckel", "text": "Fönstret i kupé 3 är fastfruset. Isen i fogarna är obruten – det har inte öppnats i natt."},
   {"id": "f-mellandorr", "titel": "Mellandörren", "ikon": "🚪", "typ": "nyckel", "text": "Mellandörren mellan kupé 2 och 3 har en regel på var sida. Regeln på kupé 3:s sida är öppen; på kupé 2:s sida är den reglad."},
   {"id": "f-vagg4", "titel": "Ingen dörr till kupé 4", "ikon": "🧱", "typ": "stod", "text": "Väggen mellan kupé 3 och kupé 4 är en hel panel utan dörr eller lucka."},
-  {"id": "f-dodstid", "titel": "Dödstiden", "ikon": "🕐", "typ": "nyckel", "text": "Läkaren: Berg dog mellan kl. 01.00 och 02.00, av ett slag mot tinningen med ett tungt föremål – inte av ett fall. Inga tecken på kamp."},
+  {"id": "f-dodstid", "titel": "Dödstiden", "ikon": "🕐", "typ": "nyckel", "text": "Läkaren: Berg dog mellan kl. 01.00 och 02.00, av ett slag mot tinningen med ett tungt föremål – inte av ett fall. Han föll där han stod. Inga tecken på kamp."},
   {"id": "f-skuldsedel", "titel": "Skuldsedeln", "ikon": "💴", "typ": "avledande", "galler": ["sundin"], "text": "I Bergs plånbok: en skuldsedel på 300 kronor, undertecknad E. Sundin.", "forklaring": "Skulden ger Sundin ett motiv – men ett motiv är inget bevis. Olsson såg honom i restaurangvagnen hela natten."},
   {"id": "f-konkurs", "titel": "Konkursprotokollet", "ikon": "📜", "typ": "stod", "galler": ["ahl"], "text": "Berg drev 1932 trävaruhandeln Ahl & Söner i konkurs. Namnet Ahl är understruket.", "forklaring": "Motivet: Berg ruinerade fru Ahls make. Det bevisar inget ensamt, men förklarar varför."},
   {"id": "f-tidtabell", "titel": "Stoppet i Boden", "ikon": "🚉", "typ": "bakgrund", "text": "Tåget stod i Boden 01.10–01.25 och höll tiden."},
   {"id": "f-fotspar", "titel": "Våta fotspår", "ikon": "👢", "typ": "avledande", "galler": ["lind"], "text": "Snöiga stövelspår går från vagnsdörren fram till kupé 3.", "forklaring": "Spåren är konduktör Linds egna: strax efter sex kom han in från plattformen, där han skottat snö, och gick raka vägen till kupé 3 för att väcka Berg."},
-  {"id": "f-duns", "titel": "Dunsen kl. 01.25", "ikon": "🔊", "typ": "nyckel", "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25 – mitt i läkarens tidsfönster."},
+  {"id": "f-duns", "titel": "Dunsen kl. 01.25", "ikon": "🔊", "typ": "nyckel", "text": "Fröken Nyqvist hörde en tung duns inifrån kupé 3 precis när tåget lämnade Boden, kl. 01.25."},
   {"id": "f-sundin-alibi", "titel": "Sundin satt kvar", "ikon": "🍽️", "typ": "nyckel", "galler": ["sundin"], "text": "Servitör Olsson: Sundin satt vid bord 4 i restaurangvagnen hela natten och lämnade den aldrig."},
-  {"id": "f-notan", "titel": "Notorna vid bord 4", "ikon": "🧾", "typ": "stod", "galler": ["sundin"], "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4 – kvitterade vid bordet."},
-  {"id": "f-ahl-kedja", "titel": "Fru Ahls kedja", "ikon": "🔗", "typ": "nyckel", "galler": ["ahl"], "text": "Konduktör Lind såg kl. 06.15 hur fru Ahl själv hakade av säkerhetskedjan på kupé 2 – inifrån. Hennes dörr var hakad inifrån när han kom, fönstret är fastfruset och väggen mot den tomma kupé 1 saknar dörr."},
-  {"id": "f-ahl-vaken", "titel": "Fru Ahl var vaken", "ikon": "🏮", "typ": "nyckel", "galler": ["ahl"], "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden. Hon var vaken under stoppet – och dunsen hördes när tåget lämnade Boden."},
+  {"id": "f-notan", "titel": "Notorna vid bord 4", "ikon": "🧾", "typ": "stod", "galler": ["sundin"], "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4, signerade när de bars fram."},
+  {"id": "f-ahl-kedja", "titel": "Fru Ahls kedja", "ikon": "🔗", "typ": "nyckel", "galler": ["ahl"], "text": "Konduktör Lind såg kl. 06.15 hur fru Ahl själv hakade av säkerhetskedjan på kupé 2 – inifrån."},
+  {"id": "f-ahl-vaken", "titel": "Lyktan i Boden", "ikon": "🏮", "typ": "nyckel", "galler": ["ahl"], "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden."},
   {"id": "f-sundin-motiv", "titel": "Sundin ljög om Berg", "ikon": "🃏", "typ": "avledande", "galler": ["sundin"], "text": "Sundin sa att han knappt kände Berg – men han var skyldig honom 300 kronor.", "forklaring": "Sundin ljög av skam, inte av skuld. Han lämnade aldrig restaurangvagnen."},
   {"id": "f-sundin-patiens", "titel": "Patiensen", "ikon": "🂡", "typ": "bakgrund", "galler": ["sundin"], "text": "Sundin spelade inte kort med konduktören hela natten – under stoppet i Boden lade han patiens, inför Olsson.", "forklaring": "En oskyldig felsägning: Sundin mindes fel, men Olsson såg honom hela tiden."}
 ]
@@ -181,23 +181,31 @@ fall["slutsatser"] = [
     {"text": "Genom mellandörren till kupé 2.", "ratt": True},
     {"text": "Genom väggen till kupé 4.", "svar": "Väggen mot kupé 4 är en hel panel utan dörr."}],
    "slutsats": "Den enda vägen ut ur kupé 3 var mellandörren – in i kupé 2."},
-  {"id": "s-kupe2", "kraver": ["f-ahl-kedja"], "efter": ["s-utvag"], "fraga": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15, fönstret är fastfruset och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?", "alternativ": [
-    {"text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.", "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."},
-    {"text": "Det spelar ingen roll – båda kedjorna kan vara falska.", "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."},
-    {"text": "Den måste ha stannat i kupé 2, där bara fru Ahl fanns.", "ratt": True}],
-   "slutsats": "Den som gick genom mellandörren stannade i kupé 2. Där fanns bara fru Ahl."},
+  {"id": "s-kupe2", "kraver": ["f-ahl-kedja"], "efter": ["s-utvag"], "fraga": "Vart tog den vägen som gick genom mellandörren?", "alternativ": [
+    {"text": "Ut i korridoren, medan fröken Nyqvist var på toaletten.", "svar": "Kupé 2 har en egen kedja. Hur satt den i morse, och vem hakade av den?"},
+    {"text": "Vidare in i kupé 1, som stod tom hela resan.", "svar": "Fråga konduktören vad han såg i kupé 2. Finns det någon dörr dit?"},
+    {"text": "Ingenstans – den blev kvar i kupé 2 till morgonen.", "ratt": True}],
+   "slutsats": "Den som gick genom mellandörren blev kvar i kupé 2 till morgonen."},
   {"id": "s-vaken", "kraver": ["f-ahl-vaken", "f-duns", "f-dodstid"], "efter": ["s-kupe2"], "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?", "alternativ": [
-    {"text": "Nej – hon minns lyktan i Boden, precis före dunsen.", "ratt": True},
+    {"text": "Nej – hon säger att det var dunsen som väckte henne.", "svar": "Det har hon inte sagt. Läs hennes utsagor en gång till."},
+    {"text": "Nej – hon måste ha varit vaken åtminstone en stund.", "ratt": True},
     {"text": "Ja – ingen annan har sett henne vaken under resan.", "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."}],
-   "slutsats": "Fru Ahl ljuger om sömnen. Hon var vaken under stoppet i Boden, som slutade med dunsen kl. 01.25 – mitt i läkarens tidsfönster."},
+   "slutsats": "Fru Ahl sov inte hela natten. Hon minns stoppet i Boden, som slutade kl. 01.25."},
   {"id": "s-sundin", "kraver": ["f-sundin-alibi"], "efter": ["s-utvag"], "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?", "alternativ": [
+    {"text": "Nej – han spelade kort med konduktören hela natten.", "svar": "Så säger han själv. Men konduktören var ute i Boden, och då lade Sundin patiens."},
     {"text": "Ja – han hade motiv och ljög om att han kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
-    {"text": "Nej – Olsson såg honom i restaurangvagnen hela natten.", "ratt": True}],
+    {"text": "Nej – någon höll ögonen på honom hela natten.", "ratt": True}],
    "slutsats": "Sundin har ett oberoende alibi från Olsson. Hans lögn handlade om skam, inte om mord."},
   {"id": "s-lind", "kraver": ["u-lind-perrong", "f-kedja"], "efter": ["s-utvag"], "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?", "alternativ": [
-    {"text": "Nej – nyckeln hjälper inte mot en kedja hakad inifrån.", "ratt": True},
-    {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."}],
-   "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."}
+    {"text": "Ja – med huvudnyckeln kommer man in i varje kupé.", "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."},
+    {"text": "Nej – han kunde inte ha lämnat kupén efteråt.", "ratt": True},
+    {"text": "Nej – han lämnade aldrig restaurangvagnen den natten.", "svar": "Jo, han var ute på perrongen i Boden. Något annat hindrar honom."}],
+   "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."},
+  {"id": "s-nyqvist", "kraver": ["f-kedja", "f-duns", "f-ahl-kedja"], "efter": ["s-kupe2"], "fraga": "Fröken Nyqvist var ensam i korridoren när dunsen hördes. Kan hon ha gjort det?", "alternativ": [
+    {"text": "Ja – hon stod ensam utanför när det hände.", "svar": "Ensam, ja. Men hur skulle hon ha kommit tillbaka ut i korridoren?"},
+    {"text": "Nej – hon satt i restaurangvagnen med Sundin.", "svar": "Hon stod i sovvagnens korridor. Det säger hon själv."},
+    {"text": "Nej – ingen kunde ta sig ut i korridoren efteråt.", "ratt": True}],
+   "slutsats": "Fröken Nyqvist kan uteslutas. Båda kupéerna var hakade inifrån, så från dem kom ingen ut i korridoren."}
 ]
 
 fall["losning"] = {"skyldig": "ahl", "hur": "mellandorr", "hur_text": "Genom mellandörren från kupé 2, när tåget lämnade Boden kl. 01.25. Berg öppnade sin regel när hon knackade; efter slaget reglade hon sin egen sida igen.",
@@ -216,7 +224,7 @@ fall["anklagelse"] = {"hur_fraga": "Hur tog sig gärningspersonen in och ut?", "
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-kedja", "f-fonster-is", "f-vagg4", "f-mellandorr"], "text": "Börja med hur gärningspersonen kom ut ur kupé 3. Korridordörren var hakad inifrån – undersök de andra vägarna: fönstret, väggen mot kupé 4 och mellandörren."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-mellandorr", "f-ahl-kedja"], "text": "Om mellandörren var den enda vägen ut: vart ledde den, och gick det att ta sig vidare därifrån utan att lämna spår? Ta reda på hur det såg ut på andra sidan dörren i morse."},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-tidtabell", "f-ahl-kedja", "u-ahl-sov", "u-ahl-lykta"], "text": "Även kupé 2 var stängd inifrån i morse: kedjan på, fönstret fastfruset och ingen dörr mot kupé 1. Vad betyder det för den som gick genom mellandörren? Läs förhören igen – vems berättelse om natten går inte ihop med sig själv?"}]
+  {"niva": 3, "kostnad": 50, "kraver": ["f-tidtabell", "f-ahl-kedja", "u-ahl-sov", "u-ahl-lykta"], "text": "Även kupé 2 var stängd inifrån i morse. Pröva det mot var och en av de misstänkta: vem kunde ha blivit kvar bakom båda kedjorna? Läs sedan förhören igen – vems berättelse om natten går inte ihop med sig själv?"}]
 fall["aterkoppling"] = {
   "ratt": "Ett låst rum har alltid en dörr man glömmer. Kedjan och isen stängde två vägar, och mellandörren ledde till en kupé som också var hakad inifrån. Fru Ahl var vaken – det avslöjade hon själv med stinsens lykta. Berg hade drivit hennes make i konkurs; hon knackade på mellandörren, han drog undan regeln, och när tåget ryckte igång efter Boden slog hon till.",
   "fel": {

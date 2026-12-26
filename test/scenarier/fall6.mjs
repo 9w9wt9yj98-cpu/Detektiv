@@ -51,7 +51,7 @@ export async function ratt(browser, mobil = true) {
   assert.ok(+a >= 13, 'för få fynd: ' + a + '/' + b);
 
   await oppnaBok(p, 'slutsatser');
-  assert.equal(await besvaraSlutsatser(p), 5);
+  assert.equal(await besvaraSlutsatser(p), 6);
   await p.locator('[data-flik="mek:dokumenten"]').click(); await vanta(250);
   await p.locator('.jamfor.dok').waitFor();
   assert.match(await p.locator('.jf-status').innerText(), /0 av 6/);
@@ -89,7 +89,7 @@ export async function ratt(browser, mobil = true) {
   assert.match(txt, /Fallet är löst/);
   assert.match(txt, /berättades av gärningsmannen/);
   await p.context().close();
-  console.log('Fall 6: fem rum, låst lanterna, dokument (markering, fel par, 6+1 motsägelser), 7 slutsatser, fel → rätt anklagelse, vändning ✓');
+  console.log('Fall 6: fem rum, låst lanterna, dokument (markering, fel par, 6+1 motsägelser), 8 slutsatser, fel → rätt anklagelse, vändning ✓');
 }
 
 export async function fel(browser) {

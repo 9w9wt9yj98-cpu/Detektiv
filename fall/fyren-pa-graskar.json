@@ -118,7 +118,7 @@
               "farg": "#5a5448",
               "interaktiv": {
                 "namn": "Holger Wenngren",
-                "text": "Fyrmästaren ligger under en grå filt på nedre avsatsen, tvärs över trappans nedre avsats mot lanternan. Nålad på filten sitter doktor Lagerkvists anteckning från fyndet. Du lyfter filten: blåmärken på båda överarmarna, som efter ett hårt grepp. I bröstfickan sitter blyertspennan kvar.",
+                "text": "Fyrmästaren ligger under en grå filt på nedre avsatsen, tvärs över trappans nedre avsats mot lanternan. Nålad på filten sitter doktor Lagerkvists anteckning från fyndet. Du lyfter filten: avlånga blåmärken på båda överarmarna. I bröstfickan sitter blyertspennan kvar.",
                 "ger_fynd": "f-blamarken",
                 "ger_material": [
                   "dok-fyndet"
@@ -245,7 +245,7 @@
               "gar_till": "koket",
               "interaktiv": {
                 "namn": "Till fyrmästarbostaden",
-                "text": "Över klippan, genom stormen, till fyrmästarbostadens kök."
+                "text": "Över den våta klippan till fyrmästarbostadens kök."
               }
             },
             {
@@ -662,8 +662,8 @@
               ],
               "rot": 90,
               "tid": [
-                6,
-                55
+                7,
+                0
               ],
               "modell": {
                 "fil": "modeller/mantel_clock_01.glb",
@@ -929,7 +929,7 @@
               },
               "interaktiv": {
                 "namn": "Fotogenkannor",
-                "text": "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet – i biträdets egen stuga, inte i fyrens förråd. Båda är tomma.",
+                "text": "Två fotogenkannor med Kungl. Lotsverkets stämpel står på golvet innanför dörren. Båda är tomma.",
                 "ger_fynd": "f-fotogen-stuga"
               }
             },
@@ -1095,7 +1095,7 @@
               "seed": 2,
               "interaktiv": {
                 "namn": "Dr. Lagerkvist",
-                "text": "Doktorn putsar sina glasögon. ”Ni har väl läst min anteckning vid kroppen? Jag skrev den klockan halv sju, när Elof hade hämtat mig. Och nej, jag lämnade inte stationen den natten – stormvarning betyder observation var femtonde minut, och det har jag gjort i tjugo år.”",
+                "text": "Doktorn putsar sina glasögon. ”Ni har väl läst min anteckning vid kroppen? Jag skrev den klockan halv sju, när Elof hade hämtat mig. Och nej, jag lämnade inte stationen den natten – stormvarning betyder observation var femtonde minut, och det har jag gjort i tjugo år. Med blyerts, som Holger. Något bläck har jag inte ägt sedan första vintern här ute, det bara fryser.”",
                 "ger_fynd": [
                   "f-duns-lagerkvist",
                   "f-grall"
@@ -1178,8 +1178,8 @@
               "farg": "#4a3a2a",
               "gar_till": "tornet",
               "interaktiv": {
-                "namn": "Ut i stormen",
-                "text": "Tio minuter tillbaka till tornet."
+                "namn": "Ut i blåsten",
+                "text": "Runt viken, tillbaka till tornet."
               }
             }
           ],
@@ -1269,7 +1269,7 @@
               },
               {
                 "id": "l-0400",
-                "text": "04.00  Uppdragning  – H.W.   [blåsvart bläck; handstilen liknar Holgers men lutar åt andra hållet]",
+                "text": "04.00  Uppdragning  – H.W.   [blåsvart bläck]",
                 "stil": "blacke"
               },
               {
@@ -1288,7 +1288,7 @@
             "stycken": [
               {
                 "id": "d-penna",
-                "text": "Jag sitter med min blåsvarta reservoarpenna från redaktionen – den enda på ön – och försöker samla tankarna."
+                "text": "Jag sitter med min blåsvarta reservoarpenna från redaktionen och försöker samla tankarna."
               },
               {
                 "id": "d-grall",
@@ -1535,7 +1535,7 @@
               ]
             ],
             "ger_fynd": "f-elofs-penna",
-            "text": "Den enda reservoarpennan på ön är Elofs – det skriver han själv. 04-anteckningen är skriven med bläck."
+            "text": "04-anteckningen är skriven med bläck, samma blåsvarta färg som i Elofs dagbok."
           },
           {
             "id": "m-visslade",
@@ -1591,10 +1591,10 @@
   "fynd": [
     {
       "id": "f-blamarken",
-      "titel": "Blåmärken efter grepp",
+      "titel": "Blåmärken på armarna",
       "ikon": "✋",
       "typ": "nyckel",
-      "text": "Holger har blåmärken på båda överarmarna efter ett hårt grepp. Han föll inte av sig själv."
+      "text": "Holger har avlånga blåmärken på båda överarmarna."
     },
     {
       "id": "f-elof-hjalp",
@@ -1624,7 +1624,7 @@
       "galler": [
         "johan"
       ],
-      "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det – än mindre gå i en spiraltrappa."
+      "text": "Johan har ett spjälat, brutet ben. Han kan inte stödja på det."
     },
     {
       "id": "f-johan-koket",
@@ -1638,7 +1638,7 @@
     },
     {
       "id": "f-duns-signe",
-      "titel": "Signe hörde dunsen 03.20",
+      "titel": "Signe hörde en duns",
       "ikon": "🔊",
       "typ": "nyckel",
       "text": "Signe vaknade av en duns och gick ut i köket. Klockan på byrån visade 03.20."
@@ -1696,7 +1696,7 @@
     },
     {
       "id": "f-duns-lagerkvist",
-      "titel": "Doktorn hörde dunsen 03.20",
+      "titel": "Doktorn hörde en duns",
       "ikon": "🔊",
       "typ": "nyckel",
       "text": "Lagerkvist hörde en duns från tornet vid 03.20, från en annan byggnad än Signe."
@@ -1755,11 +1755,11 @@
       "galler": [
         "elof"
       ],
-      "text": "Den enda reservoarpennan på ön är Elofs, enligt hans egen dagbok. 04-raden är skriven med bläck."
+      "text": "Elof skriver sin dagbok med blåsvart bläck. 04-raden i loggboken har samma färg."
     },
     {
       "id": "f-dagbok-logn",
-      "titel": "Visslingen som aldrig hördes",
+      "titel": "Visslingen vid fyra",
       "ikon": "📔",
       "typ": "nyckel",
       "galler": [
@@ -1808,10 +1808,14 @@
       "alternativ": [
         {
           "text": "Ja – trappan är brant och han var inte ung, som Elof skriver.",
-          "svar": "Blåmärken på båda överarmarna efter ett hårt grepp? Någon höll i honom."
+          "svar": "Titta på hans överarmar."
         },
         {
-          "text": "Nej – blåmärkena visar ett hårt grepp. Någon knuffade honom.",
+          "text": "Ja – blåmärkena kom när han slog i trappstegen.",
+          "svar": "På båda överarmarna, men ingen annanstans? Läs doktorns anteckning."
+        },
+        {
+          "text": "Nej – någon har hållit fast honom.",
           "ratt": true
         }
       ],
@@ -1842,6 +1846,34 @@
       "slutsats": "Signe i bostaden och doktorn på stationen hörde dunsen, oberoende av varandra, 03.20. Då föll Holger."
     },
     {
+      "id": "s-fyren",
+      "kraver": [
+        "dok-instruktion",
+        "dok-loggbok",
+        "dok-journal",
+        "f-dodstid"
+      ],
+      "efter": [
+        "s-dodstid"
+      ],
+      "fraga": "Fyren lyste hela natten, ända till sex. Vad betyder det?",
+      "alternativ": [
+        {
+          "text": "Holger hann dra upp urverket en sista gång före fallet.",
+          "svar": "Räkna från 03.20. Hur länge räcker en uppdragning – och hur länge såg doktorn fyren lysa?"
+        },
+        {
+          "text": "Någon drog upp urverket när Holger redan var död.",
+          "ratt": true
+        },
+        {
+          "text": "Urverket räckte hela natten från uppdragningen klockan två.",
+          "svar": "Läs § 7 i fyrinstruktionen och räkna från klockan två."
+        }
+      ],
+      "slutsats": "En uppdragning räcker i högst 2 timmar och 15 minuter. Någon var uppe i lanternan efter Holgers död."
+    },
+    {
       "id": "s-lagerkvist",
       "kraver": [
         "f-barograf",
@@ -1851,7 +1883,11 @@
       "fraga": "Kan doktor Lagerkvist ha varit i tornet 03.20?",
       "alternativ": [
         {
-          "text": "Nej – han slog märken 03.15 och 03.30; vägen tar 20 min.",
+          "text": "Nej – han säger själv att han var kvar på stationen.",
+          "svar": "Hans ord räcker inte. Finns det något på stationen som bevisar det?"
+        },
+        {
+          "text": "Nej – han hann inte dit och tillbaka mellan märkena.",
           "ratt": true
         },
         {
@@ -1871,11 +1907,15 @@
       "fraga": "Signe ville bli fri. Kan hon ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – det oavsända brevet ger henne ett starkt motiv.",
-          "svar": "Motiv, ja. Men hur kom hon ut? Köket är enda vägen, och där låg Johan vaken."
+          "text": "Nej – hon sov ända tills hon hittade honom vid sex.",
+          "svar": "Hon var uppe 03.20 – det säger både hon och Johan. Men kom hon ut?"
         },
         {
-          "text": "Nej – Johan låg vaken i köket, enda vägen ut till sex.",
+          "text": "Ja – det oavsända brevet ger henne ett starkt motiv.",
+          "svar": "Motiv, ja. Men hur kom hon ut ur huset?"
+        },
+        {
+          "text": "Nej – hon kunde inte gå ut utan att bli sedd.",
           "ratt": true
         }
       ],
@@ -1889,12 +1929,16 @@
       "fraga": "Johan är en främling som flöt i land. Kan han ha gjort det?",
       "alternativ": [
         {
-          "text": "Nej – med ett spjälat ben går han inte upp i trappan.",
+          "text": "Nej – han kan inte ta sig upp i trappan.",
           "ratt": true
         },
         {
           "text": "Ja – ingen vet ju säkert vem främlingen egentligen är.",
-          "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."
+          "svar": "Titta på hans ben."
+        },
+        {
+          "text": "Nej – han låg medvetslös efter förlisningen.",
+          "svar": "Han låg vaken hela natten, det säger han själv. Något annat hindrar honom."
         }
       ],
       "slutsats": "Johan kan inte gå. Han kan uteslutas."
@@ -1911,26 +1955,26 @@
       "efter": [
         "s-dodstid"
       ],
-      "fraga": "Vem drog upp urverket vid fyra och skrev ”H.W.” i loggboken med bläck?",
+      "fraga": "Raden ”H.W.” kl. 04.00 är skriven med bläck. Vad säger den?",
       "alternativ": [
         {
-          "text": "Holger själv, som en sista anteckning före fallet.",
+          "text": "Att Holger levde vid fyra och gjorde en sista anteckning.",
           "svar": "Holger låg död i trappan sedan 03.20."
         },
         {
-          "text": "Signe, innan hon återvände in i fyrmästarbostaden.",
-          "svar": "Signe gick inte ut genom köket förrän vid sex."
+          "text": "Att blyertspennan var slut och att Holger lånade bläck.",
+          "svar": "Holger var död sedan 03.20. Han lånade ingenting vid fyra."
         },
         {
-          "text": "Elof – med sin egen blåsvarta reservoarpenna.",
+          "text": "Att någon annan klev över Holger och skrev i hans namn.",
           "ratt": true
         },
         {
-          "text": "Doktor Lagerkvist, efter en snabb tur över viken.",
-          "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."
+          "text": "Att fyren slocknade och att raden skrevs dagen därpå.",
+          "svar": "Fyren lyste hela natten, så någon drog verkligen upp urverket vid fyra."
         }
       ],
-      "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur med den enda reservoarpennan på ön – Elofs."
+      "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur – med bläck."
     },
     {
       "id": "s-berattare",
@@ -1941,18 +1985,22 @@
       "efter": [
         "s-vem"
       ],
-      "fraga": "Varför skriver Elof i sin dagbok att Holger visslade i tornet vid fyra?",
+      "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?",
       "alternativ": [
         {
-          "text": "För att Holger ska verka leva efter 03.20.",
+          "text": "Elof och Holger skrev raderna tillsammans.",
+          "svar": "Klockan fyra hade Holger varit död i fyrtio minuter."
+        },
+        {
+          "text": "Någon vill att det ska se ut som om han levde.",
           "ratt": true
         },
         {
-          "text": "Han drömde ljudet i stormen och skrev ned det.",
-          "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"
+          "text": "Ett ljud i stormen lurade den som skrev.",
+          "svar": "Ett ljud som råkar passa exakt med en förfalskad rad i loggboken?"
         }
       ],
-      "slutsats": "Dagboken och loggboken berättar samma lögn. Den som skickade dig papperen är den som skrev dem."
+      "slutsats": "Dagboken och loggboken berättar samma lögn."
     }
   ],
   "losning": {
@@ -2050,7 +2098,7 @@
         "f-dodstid",
         "f-uppdragen"
       ],
-      "text": "Hur länge går urverket – och slocknade fyren någon gång i natt? Den som drog upp det efter dunsen måste ha klivit över fyrmästaren i trappan. Titta noga på 04-raden i loggboken – kan den vara skriven när den säger?"
+      "text": "Hur länge går urverket – och slocknade fyren någon gång i natt? Tänk efter hur man tar sig upp till lanternan när det ligger någon i trappan. Titta sedan noga på 04-raden i loggboken – kan den vara skriven av den som signerat den?"
     },
     {
       "niva": 3,
@@ -2062,7 +2110,7 @@
         "f-04-black",
         "dok-dagbok"
       ],
-      "text": "Pröva alla fyra på ön mot 03.20. En kan inte gå, en slog tidsmärken på stationen var femtonde minut, och en kunde bara gå ut genom köket, där någon låg vaken. Den fjärde har den enda reservoarpennan på ön – och skriver själv att fyrmästaren visslade i tornet vid fyratiden."
+      "text": "Pröva alla fyra på ön mot 03.20: vem kunde inte ta sig till tornet, och vad visar det? Fråga dig sedan vem på ön som använder bläck. Loggboken och en annan text låter Holger leva vid fyra – vem har skrivit den?"
     }
   ],
   "aterkoppling": {
@@ -2124,7 +2172,7 @@
         ]
       },
       {
-        "text": "04-raden är skriven med bläck, fast loggboken alltid förs med blyerts. Holger var död; signaturen är förfalskad. Den enda reservoarpennan på ön är Elofs – det skriver han själv.",
+        "text": "04-raden är skriven med bläck, fast loggboken alltid förs med blyerts. Holger var död; signaturen är förfalskad. Den enda på ön som skriver med bläck är Elof – doktorn och Holger använde blyerts.",
         "fynd": [
           "f-04-black",
           "f-forfalskad",
