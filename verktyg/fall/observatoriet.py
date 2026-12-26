@@ -375,7 +375,7 @@ tidslinje = {
   "last_text": "Utan gångtider går det inte att pröva alibina. Hämta Strands skiss på professorns bord i räknekammaren.",
   "payload": {
     "kort_instruktion": "Lägg tidskorten i normaltid på rätt person och pröva var och en mot brottstiden.",
-    "instruktion": "Alla tider här står i svensk normaltid. Tryck på ett tidskort och sedan ”Lägg här” hos rätt person. Rött = omöjligt, gult = oförklarad lucka. Fastställ först brottstiden via Dokumenten och Slutsatser, pröva sedan varje misstänkt mot brottstiden i kupolen.",
+    "instruktion": "Alla tider här står i svensk normaltid. Tryck på ett tidskort och sedan ”Lägg här” hos rätt person. Rött = omöjligt, gult = oförklarad lucka. Fastställ först brottstiden via Dokumenten och Slutsatser, pröva sedan varje misstänkt mot brottstiden i kupolen: hann personen dit eller inte? En felbedömning kostar 10 poäng.",
     "fran": "21.45", "till": "22.50", "lucka_min": 15,
     "personer": ["nystrom", "klara", "ekstrom", "rydberg"],
     "platser": {
@@ -501,19 +501,19 @@ fall["slutsatser"] = [
      {"text": "En inkräktare klättrade upp och tog sig in genom kupolspringan.", "svar": "Springan sitter fyra meter upp längs släta järnväggar."}],
    "slutsats": "Enda vägen in i kupolen är trappan från räknekammaren."},
   {"id": "s-forfalskning", "kraver": ["f-forfalskad-rad", "f-blagront-black"], "efter": ["s-brottstid"],
-   "fraga": "Varför skrevs raden ”02.10 Moln drar in” i observationsjournalen – och med vems penna?",
+   "fraga": "Varför skrevs raden ”02.10 Moln drar in” i observationsjournalen?",
    "alternativ": [
      {"text": "Professorn lånade en penna nere i räknekammaren och skrev raden kl. 22.40.", "svar": "Professorn var redan död sedan 22.16 och himlen var helt molnfri."},
-     {"text": "Amanuens Rydberg fyllde i raden i förväg med bläck innan sitt pass tog slut.", "svar": "Rydberg skrev sin egen rad med blyerts kl. 01.15 – bläcket hör till Nyströms bord."},
-     {"text": "Gärningsmannen förfalskade raden med Nyströms blågröna bläck för att skjuta fram dödstiden.", "ratt": True}],
-   "slutsats": "Raden var en förfalskning för att flytta dödstiden framåt till 22.40 – men det blågröna bläcket avslöjar vems penna som höll i den."},
+     {"text": "Amanuens Rydberg fyllde i raden i förväg med bläck innan sitt pass tog slut.", "svar": "Rydberg skrev sin egen rad med blyerts kl. 01.15 och gick sedan. Han hade inget skäl att skriva i professorns namn."},
+     {"text": "Gärningspersonen skrev raden i professorns namn för att skjuta fram dödstiden.", "ratt": True}],
+   "slutsats": "Raden var en förfalskning för att flytta dödstiden framåt till 22.40."},
   {"id": "s-motiv", "kraver": ["f-kva", "f-plat47"],
    "fraga": "Vad var det verkliga motivet bakom mordet?",
    "alternativ": [
      {"text": "Att stjäla eller krossa glasplåt 47 med den nya kometupptäckten.", "svar": "Glasplåt 47 ligger helt oskadd under mikroskopet i räknekammaren."},
      {"text": "Att hindra en anmälan om påhittade mätvärden till Vetenskapsakademien nästa morgon.", "ratt": True},
      {"text": "En bitter hämnd för det indragna resestipendiet dagen innan.", "svar": "Rydberg spelade schack i paviljongen – titta i professorns låsta skrivbordslåda."}],
-   "slutsats": "Söderberg hade redan förvarnat Nyström om morgondagens anmälan om forskningsfusk till Vetenskapsakademien."},
+   "slutsats": "Mordet skulle stoppa en anmälan om forskningsfusk som skulle skickas nästa morgon."},
   {"id": "s-rydberg-klara", "kraver": ["f-rydberg-omojlig", "f-klara-omojlig"], "efter": ["s-brottstid"],
    "fraga": "Kan Torsten Rydberg eller Klara Almqvist ha varit i kupolen kl. 22.16?",
    "alternativ": [
@@ -529,12 +529,12 @@ fall["slutsatser"] = [
      {"text": "Nej – han stod vid porten 22.12 och i paviljongen 22.18 och hann aldrig till kupolen.", "ratt": True}],
    "slutsats": "Gångtiderna utesluter Ekström helt: från portstugan 22.12 når han kupolen tidigast 22.18, då han redan stod i paviljongen."},
   {"id": "s-nystrom", "kraver": ["f-nystrom-ljog", "f-nystrom-hinner", "f-klara-nystrom"], "efter": ["s-brottstid"],
-   "fraga": "Vad visar tidslinjen om docent Erik Nyström?",
+   "fraga": "Docent Nyström säger att han satt i räknekammaren 22.05–22.40. Stämmer det?",
    "alternativ": [
-     {"text": "Att han satt oavbrutet i räknekammaren från 22.05 till 22.40 som han påstår.", "svar": "Vaktmästare Blom loggade honom ute vid portstugan kl. 22.28."},
-     {"text": "Att han var ensam vid trappan 22.05 och med 19 min lucka hinner till kupolen 22.16.", "ratt": True},
-     {"text": "Att hans besök vid portvaktsstugan kl. 22.28 ger honom alibi mot brottstiden.", "svar": "Från kupolen till portstugan tar det bara 6 minuter – efter 22.16 hinner han med god marginal."}],
-   "slutsats": "Docent Nyström är den ende som hann till kupolen kl. 22.16 – och hans lögn om räknekammaren döljer precis de minuterna."},
+     {"text": "Ja – fröken Almqvist såg honom sitta där och läsa korrektur.", "svar": "Hon gick därifrån 22.05. Vem såg honom efter det – och var?"},
+     {"text": "Nej – 22.28 stod han ute vid portvaktsstugan enligt loggen.", "ratt": True},
+     {"text": "Ja – han gick ut först när han slog larm kvart i elva.", "svar": "Läs vaktmästare Bloms portlogg en gång till."}],
+   "slutsats": "Docent Nyströms uppgift stämmer inte: 22.28 stod han vid portvaktsstugan."},
 ]
 
 # ---------- Lösning, anklagelse, ledtrådar, återkoppling ----------

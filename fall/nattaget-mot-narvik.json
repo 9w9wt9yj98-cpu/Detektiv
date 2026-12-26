@@ -1434,7 +1434,7 @@
       "efter": [
         "s-utvag"
       ],
-      "fraga": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15, fönstret är fastfruset och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?",
+      "fraga": "Även kupé 2:s korridordörr var hakad inifrån, ända till kl. 06.15. Fönstret där är fastfruset, och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?",
       "alternativ": [
         {
           "text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.",
@@ -1445,11 +1445,11 @@
           "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."
         },
         {
-          "text": "Den måste ha stannat i kupé 2, där bara fru Ahl fanns.",
+          "text": "Den måste ha stannat kvar i kupé 2 ända till morgonen.",
           "ratt": true
         }
       ],
-      "slutsats": "Den som gick genom mellandörren stannade i kupé 2. Där fanns bara fru Ahl."
+      "slutsats": "Den som gick genom mellandörren blev kvar i kupé 2 till morgonen."
     },
     {
       "id": "s-vaken",
@@ -1472,7 +1472,7 @@
           "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."
         }
       ],
-      "slutsats": "Fru Ahl ljuger om sömnen. Hon var vaken under stoppet i Boden, som slutade med dunsen kl. 01.25 – mitt i läkarens tidsfönster."
+      "slutsats": "Fru Ahl sov inte hela natten. Hon minns stoppet i Boden, som slutade kl. 01.25."
     },
     {
       "id": "s-sundin",

@@ -181,15 +181,15 @@ fall["slutsatser"] = [
     {"text": "Genom mellandörren till kupé 2.", "ratt": True},
     {"text": "Genom väggen till kupé 4.", "svar": "Väggen mot kupé 4 är en hel panel utan dörr."}],
    "slutsats": "Den enda vägen ut ur kupé 3 var mellandörren – in i kupé 2."},
-  {"id": "s-kupe2", "kraver": ["f-ahl-kedja"], "efter": ["s-utvag"], "fraga": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15, fönstret är fastfruset och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?", "alternativ": [
+  {"id": "s-kupe2", "kraver": ["f-ahl-kedja"], "efter": ["s-utvag"], "fraga": "Även kupé 2:s korridordörr var hakad inifrån, ända till kl. 06.15. Fönstret där är fastfruset, och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?", "alternativ": [
     {"text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.", "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."},
     {"text": "Det spelar ingen roll – båda kedjorna kan vara falska.", "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."},
-    {"text": "Den måste ha stannat i kupé 2, där bara fru Ahl fanns.", "ratt": True}],
-   "slutsats": "Den som gick genom mellandörren stannade i kupé 2. Där fanns bara fru Ahl."},
+    {"text": "Den måste ha stannat kvar i kupé 2 ända till morgonen.", "ratt": True}],
+   "slutsats": "Den som gick genom mellandörren blev kvar i kupé 2 till morgonen."},
   {"id": "s-vaken", "kraver": ["f-ahl-vaken", "f-duns", "f-dodstid"], "efter": ["s-kupe2"], "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?", "alternativ": [
     {"text": "Nej – hon minns lyktan i Boden, precis före dunsen.", "ratt": True},
     {"text": "Ja – ingen annan har sett henne vaken under resan.", "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."}],
-   "slutsats": "Fru Ahl ljuger om sömnen. Hon var vaken under stoppet i Boden, som slutade med dunsen kl. 01.25 – mitt i läkarens tidsfönster."},
+   "slutsats": "Fru Ahl sov inte hela natten. Hon minns stoppet i Boden, som slutade kl. 01.25."},
   {"id": "s-sundin", "kraver": ["f-sundin-alibi"], "efter": ["s-utvag"], "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?", "alternativ": [
     {"text": "Ja – han hade motiv och ljög om att han kände Berg.", "svar": "Ett motiv är inget bevis. Var befann han sig?"},
     {"text": "Nej – Olsson såg honom i restaurangvagnen hela natten.", "ratt": True}],

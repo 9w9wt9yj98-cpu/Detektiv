@@ -177,23 +177,23 @@ fall["slutsatser"] = [
     {"text": "Bilderna är för suddiga för att avgöra saken säkert.", "svar": "Handtagen syns tydligt på alla bilder – släta."},
     {"text": "En kopia – den äkta byttes ut mellan 09.10 och 15.16.", "ratt": True}],
    "slutsats": "Skålen gästerna såg var en kopia. Den äkta försvann mellan 09.10 och 15.16 – innan festen ens börjat."},
-  {"id": "s-vem", "kraver": ["f-buss", "f-parkering", "f-lena-resa", "f-lena-ankomst", "f-gunnar-ensam"], "efter": ["s-kopia"], "fraga": "Vem var på gården mellan 09.10 och bussens ankomst 15.14?", "alternativ": [
-    {"text": "Gästerna.", "svar": "Alla gästerna kom med bussen kl. 15.14, och då var bytet redan gjort."},
-    {"text": "Lena.", "svar": "Lena åkte halv nio och stod på Arlanda 11.02–12.44. Hem är det två och en halv timme – hon körde in på gården först kl. 15.16."},
-    {"text": "Bara Gunnar.", "ratt": True}],
-   "slutsats": "Under hela tiden då skålen kan ha bytts ut fanns bara en person på gården: Gunnar själv."},
+  {"id": "s-vem", "kraver": ["f-buss", "f-parkering", "f-lena-resa", "f-lena-ankomst", "f-gunnar-ensam"], "efter": ["s-kopia"], "fraga": "Den äkta skålen byttes ut innan gästerna klev in. Kan gästerna eller Lena ha gjort det?", "alternativ": [
+    {"text": "Ja – någon av gästerna, i trängseln vid ankomsten.", "svar": "Alla gästerna kom med bussen kl. 15.14, och då var bytet redan gjort."},
+    {"text": "Ja – Lena, som kan ha kört hem en sväng på dagen.", "svar": "Lena åkte halv nio och stod på Arlanda 11.02–12.44. Hem är det två och en halv timme – hon körde in på gården först kl. 15.16."},
+    {"text": "Nej – ingen av dem var på gården under den tiden.", "ratt": True}],
+   "slutsats": "Varken gästerna eller Lena var på gården när skålen byttes ut."},
   {"id": "s-logn", "kraver": ["f-gunnar-anmalan", "f-kopia"], "efter": ["s-kopia"], "fraga": "Gunnar säger att han såg skålen ”med sin gamla buckla” kl. 16.30. Stämmer det?", "alternativ": [
     {"text": "Nej – kl. 16.30 stod kopian utan buckla på skänken.", "ratt": True},
     {"text": "Ja – han känner sin egen skål bäst av alla på gården.", "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."}],
-   "slutsats": "Gunnar ljuger om bucklan. Han visste inte att bilderna skulle avslöja bytet."},
+   "slutsats": "Skålen på skänken kl. 16.30 hade ingen buckla. Gunnars uppgift stämmer inte med bilderna."},
   {"id": "s-stold", "kraver": ["f-borta"], "efter": ["s-kopia"], "fraga": "Kopian försvann mellan 17.05 och 17.20. Stals brudskålen då?", "alternativ": [
     {"text": "Ja – den togs från skänken medan gästerna var där.", "svar": "Det som togs från skänken var bara kopian. Den äkta skålen var borta långt innan festen började."},
     {"text": "Nej – den äkta skålen var redan borta före festen.", "ratt": True}],
    "slutsats": "Stölden under festen var ett skådespel med en kopia, inför tjugofem vittnen."},
-  {"id": "s-motiv", "kraver": ["f-forsakring"], "efter": ["s-vem"], "fraga": "Varför skulle någon ”stjäla” sin egen skål?", "alternativ": [
-    {"text": "För försäkringen – värdet höjdes nyss till 650 000 kr.", "ratt": True},
+  {"id": "s-motiv", "kraver": ["f-forsakring"], "efter": ["s-vem"], "fraga": "Varför skulle någon låta en kopia försvinna mitt under festen?", "alternativ": [
+    {"text": "För att en anmäld stöld ger 650 000 kr i försäkring.", "ratt": True},
     {"text": "För att sälja skålen i smyg till Mikael under festen.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."}],
-   "slutsats": "Motivet: försäkringen. Gunnar skulle få 650 000 kr för en skål han fortfarande hade kvar."}
+   "slutsats": "Motivet är försäkringen, inte silvret: en anmäld stöld är värd 650 000 kr."}
 ]
 
 fall["losning"] = {"skyldig": "gunnar", "hur": "byte", "hur_text": "Gunnar bytte ut den äkta skålen mot en kopia under dagen, när han var ensam på gården. Under festen lät han kopian ”försvinna” och anmälde stölden för att få ut försäkringen.",

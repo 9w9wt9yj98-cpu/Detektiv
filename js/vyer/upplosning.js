@@ -1,7 +1,7 @@
 // Upplösningen: detektivens förklaring steg för steg, uteslutningar, villospår och resultat.
 import { laddaFall, fyndMap, fallTitel } from '../motor/fall.js';
 import { fallData } from '../motor/lagring.js';
-import { formatTid } from '../motor/poang.js';
+import { formatTid, gissningKostnad } from '../motor/poang.js';
 import { esc, glasRad, $, $$ } from './gemensamt.js';
 
 /** Valfri fördjupning av vändningen: citat ur inledningen med detektivens kommentar, och ett slutord. */
@@ -59,6 +59,7 @@ export async function visaUpplosning(app, id) {
           <dt>Betyg</dt><dd>${glasRad(res.glas, 3, 22)} ${Math.max(0, Math.min(3, Math.floor(Number(res.glas) || 0)))} av 3</dd>
           <dt>Poäng</dt><dd>${Math.max(0, Math.min(100, Math.floor(Number(res.poang) || 0)))} av 100</dd>
           <dt>Ledtrådar</dt><dd>${Math.max(0, Math.min(3, Math.floor(Number(res.ledtradar) || 0)))} av 3 använda</dd>
+          <dt>Felgissningar</dt><dd>${res.felsvar ? `${res.felsvar} (${gissningKostnad(f) ? `−${res.felsvar * gissningKostnad(f)} poäng` : 'övningsfall, inget avdrag'})` : 'Inga'}</dd>
           <dt>Felaktiga anklagelser</dt><dd>${res.fel.length ? res.fel.map((p) => esc(person[p]?.namn)).join(', ') : 'Inga'}</dd>
           <dt>Hur och när</dt><dd>${res.hur ? (res.hurRatt ? '✓ Rätt' : '✗ Fel') + ` – ${esc(hurText || '')}` : 'Inte angivet'}<br><small>Svar: ${esc(f.losning.hur_text || '')}</small></dd>
           <dt>Bevis</dt><dd>${res.bevis.length ? (res.bevisRatt ? '✓ Bevisen håller' : '✗ Bevisen räcker inte') : 'Inga bevis angivna'}${res.bevis.length ? `<div class="chips">${res.bevis.map(chip).join('')}</div>` : ''}</dd>

@@ -150,7 +150,7 @@ tidslinje = {"id": "tidslinjen", "namn": "Tidslinjen", "mekanik": "tidslinje", "
   "last_text": "Utan gångtider går det inte att räkna. Strand har en karta på poliskammaren.",
   "payload": {
   "kort_instruktion": "Lägg tidskorten på rätt person och pröva var och en mot brottstiden.",
-  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd kan du pröva varje person mot den. Fel kostar ingenting.",
+  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd avgör du själv om personen hann eller inte. Att lägga ett kort fel kostar ingenting, men en felbedömning kostar 10 poäng.",
   "fran": "22.00", "till": "23.30", "lucka_min": 15,
   "personer": ["faltskog", "karl", "rapp", "lindh"],
   "platser": {"urmakeriet": "urmakeriet", "grand": "Grand Hôtel", "freden": "Den Gyldene Freden", "pant": "pantlånekontoret", "gillet": "gillets hus", "rapp_hem": "Rapps hem", "sparvagn": "Slussen (spårvagnen)"},
@@ -230,7 +230,7 @@ fall["slutsatser"] = [
   {"id": "s-span", "kraver": ["f-ekspan-golv", "f-ekspan-rapp", "f-rapp-ej-butik"], "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?", "alternativ": [
     {"text": "Att han faktiskt var inne i Fältskogs verkstad i kväll.", "ratt": True},
     {"text": "Ingenting – sådana ekspån finns lite varstans i staden.", "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"}],
-   "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."},
+   "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."},
   {"id": "s-handske", "kraver": ["f-handske", "f-lindh-kassabok"], "fraga": "Varför låg fru Lindhs handske i butiken?", "alternativ": [
     {"text": "Hon tappade den när hon flydde efter inbrottet.", "svar": "Handsken var torr, och hon har ingen nyckel."},
     {"text": "Hon tappade den vid sitt besök i butiken kl. 17.00.", "ratt": True}],

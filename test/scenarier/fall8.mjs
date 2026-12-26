@@ -1,6 +1,6 @@
 // Fall 8 – Nyårsnatten på Vitanäs: sex rum i slottet, tidslinje med gångtider, motsägelser, prövning mot brottstiden,
 // slutsatser, ledtråd, fel och rätt anklagelse.
-import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
+import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, prova, anklaga, upplosning, raknare } from '../hjalp.mjs';
 const ID = 'nyarsnatten-pa-vitanas';
 
 async function hittaAllt(p) {
@@ -66,7 +66,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('[data-flik="mek:tidslinjen"]').click(); await vanta(250);
   assert.match(await p.locator('.tl-brottrad').innerText(), /23\.16/);
   for (const [pid, re] of [['axel', /kadriljen/], ['ingeborg', /tidigast 23\.18/], ['lunde', /fyrverkeriet/], ['ekwall', /går ihop/]]) {
-    await p.locator(`[data-prova="${pid}"]`).click(); await vanta(250);
+    await prova(p, pid, pid === 'ekwall' ? 'mojlig' : 'omojlig');
     assert.match(await besked(p), re);
   }
   assert.match(await p.locator('.tidslinje .jf-status').innerText(), /6 av 6/);

@@ -137,13 +137,24 @@ export async function besvaraSlutsatser(p, { provaFel = true } = {}) {
     const ratt = s.alternativ.findIndex((a) => a.ratt);
     if (provaFel && antal === 0) {
       const felJ = s.alternativ.findIndex((a) => !a.ratt);
-      await redo.locator(`.alt[data-j="${felJ}"]`).click(); await vanta(150);
+      const fore = await p.evaluate(() => JSON.stringify(window.__detektiv.st.felsvar));
+      await redo.locator(`.alt[data-j="${felJ}"]`).click(); await vanta(100);
+      assert.equal(await p.evaluate(() => JSON.stringify(window.__detektiv.st.felsvar)), fore, 'att markera ett svar fick inte räknas som en gissning');
+      await redo.locator('[data-svara]').click(); await vanta(150);
       assert.ok(await p.locator('.sfel').count(), 'fel svar gav ingen återkoppling');
+      assert.deepEqual(await p.evaluate((sid) => window.__detektiv.st.felsvar[sid], sid), [String(felJ)], 'felgissningen räknades inte');
+      assert.ok(await redo.locator(`.alt[data-j="${felJ}"]`).isDisabled(), 'ett prövat svar ska inte gå att välja igen');
     }
-    await p.locator(`.slutsats.redo[data-s="${sid}"] .alt[data-j="${ratt}"]`).click(); await vanta(200);
+    await p.locator(`.slutsats.redo[data-s="${sid}"] .alt[data-j="${ratt}"]`).click(); await vanta(100);
+    await p.locator('[data-svara]').click(); await vanta(200);
     antal++;
   }
   return antal;
+}
+/** Prövar en person på tidslinjen: öppna bedömningen och svara ”hann” (mojlig) eller ”hann inte” (omojlig). */
+export async function prova(p, pid, svar) {
+  await p.locator(`[data-prova="${pid}"]`).click(); await vanta(150);
+  await p.locator(`[data-bedom="${svar}"]`).click(); await vanta(250);
 }
 export async function anklaga(p, vem, { hur, bevis = [], fran = 'hud' } = {}) {
   if (fran === 'hud') await p.locator('.hud-botten [data-anklaga]').click(); else await p.locator('.bok [data-anklaga]').click();

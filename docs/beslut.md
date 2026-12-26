@@ -831,3 +831,13 @@ Efter att en live-blindtestare spelade igenom *Klockan i observatoriet* i webbl�
   - *Samtliga fall:* utjämnade svarslängder och varierade positioner i `slutsatser` och `anklagelse.hur_alternativ` (utöver `blanda()` i motorn); `ankl-langst` minskades från `12/12` till `4/12` (enbart med 1–3 teckens marginal).
 - **Service worker:** bumpad till `detektiv-v66`.
 - **Verifiering:** `node --check` på samtliga ändrade JS-filer, `node verktyg/validera_fall.mjs` (12/12 giltiga), `node test/framkomlighet.mjs` (12/12 ✓), kontroll att ingen ledtråd innehåller gärningspersonens namn, Playwright (`STIL=vanlig TIDSFAKTOR=3`) genom samtliga 12 fall samt `fall12` i `verklig` stil (`UTAN_BILDER=1`) utan konsolfel, plus omtagen och visuellt kontrollerad `08_mobil_dokument.png`.
+
+## Svårare slutsatser och kostnad för felgissningar (december 2026) – Martins beslut 26 december
+
+Martin bad om högre svårighetsgrad, med poängavdrag för felgissningar. Beslutet ersätter ”Fel svar kostar inget” från vägledningen i oktober och tar vid där ”svårigheten höjs när spelet är klart i grunden” slutade.
+
+- **−10 poäng per felgissning** under Slutsatser (`GISSNING_KOSTNAD` i `js/motor/poang.js`). Två missar går bra; vid den tredje är poängen under 75 och ett förstoringsglas går förlorat. Fall 1 är övning (`meta.fria_gissningar`) och ger inget avdrag.
+- **Markera, sedan Svara.** Ett tryck på ett svar markerar det bara, så att ett feltryck i mobilen inte kostar poäng. Ett prövat fel svar stryks och kan inte kosta två gånger.
+- **Hann eller hann inte?** På tidslinjen (fall 5, 8 och 12) avgör spelaren själv om personen kan ha varit på brottsplatsen innan motorn räknar. En felbedömning kostar 10 poäng, men fyndet kommer ändå, så ingen kan fastna. Att lägga kort fel och att invända fel är fortfarande gratis.
+- **Slutsatserna pekar inte längre ut den skyldige** i fall 2, 4 och 6–12 (och en mening i fall 5). Frågan stängs, men vem det handlar om får spelaren själv lägga ihop. Fall 1 och 3 är oförändrade. Lösningar, skyldiga, fynd och ledtrådar är oförändrade.
+- **Sparade spel:** felen sparas i det nya fältet `felsvar` (det gamla `slutsatsFel` användes aldrig och är borttaget). Felgissningar från före uppdateringen kostar ingenting, och lösta fall behåller sina förstoringsglas. Upplösningen visar antalet felgissningar.

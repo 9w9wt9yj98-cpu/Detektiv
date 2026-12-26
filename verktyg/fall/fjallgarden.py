@@ -231,23 +231,23 @@ fall["slutsatser"] = [
     {"text": "Nej – Holst hade kontrollerat klockan samma kväll.", "ratt": True},
     {"text": "Ja – receptionsklockan gick före under hela vintern.", "svar": "Holst kontrollerade den själv mot Fröken Ur klockan sex samma kväll."}],
    "slutsats": "Receptionsklockan gick rätt. Sunes tider från 1968 stämmer."},
-  {"id": "s-kallaren", "kraver": ["f-bara-claes", "f-trappan"], "efter": ["s-gickut"], "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Vem kan ha varit där nere med henne?", "alternativ": [
-    {"text": "Vem som helst som befann sig på hotellet den kvällen.", "svar": "Källartrappan gick rakt bakom receptionen, och skiddörren var låst."},
-    {"text": "Någon som kom in utifrån genom det låsta varuintaget.", "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."},
-    {"text": "Bara Claes – han gick ner efter henne med snö senare.", "ratt": True}],
-   "slutsats": "Bara Claes Rydén var i källaren med Birgit. Snön i hans hår kom inte från skiddörren – den var låst. Han hade varit ute genom varuintaget, vars bom var avlyft på morgonen."},
+  {"id": "s-kallaren", "kraver": ["f-bara-claes", "f-trappan"], "efter": ["s-gickut"], "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Hur kom den andra personen dit ner?", "alternativ": [
+    {"text": "Obemärkt – vem som helst kunde smita ner för trappan.", "svar": "Källartrappan gick rakt bakom receptionen, där Sune satt hela natten."},
+    {"text": "Utifrån – genom varuintaget på sidan mot ån.", "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."},
+    {"text": "Nerför trappan, förbi Sune – som såg vem det var.", "ratt": True}],
+   "slutsats": "Den som var i källaren med Birgit gick nerför trappan, förbi Sune. Ut kom man genom varuintaget, vars bom var avlyft på morgonen."},
   {"id": "s-per", "kraver": ["f-per-ljog", "f-per-alibi"], "efter": ["s-kallaren"], "fraga": "Per Hjort ljög om grälet. Kan han ha något med försvinnandet att göra?", "alternativ": [
     {"text": "Nej – han satt vid bardisken från 21.45 till 23.30.", "ratt": True},
     {"text": "Ja – han grälade med henne och ljög sedan om saken.", "svar": "Grälet var klockan nio. Var satt han efter kvart i tio?"}],
    "slutsats": "Hjort ljög om grälet av skam. Han satt vid bardisken hela kvällen."},
-  {"id": "s-ovriga", "kraver": ["f-holst-alibi", "f-ester-alibi"], "efter": ["s-kallaren"], "fraga": "Direktören och fru Rydén försvarade Claes 1968. Kan någon av dem ha gjort det?", "alternativ": [
-    {"text": "Ja – båda var på hotellet och hade skäl att tysta henne.", "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit och Claes var i källaren?"},
+  {"id": "s-ovriga", "kraver": ["f-holst-alibi", "f-ester-alibi"], "efter": ["s-kallaren"], "fraga": "Direktören och fru Rydén tog andra i försvar 1968. Kan någon av dem ha gjort det?", "alternativ": [
+    {"text": "Ja – båda var på hotellet och hade skäl att tysta henne.", "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit var i källaren?"},
     {"text": "Nej – båda hade alibin och gick aldrig ner i källaren.", "ratt": True}],
-   "slutsats": "Holst och fru Rydén skyddade Claes, men ingen av dem var i källaren."},
-  {"id": "s-panelen", "kraver": ["f-snickarbok", "f-fyndet"], "fraga": "Vem lät spika igen panelen som skidorna låg bakom?", "alternativ": [
-    {"text": "Claes Rydén beställde arbetet tre dagar efteråt.", "ratt": True},
-    {"text": "Snickaren spikade igen den på eget bevåg i februari.", "svar": "Snickarboken säger vem som beställde arbetet."}],
-   "slutsats": "Den 20 februari 1968 lät Claes spika igen panelen i skidrummet, med Birgits skidor och väska bakom."},
+   "slutsats": "Varken direktör Holst eller fru Rydén var i källaren."},
+  {"id": "s-panelen", "kraver": ["f-snickarbok", "f-fyndet"], "fraga": "Vad berättar snickarboken om panelen som skidorna låg bakom?", "alternativ": [
+    {"text": "Att någon beställde arbetet tre dagar efteråt.", "ratt": True},
+    {"text": "Att snickaren lagade den på eget bevåg.", "svar": "Snickarboken säger vem som beställde arbetet."}],
+   "slutsats": "Den 20 februari 1968 spikades panelen igen på beställning, med Birgits skidor och väska bakom."},
 ]
 
 fall["losning"] = {"skyldig": "claes", "hur": "panelen",

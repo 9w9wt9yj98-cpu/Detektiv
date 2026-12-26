@@ -227,7 +227,7 @@ tidslinje = {"id": "tidslinjen", "namn": "Tidslinjen", "mekanik": "tidslinje", "
   "last_text": "Utan gångtider går det inte att räkna. Strand har ritat en skiss över slottet i porträttgalleriet.",
   "payload": {
   "kort_instruktion": "Lägg tidskorten på rätt person och pröva var och en mot brottstiden.",
-  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor), streckade är personens eget påstående. När brottstiden är fastställd kan du pröva varje person mot den. Fel kostar ingenting.",
+  "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor), streckade är personens eget påstående. När brottstiden är fastställd avgör du själv om personen hann eller inte. Att lägga ett kort fel kostar ingenting, men en felbedömning kostar 10 poäng.",
   "fran": "22.45", "till": "23.45", "lucka_min": 15,
   "personer": ["axel", "ingeborg", "lunde", "ekwall"],
   "platser": {"balsalen": "balsalen", "rokrummet": "rökrummet", "biblioteket": "biblioteket", "gastflygeln": "gästflygeln", "terrassen": "terrassen"},
@@ -312,7 +312,7 @@ fall["slutsatser"] = [
     {"text": "En manlig balgäst som sedan dansade utan handskar.", "ratt": True},
     {"text": "Grevens egen vita handske som han tappat tidigare.", "svar": "Greven bär båda sina handskar."},
     {"text": "Ingenting – handskar tappas ständigt på stora baler.", "svar": "Men vem saknade sina efteråt? Läs fröken Lindes balkort."}],
-   "slutsats": "Ryttmästare Ekwall dansade valsen 23.24 utan handskar – och under skrivbordet låg en vit herrhandske."},
+   "slutsats": "Handsken hör till en herre som dansade utan handskar senare på kvällen."},
   {"id": "s-axel", "kraver": ["f-axel-ljog", "f-axel-omojlig"], "efter": ["s-tid"], "fraga": "Axel ljög om rökrummet och har spelskulder. Är han gärningsmannen?", "alternativ": [
     {"text": "Ja – den som ljuger om kvällen har något att dölja.", "svar": "Han hade något att dölja – men var befann han sig 23.16?"},
     {"text": "Nej – polka till 23.14, sedan kadrilj 23.14–23.22.", "ratt": True}],
@@ -325,10 +325,10 @@ fall["slutsatser"] = [
     {"text": "Ja – anmärkningen i boken ger honom ett starkt motiv.", "svar": "Motiv är inget bevis. Var stod han 23.16?"},
     {"text": "Nej – han var vid fyrverkeriet med Holgersson då.", "ratt": True}],
    "slutsats": "Lunde har motiv men ett vittne: han stod på terrassen med Holgersson."},
-  {"id": "s-ekwall", "kraver": ["f-ekwall-ljog", "f-ekwall-hinner"], "efter": ["s-tid"], "fraga": "Ryttmästaren säger att han satt i rökrummet till halv tolv. Vad visar tidslinjen?", "alternativ": [
-    {"text": "Att han ljuger och hinner dit och tillbaka i tid.", "ratt": True},
-    {"text": "Att han talar sanning – hovmästaren såg honom där.", "svar": "Hovmästaren såg honom 22.55–23.05. Efter det?"}],
-   "slutsats": "Ryttmästaren var ensam i rökrummet från 23.05, och östra trappan leder rakt upp till biblioteket. Hans väg dit och tillbaka går ihop, med minuter till godo."},
+  {"id": "s-ekwall", "kraver": ["f-ekwall-ljog", "f-ekwall-hinner"], "efter": ["s-tid"], "fraga": "Ryttmästaren säger att han satt i rökrummet till halv tolv. Stämmer det?", "alternativ": [
+    {"text": "Nej – 23.24 dansade han vals med fröken Linde.", "ratt": True},
+    {"text": "Ja – hovmästaren såg honom sitta kvar där inne.", "svar": "Hovmästaren såg honom 22.55–23.05. Efter det?"}],
+   "slutsats": "Ryttmästarens uppgift stämmer inte: 23.24 dansade han i balsalen."},
 ]
 
 fall["losning"] = {"skyldig": "ekwall", "hur": "trappan",

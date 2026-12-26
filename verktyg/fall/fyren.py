@@ -248,16 +248,16 @@ fall["slutsatser"] = [
     {"text": "Nej – med ett spjälat ben går han inte upp i trappan.", "ratt": True},
     {"text": "Ja – ingen vet ju säkert vem främlingen egentligen är.", "svar": "Med ett spjälat ben tar man sig inte upp i en spiraltrappa."}],
    "slutsats": "Johan kan inte gå. Han kan uteslutas."},
-  {"id": "s-vem", "kraver": ["f-uppdragen", "f-klev-over", "f-04-black", "f-elofs-penna", "f-dodstid"], "efter": ["s-dodstid"], "fraga": "Vem drog upp urverket vid fyra och skrev ”H.W.” i loggboken med bläck?", "alternativ": [
-    {"text": "Holger själv, som en sista anteckning före fallet.", "svar": "Holger låg död i trappan sedan 03.20."},
-    {"text": "Signe, innan hon återvände in i fyrmästarbostaden.", "svar": "Signe gick inte ut genom köket förrän vid sex."},
-    {"text": "Elof – med sin egen blåsvarta reservoarpenna.", "ratt": True},
-    {"text": "Doktor Lagerkvist, efter en snabb tur över viken.", "svar": "Doktorn slog tidsmärken 03.45, 04.00 och 04.15. Han lämnade aldrig stationen."}],
-   "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur med den enda reservoarpennan på ön – Elofs."},
-  {"id": "s-berattare", "kraver": ["f-dagbok-logn", "f-forfalskad"], "efter": ["s-vem"], "fraga": "Varför skriver Elof i sin dagbok att Holger visslade i tornet vid fyra?", "alternativ": [
-    {"text": "För att Holger ska verka leva efter 03.20.", "ratt": True},
-    {"text": "Han drömde ljudet i stormen och skrev ned det.", "svar": "En dröm som råkar passa exakt med en förfalskad rad i loggboken?"}],
-   "slutsats": "Dagboken och loggboken berättar samma lögn. Den som skickade dig papperen är den som skrev dem."},
+  {"id": "s-vem", "kraver": ["f-uppdragen", "f-klev-over", "f-04-black", "f-elofs-penna", "f-dodstid"], "efter": ["s-dodstid"], "fraga": "Raden ”H.W.” kl. 04.00 är skriven med bläck. Vad säger den?", "alternativ": [
+    {"text": "Att Holger levde vid fyra och gjorde en sista anteckning.", "svar": "Holger låg död i trappan sedan 03.20."},
+    {"text": "Att blyertspennan var slut och att Holger lånade bläck.", "svar": "Holger var död sedan 03.20. Han lånade ingenting vid fyra."},
+    {"text": "Att någon annan klev över Holger och skrev i hans namn.", "ratt": True},
+    {"text": "Att fyren slocknade och att raden skrevs dagen därpå.", "svar": "Fyren lyste hela natten, så någon drog verkligen upp urverket vid fyra."}],
+   "slutsats": "Den som drog upp urverket vid fyra klev över Holger, slog inte larm och skrev hans signatur – med bläck."},
+  {"id": "s-berattare", "kraver": ["f-dagbok-logn", "f-forfalskad"], "efter": ["s-vem"], "fraga": "Både loggboken och dagboken låter Holger leva vid fyra. Varför?", "alternativ": [
+    {"text": "Någon vill att det ska se ut som om han levde.", "ratt": True},
+    {"text": "Ett ljud i stormen lurade den som skrev.", "svar": "Ett ljud som råkar passa exakt med en förfalskad rad i loggboken?"}],
+   "slutsats": "Dagboken och loggboken berättar samma lögn."},
 ]
 
 fall["losning"] = {"skyldig": "elof", "hur": "knuff-0320",

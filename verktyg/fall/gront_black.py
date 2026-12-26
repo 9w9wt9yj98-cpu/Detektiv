@@ -187,11 +187,11 @@ fall["slutsatser"] = [
     {"text": "Från salongens skrivbord med tryckt vinjett.", "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."},
     {"text": "Ur det rutade ritblocket som låg på däcksstolen.", "ratt": True}],
    "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."},
-  {"id": "s-hytt4", "kraver": ["f-hyttlistan"], "efter": ["s-vagen", "s-blacket"], "fraga": "Vem bor akter om stewarden och skriver med grönt bläck?", "alternativ": [
-    {"text": "Rut Malm, i hytt 3.", "svar": "Hon bor akter om stewarden – men hon skriver allt på maskin."},
-    {"text": "Oskar Ring, i hytt 4.", "ratt": True},
-    {"text": "Gerda Lilja, i hytt 2.", "svar": "Hytt 2 ligger förut om stewarden, och Gerda skriver med blyerts."}],
-   "slutsats": "Oskar Ring, ingenjör i hytt 4, skriver med grönt bläck – och kan nå konsulns dörr utan att passera stewarden."},
+  {"id": "s-hytt4", "kraver": ["f-hyttlistan"], "efter": ["s-vagen", "s-blacket"], "fraga": "Vad måste stämma på brevskrivaren?", "alternativ": [
+    {"text": "Hytt akter om stewarden och en egen skrivmaskin.", "svar": "Brevet är skrivet för hand, med grönt bläck – inte på maskin."},
+    {"text": "Hytt akter om stewarden och tillgång till det gröna bläcket.", "ratt": True},
+    {"text": "Hytt förut om stewarden och tillgång till det gröna bläcket.", "svar": "Därifrån måste man gå förbi stewarden, och ingen gick förbi honom."}],
+   "slutsats": "Brevskrivaren bor akter om stewarden och kommer åt det gröna bläcket. Båda måste stämma på samma person."},
   {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
     {"text": "Ja – hon bor akter om stewarden och har ett motiv.", "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"},
     {"text": "Nej – inget grönt bläck och inte hennes ritblock.", "ratt": True}],

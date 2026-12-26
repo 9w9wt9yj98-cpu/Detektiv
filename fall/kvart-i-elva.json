@@ -1207,7 +1207,7 @@
       "last_text": "Utan gångtider går det inte att räkna. Strand har en karta på poliskammaren.",
       "payload": {
         "kort_instruktion": "Lägg tidskorten på rätt person och pröva var och en mot brottstiden.",
-        "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd kan du pröva varje person mot den. Fel kostar ingenting.",
+        "instruktion": "Tryck på ett tidskort och sedan ”Lägg här” hos den person det gäller. Gångtiderna mellan platserna räknas ut åt dig: rött betyder omöjligt, gult att tid saknas i redovisningen. Heldragna kort kommer från andra källor än personen själv (vittnen, papper och klockor); streckade är personens eget påstående. När brottstiden är fastställd avgör du själv om personen hann eller inte. Att lägga ett kort fel kostar ingenting, men en felbedömning kostar 10 poäng.",
         "fran": "22.00",
         "till": "23.30",
         "lucka_min": 15,
@@ -1792,7 +1792,7 @@
           "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
         }
       ],
-      "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."
+      "slutsats": "Spånen är färska och kommer från verkstadsgolvet. Rapps uppgift om sex år stämmer inte."
     },
     {
       "id": "s-handske",

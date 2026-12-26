@@ -1,6 +1,6 @@
 // Fall 5 – Kvart i elva: fyra miljöer (urmakeriet, gatan i snö, poliskammaren, Rapps kök), tidslinje med gångtider,
 // motsägelser, prövning mot brottstiden, slutsatser, fel och rätt anklagelse.
-import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
+import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, prova, anklaga, upplosning, raknare } from '../hjalp.mjs';
 const ID = 'kvart-i-elva';
 
 async function hittaAllt(p) {
@@ -60,7 +60,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('[data-flik="mek:tidslinjen"]').click(); await vanta(250);
   assert.match(await p.locator('.tl-brottrad').innerText(), /22\.45–22\.47/);
   for (const [pid, re] of [['faltskog', /Grand Hôtel/], ['karl', /tidigast 23\.00/], ['lindh', /spårvagnen/], ['rapp', /på minuten/]]) {
-    await p.locator(`[data-prova="${pid}"]`).click(); await vanta(250);
+    await prova(p, pid, pid === 'rapp' ? 'mojlig' : 'omojlig');
     assert.match(await besked(p), re);
   }
   assert.match(await p.locator('.tidslinje .jf-status').innerText(), /6 av 6/);

@@ -1451,22 +1451,22 @@
       "efter": [
         "s-kopia"
       ],
-      "fraga": "Vem var på gården mellan 09.10 och bussens ankomst 15.14?",
+      "fraga": "Den äkta skålen byttes ut innan gästerna klev in. Kan gästerna eller Lena ha gjort det?",
       "alternativ": [
         {
-          "text": "Gästerna.",
+          "text": "Ja – någon av gästerna, i trängseln vid ankomsten.",
           "svar": "Alla gästerna kom med bussen kl. 15.14, och då var bytet redan gjort."
         },
         {
-          "text": "Lena.",
+          "text": "Ja – Lena, som kan ha kört hem en sväng på dagen.",
           "svar": "Lena åkte halv nio och stod på Arlanda 11.02–12.44. Hem är det två och en halv timme – hon körde in på gården först kl. 15.16."
         },
         {
-          "text": "Bara Gunnar.",
+          "text": "Nej – ingen av dem var på gården under den tiden.",
           "ratt": true
         }
       ],
-      "slutsats": "Under hela tiden då skålen kan ha bytts ut fanns bara en person på gården: Gunnar själv."
+      "slutsats": "Varken gästerna eller Lena var på gården när skålen byttes ut."
     },
     {
       "id": "s-logn",
@@ -1488,7 +1488,7 @@
           "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."
         }
       ],
-      "slutsats": "Gunnar ljuger om bucklan. Han visste inte att bilderna skulle avslöja bytet."
+      "slutsats": "Skålen på skänken kl. 16.30 hade ingen buckla. Gunnars uppgift stämmer inte med bilderna."
     },
     {
       "id": "s-stold",
@@ -1519,10 +1519,10 @@
       "efter": [
         "s-vem"
       ],
-      "fraga": "Varför skulle någon ”stjäla” sin egen skål?",
+      "fraga": "Varför skulle någon låta en kopia försvinna mitt under festen?",
       "alternativ": [
         {
-          "text": "För försäkringen – värdet höjdes nyss till 650 000 kr.",
+          "text": "För att en anmäld stöld ger 650 000 kr i försäkring.",
           "ratt": true
         },
         {
@@ -1530,7 +1530,7 @@
           "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."
         }
       ],
-      "slutsats": "Motivet: försäkringen. Gunnar skulle få 650 000 kr för en skål han fortfarande hade kvar."
+      "slutsats": "Motivet är försäkringen, inte silvret: en anmäld stöld är värd 650 000 kr."
     }
   ],
   "losning": {

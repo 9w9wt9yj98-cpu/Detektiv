@@ -1314,22 +1314,22 @@
         "s-vagen",
         "s-blacket"
       ],
-      "fraga": "Vem bor akter om stewarden och skriver med grönt bläck?",
+      "fraga": "Vad måste stämma på brevskrivaren?",
       "alternativ": [
         {
-          "text": "Rut Malm, i hytt 3.",
-          "svar": "Hon bor akter om stewarden – men hon skriver allt på maskin."
+          "text": "Hytt akter om stewarden och en egen skrivmaskin.",
+          "svar": "Brevet är skrivet för hand, med grönt bläck – inte på maskin."
         },
         {
-          "text": "Oskar Ring, i hytt 4.",
+          "text": "Hytt akter om stewarden och tillgång till det gröna bläcket.",
           "ratt": true
         },
         {
-          "text": "Gerda Lilja, i hytt 2.",
-          "svar": "Hytt 2 ligger förut om stewarden, och Gerda skriver med blyerts."
+          "text": "Hytt förut om stewarden och tillgång till det gröna bläcket.",
+          "svar": "Därifrån måste man gå förbi stewarden, och ingen gick förbi honom."
         }
       ],
-      "slutsats": "Oskar Ring, ingenjör i hytt 4, skriver med grönt bläck – och kan nå konsulns dörr utan att passera stewarden."
+      "slutsats": "Brevskrivaren bor akter om stewarden och kommer åt det gröna bläcket. Båda måste stämma på samma person."
     },
     {
       "id": "s-rut",

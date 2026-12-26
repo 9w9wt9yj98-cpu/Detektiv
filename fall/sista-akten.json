@@ -2022,11 +2022,11 @@
           "svar": "Båda scenluckorna är fastskruvade underifrån, muttrarna är dammiga och dekorens möbler står ovanpå."
         },
         {
-          "text": "Nyckelägare (Kalle, Wall) eller via sufflörluckan.",
+          "text": "Bara den med nyckel, eller genom sufflörluckan.",
           "ratt": true
         }
       ],
-      "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel – Kalles eller fru Walls – eller genom sufflörluckan, där fru Wall satt."
+      "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel eller genom sufflörluckan."
     },
     {
       "id": "s-kalle",
@@ -2068,7 +2068,7 @@
           "ratt": true
         }
       ],
-      "slutsats": "Fru Wall lämnade luckan strax före 21.30 – just när någon gick genom undre maskineriet och uppför spiraltrappan."
+      "slutsats": "Sufflörluckan var tom när Ågren kom av sig kl. 21.30. Fru Walls uppgift stämmer inte."
     },
     {
       "id": "s-krysset",
@@ -2093,7 +2093,7 @@
           "svar": "Det var Wern själv som flyttade henne."
         }
       ],
-      "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset. Det var fru Wall – och hennes manus säger fortfarande ”V. vid krysset”."
+      "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset."
     },
     {
       "id": "s-marta",

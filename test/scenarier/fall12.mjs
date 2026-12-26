@@ -1,7 +1,7 @@
 // Fall 12 – Klockan i observatoriet: fyra sammanhängande rum (kupolen, räknekammaren, instrumentverkstaden,
 // portvaktsstugan), båda mekanikerna (dokument med stjärntidsomräkning + förfalskad loggrad och tidslinje med
 // gångtider, motsägelser och prövning), sju slutsatser, ledtråd, fel och rätt anklagelse.
-import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
+import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, prova, anklaga, upplosning, raknare } from '../hjalp.mjs';
 const ID = 'klockan-i-observatoriet';
 
 async function hittaAllt(p) {
@@ -111,9 +111,13 @@ export async function ratt(browser, mobil = true) {
     ['ekstrom', /tidigast 22\.18/],
     ['nystrom', /går ihop/],
   ]) {
-    await p.locator(`[data-prova="${pid}"]`).click(); await vanta(250);
+    // Rydberg bedöms fel med flit: −10 poäng, men resultatet och fyndet kommer ändå.
+    await prova(p, pid, pid === 'nystrom' || pid === 'rydberg' ? 'mojlig' : 'omojlig');
     assert.match(await tlBesked(p), re);
+    assert.match(await tlBesked(p), pid === 'rydberg' ? /Fel bedömning\. −10 poäng/ : /Rätt räknat/);
   }
+  assert.match(await p.locator('[data-bana="rydberg"] .tl-miss').innerText(), /−10 poäng/);
+  assert.equal(await p.locator('.tl-miss').count(), 1);
   assert.match(await p.locator('.tidslinje .jf-status').innerText(), /6 av 6/);
   await p.locator('[data-bana="nystrom"]').scrollIntoViewIfNeeded();
   await bild(p, 'f12-tidslinjen');
@@ -130,6 +134,9 @@ export async function ratt(browser, mobil = true) {
   await anklaga(p, 'nystrom', { hur: 'trappan-klocktrick', bevis: ['f-nystrom-hinner', 'f-blagront-black', 'f-kva'] });
   const txt = await upplosning(p, 'f12-upplosning-ratt');
   assert.match(txt, /Fallet är löst/);
+  // En felgissning under Slutsatser, en på tidslinjen och en fel anklagelse: 100 − 10 − 10 − 30
+  assert.match(txt, /50 av 100/);
+  assert.match(txt, /2 \(−20 poäng\)/);
   await p.context().close();
   console.log('Fall 12: fyra rum, dokument (5+1 motsägelser) + tidslinje (17 kort, 2 motsägelser, 4 prövningar), 7 slutsatser, fel → rätt anklagelse ✓');
 }

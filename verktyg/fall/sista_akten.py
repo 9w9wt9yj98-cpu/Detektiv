@@ -268,8 +268,8 @@ fall["slutsatser"] = [
   {"id": "s-undre", "kraver": ["f-maskindorr", "f-lucktrappa", "f-scenlucka"], "efter": ["s-vagen"], "fraga": "Vilka kunde ta sig in i undre maskineriet under andra akten?", "alternativ": [
     {"text": "Vem som helst som befann sig bakom kulisserna då.", "svar": "Dörren från logekorridoren var låst och oskadad, och scenluckorna var fastskruvade."},
     {"text": "Den som lyfte upp en av luckorna i scengolvet då.", "svar": "Båda scenluckorna är fastskruvade underifrån, muttrarna är dammiga och dekorens möbler står ovanpå."},
-    {"text": "Nyckelägare (Kalle, Wall) eller via sufflörluckan.", "ratt": True}],
-   "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel – Kalles eller fru Walls – eller genom sufflörluckan, där fru Wall satt."},
+    {"text": "Bara den med nyckel, eller genom sufflörluckan.", "ratt": True}],
+   "slutsats": "Under akten kom man bara in i undre maskineriet med nyckel eller genom sufflörluckan."},
   {"id": "s-kalle", "kraver": ["f-kalle-alibi"], "efter": ["s-undre"], "fraga": "Kalle har nyckel och kan linorna bättre än någon. Kan han ha gjort det?", "alternativ": [
     {"text": "Nej – inspicienten såg honom vid regnmaskinen då.", "ratt": True},
     {"text": "Ja – han har nyckeln och slog själv fast knuten.", "svar": "Var befann han sig kl. 21.32?"}],
@@ -277,12 +277,12 @@ fall["slutsatser"] = [
   {"id": "s-lucka", "kraver": ["f-wall-borta"], "efter": ["s-undre"], "fraga": "Fru Wall säger att hon satt i sufflörluckan hela akten. Stämmer det?", "alternativ": [
     {"text": "Ja – sufflösen lämnar aldrig sin lucka i akt två.", "svar": "Vad hände när Ågren tappade repliken kl. 21.30?"},
     {"text": "Nej – luckan var mörk och tom när Ågren kom av sig.", "ratt": True}],
-   "slutsats": "Fru Wall lämnade luckan strax före 21.30 – just när någon gick genom undre maskineriet och uppför spiraltrappan."},
+   "slutsats": "Sufflörluckan var tom när Ågren kom av sig kl. 21.30. Fru Walls uppgift stämmer inte."},
   {"id": "s-krysset", "kraver": ["f-sandsack", "f-tejpen", "f-genrep", "f-exemplaret"], "fraga": "Sandsäcken föll på kritkrysset – fru Sterners plats fram till i går. Vem trodde fortfarande att hon stod där?", "alternativ": [
     {"text": "Den som missade generalrepetitionen och ändringen.", "ratt": True},
     {"text": "Alla skådespelare som stod på scenen i andra akten.", "svar": "Alla i ensemblen var på generalrepetitionen när hon flyttades till tejpen."},
     {"text": "Regissören, som inte minns var han placerade henne.", "svar": "Det var Wern själv som flyttade henne."}],
-   "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset. Det var fru Wall – och hennes manus säger fortfarande ”V. vid krysset”."},
+   "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset."},
   {"id": "s-marta", "kraver": ["f-marta-ljog", "f-rollistan"], "fraga": "Märta ljög om att hon satt i logen, och hon får rollen om fru Sterner faller bort. Kan hon ha gjort det?", "alternativ": [
     {"text": "Ja – hon hade ett starkt motiv och ljög om logen.", "svar": "Var stod hon när hon ljög om var hon var?"},
     {"text": "Nej – brandvakten såg henne i kulissen från 21.20.", "ratt": True}],

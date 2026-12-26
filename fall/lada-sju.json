@@ -1659,22 +1659,22 @@
         "s-nar",
         "s-kamera"
       ],
-      "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Vad betyder det?",
+      "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Stämmer det med fotografierna?",
       "alternativ": [
         {
-          "text": "Att bara hon var kvar där – med nyckel till skåpet.",
+          "text": "Nej – remsan på lådan bytte sida under den tiden.",
           "ratt": true
         },
         {
-          "text": "Att lådan omöjligt kan ha öppnats före klockan tolv.",
+          "text": "Ja – lådan kan inte ha öppnats före klockan tolv.",
           "svar": "Fotografierna visar att den öppnades då. Remsan bytte sida."
         },
         {
-          "text": "Att någon smög in utan att hon någonsin märkte det.",
+          "text": "Ja – någon smög in utan att hon märkte någonting.",
           "svar": "Åtta blad skulle nålas fast och fotograferas, tre meter från hennes stol."
         }
       ],
-      "slutsats": "Lådan öppnades medan Maj Lindgren, med egna ord, satt ensam i rummet. Hon har nyckel till kameraskåpet."
+      "slutsats": "Skåpet rördes under förmiddagen. Fröken Lindgrens uppgift stämmer inte med fotografierna."
     }
   ],
   "losning": {

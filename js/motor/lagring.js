@@ -92,14 +92,17 @@ function saneraFall(v) {
       bevis: strLista(r.bevis),
       hur: typeof r.hur === 'string' ? r.hur : null,
       ledtradar: klampHeltal(r.ledtradar, 0, 3, 0),
+      felsvar: klampHeltal(r.felsvar, 0, 999, 0),
       fel: strLista(r.fel),
       tid: klampHeltal(r.tid, 0, 1e9, 0),
       visad: !!r.visad,
     };
   }
   if (v.rutnatLost !== undefined) ut.rutnatLost = !!v.rutnatLost;
-  if (Number.isFinite(Number(v.slutsatsFel)) && v.slutsatsFel !== undefined && v.slutsatsFel !== null) {
-    ut.slutsatsFel = klampHeltal(v.slutsatsFel, 0, 1e6, 0);
+  if (arEnkeltObj(v.felsvar)) {
+    for (const [k, val] of Object.entries(v.felsvar)) {
+      if (!FORBUDNA_NYCKLAR.has(k)) ut.felsvar[k] = [...new Set(strLista(val))];
+    }
   }
   return ut;
 }
@@ -124,7 +127,7 @@ export function las() {
 export function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(las())); } catch (e) { console.warn('Kunde inte spara', e); } }
 
 export function nyUtredning() {
-  return { status: 'ny', fynd: [], material: [], slutsatser: {}, mek: {}, inspekterade: [], ledtradar: 0, fel: [], rutnat: {}, anteckningar: '', tid: 0, rum: null, position: null, resultat: null };
+  return { status: 'ny', fynd: [], material: [], slutsatser: {}, felsvar: {}, mek: {}, inspekterade: [], ledtradar: 0, fel: [], rutnat: {}, anteckningar: '', tid: 0, rum: null, position: null, resultat: null };
 }
 export function fallData(id) {
   const d = las();
@@ -132,6 +135,7 @@ export function fallData(id) {
   const f = d.fall[id];
   if (!Array.isArray(f.material)) f.material = [];
   if (!arEnkeltObj(f.slutsatser)) f.slutsatser = {};
+  if (!arEnkeltObj(f.felsvar)) f.felsvar = {};
   if (!arEnkeltObj(f.mek)) f.mek = {};
   if (!Array.isArray(f.fynd)) f.fynd = [];
   if (!Array.isArray(f.inspekterade)) f.inspekterade = [];

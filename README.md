@@ -11,7 +11,7 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 - **Mobil:** dra med vänster tumme för att gå, dra på höger sida för att se dig omkring, tryck på föremål med utropstecken (de syns när du kommer nära).
 - **Dator:** W A S D eller piltangenterna för att gå, dra med musen för att titta, klicka för att undersöka.
 - **Anteckningsboken** ligger i rummet. Gå fram och tryck på den för att läsa fynd, koppla fynd till personer, lösa deduktionstavlan, ta ledtrådar och anklaga.
-- **Fastnat?** Lampan ger först ett gratis tips om nästa steg, sedan tre ledtrådar (−10/−25/−50 poäng) och sist lösningen. Står du still i fyra minuter börjar lampan glöda. Två felaktiga anklagelser (−30 poäng vardera) innan upplösningen visas. Betyg 1–3 förstoringsglas. Allt sparas i webbläsaren.
+- **Fastnat?** Lampan ger först ett gratis tips om nästa steg, sedan tre ledtrådar (−10/−25/−50 poäng) och sist lösningen. Står du still i fyra minuter börjar lampan glöda. Ett felaktigt svar under *Slutsatser* eller en felbedömning på tidslinjen kostar 10 poäng (utom i fall 1, som är övning). Två felaktiga anklagelser (−30 poäng vardera) innan upplösningen visas. Betyg 1–3 förstoringsglas. Allt sparas i webbläsaren.
 
 ## Teknik
 
@@ -51,6 +51,8 @@ Utöver fälten i [designförslaget](docs/forslag-v1.md#13-dataformat-för-fall-
 - Fler föremål: `regnmaskin` och `stolpe` (teatern), `kaffekopp`, `kaffekanna` och `tidning` (dukade bord), `dacksstol` och `livboj` (fartygsdäck).
 - En `tavla` visar en målning; med `motiv: "portratt"` ett oljeporträtt och med `motiv: "foto"` ett inramat gruppfotografi.
 - Rummet kan också ha `miljo: "ute"` (gård med gräs och himmel), `vagg` (`tapet`, `puts`, `sten`, `trapanel`, `fasad`), `tak: false`, `panel: false` och `sno` (snöfall).
+- `meta.fria_gissningar: true` gör fallet till övning: felgissningar räknas men kostar inga poäng (fall 1).
+- `slutsatser[].slutsats` ska stänga *frågan*, inte fallet: den får inte namnge eller ringa in den skyldige. Det steget är spelarens.
 - `rum.ljud`: miljöljud, t.ex. `["tag", {"typ": "vind", "styrka": 0.6}]`. Typer: `vind`, `storm`, `tag`, `tick`, `brasa`, `dropp`, `hav`, `faglar`, `syrsor` (se `js/ljud.js`; validatorn kontrollerar namnen).
 - `objekt.modell` (valfritt, syns i den verkliga stilen, som är standard; inte i den enkla `?stil=vanlig`): en 3D-modell som ersätter prefabens utseende, t.ex. `{ "fil": "modeller/gothic_bed_01.glb", "passa": "golv" }`. Se `js/tre/modeller.js`.
 - `moment[].last_upp_av` (fynd som krävs) och `last_text` (vad spelaren får höra innan dess).

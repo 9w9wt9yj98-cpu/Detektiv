@@ -253,11 +253,11 @@ fall["slutsatser"] = [
     {"text": "Ja – han var inne i rummet just vid halv elva.", "svar": "En minut, med en vedkorg. Och med vilken kamera?"},
     {"text": "Nej – bara en minut inne och saknar kameranyckel.", "ratt": True}],
    "slutsats": "Storm kan uteslutas. Han bar in ved och gick, och kameraskåpet kan han inte öppna."},
-  {"id": "s-maj", "kraver": ["f-maj-ensam"], "efter": ["s-nar", "s-kamera"], "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Vad betyder det?", "alternativ": [
-    {"text": "Att bara hon var kvar där – med nyckel till skåpet.", "ratt": True},
-    {"text": "Att lådan omöjligt kan ha öppnats före klockan tolv.", "svar": "Fotografierna visar att den öppnades då. Remsan bytte sida."},
-    {"text": "Att någon smög in utan att hon någonsin märkte det.", "svar": "Åtta blad skulle nålas fast och fotograferas, tre meter från hennes stol."}],
-   "slutsats": "Lådan öppnades medan Maj Lindgren, med egna ord, satt ensam i rummet. Hon har nyckel till kameraskåpet."},
+  {"id": "s-maj", "kraver": ["f-maj-ensam"], "efter": ["s-nar", "s-kamera"], "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Stämmer det med fotografierna?", "alternativ": [
+    {"text": "Nej – remsan på lådan bytte sida under den tiden.", "ratt": True},
+    {"text": "Ja – lådan kan inte ha öppnats före klockan tolv.", "svar": "Fotografierna visar att den öppnades då. Remsan bytte sida."},
+    {"text": "Ja – någon smög in utan att hon märkte någonting.", "svar": "Åtta blad skulle nålas fast och fotograferas, tre meter från hennes stol."}],
+   "slutsats": "Skåpet rördes under förmiddagen. Fröken Lindgrens uppgift stämmer inte med fotografierna."},
 ]
 
 fall["losning"] = {"skyldig": "maj", "hur": "repro",

@@ -1521,22 +1521,22 @@
       "efter": [
         "s-gickut"
       ],
-      "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Vem kan ha varit där nere med henne?",
+      "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Hur kom den andra personen dit ner?",
       "alternativ": [
         {
-          "text": "Vem som helst som befann sig på hotellet den kvällen.",
-          "svar": "Källartrappan gick rakt bakom receptionen, och skiddörren var låst."
+          "text": "Obemärkt – vem som helst kunde smita ner för trappan.",
+          "svar": "Källartrappan gick rakt bakom receptionen, där Sune satt hela natten."
         },
         {
-          "text": "Någon som kom in utifrån genom det låsta varuintaget.",
+          "text": "Utifrån – genom varuintaget på sidan mot ån.",
           "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."
         },
         {
-          "text": "Bara Claes – han gick ner efter henne med snö senare.",
+          "text": "Nerför trappan, förbi Sune – som såg vem det var.",
           "ratt": true
         }
       ],
-      "slutsats": "Bara Claes Rydén var i källaren med Birgit. Snön i hans hår kom inte från skiddörren – den var låst. Han hade varit ute genom varuintaget, vars bom var avlyft på morgonen."
+      "slutsats": "Den som var i källaren med Birgit gick nerför trappan, förbi Sune. Ut kom man genom varuintaget, vars bom var avlyft på morgonen."
     },
     {
       "id": "s-per",
@@ -1569,18 +1569,18 @@
       "efter": [
         "s-kallaren"
       ],
-      "fraga": "Direktören och fru Rydén försvarade Claes 1968. Kan någon av dem ha gjort det?",
+      "fraga": "Direktören och fru Rydén tog andra i försvar 1968. Kan någon av dem ha gjort det?",
       "alternativ": [
         {
           "text": "Ja – båda var på hotellet och hade skäl att tysta henne.",
-          "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit och Claes var i källaren?"
+          "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit var i källaren?"
         },
         {
           "text": "Nej – båda hade alibin och gick aldrig ner i källaren.",
           "ratt": true
         }
       ],
-      "slutsats": "Holst och fru Rydén skyddade Claes, men ingen av dem var i källaren."
+      "slutsats": "Varken direktör Holst eller fru Rydén var i källaren."
     },
     {
       "id": "s-panelen",
@@ -1588,18 +1588,18 @@
         "f-snickarbok",
         "f-fyndet"
       ],
-      "fraga": "Vem lät spika igen panelen som skidorna låg bakom?",
+      "fraga": "Vad berättar snickarboken om panelen som skidorna låg bakom?",
       "alternativ": [
         {
-          "text": "Claes Rydén beställde arbetet tre dagar efteråt.",
+          "text": "Att någon beställde arbetet tre dagar efteråt.",
           "ratt": true
         },
         {
-          "text": "Snickaren spikade igen den på eget bevåg i februari.",
+          "text": "Att snickaren lagade den på eget bevåg.",
           "svar": "Snickarboken säger vem som beställde arbetet."
         }
       ],
-      "slutsats": "Den 20 februari 1968 lät Claes spika igen panelen i skidrummet, med Birgits skidor och väska bakom."
+      "slutsats": "Den 20 februari 1968 spikades panelen igen på beställning, med Birgits skidor och väska bakom."
     }
   ],
   "losning": {
