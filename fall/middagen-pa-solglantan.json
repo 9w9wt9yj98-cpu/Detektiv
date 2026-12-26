@@ -48,7 +48,7 @@
       "namn": "Bertil",
       "roll": "Gäst",
       "misstankt": true,
-      "beskrivning": "Mild röst, mjuka händer. Han talar gärna om förlåtelse."
+      "beskrivning": "Mild röst, mjuka händer. Den som frågar hur alla mår."
     },
     {
       "id": "cecilia",
@@ -787,7 +787,7 @@
       "id": "f-ingen-reste",
       "titel": "Ingen reste sig",
       "ikon": "🪑",
-      "text": "Alla vittnen är eniga: ingen reste sig under förrätten.",
+      "text": "Alla vittnen är eniga: ingen reste sig under förrätten. Strand har provat stolarna: glaset når man bara från stolen närmast.",
       "typ": "nyckel"
     },
     {

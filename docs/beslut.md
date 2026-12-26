@@ -858,3 +858,11 @@ Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på sv
 `verktyg/spelarvy.mjs` visar nu svaren i samma blandade ordning som spelet.
 
 **Blindtest i två omgångar:** sex fristående testare utan facit. Första omgången (fyra testare, alla tolv fall) och andra (två testare, alla tolv, efter omskrivningen) löste varje fall rätt med säkerhet 5 av 5. I första omgången hade bara fall 8 en fråga på den svåraste nivån, i andra fall 3, 6, 8, 11 och 12; efter omskrivningen kräver de flesta frågor i fall 2, 4, 5, 8, 11 och 12 att man kopplar ihop minst två saker. Andra omgången hittade en fråga utan entydigt svar (Gerda Lilja, fall 10) och några fel svar som inte gick att motbevisa; de är rättade men inte blindtestade på nytt. **Kvar:** fall 9 är fortfarande lättast, eftersom Sunes berättelse pekar ut vem som gick ner i källaren.
+
+### Fall 9: Sune håller inne med sitt vittnesmål (26 december 2026) – på Martins begäran
+
+- **Låst person:** Sune Lindberg berättar först när spelaren har visat att receptionsklockan gick rätt (fyndet *Klockan gick rätt*, som kräver både akten och klockboken). Han blev inte trodd 1968. Eftersom samma sak stod i hans gamla förhör är namnet nu överstruket i protokollet, och Nils Strands anteckning nämner inte längre initialerna. Spelaren kan misstänka rätt person tidigare, men måste lägga ihop flera papper.
+- **Ny möjlighet i motorn:** `interaktiv.kraver`, `last_text` och `upplast_text` på vilket föremål eller vilken person som helst. Lampans gratis tips och pekarna visar vägen till det som saknas, och validatorn kontrollerar att varje lås går att öppna.
+- **Rättat logikfel (från början):** direktören sa att klockan gick *före*. Då låstes dörren ännu tidigare, och det hjälpte inte Claes. Nu säger han att den gick *efter*, vilket är det som skulle ha räddat Claes historia.
+- **Övriga rättningar efter blindtesten:** bommen (fall 9), avtrycken krävs före dörrfrågan (fall 1), fru Ahls kedja (fall 2), Bertils beskrivning och vem som når glaset (fall 3), stegen och körschemat (fall 7), stewarden satt med ryggen åt hytt 3–5 (fall 10).
+- **Blindtest:** en fristående testare löste fallet (säkerhet 5 av 5), blev säker efter cirka 65 % av materialet i stället för cirka 40 % och förstod vad Sune ville ha. Rättningarna efter det testet är speltestade men inte blindtestade.

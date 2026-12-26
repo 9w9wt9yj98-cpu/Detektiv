@@ -700,7 +700,7 @@
               "text": "KÖRSCHEMA AKT II\n\n21.10  Ridå upp\n21.12  Fönsterduken ned\n—  inga körningar  —\n21.45  Månen upp\n22.05  Ridå",
               "interaktiv": {
                 "namn": "Körschemat",
-                "text": "Körschemat för andra akten sitter fastnålat på väggen. Efter fönsterduken kl. 21.12 finns inga linkörningar förrän 21.45 – lindraget ska vara tomt under scen 2:3. Körningarna görs på replik: härifrån ser man inte scengolvet för strålkastarna, men man hör varje ord.",
+                "text": "Körschemat för andra akten sitter fastnålat på väggen. Efter fönsterduken kl. 21.12 finns inga linkörningar förrän 21.45 – lindraget ska vara tomt under scen 2:3. Körningarna görs på replik: härifrån bländar strålkastarna, men man hör varje ord.",
                 "ger_fynd": "f-korschema"
               }
             },
@@ -1859,7 +1859,7 @@
       "galler": [
         "wall"
       ],
-      "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet. Från scenen kommer ingen ner i luckan under föreställning utan att publiken ser det."
+      "text": "Från sufflörluckan leder en kort stege rakt ner i undre maskineriet. Den som sitter i luckan kan ta sig ner utan att synas. Från scengolvet skulle publiken se det."
     },
     {
       "id": "f-scenlucka",

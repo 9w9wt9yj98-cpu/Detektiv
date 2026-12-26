@@ -99,6 +99,7 @@ for (const m of f.moment) {
       if (o.gar_till) rad += ` – dörr till ${namnPa(o.gar_till)}`;
       if (ia.text) rad += `: ${ia.text}`;
       p(rad);
+      if (ia.kraver) p(`  - *Texten och fynden får spelaren först när spelaren har ${krav(ia.kraver)}. Innan dess: ${ia.last_text}*`);
       for (const g of [].concat(ia.ger_fynd || [])) { const x = fynd.get(g); p(`  - Ger fyndet **${x.titel}**: ${x.text}`); }
       for (const g of [].concat(ia.ger_material || ia.material || [])) if (dokument.has(g) || utsaga.has(g)) p(`  - Ger ${namnPa(g)} till anteckningsboken.`);
     }

@@ -1339,7 +1339,8 @@
     {
       "id": "s-nyckel",
       "kraver": [
-        "f-dorr"
+        "f-dorr",
+        "f-fotspar"
       ],
       "efter": [
         "s-fonster"

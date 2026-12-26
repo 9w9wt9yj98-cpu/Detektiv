@@ -53,6 +53,7 @@ Utöver fälten i [designförslaget](docs/forslag-v1.md#13-dataformat-för-fall-
 - Rummet kan också ha `miljo: "ute"` (gård med gräs och himmel), `vagg` (`tapet`, `puts`, `sten`, `trapanel`, `fasad`), `tak: false`, `panel: false` och `sno` (snöfall).
 - `meta.fria_gissningar: true` gör fallet till övning: felgissningar räknas men kostar inga poäng (fall 1).
 - `slutsatser[].slutsats` ska stänga *frågan*, inte fallet: den får inte namnge eller ringa in den skyldige. Det steget är spelarens.
+- `interaktiv.kraver` låser det en person eller ett föremål ger tills spelaren har fynden/materialet. Innan dess visas `last_text` (krävs), och `upplast_text` är meddelandet när låset släpper. Lampans tips visar vägen (fall 9, Sune).
 - `rum.ljud`: miljöljud, t.ex. `["tag", {"typ": "vind", "styrka": 0.6}]`. Typer: `vind`, `storm`, `tag`, `tick`, `brasa`, `dropp`, `hav`, `faglar`, `syrsor` (se `js/ljud.js`; validatorn kontrollerar namnen).
 - `objekt.modell` (valfritt, syns i den verkliga stilen, som är standard; inte i den enkla `?stil=vanlig`): en 3D-modell som ersätter prefabens utseende, t.ex. `{ "fil": "modeller/gothic_bed_01.glb", "passa": "golv" }`. Se `js/tre/modeller.js`.
 - `moment[].last_upp_av` (fynd som krävs) och `last_text` (vad spelaren får höra innan dess).

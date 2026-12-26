@@ -217,7 +217,7 @@
               "farg": "#4a4a4a",
               "interaktiv": {
                 "namn": "Varuintaget",
-                "text": "En smal dörr till varuintaget och ut mot Storån, som forsar hundra meter nedanför hotellet och aldrig fryser vid forsen. Insidan har järnkrampor för en bom. Den bommas inifrån varje kväll – utifrån går den inte att öppna, och den som går ut den vägen kan inte bomma igen efter sig.",
+                "text": "En smal dörr till varuintaget och ut mot Storån, som forsar hundra meter nedanför hotellet och aldrig fryser vid forsen. Insidan har järnkrampor för en bom. Den bommas inifrån varje kväll – utifrån går den inte att öppna.",
                 "ger_fynd": "f-varuintaget"
               }
             },
@@ -481,7 +481,12 @@
               "seed": 42,
               "interaktiv": {
                 "namn": "Sune Lindberg",
-                "text": "Sune Lindberg, 74 år, sitter i en av de gamla fåtöljerna med käppen över knäna. ”Jag satt bakom den där disken hela natten. Från halv tio till sju gick ingen ner i källaren – utom jag själv när jag låste skiddörren tio i tio, och sedan hon, fem i tio, med resväskan, och strax efter henne unge herr Claes. Han kom upp tjugo över tio, andfådd, med snö i håret.”",
+                "text": "Sune Lindberg läser raden i klockboken två gånger. ”Rätt. Den gick rätt hela tiden.” Han är tyst en lång stund. ”Jag satt bakom den där disken hela natten. Från halv tio till sju gick ingen ner i källaren – utom jag själv när jag låste skiddörren tio i tio, och sedan hon, fem i tio, med resväskan, och strax efter henne unge herr Claes. Han kom upp tjugo över tio, andfådd, med snö i håret.”",
+                "kraver": [
+                  "f-klockan"
+                ],
+                "upplast_text": "Nu kan du visa Sune Lindberg att klockan gick rätt. Han väntar i lobbyn.",
+                "last_text": "Sune Lindberg, 74 år, sitter i en av de gamla fåtöljerna med käppen över knäna. ”1968 berättade jag allt jag visste, och de sa att jag hade läst fel på klockan. Det gör jag inte om. Kom tillbaka när ni har något svart på vitt att ställa mot direktörens ord.”",
                 "ger_fynd": "f-bara-claes",
                 "ger_material": [
                   "dok-sune26"
@@ -1016,11 +1021,11 @@
               },
               {
                 "id": "s-ner",
-                "text": "Fem i tio gick fröken Hallström ner i källaren med sin resväska. Hon sa att hon skulle ställa den vid skiddörren, så att hon kunde gå direkt till stationen i gryningen. Hon sa god natt."
+                "text": "Fem i tio gick fröken Hallström ner i källaren med sin resväska. Hon sa att hon skulle ställa den vid skiddörren, så att hon kunde gå direkt till stationen på morgonen. Hon sa god natt."
               },
               {
                 "id": "s-upp",
-                "text": "Strax efter gick herr Claes ner samma väg. Han kom upp tjugo över tio. Han var andfådd och hade snö i håret och sa att fröken Hallström gett sig ut på skidor."
+                "text": "Strax efter gick [namnet är överstruket i protokollet] ner samma väg och kom upp tjugo över tio, andfådd och med snö i håret, och sa att fröken Hallström gett sig ut på skidor."
               },
               {
                 "id": "s-ingen",
@@ -1041,7 +1046,7 @@
               },
               {
                 "id": "h-klockan",
-                "text": "Pojken har säkert läst fel på klockan. Receptionsklockan har gått före hela vintern."
+                "text": "Pojken har säkert läst fel på klockan. Receptionsklockan har gått efter hela vintern."
               },
               {
                 "id": "h-bom",
@@ -1138,11 +1143,11 @@
               },
               {
                 "id": "n-klocka",
-                "text": "Holst säger att receptionsklockan går före. Kontrollera klockboken! (Fick inte se den – ”bortslarvad”.)"
+                "text": "Holst säger att receptionsklockan går efter. Kontrollera klockboken! (Fick inte se den – ”bortslarvad”.)"
               },
               {
                 "id": "n-lagt",
-                "text": "Pojken säger att bara C. R. gick ner efter henne. Fru Rydén säger att pojken ljuger. Åklagaren lägger ned. Jag går i pension i juni."
+                "text": "Pojken säger att bara en gick ner efter henne. Någon har strukit namnet i protokollet! Fru Rydén säger att pojken ljuger. Åklagaren lägger ned. Jag går i pension i juni."
               }
             ]
           },
@@ -1260,7 +1265,7 @@
               ]
             ],
             "ger_fynd": "f-klockan",
-            "text": "Direktören sa att receptionsklockan gick före. Men han hade själv kontrollerat den mot Fröken Ur samma kväll klockan sex: den gick rätt. Sunes tider stämmer."
+            "text": "Direktören sa att receptionsklockan gick efter. Men han hade själv kontrollerat den mot Fröken Ur samma kväll klockan sex: den gick rätt. Sunes tider stämmer."
           },
           {
             "id": "m-vanner",
@@ -1320,7 +1325,7 @@
       "titel": "Varuintaget",
       "ikon": "🚪",
       "typ": "stod",
-      "text": "Varuintaget bommas inifrån varje kväll och leder ut mot forsen i Storån, hundra meter bort. Utifrån går det inte att öppna, och den som går ut kan inte bomma igen efter sig."
+      "text": "Varuintaget bommas inifrån varje kväll och leder ut mot forsen i Storån, hundra meter bort. Utifrån går det inte att öppna."
     },
     {
       "id": "f-trappan",
@@ -1427,7 +1432,7 @@
       "galler": [
         "holst"
       ],
-      "text": "Direktören sa att receptionsklockan gick före – men han hade själv kontrollerat den mot Fröken Ur klockan sex samma kväll. Den gick rätt."
+      "text": "Direktören sa att receptionsklockan gick efter – men han hade själv kontrollerat den mot Fröken Ur klockan sex samma kväll. Den gick rätt."
     },
     {
       "id": "f-forlovade",
@@ -1510,7 +1515,7 @@
           "ratt": true
         },
         {
-          "text": "Ja – receptionsklockan gick före under hela vintern.",
+          "text": "Ja – receptionsklockan gick efter under hela vintern.",
           "svar": "Så säger direktören. Vad skrev han själv i klockboken?"
         },
         {
@@ -1540,7 +1545,7 @@
           "svar": "Läs vad Sune gjorde med skiddörren tio i tio, och var nyckeln låg."
         },
         {
-          "text": "Nerför trappan, mitt framför Sune.",
+          "text": "Nerför trappan, medan Sune satt vid disken.",
           "ratt": true
         }
       ],
@@ -1717,7 +1722,6 @@
       "kostnad": 25,
       "kraver": [
         "dok-sune68",
-        "dok-sune26",
         "dok-holst",
         "dok-klockbok"
       ],
@@ -1733,7 +1737,7 @@
         "f-holst-alibi",
         "f-ester-alibi"
       ],
-      "text": "Pröva de fyra misstänkta en i taget mot tiden 21.55–22.20. Skiddörren var låst – vilken annan väg leder ut i snön? Och jämför initialerna i snickarboken med Nils Strands anteckningar."
+      "text": "Pröva de fyra misstänkta en i taget mot tiden 21.55–22.20. Skiddörren var låst – vilken annan väg leder ut i snön? Och jämför initialerna i snickarboken med de misstänktas namn."
     }
   ],
   "aterkoppling": {
@@ -1751,7 +1755,7 @@
           "kommentar": "Klockboken låg kvar i en låda under receptionsdisken – med direktörens egen signatur på att klockan gick rätt."
         },
         {
-          "citat": "Pojken säger att bara C. R. gick ner efter henne. Fru Rydén säger att pojken ljuger.",
+          "citat": "Pojken säger att bara en gick ner efter henne. Någon har strukit namnet i protokollet! Fru Rydén säger att pojken ljuger.",
           "kommentar": "Pojken talade sanning. Det enda som saknades var ett bevis som ingen kunde vifta bort."
         }
       ],

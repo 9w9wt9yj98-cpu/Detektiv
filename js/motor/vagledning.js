@@ -25,7 +25,12 @@ export function vagTill(fall, st, id, djup = 0) {
   if (k?.length) {
     for (const x of k) {
       const m = fall.moment.find((mm) => mm.id === x.rum);
-      if (arUpplast(m, st)) return { id, ...x };
+      if (!arUpplast(m, st)) continue;
+      // Personen eller föremålet håller inne med något: visa vägen till det som behövs först.
+      const hinder = x.kraver.find((q) => !har(st, q));
+      if (!hinder) return { id, ...x };
+      const v = vagTill(fall, st, hinder, djup + 1);
+      if (v) return v;
     }
     const m = fall.moment.find((mm) => mm.id === k[0].rum);
     const nyckel = (m.last_upp_av || []).find((x) => !har(st, x));
@@ -89,7 +94,7 @@ export function redoSlutsatser(fall, st) {
  */
 export function nastaSteg(fall, st, { framsteg } = {}) {
   const r = rakning(fall, st);
-  const kvar = (x) => x.total - x.hittat;
+  const kvar = (x) => x.total - x.hittat - x.vantar; // det som går att hitta just nu
   const redo = redoSlutsatser(fall, st);
   if (redo.length) return redo.length === 1 ? 'En ny fråga väntar under Slutsatser i anteckningsboken.' : `${redo.length} nya frågor väntar under Slutsatser i anteckningsboken.`;
   // 1. Fynd kvar i rummet man står i, sedan i andra öppna rum
@@ -101,6 +106,12 @@ export function nastaSteg(fall, st, { framsteg } = {}) {
   for (const m of fall.moment.filter((x) => x.mekanik !== 'scen' && arUpplast(x, st))) {
     const p = framsteg?.(m);
     if (p && p.hittade < p.totalt) return `Öppna anteckningsboken och arbeta vidare med ”${m.namn}”: ${p.text}`;
+  }
+  // Någon i ett öppet rum väntar på att spelaren ska ha rett ut något först
+  for (const m of rumMoment(fall).filter((x) => arUpplast(x, st))) for (const o of m.payload.rum.objekt || []) {
+    const hinder = [].concat(o.interaktiv?.kraver || []).find((id) => !har(st, id));
+    const v = hinder && vagTill(fall, st, hinder);
+    if (v) return `${o.interaktiv.namn} har mer att berätta, men inte än. ${pekarText(v)}`;
   }
   // 3. Något som är låst – visa vägen till det som låser upp det
   for (const m of fall.moment.filter((x) => !arUpplast(x, st))) {

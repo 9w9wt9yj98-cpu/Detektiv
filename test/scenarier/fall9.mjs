@@ -44,7 +44,13 @@ export async function ratt(browser, mobil = true) {
   await stangKort(p);
   await hittaAllt(p);
   const [, a, b] = (await raknare(p)).match(/(\d+)\/(\d+)/);
-  assert.equal(a, b, 'allt borde vara hittat');
+  assert.equal(+b - +a, 2, 'bara Sunes berättelse (fynd + dokument) borde vara kvar');
+  assert.ok(!(await p.evaluate(() => window.__detektiv.st.fynd.includes('f-bara-claes'))), 'Sune berättade fast klockan inte är utredd');
+  assert.ok(!(await p.evaluate(() => window.__detektiv.st.inspekterade.some((x) => x.endsWith('sune')))), 'Sune markerades som undersökt fast han höll inne med sitt');
+  // Lampans gratis tips skickar inte tillbaka spelaren till Sune, utan till det som låser upp honom
+  await p.locator('[data-ledtrad]').click(); await vanta(300);
+  assert.doesNotMatch(await p.locator('.ledtradar').innerText(), /mer att hitta/);
+  await p.locator('.ledtradar [data-stang]').last().click(); await vanta(300);
   await oppnaBok(p, 'slutsatser');
   assert.equal(await besvaraSlutsatser(p), 0);
   await p.locator('[data-flik="mek:akten"]').click(); await vanta(250);
@@ -62,8 +68,20 @@ export async function ratt(browser, mobil = true) {
   assert.match(await p.locator('.jf-status').innerText(), /6 av 6/);
   await p.locator('[data-dok="dok-fyndrapport"]').click(); await vanta(150);
   await bild(p, 'f9-akten');
+  // Utan Sune går bara de frågor som inte bygger på honom
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
-  assert.equal(await besvaraSlutsatser(p), 7);
+  assert.equal(await besvaraSlutsatser(p), 3);
+  await stangBok(p);
+  assert.match(await p.locator('body').innerText(), /visa Sune Lindberg att klockan gick rätt/);
+  await gaTill(p, 'dorr', 'lobbyn');
+  await inspektera(p, 'sune');
+  assert.match(await p.locator('.modal-bakgrund.oppen').innerText(), /unge herr Claes/);
+  await bild(p, 'f9-sune');
+  await stangKort(p);
+  const [, c, d] = (await raknare(p)).match(/(\d+)\/(\d+)/);
+  assert.equal(c, d, 'allt borde vara hittat');
+  await oppnaBok(p, 'slutsatser');
+  assert.equal(await besvaraSlutsatser(p, { provaFel: false }), 4);
   await stangBok(p);
   await anklaga(p, 'holst');
   assert.match(await p.locator('.reaktion').innerText(), /telefon/);

@@ -96,6 +96,8 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
       if (!LJUDTYPER.includes(typ)) varna(f.id, `${m.id} har okänt ljud ${JSON.stringify(l)} (finns: ${LJUDTYPER.join(', ')})`);
     }
     for (const o of m.payload?.rum?.objekt || []) {
+      lista(o.interaktiv?.kraver).forEach((i) => kollaId(i, `${m.id}/${o.id} kraver`));
+      if (o.interaktiv?.kraver && !o.interaktiv.last_text) varna(f.id, `${m.id}/${o.id} har kraver men saknar last_text`);
       lista(o.interaktiv?.ger_fynd).forEach((i) => kollaFynd(i, `${m.id}/${o.id}`));
       lista(o.interaktiv?.ger_material).forEach((i) => { if (!mat[i]) varna(f.id, `${m.id}/${o.id} ger okänt material ${i}`); });
       if (o.gar_till && !f.moment.some((x) => x.id === o.gar_till)) varna(f.id, `${m.id}/${o.id} går till okänt rum ${o.gar_till}`);
@@ -107,7 +109,7 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
     const lagg = (id) => { if (id && !har.has(id)) { har.add(id); andrat = true; } };
     for (const m of f.moment) {
       if (!alla(m.last_upp_av)) continue;
-      for (const o of m.payload?.rum?.objekt || []) { lista(o.interaktiv?.ger_fynd).forEach(lagg); lista(o.interaktiv?.ger_material).forEach(lagg); }
+      for (const o of m.payload?.rum?.objekt || []) { if (!alla(o.interaktiv?.kraver)) continue; lista(o.interaktiv?.ger_fynd).forEach(lagg); lista(o.interaktiv?.ger_material).forEach(lagg); }
       if (m.payload?.ger_fynd_nar_lost) lagg(m.payload.ger_fynd_nar_lost);
     }
     for (const [id, x] of Object.entries(mat)) if (x.kraver && alla(x.kraver)) lagg(id);

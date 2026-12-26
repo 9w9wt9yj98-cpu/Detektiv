@@ -1,5 +1,5 @@
 // Utredningen: förstapersonsvy i 3D med HUD, inspektionskort, anteckningsbok, ledtrådar och anklagelse.
-import { laddaFall, fyndMap, rumMoment, arUpplast, fallTitel, materialMap, objektGer, rakning, uppdateraHarlett, kallor } from '../motor/fall.js';
+import { laddaFall, fyndMap, rumMoment, arUpplast, objektUpplast, fallTitel, materialMap, objektGer, rakning, uppdateraHarlett, kallor } from '../motor/fall.js';
 import { fallData, spara, installningar } from '../motor/lagring.js';
 import { MAX_FEL } from '../motor/poang.js';
 import { bokMoment } from '../mekaniker/index.js';
@@ -195,7 +195,8 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   const vakna = () => ljud.vakna();
   window.addEventListener('pointerdown', vakna); window.addEventListener('keydown', vakna);
 
-  function upplasta() { return new Set(f.moment.filter((m) => arUpplast(m, st)).map((m) => m.id)); }
+  const lasbara = rum.flatMap((m) => (m.payload.rum.objekt || []).filter((o) => o.interaktiv?.kraver).map((o) => ({ m, o, nyckel: `obj:${m.id}:${o.id}` })));
+  function upplasta() { return new Set([...f.moment.filter((m) => arUpplast(m, st)).map((m) => m.id), ...lasbara.filter((x) => objektUpplast(x.o, st)).map((x) => x.nyckel)]); }
   function nyaUpplasningar(fore) {
     for (const m of f.moment) {
       if (!fore.has(m.id) && arUpplast(m, st)) {
@@ -203,14 +204,17 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
         else toast(`Nytt i anteckningsboken: ${m.namn}`);
       }
     }
+    for (const x of lasbara) if (!fore.has(x.nyckel) && arUpplast(x.m, st) && objektUpplast(x.o, st)) toast(x.o.interaktiv.upplast_text || `${x.o.interaktiv.namn} har mer att berätta.`);
   }
 
   let guide = null;
   function inspektera(def, { nyckel = null, tvingaKort = false } = {}) {
     if (def.funktion === 'anteckningsbok') { oppnaBok(); return; }
-    const i = def.interaktiv || {};
+    // Låst person/föremål: visa `last_text`, ge inget och låt markören vara kvar.
+    const holler = !objektUpplast(def, st);
+    const i = holler ? { ...def.interaktiv, text: def.interaktiv.last_text } : def.interaktiv || {};
     const fore = upplasta();
-    const ger = objektGer(def);
+    const ger = holler ? { fynd: [], material: [] } : objektGer(def);
     const nya = ger.fynd.filter((fid) => !st.fynd.includes(fid));
     const nyaM = ger.material.filter((mid) => !st.material.includes(mid));
     const gamla = ger.fynd.length + ger.material.length - nya.length - nyaM.length;
@@ -244,7 +248,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     st.fynd.push(...nya);
     st.material.push(...nyaM);
     const harlett = uppdateraHarlett(f, st);
-    markeraInspekterad();
+    if (!holler) markeraInspekterad();
     spara();
     const malOppetEfter = mal && arUpplast(mal, st);
     if (ds && mal && !malOppetEfter) { motor.skakaDorr(dorrNyckel); ljud.effekt('last', dorrPan(dorrNyckel)); }
