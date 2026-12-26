@@ -24,14 +24,26 @@ function ritbord(d, ctx) {
   box(skiva, 1.1, 0.012, 0.05, mat('#c8b890'), 0, 0.03, 0.2);           // T-linjal
   box(skiva, 0.05, 0.012, 0.3, mat('#c8b890'), -0.53, 0.03, 0.08);
   box(skiva, 1.3, 0.03, 0.03, mork, 0, 0.03, 0.44);                     // list i nederkant
+  // Rullad ritning vid skivans vänstra kant
+  const rulle = cyl(skiva, 0.028, 0.028, 0.52, mat('#efe6cf', { glans: 0.92 }), -0.56, 0.045, -0.08, 12);
+  rulle.rotation.x = Math.PI / 2; rulle.rotation.z = 0.06;
+  const band = cyl(skiva, 0.030, 0.030, 0.016, mat('#7a2e22'), -0.56, 0.045, -0.08, 12);
+  band.rotation.x = Math.PI / 2; band.rotation.z = 0.06;
   if (d.lampa !== false) {
-    // Ledad arm från skivans övre högra hörn
+    // Ledad arm från skivans övre högra hörn med svarvad emaljerad lampskärm
     const fot = new THREE.Vector3(0.6, 1.05, -0.36);
-    cyl(g, 0.02, 0.02, 0.1, jarn, fot.x, fot.y, fot.z, 8);
+    cyl(g, 0.022, 0.026, 0.1, jarn, fot.x, fot.y, fot.z, 10);
+    sph(g, 0.024, massing(), fot.x, fot.y + 0.055, fot.z, 8);
     const a1 = box(g, 0.02, 0.5, 0.02, jarn, fot.x - 0.1, fot.y + 0.25, fot.z + 0.03); a1.rotation.z = 0.4;
     const a2 = box(g, 0.02, 0.45, 0.02, jarn, fot.x - 0.38, fot.y + 0.42, fot.z + 0.12); a2.rotation.z = 1.25; a2.rotation.y = -0.3;
-    const sk = cyl(g, 0.05, 0.11, 0.13, mat('#2e3a2e'), fot.x - 0.6, fot.y + 0.3, fot.z + 0.2, 12); sk.rotation.z = -0.2;
-    if (d.lyser) { sph(g, 0.03, mat('#fff2c8', { emissive: '#ffe9a8' }), fot.x - 0.6, fot.y + 0.24, fot.z + 0.2, 8); ctx.ljus(g, new THREE.Vector3(fot.x - 0.6, fot.y + 0.2, fot.z + 0.2), '#ffe2b0', d.styrka ?? 1.6, 5); }
+    const skarmProf = [[0.018, 0.075], [0.045, 0.065], [0.075, 0.02], [0.115, -0.055], [0.118, -0.06]].map(([r, y]) => new THREE.Vector2(r, y));
+    const sk = new THREE.Mesh(new THREE.LatheGeometry(skarmProf, 18), mat('#1f3b2b', { glans: 0.26, side: THREE.DoubleSide }));
+    sk.position.set(fot.x - 0.6, fot.y + 0.31, fot.z + 0.2);
+    sk.rotation.z = -0.2;
+    g.add(sk);
+    const fäste = cyl(g, 0.022, 0.026, 0.028, massing(), fot.x - 0.585, fot.y + 0.385, fot.z + 0.2, 10);
+    fäste.rotation.z = -0.2;
+    if (d.lyser) { sph(g, 0.03, mat('#fff2c8', { emissive: '#ffe9a8' }), fot.x - 0.6, fot.y + 0.25, fot.z + 0.2, 8); ctx.ljus(g, new THREE.Vector3(fot.x - 0.6, fot.y + 0.2, fot.z + 0.2), '#ffe2b0', d.styrka ?? 1.6, 5); }
   }
   return { grupp: g, haloPos: new THREE.Vector3(0, 1.25, 0.1) };
 }

@@ -85,6 +85,7 @@ function vagglampa(d, ctx) {
     gloria.position.set(0, 0.06, 0.008);
     gloria.userData.ejSkugga = true;
     gloria.userData.gloria = true;
+    gloria.userData.behall = true;
     gloria.userData.basOp = 0.24;
     gloria.raycast = () => {};
     g.add(gloria);

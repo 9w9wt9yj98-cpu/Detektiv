@@ -35,11 +35,17 @@ export function vakna() {
   if (ctx.state === 'suspended' && !document.hidden) ctx.resume().catch(() => {});
 }
 
-/** För testerna: tillstånd, aktiva lager och ljudnivå (RMS) just nu. */
+/** För testerna: tillstånd, aktiva lager, stereoposition/avståndsstyrka och ljudnivå (RMS) just nu. */
 export function status() {
   let niva = 0;
   if (matare) { const d = new Float32Array(matare.fftSize); matare.getFloatTimeDomainData(d); niva = Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length); }
-  return { tillstand: ctx?.state || 'inget', lager: lager.length, typer: onskade.map((x) => x.typ), niva };
+  return {
+    tillstand: ctx?.state || 'inget',
+    lager: lager.length,
+    typer: onskade.map((x) => x.typ),
+    niva,
+    pos: lager.map((l) => ({ typ: l.typ, pan: +(l.panner?.pan?.value || 0).toFixed(3), gain: +(l.posGain?.gain?.value ?? 1).toFixed(3) })),
+  };
 }
 
 /** Byt miljöljud till ett rums lista. Tonar ut det gamla och in det nya. */
@@ -52,17 +58,61 @@ export function spelaRum(lista) {
 export function tystna() { for (const l of lager) l.stopp(); lager = []; }
 export function lamna() { onskade = []; tystna(); }
 
-/** Korta effekter: 'fynd', 'dorr', 'dorr-stang', 'last', 'sida'. */
-export function effekt(namn) {
+/** Uppdaterar stereoposition och mjuk avståndsstyrka för rummets aktiva miljöljud. */
+export function uppdateraLyssnare(kameraPos, yaw, kallor = {}) {
+  if (!ctx || !lager.length || !kameraPos) return;
+  const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+  const nu = ctx.currentTime;
+  for (const L of lager) {
+    const lista = kallor[L.typ];
+    if (!lista?.length) {
+      L.posGain?.gain.setTargetAtTime(1, nu, 0.16);
+      L.panner?.pan.setTargetAtTime(0, nu, 0.16);
+      continue;
+    }
+    let narmast = lista[0], minDist = Infinity;
+    for (const k of lista) {
+      const d = Math.hypot(k.x - kameraPos.x, k.z - kameraPos.z);
+      if (d < minDist) { minDist = d; narmast = k; }
+    }
+    const dx = narmast.x - kameraPos.x, dz = narmast.z - kameraPos.z;
+    const d = Math.max(0.15, minDist);
+    const dot = (dx * rx + dz * rz) / d;
+    const pan = Math.max(-0.72, Math.min(0.72, dot * Math.min(1, d / 0.85)));
+    let gain = 1;
+    if (L.typ === 'brasa' || L.typ === 'tick') {
+      gain = 0.55 + 0.90 * Math.max(0, Math.min(1, 1 - (minDist - 0.8) / 4.2));
+    } else if (L.typ === 'vind' || L.typ === 'storm' || L.typ === 'dropp' || L.typ === 'faglar' || L.typ === 'regn') {
+      gain = 0.68 + 0.64 * Math.max(0, Math.min(1, 1 - (minDist - 0.9) / 4.5));
+    } else if (L.typ === 'tag') {
+      gain = 0.92 + 0.22 * Math.max(0, Math.min(1, 1 - (minDist - 0.8) / 3.5));
+    }
+    L.posGain?.gain.setTargetAtTime(gain, nu, 0.12);
+    L.panner?.pan.setTargetAtTime(pan, nu, 0.12);
+  }
+}
+
+function effektMal(pan = 0) {
+  if (!ctx?.createStereoPanner || Math.abs(pan) <= 0.05) return master;
+  const p = ctx.createStereoPanner();
+  p.pan.value = Math.max(-0.75, Math.min(0.75, pan));
+  p.connect(master);
+  setTimeout(() => { try { p.disconnect(); } catch { /* redan bortkopplad */ } }, 900);
+  return p;
+}
+
+/** Korta effekter: 'fynd', 'dorr', 'dorr-stang', 'last', 'sida'. Valfritt pan i [-1, 1]. */
+export function effekt(namn, pan = 0) {
   if (!ctx || !arPa() || ctx.state !== 'running') return;
   const t = ctx.currentTime;
+  const ut = (namn === 'dorr' || namn === 'dorr-stang' || namn === 'last') ? effektMal(pan) : master;
   if (namn === 'fynd') { ton(660, t, 0.5, 0.07); ton(990, t + 0.09, 0.6, 0.06); }
-  else if (namn === 'dorr') stot(t, { typ: 'lowpass', frek: 180, langd: 0.25, styrka: 0.5 });
-  else if (namn === 'dorr-stang') { stot(t, { typ: 'lowpass', frek: 140, langd: 0.16, styrka: 0.42 }); stot(t + 0.06, { typ: 'bandpass', frek: 620, q: 2.5, langd: 0.04, styrka: 0.08 }); }
+  else if (namn === 'dorr') stot(t, { typ: 'lowpass', frek: 180, langd: 0.25, styrka: 0.5, ut });
+  else if (namn === 'dorr-stang') { stot(t, { typ: 'lowpass', frek: 140, langd: 0.16, styrka: 0.42, ut }); stot(t + 0.06, { typ: 'bandpass', frek: 620, q: 2.5, langd: 0.04, styrka: 0.08, ut }); }
   else if (namn === 'last') {
-    stot(t, { typ: 'bandpass', frek: 950, q: 3.5, langd: 0.045, styrka: 0.16 });
-    stot(t + 0.09, { typ: 'bandpass', frek: 760, q: 3.0, langd: 0.055, styrka: 0.14 });
-    ton(180, t, 0.07, 0.04, 'triangle');
+    stot(t, { typ: 'bandpass', frek: 950, q: 3.5, langd: 0.045, styrka: 0.16, ut });
+    stot(t + 0.09, { typ: 'bandpass', frek: 760, q: 3.0, langd: 0.055, styrka: 0.14, ut });
+    ton(180, t, 0.07, 0.04, 'triangle', null, ut);
   }
   else if (namn === 'sida') svep(t);
 }
@@ -92,11 +142,11 @@ function brusKalla() { const s = ctx.createBufferSource(); s.buffer = brus; s.lo
 function filter(typ, frek, q = 0.7) { const f = ctx.createBiquadFilter(); f.type = typ; f.frequency.value = frek; f.Q.value = q; return f; }
 function forstarkning(v) { const g = ctx.createGain(); g.gain.value = v; return g; }
 function lfo(frek, mangd, mal) { const o = ctx.createOscillator(); o.frequency.value = frek; const g = forstarkning(mangd); o.connect(g); g.connect(mal); o.start(); return o; }
-function ton(frek, t, langd, styrka, typ = 'sine', till = null) {
+function ton(frek, t, langd, styrka, typ = 'sine', till = null, ut = master) {
   const o = ctx.createOscillator(); o.type = typ; o.frequency.setValueAtTime(frek, t);
   if (till) o.frequency.exponentialRampToValueAtTime(till, t + langd);
   const g = forstarkning(0); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(styrka, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + langd);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + langd + 0.05);
+  o.connect(g); g.connect(ut); o.start(t); o.stop(t + langd + 0.05);
 }
 function stot(t, { typ = 'bandpass', frek = 1000, q = 1, langd = 0.03, styrka = 0.2, ut = master }) {
   const s = brusKalla(), f = filter(typ, frek, q), g = forstarkning(0);
@@ -110,14 +160,19 @@ function svep(t) {
   s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.25);
 }
 
-/** Ett lager: en utgång som tonas in, noder som stoppas och timers som rensas när lagret tonas ut. */
-function nyttLager(styrka) {
-  const ut = forstarkning(0); ut.connect(master);
+/** Ett lager: en utgång som tonas in via posGain + StereoPanner, noder som stoppas och timers som rensas. */
+function nyttLager(styrka, typ) {
+  const ut = forstarkning(0);
+  const posGain = forstarkning(1);
+  const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  ut.connect(posGain);
+  if (panner) { posGain.connect(panner); panner.connect(master); }
+  else posGain.connect(master);
   ut.gain.setTargetAtTime(styrka, ctx.currentTime, RAMP / 3);
   const noder = [], timers = [];
   let stoppad = false;
   return {
-    ut, noder, timers,
+    typ, ut, posGain, panner, noder, timers,
     upprepa(fn, min, max) { // kör fn(tid) med slumpat mellanrum
       const idx = timers.length;
       timers.push(null);
@@ -133,7 +188,10 @@ function nyttLager(styrka) {
       timers.forEach(clearTimeout);
       timers.length = 0;
       ut.gain.setTargetAtTime(0, ctx.currentTime, RAMP / 4);
-      setTimeout(() => { for (const n of noder) { try { n.stop(); } catch { /* redan stoppad */ } } ut.disconnect(); }, RAMP * 1500);
+      setTimeout(() => {
+        for (const n of noder) { try { n.stop(); } catch { /* redan stoppad */ } }
+        ut.disconnect(); posGain.disconnect(); panner?.disconnect();
+      }, RAMP * 1500);
     },
   };
 }
@@ -152,6 +210,13 @@ const MILJO = {
     const s = brusKalla(), f = filter('bandpass', 900, 6), g = forstarkning(0.06);
     s.connect(f); f.connect(g); g.connect(L.ut); s.start();
     L.noder.push(s, lfo(0.05, 500, f.frequency), lfo(0.09, 0.05, g.gain));
+  },
+  /** Regn som smattrar mot fönsterrutor. */
+  regn(L) {
+    const s = brusKalla(), f = filter('bandpass', 2200, 0.8), g = forstarkning(0.14);
+    s.connect(f); f.connect(g); g.connect(L.ut); s.start();
+    L.noder.push(s, lfo(0.16, 450, f.frequency), lfo(0.11, 0.05, g.gain));
+    L.upprepa((t) => stot(t, { typ: 'bandpass', frek: 2600 + Math.random() * 1800, q: 1.8, langd: 0.015 + Math.random() * 0.02, styrka: 0.08 + Math.random() * 0.14, ut: L.ut }), 55, 220);
   },
   /** Tåg: dovt mullrande och skarvarna i rälsen. */
   tag(L) {
@@ -235,7 +300,7 @@ function startaLager(lista) {
   for (const { typ, styrka = 1 } of lista) {
     const bygg = MILJO[typ];
     if (!bygg) { console.warn('Okänt ljud', typ); continue; }
-    const L = nyttLager(0.35 * styrka);
+    const L = nyttLager(0.35 * styrka, typ);
     try { bygg(L); lager.push(L); } catch (e) { console.warn('Ljudet kunde inte startas', typ, e); L.stopp(); }
   }
 }

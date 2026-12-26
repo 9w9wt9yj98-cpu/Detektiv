@@ -55,7 +55,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   app.innerHTML = `<div class="utredning" style="--accent:${esc(f.meta.accentfarg)}">
     <header class="hud-topp">
       <a class="ikonknapp" href="#/fall/${id}" aria-label="Till fallets presentation">${hemIkon()}</a>
-      <div class="hud-titel"><h1>${esc(fallTitel(f))}</h1><span class="rumnamn"></span></div>
+      <button class="hud-titel hud-titel-knapp" data-karta aria-label="Öppna karta och platser"><h1>${esc(fallTitel(f))}</h1><span class="rumnamn"></span></button>
       <button class="ikonknapp ljudknapp" data-ljud></button>
       <button class="ikonknapp" data-ledtrad aria-label="Hjälp: gratis tips och ledtrådar">${lampa()}<span class="bricka"></span></button>
       <button class="ikonknapp liten-bok" data-bok aria-label="Öppna anteckningsboken">${bokIkon()}<span class="bricka fyndantal"></span></button>
@@ -74,6 +74,22 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   const visaLjud = () => { const pa = ljud.arPa(); ljudKnapp.innerHTML = ljudIkon(pa, 19); ljudKnapp.setAttribute('aria-label', pa ? 'Stäng av ljudet' : 'Sätt på ljudet'); ljudKnapp.setAttribute('aria-pressed', String(pa)); };
   ljudKnapp.onclick = () => { ljud.satt(!ljud.arPa()); visaLjud(); };
   visaLjud();
+  const ljudLista = (r) => {
+    const lista = [...(r?.ljud || [])];
+    const harStorm = lista.some((x) => (typeof x === 'string' ? x : x.typ) === 'storm');
+    const harRegn = lista.some((x) => (typeof x === 'string' ? x : x.typ) === 'regn');
+    const harStormFonster = (r?.objekt || []).some((o) => o.typ === 'stormfonster' || o.typ === 'lanternglas');
+    if (harStorm && !harRegn && harStormFonster) lista.push({ typ: 'regn', styrka: 0.45 });
+    return lista;
+  };
+  const dorrPan = (dorrNyckel) => {
+    const post = motor?.hittaInteraktiv?.(dorrNyckel);
+    if (!post || !motor?.kamera) return 0;
+    const dx = post.halo.position.x - motor.kamera.position.x;
+    const dz = post.halo.position.z - motor.kamera.position.z;
+    const d = Math.max(0.2, Math.hypot(dx, dz));
+    return Math.max(-0.75, Math.min(0.75, (dx * Math.cos(motor.yaw) - dz * Math.sin(motor.yaw)) / d));
+  };
   const uppdateraHud = () => {
     $('[data-ledtrad] .bricka', app).textContent = f.ledtradar.length - st.ledtradar;
     const r = rakning(f, st);
@@ -136,15 +152,23 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     if (!m || m === aktuelltRum) return;
     aktuelltRum = m;
     st.rum = m.id;
-    ljud.spelaRum(m.payload.rum.ljud);
+    ljud.spelaRum(ljudLista(m.payload.rum));
     spara();
     uppdateraHud();
     if (!tyst) toast(m.namn);
   };
 
   let motor;
-  try { motor = new Rum3D(behallare, { onInspektera: inspektera, onMeddelande: toast, onFokus: visaFokus, onSteg: (golv) => ljud.fotsteg(golv), onBytRum: bytAktivtRum }); }
-  catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
+  try {
+    motor = new Rum3D(behallare, {
+      onInspektera: inspektera,
+      onMeddelande: toast,
+      onFokus: visaFokus,
+      onSteg: (golv) => ljud.fotsteg(golv),
+      onBytRum: bytAktivtRum,
+      onLyssnare: (pos, yaw, kallor) => ljud.uppdateraLyssnare(pos, yaw, kallor),
+    });
+  } catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
 
   function laddaRum(m, { anvandSparad = false } = {}) {
     aktuelltRum = m;
@@ -159,9 +183,9 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     } else {
       motor.ladda(m.payload.rum, { inspekterade, position: anvandSparad && st.position ? st.position : null, fallId: f.id, rumId: m.id });
       // Den verkliga stilen: hämta modellerna för rummen som dörrarna här leder till.
-      motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean));
+      motor.forladda(m.payload.rum.objekt.filter((o) => o.gar_till).map((o) => f.moment.find((x) => x.id === o.gar_till)?.payload?.rum).filter(Boolean), { fallId: f.id });
     }
-    ljud.spelaRum(m.payload.rum.ljud);
+    ljud.spelaRum(ljudLista(m.payload.rum));
     spara();
     uppdateraHud();
   }
@@ -204,11 +228,11 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     if (ds && !tvingaKort && !nya.length && !nyaM.length) {
       if (mal && !malOppet) {
         motor.skakaDorr(dorrNyckel);
-        ljud.effekt('last');
+        ljud.effekt('last', dorrPan(dorrNyckel));
       } else {
         const nyOpp = motor.oppnaDorr(dorrNyckel);
         if (nyOpp !== null) {
-          ljud.effekt(nyOpp ? 'dorr' : 'dorr-stang');
+          ljud.effekt(nyOpp ? 'dorr' : 'dorr-stang', dorrPan(dorrNyckel));
           markeraInspekterad();
           spara();
           visaFokus(motor.fokus?.def || def, motor.fokus?.nyckel || dorrNyckel);
@@ -223,7 +247,8 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     markeraInspekterad();
     spara();
     const malOppetEfter = mal && arUpplast(mal, st);
-    if (ds && mal && !malOppetEfter) { motor.skakaDorr(dorrNyckel); ljud.effekt('last'); }
+    if (ds && mal && !malOppetEfter) { motor.skakaDorr(dorrNyckel); ljud.effekt('last', dorrPan(dorrNyckel)); }
+    if (def.typ === 'person') motor.reageraPerson?.(dorrNyckel);
     pausa();
     const citat = nyaM.filter((mid) => material[mid]?.typ === 'utsaga');
     const ovrigt = [...nyaM.filter((mid) => material[mid]?.typ !== 'utsaga'), ...harlett];
@@ -256,7 +281,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     if (nya.length || nyaM.length || harlett.length) ljud.effekt('fynd');
     if (ga) ga.onclick = () => {
       m.el.remove();
-      ljud.effekt('dorr');
+      ljud.effekt('dorr', dorrPan(dorrNyckel));
       if (ds) {
         motor.oppnaDorr(dorrNyckel, { tvinga: true });
       } else {
@@ -286,8 +311,14 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     if (!st.besoktaFlikar.includes(valdFlik)) st.besoktaFlikar.push(valdFlik);
     oppnaAnteckningsbok(f, st, {
       flik: valdFlik,
+      aktuelltRumId: aktuelltRum?.id || null,
       banner: !installningar().settBokBanner && (installningar().settBokBanner = true),
       onStang: () => { uppdateraHarlett(f, st); nyaUpplasningar(fore); fortsatt(); },
+      onBytRum: (malRum) => {
+        laddaRum(malRum);
+        fortsatt();
+        toast(malRum.namn);
+      },
       onAnklaga: () => { fortsatt(); anklaga(); },
       onNyttFynd: () => {
         const nya = uppdateraHarlett(f, st);
@@ -312,6 +343,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   }
   $('[data-bok]', app).onclick = () => oppnaBok();
   $('[data-platser]', app).onclick = () => oppnaBok('platser');
+  $('[data-karta]', app).onclick = () => oppnaBok('platser');
   $('[data-ledtrad]', app).onclick = () => {
     lampKnapp.classList.remove('fastnat'); doljToast();
     pausa();

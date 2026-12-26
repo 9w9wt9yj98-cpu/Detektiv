@@ -370,13 +370,38 @@ legend small { font-weight: 400; color: var(--brun3); }
 .nasta-steg { margin: 6px 0 10px; padding: 8px 10px; border-left: 4px solid var(--massing); background: rgba(184,137,58,.12); font-size: 15px; }
 .nasta-steg small { color: var(--brun3); }
 .platslista { list-style: none; padding: 0; margin: 0 0 12px; }
-.platslista li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px; border-bottom: 1px dashed rgba(90,59,34,.35); }
+.platslista li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 6px; border-bottom: 1px dashed rgba(90,59,34,.35); }
+.platslista li.aktiv { background: rgba(181,141,70,.09); border-radius: 5px; }
 .platslista li small { display: block; font-size: 13px; color: var(--brun3); }
 .platslista li.last strong { color: var(--brun3); }
+.pstatus-rad { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: none; }
 .pstatus { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 12px var(--sans); padding: 3px 9px; border-radius: 4px; border: 1px solid rgba(110,95,82,.45); }
 .pstatus.kvar { background: rgba(181,141,70,.2); border-color: var(--massing-mork); }
 .pstatus.klar { background: rgba(98,128,74,.2); border-color: rgba(63,82,50,.55); color: #2b3d1e; }
+.pstatus.har-nu { background: #26201b; color: var(--massing-ljus); border-color: var(--massing); }
 .pstatus.last { opacity: .68; }
+.pk-ga { min-height: 36px; padding: 4px 11px; }
+.hud-titel-knapp { background: none; border: 0; color: inherit; cursor: pointer; padding: 2px 6px; border-radius: 6px; font: inherit; width: 100%; min-width: 0; text-align: inherit; }
+.hud-titel-knapp:hover, .hud-titel-knapp:active { background: rgba(223,193,132,.14); }
+.hud-titel-knapp .rn-kvar::after { content: " ▾"; opacity: .68; font-size: 11px; }
+.platskarta { margin: 10px 0 12px; padding: 10px 10px 8px; border-radius: 6px; background: #231e19; border: 1px solid rgba(223,193,132,.38); box-shadow: 0 3px 12px rgba(0,0,0,.2) inset; }
+.pk-rubrik { margin: 0 0 6px; font: 600 11.5px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--massing-ljus); text-align: center; }
+.pk-svg { width: 100%; max-height: 260px; display: block; }
+.pk-passage { stroke: rgba(223,193,132,.7); stroke-width: calc(0.2 * var(--pk-s, 1)); }
+.pk-trappa { stroke: rgba(223,193,132,.85); stroke-width: calc(0.22 * var(--pk-s, 1)); stroke-dasharray: calc(0.28 * var(--pk-s, 1)) calc(0.2 * var(--pk-s, 1)); }
+.pk-dorr { fill: var(--massing); stroke: #1a1512; stroke-width: calc(0.07 * var(--pk-s, 1)); }
+.pk-rum { cursor: pointer; outline: none; }
+.pk-rum rect { fill: #f4eee1; stroke: #6e5f52; stroke-width: calc(0.13 * var(--pk-s, 1)); transition: fill .12s, stroke .12s; }
+.pk-rum.kvar rect { fill: #f8f1e0; stroke: #b58d46; }
+.pk-rum.klar rect { fill: #e3e8d9; stroke: #5a7346; }
+.pk-rum.last rect { fill: #3b342e; stroke: #5c524a; stroke-dasharray: calc(0.32 * var(--pk-s, 1)) calc(0.18 * var(--pk-s, 1)); }
+.pk-rum.har rect { fill: #fff6e0; stroke: #dfc184; stroke-width: calc(0.26 * var(--pk-s, 1)); }
+.pk-rum:hover:not(.last) rect, .pk-rum:focus-visible rect { fill: #fffaf0; stroke: #dfc184; stroke-width: calc(0.22 * var(--pk-s, 1)); }
+.pk-har-prick { fill: #822922; }
+.pk-namn { font-family: var(--serif); font-weight: 700; fill: #1b1714; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.pk-status { font-family: var(--sans); font-weight: 600; fill: #5e4f42; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.pk-rum.last .pk-namn, .pk-rum.last .pk-status { fill: rgba(242,236,224,.72); }
+@media (max-width: 480px) { .pk-ga { min-height: 44px; padding: 6px 13px; } }
 .pekare { margin: 4px 0 6px; padding: 6px 8px; background: rgba(122,46,31,.08); border-left: 3px solid var(--rod); font-size: 15px; }
 .visa-losning { text-align: center; margin: 10px 0 0; }
 .replik { margin: 10px 0; padding: 10px 14px; background: #f7eed8; border-left: 4px solid var(--massing); font-style: italic; font-size: 17px; border-radius: 0 6px 6px 0; }
