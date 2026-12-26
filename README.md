@@ -4,7 +4,7 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 
 **Spela:** https://9w9wt9yj98-cpu.github.io/Detektiv/ (fungerar i mobilen och kan läggas på hemskärmen)
 
-**Status:** Elva spelbara fall i tre kapitel: 1 *Halsbandet på Ekbacka* (scenundersökning), 2 *Nattåget mot Narvik* (förhör), 3 *Middagen på Solgläntan* (logikrutnät), 4 *Brudskålen* (bildjämförelse), 5 *Kvart i elva* (tidslinje med gångtider), 6 *Fyren på Gråskär* (dokumentanalys, opålitlig berättare), 7 *Sista akten* (förhör), 8 *Nyårsnatten på Vitanäs* (tidslinje), 9 *Fjällgården, 1968* (dokument, tidshopp), 10 *Grönt bläck* (logikrutnät) och 11 *Låda sju* (bildjämförelse).
+**Status:** Tolv spelbara fall i tre kapitel: 1 *Halsbandet på Ekbacka* (scenundersökning), 2 *Nattåget mot Narvik* (förhör), 3 *Middagen på Solgläntan* (logikrutnät), 4 *Brudskålen* (bildjämförelse), 5 *Kvart i elva* (tidslinje med gångtider), 6 *Fyren på Gråskär* (dokumentanalys, opålitlig berättare), 7 *Sista akten* (förhör), 8 *Nyårsnatten på Vitanäs* (tidslinje), 9 *Fjällgården, 1968* (dokument, tidshopp), 10 *Grönt bläck* (logikrutnät), 11 *Låda sju* (bildjämförelse) och 12 *Klockan i observatoriet* (dokument och tidslinje).
 
 ## Så spelar du
 
@@ -54,6 +54,8 @@ Utöver fälten i [designförslaget](docs/forslag-v1.md#13-dataformat-för-fall-
 - `meta.fria_gissningar: true` gör fallet till övning: felgissningar räknas men kostar inga poäng (fall 1).
 - `slutsatser[].slutsats` ska stänga *frågan*, inte fallet: den får inte namnge eller ringa in den skyldige. Det steget är spelarens.
 - `interaktiv.kraver` låser det en person eller ett föremål ger tills spelaren har fynden/materialet. Innan dess visas `last_text` (krävs), och `upplast_text` är meddelandet när låset släpper. Lampans tips visar vägen (fall 9, Sune).
+- `rum.vagg_sidor`: enstaka väggar kan visa en vinterpark i stället för rummets vanliga vägg, t.ex. `{ "S": "park" }` (fall 12).
+- En `person` med `kon: "k"` kan ha `kjol: "lang"` (fotsid, för fall före ungefär 1915; bara stående, i den verkliga stilen).
 - `rum.ljud`: miljöljud, t.ex. `["tag", {"typ": "vind", "styrka": 0.6}]`. Typer: `vind`, `storm`, `tag`, `tick`, `brasa`, `dropp`, `hav`, `faglar`, `syrsor` (se `js/ljud.js`; validatorn kontrollerar namnen).
 - `objekt.modell` (valfritt, syns i den verkliga stilen, som är standard; inte i den enkla `?stil=vanlig`): en 3D-modell som ersätter prefabens utseende, t.ex. `{ "fil": "modeller/gothic_bed_01.glb", "passa": "golv" }`. Se `js/tre/modeller.js`.
 - `moment[].last_upp_av` (fynd som krävs) och `last_text` (vad spelaren får höra innan dess).

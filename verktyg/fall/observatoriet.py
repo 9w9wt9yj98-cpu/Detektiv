@@ -90,7 +90,7 @@ kupolen = {
     "bakgrund": "#0c111a", "dimma": [7, 18, "#12161e"],
     "golv": "#5a3c22", "verklig_golv": "plankor",
     "ljus": {"omgivning": "#b8c8dc", "omgivning_styrka": 0.48, "bas": 0.24},
-    "start": {"pos": [-1.2, 2.0], "titta": 24},
+    "start": {"pos": [1.25, 2.2], "titta": 24},
     "objekt": [
       obj("kupolvalv", "kupolvalv", [0, 0, 0], bredd=6.2, djup=6.2, hojd=4.0, kollision=False),
       obj("teleskop", "teleskop", [0.1, 0, -0.3], motvikt=False,
@@ -183,7 +183,7 @@ raknekammaren = {
           interaktiv=ia("Docent Erik Nyström",
               "Nyström håller armarna i kors och ser sammanbiten ut. ”En ofattbar tragedi. Jag satt här vid mitt bord och läste korrektur från fem över tio ända till tjugo i elva. När jag slutligen gick upp i kupolen kvart i elva låg han där. Men titta i journalen – professorn skrev ju själv 02.10 stjärntid att moln drog in, alltså levde han ännu kl. 22.40!”",
               material=["dok-nystrom", "k-nystrom-pastar"])),
-      obj("klara", "person", [-1.1, 0, 0.85], rot=60, kon="k", rock="#2a3a4a", har="#5c3c24", seed=43,
+      obj("klara", "person", [-1.1, 0, 0.85], rot=60, kon="k", kjol="lang", rock="#2a3a4a", har="#5c3c24", seed=43,
           interaktiv=ia("Klara Almqvist",
               "Klara rättar till sin penna. ”Ja, jag var bitter över komet 1906-c – jag hittade den på plåt 47, inte professorn. Docent Nyström kom in hit fem i tio och satt vid sitt bord när jag gick ut fem över tio. Jag gick över parken till meteorologiska paviljongen och jämförde refraktionstabellen med kandidat Åström mellan 22.14 och 22.24. När jag gick satt han kvar vid sitt bord. Och när jag kom tillbaka, en bit efter halv elva, satt han där med rocken på.”",
               "f-klara-nystrom", ["k-nystrom-rak", "k-klara-pastar"])),
@@ -251,7 +251,7 @@ portstugan = {
   "last_text": "Strand: ”Undersök mordvapnet vid kroppen först innan du går ned i huset.”",
   "payload": {"visning": "3d", "rum": {
     "bredd": 9.0, "djup": 7.0, "hojd": 5.0, "miljo": "inomhus",
-    "vagg": "fasad", "fasadfarg": "#b8ab8e", "tak": False, "panel": False, "sno": 420,
+    "vagg": "fasad", "fasadfarg": "#b8ab8e", "vagg_sidor": {"S": "park", "W": "park", "E": "park"}, "tak": False, "panel": False, "sno": 420,
     "bakgrund": "#0b111c", "dimma": [9, 26, "#121824"],
     "golv": {"typ": "sno"},
     "ljus": {"omgivning": "#92aad0", "omgivning_styrka": 0.56, "bas": 0.26},

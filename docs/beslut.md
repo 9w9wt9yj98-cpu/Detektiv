@@ -866,3 +866,12 @@ Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på sv
 - **Rättat logikfel (från början):** direktören sa att klockan gick *före*. Då låstes dörren ännu tidigare, och det hjälpte inte Claes. Nu säger han att den gick *efter*, vilket är det som skulle ha räddat Claes historia.
 - **Övriga rättningar efter blindtesten:** bommen (fall 9), avtrycken krävs före dörrfrågan (fall 1), fru Ahls kedja (fall 2), Bertils beskrivning och vem som når glaset (fall 3), stegen och körschemat (fall 7), stewarden satt med ryggen åt hytt 3–5 (fall 10).
 - **Blindtest:** en fristående testare löste fallet (säkerhet 5 av 5), blev säker efter cirka 65 % av materialet i stället för cirka 40 % och förstod vad Sune ville ha. Rättningarna efter det testet är speltestade men inte blindtestade.
+
+### Skönhetsfel före sammanslagningen (26 december 2026) – godkänt av Martin (#47)
+
+- **Fall 12:** startvyn visar teleskopet, kroppen och motvikten i stället för en vägg. Gården vid portvaktsstugan är en vinterpark med järnstaket (`rum.vagg_sidor`, `T.park()`), och bara observatoriets egen vägg är fasad.
+- **Fotsida kjolar** (`kjol: "lang"`) för de åtta stående kvinnorna i fall 5 (1897), 8 (1912) och 12 (1906), i den verkliga stilen. Kvinnomodellens frisyr är fortfarande en page; en tidstypisk uppsättning kräver en ny modell.
+- **Kartan i mobilen:** när rumsnamnen inte får plats i läsbar storlek visas nummer, samma som i listan under.
+- **Fyndräknaren** på bokens ikon visar nu samma tal som ”Fynd x/y”.
+- **Text:** telefonsladden är avsliten (fall 8), så att det går ihop att samtalet bröts.
+- **Svårigheten** är lämnad som efter blindtesten: varje fall börjar med ett par lättare frågor och blir svårare, och Martin vill provspela först.

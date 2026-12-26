@@ -73,7 +73,7 @@ gatan = {"id": "gatan", "namn": "Österlånggatan", "mekanik": "scen", "payload"
     obj("skylt", "skylt", [-2.085, 2.65, 1.0], rot=90, text="J. FÄLTSKOG · URMAKARE", storlek=[1.3, 0.24], textstorlek=40, grund="#2a1a0e", farg="#e8c878"),
     obj("vaktaren", "person", [0.6, 0, 1.2], rot=200, rock="#2a3040", har="#5a4a3a", hatt="hatt", hattfarg="#1a1a1e", skagg=True, seed=2,
         interaktiv=ia("Nattväktare Holm", "Holm stampar av sig snön. ”Jag går samma runda varje natt, och jag känner på varenda lucka. Klockan tio var allt i ordning hos Fältskog. Halv elva också – jag minns att Storkyrkan slog medan jag stod här. Men klockan elva hängde luckan och slängde. Då slog jag larm.”", "f-vaktaren")),
-    obj("ekdahl", "person", [1.75, 0, -1.4], rot=-100, kon="k", rock="#4a3a4a", har="#b0a8a0", hatt="sjalett", hattfarg="#e8e0d0", seed=1,
+    obj("ekdahl", "person", [1.75, 0, -1.4], rot=-100, kon="k", kjol="lang", rock="#4a3a4a", har="#b0a8a0", hatt="sjalett", hattfarg="#e8e0d0", seed=1,
         interaktiv=ia("Fru Ekdahl", "Fru Ekdahl har en sjal över nattlinnet. ”Jag bor vägg i vägg. Jag låg och läste när Storkyrkan slog tre kvart – och strax efter, inte mer än en minut eller två, kom en skräll inifrån urmakeriet, som när något stort faller i golvet. Sedan var det tyst.”", "f-grannen")),
     obj("karl", "person", [-0.8, 0, -0.6], rot=120, rock="#3a3020", byxor="#2a2a24", har="#8a5a2a", hatt="mossa", hattfarg="#2a2a24", seed=3,
         interaktiv=ia("Karl Ek, gesäll", "Karl luktar punsch och ser inte på dig. ”Nyckeln? Den har jag här, i västfickan – den har inte lämnat mig. Jag satt på Den Gyldene Freden hela kvällen, från tio till halv tolv. Fråga vem som helst.”", material=["k-karl-pastar"])),
@@ -105,7 +105,7 @@ polis = {"id": "poliskammaren", "namn": "Poliskammaren", "mekanik": "scen", "las
     obj("karta", "tavelkarta", [0.2, 1.55, -1.89], storlek=[1.2, 0.8], textstorlek=19,
         text="GÅNGTIDER (minuter)  –  uppmätta av polisen\n\nGillets hus – urmakeriet ........ 6\nGillets hus – Rapps hem ......... 15\nUrmakeriet – Rapps hem .......... 18\nFreden – urmakeriet .............. 4\nFreden – pantlånekontoret ........ 16\nPantlånekontoret – urmakeriet ... 20\nGrand Hôtel – urmakeriet ......... 12\nSlussen – urmakeriet .............. 5",
         interaktiv=ia("Kartan med gångtider", "Strand har nålat upp en karta över Stockholm. ”Jag har låtit konstaplarna gå sträckorna i natt, i snön, i rask takt”, säger han. ”Tiderna stämmer – snabbare än så går ingen.” Nu kan du lägga upp tidslinjen i anteckningsboken.", "f-gangtider")),
-    obj("lindh", "person", [-1.4, 0, 0.4], rot=60, kon="k", rock="#8a8a90", har="#6a4a2a", hatt="hatt", hattfarg="#4a3a4a", seed=2,
+    obj("lindh", "person", [-1.4, 0, 0.4], rot=60, kon="k", kjol="lang", rock="#8a8a90", har="#6a4a2a", hatt="hatt", hattfarg="#4a3a4a", seed=2,
         interaktiv=ia("Fru Lindh", "Fru Lindh är upprörd. ”Er konstapel hämtade mig mitt i natten – för en handske! Ja, den är min. Jag var hos Fältskog klockan fem med mitt damur och måste ha tappat den då. I kväll var jag hos min syster vid Slussen och åkte spårvagn hem. Nyckel? Till en monter? Vad skulle jag med en sådan till?”", "f-lindh-utsaga")),
     obj("strand", "person", [1.4, 0, 0.2], rot=-70, rock="#1e2433", har="#4a3a2a", hatt="mossa", hattfarg="#1e2433", seed=0, skagg=True,
         interaktiv=ia("Överkonstapel Strand", "”Allt jag har fått in i kväll ligger på bordet”, säger Strand. ”Liggare, intyg, protokoll. Vissa säger sanningen, några ljuger – men gångtiderna ljuger aldrig.”")),
@@ -136,7 +136,7 @@ rapp = {"id": "rapps-hem", "namn": "Rapps kök", "mekanik": "scen", "last_upp_av
         "Rapps vinterrock hänger på kroken, ännu fuktig av snö. I rockuppslagen och i fickans söm sitter ljusa, färska ekspån.", "f-ekspan-rapp")),
     obj("rapp", "person", [0.9, 0, 0.6], rot=-140, rock="#3a3028", byxor="#2a2a24", har="#9a9086", skagg=True, seed=1,
         interaktiv=ia("Anders Rapp", "Rapp står vid köksbordet. ”Gillesmötet slutade halv elva och jag gick raka vägen hem, som alltid. Jag var hemma kvart i elva. Fältskogs butik? Där har jag inte satt min fot på sex år. Han stal Polaris från mig en gång – nu har någon stulit den från honom. Det kallar jag rättvisa.”", "f-rapp-ej-butik", ["k-rapp-pastar"])),
-    obj("hilma", "person", [-0.6, 0, -0.9], rot=30, kon="k", rock="#5a3a3a", har="#7a6a5a", forklade=True, seed=3,
+    obj("hilma", "person", [-0.6, 0, -0.9], rot=30, kon="k", kjol="lang", rock="#5a3a3a", har="#7a6a5a", forklade=True, seed=3,
         interaktiv=ia("Hilma Rapp", "Hilma ser på sin man och sedan på dig. ”Han kom hem fem över elva. Köksuret hade just slagit elva när jag lade in ved, och när han stod i dörren tittade jag på det: fem över. Varför skulle jag säga något annat?”", material=["k-rapp-hem"])),
     obj("hylla", "hylla", [1.99, 1.5, 0.9], rot=-90),
     obj("lampa", "oljelampa", [0.4, 0.76, -0.75], ljus=True, styrka=2.0, modell={"fil": "modeller/vintage_oil_lamp.glb", "passa": "skala", "skala": 0.7, "glas": ["vintage_oil_lamp_glass"]}),
@@ -256,7 +256,7 @@ fall["anklagelse"] = {"hur_fraga": "Hur gick det till?", "hur_alternativ": [
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-vaktaren", "f-grannen", "f-klockan", "f-monter"], "text": "Börja med två frågor: när skedde inbrottet, och hur öppnades montern? Tiden får du fram ur nattväktarens rundor, grannens skräll och den krossade klockan på golvet. Titta också noga på monterns lås."},
   {"niva": 2, "kostnad": 25, "kraver": ["f-nyckelinnehavare", "f-monter", "f-gangtider", "f-brottstid"], "text": "Om montern öppnades med nyckel: vilka kan ha gjort det, och var befann de sig vid brottstiden? Lägg deras tidskort på tidslinjen och pröva var och en – heldragna kort väger tyngre än personens eget påstående."},
-  {"niva": 3, "kostnad": 50, "kraver": ["k-faltskog-grand", "k-karl-pant", "k-rapp-gillet", "k-rapp-hem", "f-ekspan-rapp"], "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."}]
+  {"niva": 3, "kostnad": 50, "kraver": ["k-faltskog-grand", "k-karl-pant", "k-rapp-gillet", "k-rapp-hem", "f-ekspan-rapp"], "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har flest minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."}]
 fall["aterkoppling"] = {
   "ratt": "Rapp gav sig själv alibit ”kvart i elva”. Men den som går raka vägen kommer inte hem tjugo minuter för sent. De tjugo minuterna räckte precis till en omväg via Österlånggatan – och ekspånen följde med hem i rocken.",
   "efterord": "Polaris hittades i Rapps verkstadsskåp, inlindad i ett sämskskinn. ”Den var min”, sa han till Strand. ”Hälften av den, i alla fall.” Karl Ek fick tillbaka sin fars fickur – Fältskog löste ut det åt honom dagen efter. Och August Strand gick hem genom snön till sin hustru, som väntade deras första barn – en pojke som skulle döpas till Nils och en dag bli konstapel på Ekbacka.",

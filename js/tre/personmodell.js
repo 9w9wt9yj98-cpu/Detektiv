@@ -108,6 +108,28 @@ function fargaMaterial(rot, def) {
   });
 }
 
+/** Fotsid kjol ovanpå modellens knäkorta (före ungefär 1915): från midjan till strax ovanför golvet, med mjuka veck. */
+function langKjol(def) {
+  const profil = [[0.145, 1.04], [0.165, 0.98], [0.186, 0.88], [0.192, 0.74], [0.215, 0.50], [0.262, 0.22], [0.315, 0.035]].map(([x, y]) => new THREE.Vector2(x, y));
+  const geo = new THREE.LatheGeometry(profil, 40);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), v = Math.atan2(z, x);
+    const veck = 1 + 0.045 * Math.sin(v * 11) * Math.min(1, Math.max(0, (1.0 - y) / 0.8));
+    p.setXYZ(i, x * veck, y, z * veck * 0.88);
+  }
+  geo.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(def.byxor || def.rock || '#3b3a44').multiplyScalar(0.55), roughness: 0.94, metalness: 0, side: THREE.DoubleSide });
+  m.normalMap = T.tygNormal(); m.normalScale = new THREE.Vector2(0.35, 0.35);
+  const kjol = new THREE.Mesh(geo, m);
+  if (!def.forklade) return kjol;
+  const grupp = new THREE.Group();
+  const f = new THREE.Mesh(new THREE.LatheGeometry(profil.slice(0, 6).map((q) => new THREE.Vector2(q.x + 0.014, q.y)), 14, -0.62, 1.24), new THREE.MeshStandardMaterial({ color: '#e8e2d4', roughness: 0.95, side: THREE.DoubleSide }));
+  f.scale.z = 0.92;
+  grupp.add(kjol, f);
+  return grupp;
+}
+
 /** Fäster hatt, mössa, sjalett, glasögon, skägg, förkläde och spjälkat ben på skelettets ben. */
 function laggTillbehor(rot, def) {
   const kvinna = def.kon === 'k';
@@ -228,6 +250,13 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
     mixer.update(0);
   }
 
+  if (def.kjol === 'lang' && pose === 'sta') {
+    // För ut armarna en aning så att händerna hänger utanför kjolen
+    const uL = modell.getObjectByName('upperarm_l'), uR = modell.getObjectByName('upperarm_r');
+    if (uL) uL.rotation.z += 0.17;
+    if (uR) uR.rotation.z -= 0.17;
+  }
+
   // Lägg till tillbehör på benen och rätta skuggor/raycast.
   laggTillbehor(modell, def);
 
@@ -269,6 +298,8 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
     if (o.isSkinnedMesh) o.frustumCulled = false;
     if (def.interaktiv || def.funktion || def.gar_till) o.userData.interaktivId = klickId || def.id;
   });
+
+  if (def.kjol === 'lang' && pose === 'sta') yttre.add(langKjol(def));
 
   doljMesh(g);
   g.add(yttre);

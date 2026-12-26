@@ -540,6 +540,7 @@
               ],
               "rot": -100,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#4a3a4a",
               "har": "#b0a8a0",
               "hatt": "sjalett",
@@ -828,6 +829,7 @@
               ],
               "rot": 60,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#8a8a90",
               "har": "#6a4a2a",
               "hatt": "hatt",
@@ -1105,6 +1107,7 @@
               ],
               "rot": 30,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#5a3a3a",
               "har": "#7a6a5a",
               "forklade": true,
@@ -1934,7 +1937,7 @@
         "k-rapp-hem",
         "f-ekspan-rapp"
       ],
-      "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."
+      "text": "Räkna på hemvägen för var och en av de tre med nyckel. Vems redovisning av kvällen har flest minuter över – och vad kan de räcka till? Titta sedan efter spår från butiksgolvet."
     }
   ],
   "aterkoppling": {

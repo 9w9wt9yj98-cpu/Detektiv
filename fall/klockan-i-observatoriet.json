@@ -120,8 +120,8 @@
           },
           "start": {
             "pos": [
-              -1.2,
-              2.0
+              1.25,
+              2.2
             ],
             "titta": 24
           },
@@ -645,6 +645,7 @@
               ],
               "rot": 60,
               "kon": "k",
+              "kjol": "lang",
               "rock": "#2a3a4a",
               "har": "#5c3c24",
               "seed": 43,
@@ -1046,6 +1047,11 @@
           "miljo": "inomhus",
           "vagg": "fasad",
           "fasadfarg": "#b8ab8e",
+          "vagg_sidor": {
+            "S": "park",
+            "W": "park",
+            "E": "park"
+          },
           "tak": false,
           "panel": false,
           "sno": 420,

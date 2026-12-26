@@ -8,9 +8,10 @@ import { visaSaLoserDu } from './salosdu.js';
 import { renderaSlutsatser } from './slutsatser.js';
 import { esc, html, modal, medaljong, lampa, lasIkon, fyndIkon, bekrafta, toast, $, $$ } from './gemensamt.js';
 
+/** Planritningen. Får något rumsnamn inte plats i läsbar storlek visas nummer i stället (samma som i listan under). Returnerar { svg, nummer }. */
 function byggPlanritningSvg(f, r, aktuelltRumId) {
   const pr = f.planritning;
-  if (!pr?.rum) return '';
+  if (!pr?.rum) return { svg: '', nummer: null };
   const rumMap = new Map(rumMoment(f).map((m) => [m.id, m]));
   const rotPt = (lx, lz, deg) => {
     const rad = ((deg || 0) * Math.PI) / 180;
@@ -34,7 +35,7 @@ function byggPlanritningSvg(f, r, aktuelltRumId) {
     }
     raPoster.push({ id, m, h, pos: plac.pos || [0, 0, 0], rot: deg });
   }
-  if (!raPoster.length) return '';
+  if (!raPoster.length) return { svg: '', nummer: null };
 
   const rotera = (rawMaxZ - rawMinZ) > (rawMaxX - rawMinX) * 1.35;
   const mapPt = (x, z) => (rotera ? [z, -x] : [x, z]);
@@ -75,34 +76,39 @@ function byggPlanritningSvg(f, r, aktuelltRumId) {
     return `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" class="pk-passage"/>
       <circle cx="${mx.toFixed(2)}" cy="${mz.toFixed(2)}" r="${(0.18 * skala).toFixed(2)}" class="pk-dorr"/>`;
   }).join('');
-  const kort = (s) => (s.length > 14 ? s.slice(0, 13) + '…' : s);
+  // Kartan är som minst cirka 300 × 260 px (mobil): minsta läsbara text räknat i kartans enheter.
+  const px = Math.min(300 / vbW, 260 / vbH);
+  const minNamn = 11 / px, minStat = 9.5 / px;
+  const ryms = (s, w, fs) => s.length * 0.56 * fs <= w * 0.92;
+  const nummer = boxar.every((b) => ryms(b.stat.namn, b.w, minNamn) && b.d >= minNamn * 2.6) ? null : new Map(rumMoment(f).map((m, i) => [m.id, i + 1]));
   const rumSvg = boxar.map(({ id, stat, x0, z0, w, d, cx, cz }) => {
     const arHar = id === aktuelltRumId;
     const kvar = Math.max(0, stat.total - stat.hittat);
     const klass = ['pk-rum', arHar ? 'har' : '', !stat.upplast ? 'last' : kvar === 0 ? 'klar' : 'kvar'].filter(Boolean).join(' ');
     const sub = !stat.upplast ? 'Låst' : kvar === 0 ? '✓ Klar' : `${kvar} kvar`;
-    const etikett = kort(stat.namn);
-    const fsBredd = (w * 0.86) / Math.max(4, etikett.length * 0.56);
-    const fsNamn = Math.max(0.24 * skala, Math.min(fsBredd, d * 0.28, 0.72 * skala));
-    const fsStat = fsNamn * 0.78;
-    const namnY = cz + (arHar ? fsNamn * 0.08 : -fsNamn * 0.30);
-    const statY = namnY + fsNamn * 1.15;
+    const etikett = nummer ? String(nummer.get(id)) : stat.namn;
+    const fsBredd = (w * 0.86) / Math.max(nummer ? 1 : 4, etikett.length * 0.56);
+    const fsNamn = Math.max(minNamn, Math.min(fsBredd, d * (nummer ? 0.36 : 0.28), (nummer ? 1.3 : 0.72) * skala));
+    const fsStat = Math.max(minStat, Math.min(fsNamn * 0.78, 0.56 * skala));
+    const visaStat = ryms(sub, w, fsStat) && d >= (fsNamn + fsStat) * 1.45;
+    const namnY = cz + (arHar ? fsNamn * 0.08 : visaStat ? -fsNamn * 0.30 : 0);
+    const statY = namnY + fsNamn * 0.5 + fsStat * 0.85;
     const prickR = Math.min(0.20 * skala, Math.max(0.10 * skala, d * 0.08));
     const prickY = Math.max(z0 + prickR * 1.65, namnY - fsNamn * 1.05);
     return `<g class="${klass}" role="button" tabindex="0" data-karta-rum="${esc(id)}" aria-label="${esc(stat.namn)} (${esc(sub)})">
       <rect x="${x0.toFixed(2)}" y="${z0.toFixed(2)}" width="${w.toFixed(2)}" height="${d.toFixed(2)}" rx="${(0.22 * skala).toFixed(2)}"/>
       ${arHar ? `<circle cx="${cx.toFixed(2)}" cy="${prickY.toFixed(2)}" r="${prickR.toFixed(2)}" class="pk-har-prick"/>` : ''}
       <text x="${cx.toFixed(2)}" y="${namnY.toFixed(2)}" class="pk-namn" style="font-size:${fsNamn.toFixed(3)}px">${esc(etikett)}</text>
-      <text x="${cx.toFixed(2)}" y="${statY.toFixed(2)}" class="pk-status" style="font-size:${fsStat.toFixed(3)}px">${esc(sub)}</text>
+      ${visaStat ? `<text x="${cx.toFixed(2)}" y="${statY.toFixed(2)}" class="pk-status" style="font-size:${fsStat.toFixed(3)}px">${esc(sub)}</text>` : ''}
     </g>`;
   }).join('');
-  return `<div class="platskarta">
+  return { nummer, svg: `<div class="platskarta">
     <p class="pk-rubrik">Karta – tryck på ett rum för att gå dit</p>
     <svg viewBox="${minX.toFixed(2)} ${minZ.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}" class="pk-svg" style="--pk-s:${skala.toFixed(3)}" role="img" aria-label="Planritning över rummen">
       ${koppSvg}
       ${rumSvg}
     </svg>
-  </div>`;
+  </div>` };
 }
 
 export function oppnaAnteckningsbok(f, st, { flik = 'fynd', aktuelltRumId = null, onBytRum, onAnklaga, onStang, onNyttFynd, onVisaLosning, onGuide, banner } = {}) {
@@ -199,7 +205,7 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', aktuelltRumId = null
       sida.innerHTML = `<div class="platser">
         <p class="mal-rad"><span>Uppdrag</span>${esc(f.intro.uppdrag)}</p>
         ${steg ? `<p class="nasta-steg">➜ ${esc(steg)}</p>` : ''}
-        ${karta}
+        ${karta.svg}
         <ul class="platslista">${rumMoment(f).map((m) => {
           const x = r.perRum[m.id];
           const arHar = m.id === aktuelltRumId;
@@ -207,7 +213,7 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', aktuelltRumId = null
           const knapp = onBytRum && x.upplast
             ? (arHar ? '<span class="pstatus har-nu">Här nu</span>' : `<button class="knapp liten sekundar pk-ga" data-ga-rum="${esc(m.id)}">Gå hit</button>`)
             : '';
-          return `<li class="${x.upplast ? '' : 'last'}${arHar ? ' aktiv' : ''}"><div><strong>${esc(m.namn)}</strong>${!x.upplast ? `<small>${esc(m.last_text || 'Hitta mer för att komma hit.')}</small>` : `<small>${x.hittat} av ${x.total} fynd</small>`}</div><div class="pstatus-rad">${status}${knapp}</div></li>`;
+          return `<li class="${x.upplast ? '' : 'last'}${arHar ? ' aktiv' : ''}"><div><strong>${karta.nummer ? `<span class="pk-nr">${karta.nummer.get(m.id)}</span> ` : ''}${esc(m.namn)}</strong>${!x.upplast ? `<small>${esc(m.last_text || 'Hitta mer för att komma hit.')}</small>` : `<small>${x.hittat} av ${x.total} fynd</small>`}</div><div class="pstatus-rad">${status}${knapp}</div></li>`;
         }).join('')}</ul>
         ${mek.length ? `<ul class="platslista">${mek.map((m) => {
           const upp = arUpplast(m, st), klar = MEKANIKER[m.mekanik].klar?.(m, st);

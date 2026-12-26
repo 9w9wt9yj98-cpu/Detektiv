@@ -93,7 +93,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   const uppdateraHud = () => {
     $('[data-ledtrad] .bricka', app).textContent = f.ledtradar.length - st.ledtradar;
     const r = rakning(f, st);
-    $('.fyndantal', app).textContent = st.fynd.length;
+    $('.fyndantal', app).textContent = r.hittat; // samma tal som i ”Fynd x/y”
     const rk = $('[data-platser]', app);
     rk.textContent = `Fynd ${r.hittat}/${r.total}`;
     rk.classList.toggle('klar', r.hittat >= r.total);

@@ -401,6 +401,7 @@ legend small { font-weight: 400; color: var(--brun3); }
 .pk-rum.har rect { fill: #fff6e0; stroke: #dfc184; stroke-width: calc(0.26 * var(--pk-s, 1)); }
 .pk-rum:hover:not(.last) rect, .pk-rum:focus-visible rect { fill: #fffaf0; stroke: #dfc184; stroke-width: calc(0.22 * var(--pk-s, 1)); }
 .pk-har-prick { fill: #822922; }
+.pk-nr { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 4px; border-radius: 4px; background: #231e19; color: var(--massing-ljus); font: 700 13px var(--sans); }
 .pk-namn { font-family: var(--serif); font-weight: 700; fill: #1b1714; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .pk-status { font-family: var(--sans); font-weight: 600; fill: #5e4f42; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .pk-rum.last .pk-namn, .pk-rum.last .pk-status { fill: rgba(242,236,224,.72); }
