@@ -24,8 +24,8 @@ S = lambda text, id=None, stil=None: {k: v for k, v in {"id": id, "text": text, 
 #   kupolen–paviljongen 11.
 # Brottstid: 22.15–22.17 i kupolen (kronografen stannad 01.46 stjärntid = 22.16 normaltid).
 # - Torsten Rydberg: 21.45 kupolen (pass slut 01.15 stj.) -> 21.55 portstugan -> 22.05–22.40 paviljongen (schack med Åström). OMÖJLIG.
-# - Klara Almqvist: 21.50–22.05 räknekammaren (Blom) -> 22.09 portstugan -> 22.14–22.24 paviljongen (Åström) -> 22.29 portstugan. OMÖJLIG.
-# - Konrad Ekström: 21.50–22.00 verkstaden (Blom) -> 22.12 portstugan -> 22.18–22.25 paviljongen (Åström).
+# - Klara Almqvist: 22.00–22.05 räknekammaren (Blom) -> 22.09 portstugan -> 22.14–22.24 paviljongen (Åström) -> 22.29 portstugan. OMÖJLIG.
+# - Konrad Ekström: 22.00 verkstaden (Blom) -> 22.12 portstugan -> 22.18–22.25 paviljongen (Åström).
 #   Påstår verkstaden 21.50–22.15 (motsägelse mot 22.12 portstugan). 22.12 portstugan -> 22.15 kupolen kräver 6 min (bara 3 min). OMÖJLIG.
 # - Erik Nyström (SKYLDIG): 21.55–22.05 räknekammaren (Klara; sedan ensam!) -> [22.15–22.17 kupolen: 2 min dit, 6 min till porten] ->
 #   22.28 portstugan (Blom; 19 min oförklarade!) -> 22.45 kupolen (slår larm).
@@ -125,7 +125,7 @@ kupolen = {
               material=["dok-instruktion"])),
       obj("hallberg", "person", [-2.1, 0, -0.25], rot=110, rock="#202226", byxor="#1c1e22", slips="#d8d4c8", har="#a8a49c", glasogon=True, skagg=True, seed=41,
           interaktiv=ia("Dr. Nils-Olof Hallberg",
-              "Stadsläkaren knäpper sin svarta väska. ”Ett enda våldsamt slag i bakhuvudet med den tunga motvikten. Döden var ögonblicklig, och ingen faller baklänges och slår av sig nacken mot en rund mässingsvikt. Kroppstemperaturen säger mellan kvart i tio och kvart i elva normaltid.”",
+              "Stadsläkaren knäpper sin svarta väska. ”Ett enda våldsamt slag i bakhuvudet med den tunga motvikten. Döden var ögonblicklig. Kroppstemperaturen säger mellan kvart i tio och kvart i elva normaltid.”",
               "f-lakare")),
       obj("bokbord", "bord", [2.15, 0, 1.75], storlek=[0.85, 0.76, 0.6], modell=SIDOBORD),
       obj("lampa", "oljelampa", [2.35, 0.76, 1.6], ljus=True, styrka=2.3, modell=LAMPA),
@@ -164,11 +164,11 @@ raknekammaren = {
       obj("nystrombord", "bord", [2.05, 0, -1.5], storlek=[1.35, 0.76, 0.7], modell=BORD),
       obj("avhandling", "papper", [1.8, 0.76, -1.5],
           interaktiv=ia("Docent Nyströms korrektur",
-              "På förste assistentens bord ligger korrekturarken till hans berömda avhandling om 1905 års kometbana, med färska marginalanteckningar i säreget blågrönt anilinbläck.",
+              "På förste assistentens bord ligger korrekturet till den nya upplagan av hans avhandling om 1905 års kometbana, med färska marginalanteckningar i säreget blågrönt anilinbläck.",
               "f-avhandling", ["dok-avhandling"])),
       obj("penna", "skrivdon", [2.35, 0.76, -1.55],
           interaktiv=ia("Det blågröna bläckhornet",
-              "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. På de andra borden står svart bläck.",
+              "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets. På de andra borden står svart bläck.",
               "f-blagront-horn")),
       obj("klarabord", "bord", [-2.05, 0, 1.45], storlek=[1.35, 0.76, 0.7], modell=BORD),
       obj("mikroskop", "mikroskop", [-2.35, 0.76, 1.42],
@@ -267,7 +267,7 @@ portstugan = {
       obj("bok", "anteckningsbok", [-2.42, 0.76, 0.75], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
       obj("blom", "person", [-1.5, 0, 0.85], rot=65, rock="#2e3438", byxor="#222628", hatt="mossa", hattfarg="#222628", har="#a8a49c", skagg=True, seed=45,
           interaktiv=ia("Vaktmästare Oskar Blom",
-              "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan 21.50 bar jag in te till fröken Almqvist i räknekammaren och såg Ekström stå vid svarven till tio. 22.05 hämtade jag brickan hos fröken Almqvist – då satt docenten där också. 22.28 kom docent Nyström hit ut, märkbart uppjagad, och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
+              "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
               "f-blom", ["k-klara-rak1", "k-ekstrom-verk1", "k-nystrom-fynd"])),
       obj("rydberg", "person", [1.9, 0, -0.55], rot=-55, rock="#36322c", byxor="#262420", har="#8a683a", seed=46,
           interaktiv=ia("Amanuens Torsten Rydberg",
@@ -275,7 +275,7 @@ portstugan = {
               "f-rydberg-motiv", ["k-rydberg-pass", "k-rydberg-pastar"])),
       obj("astrom", "person", [1.35, 0, 1.45], rot=-135, rock="#344038", byxor="#262c28", hatt="hatt", hattfarg="#282c28", har="#5a442e", seed=47,
           interaktiv=ia("Kandidat Folke Åström",
-              "Meteorologen bläddrar i sin väderbok. ”Jag gick just hit från paviljongen när jag hörde uppståndelsen. Hela kvällen har varit molnfri – noll åttondelar moln mellan nio och elva! Och jag hade fullt hus i paviljongen: Rydberg kom 22.05 och spelade schack med mig till 22.40. Fröken Almqvist kom in 22.14 och satt och jämförde refraktionstabellen till 22.24. Och Ekström kom förbi 22.18–22.25 för att hämta en sprucken kvicksilvertermometer.”",
+              "Meteorologen bläddrar i sin väderbok. ”Jag gick just hit från paviljongen när jag hörde uppståndelsen. Hela kvällen har varit molnfri – inte ett moln mellan nio och elva! Och jag hade fullt hus i paviljongen: Rydberg kom 22.05 och spelade schack med mig till 22.40. Fröken Almqvist kom in 22.14 och satt och jämförde refraktionstabellen till 22.24. Och Ekström kom förbi 22.18–22.25 för att hämta en sprucken kvicksilvertermometer.”",
               "f-astrom-vader", ["k-rydberg-pav", "k-klara-pav", "k-ekstrom-pav"])),
       obj("husdorr", "dorr", [0, 0, -3.49], rot=0, gar_till="raknekammaren",
           interaktiv=ia("In i observatoriet", "In genom huvudentrén till räknekammaren.")),
@@ -299,7 +299,7 @@ dokument = {
       {"id": "dok-instruktion", "titel": "Ur- och kronografinstruktion", "underrubrik": "Uppsala observatorium (tryck)", "stil": "tryck", "stycken": [
         S("§ 3. Stjärnuret i kupolen går efter lokal stjärntid. Den 14 november 1906 ligger stjärntiden exakt 3 timmar och 30 minuter före svensk normaltid (22.00 normaltid = 01.30 stjärntid).", "i-stjarntid"),
         S("§ 5. Kronografens papperstrumma drives av teleskopets nedre mässingsmotvikt och stämplar varje sekund från stjärnuret. Lyftes motvikten av stannar trumman omedelbart och bläckstiftet lämnar en tung fläck vid exakt det klockslaget.", "i-kronograf"),
-        S("§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom bläck tjocknar i kupolkylan.", "i-journal"),
+        S("§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan.", "i-journal"),
       ]},
       {"id": "dok-kronograf", "titel": "Kronografens pappersremsa", "underrubrik": "Kupolen, 14 november 1906", "stil": "maskin", "stycken": [
         S("Tidsmarkeringar i stjärntid (utdrag): 01.15 (passbyte) · 01.30 · 01.38 · 01.44 · 01.46 [trumman tvärstannad – tung svart bläckfläck på sekundstrecket 01.46].", "kr-stopp"),
@@ -318,7 +318,7 @@ dokument = {
         S("Jag nödgas anmäla att docent Nyströms avhandling om 1905 års kometbana bygger på uppdiktade mätvärden: två anförda jämförelsestjärnor stod under Uppsalas horisont den angivna natten.", "kv-fusk"),
         S("Jag har i afton underrättat docenten om att jag sänder in handlingarna med morgonposten jämte vår nya kometupptäckt (plåt 47).", "kv-post"),
       ]},
-      {"id": "dok-avhandling", "titel": "Docent Nyströms korrektur", "underrubrik": "Särtryck med marginalanteckningar", "stil": "tryck", "stycken": [
+      {"id": "dok-avhandling", "titel": "Docent Nyströms korrektur", "underrubrik": "Ny upplaga, med marginalanteckningar", "stil": "tryck", "stycken": [
         S("Tabell IV, 18 mars 1905: mätning av β Orionis kl. 11.40 stjärntid vid 14° höjd (en stjärna som den natten sedan länge gått ned bakom Uppsalas horisont).", "av-horisont"),
         S("I marginalen står färska rättelser i framåtlutad stil med blågrönt anilinbläck.", "av-penna"),
       ]},
@@ -403,13 +403,13 @@ tidslinje = {
       K("k-rydberg-pav", "rydberg", "paviljongen", "22.05", "Schack med Åström", till="22.40", kalla="kandidat Åström", text="Spelade schack i paviljongen 22.05–22.40."),
       K("k-rydberg-pastar", "rydberg", "paviljongen", "22.05", "”Schack i paviljongen”", typ="pastaende", till="22.40", kalla="Rydberg själv", text="Rydberg: hos Åström 22.05–22.40."),
 
-      K("k-klara-rak1", "klara", "raknekammaren", "21.50", "Vid mikroskopet", till="22.05", kalla="vaktmästare Blom", text="Blom bar in te 21.50 och hämtade brickan 22.05."),
+      K("k-klara-rak1", "klara", "raknekammaren", "22.00", "Vid mikroskopet", till="22.05", kalla="vaktmästare Blom", text="Blom bar in te 22.00 och tog brickan 22.05."),
       K("k-klara-port1", "klara", "portstugan", "22.09", "Ut mot paviljongen", kalla="portvaktsloggen", text="Passerade grinden norrut 22.09."),
       K("k-klara-pav", "klara", "paviljongen", "22.14", "Refraktionstabellen", till="22.24", kalla="kandidat Åström", text="Gick igenom tabellen med Åström 22.14–22.24."),
       K("k-klara-port2", "klara", "portstugan", "22.29", "Tillbaka från parken", kalla="portvaktsloggen", text="Kom tillbaka genom grinden 22.29."),
       K("k-klara-pastar", "klara", "paviljongen", "22.14", "”Hos Åström med tabellen”", typ="pastaende", till="22.24", kalla="Klara själv", text="Klara: i paviljongen 22.14–22.24."),
 
-      K("k-ekstrom-verk1", "ekstrom", "verkstaden", "21.50", "Vid svarven", till="22.00", kalla="vaktmästare Blom", text="Blom såg honom arbeta vid svarven till 22.00."),
+      K("k-ekstrom-verk1", "ekstrom", "verkstaden", "22.00", "Vid svarven", kalla="vaktmästare Blom", text="Blom såg honom vid svarven när han kom med teet 22.00."),
       K("k-ekstrom-pastar", "ekstrom", "verkstaden", "21.50", "”Vid svarven till 22.15”", typ="pastaende", till="22.15", kalla="Ekström själv", text="Ekström påstår att han stannade till kvart över tio."),
       K("k-ekstrom-port1", "ekstrom", "portstugan", "22.12", "Ut genom grinden", kalla="portvaktsloggen", text="Blom loggade Ekström vid grinden redan 22.12."),
       K("k-ekstrom-pav", "ekstrom", "paviljongen", "22.18", "Hämtar termometer", till="22.25", kalla="kandidat Åström", text="Hämtade sprucken termometer hos Åström 22.18–22.25."),
@@ -450,23 +450,23 @@ fall["moment"] = [kupolen, raknekammaren, verkstaden, portstugan, dokument, tids
 fall["fynd"] = [
   {"id": "f-kroppen", "titel": "Professor Söderberg", "typ": "nyckel", "text": "Professorn hittades död vid teleskopets fot med sin svarta blyertspenna kvar i bröstfickan."},
   {"id": "f-motvikt", "titel": "Mässingsmotvikten", "typ": "nyckel", "text": "Teleskopets avlyfta mässingsmotvikt ligger på golvet med blod på kanten. Samma motvikt driver kronografen."},
-  {"id": "f-kupolspringan", "titel": "Kupolspringan", "typ": "stod", "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar. Enda vägen in i kupolen är trappan från räknekammaren."},
+  {"id": "f-kupolspringan", "titel": "Kupolspringan", "typ": "stod", "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar."},
   {"id": "f-stjarnur", "titel": "Stjärnuret", "typ": "bakgrund", "text": "Pendeluret i kupolen går efter stjärntid och är kopplat till kronografen."},
   {"id": "f-kronograf", "titel": "Bläckfläcken på 01.46", "typ": "nyckel", "text": "Kronografens trumma tvärstannade med en tjock bläckfläck på sekundstrecket 01.46 stjärntid."},
   {"id": "f-lakare", "titel": "Stadsläkarens bedömning", "typ": "nyckel", "text": "Ett enda slag bakifrån med motvikten, ingen olycka. Döden inträffade mellan 21.45 och 22.45 normaltid."},
   {"id": "f-gangtider", "titel": "Gångtiderna i parken", "typ": "bakgrund", "text": "Strand och vaktmästaren har mätt varje gångväg mellan kupolen, räknekammaren, verkstaden, portstugan och paviljongen."},
   {"id": "f-kva", "titel": "Anmälan till Vetenskapsakademien", "typ": "nyckel", "galler": ["nystrom"], "text": "I Söderbergs låsta låda låg ett utkast till Vetenskapsakademien: docent Nyströms avhandling från 1905 bygger på påhittade stjärnpassager under horisonten. Söderberg hade redan förvarnat honom i kväll.", "forklaring": "Skulle ha kostat Nyström både karriär och professur redan nästa morgon."},
   {"id": "f-avhandling", "titel": "Korrekturen med horisontfel", "typ": "stod", "galler": ["nystrom"], "text": "Nyströms korrektur har färska rättelser i blågrönt anilinbläck – och anger en stjärna som i mars redan gått ned bakom horisonten."},
-  {"id": "f-blagront-horn", "titel": "Det blågröna bläckhornet", "typ": "nyckel", "galler": ["nystrom"], "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. På de andra borden står svart bläck."},
+  {"id": "f-blagront-horn", "titel": "Det blågröna bläckhornet", "typ": "nyckel", "galler": ["nystrom"], "text": "Bredvid korrekturen står ett bläckhorn med blågrönt anilinbläck och en reservoarpenna. På de andra borden står svart bläck."},
   {"id": "f-plat47", "titel": "Glasplåt 47 oskadd", "typ": "stod", "text": "Kometplåten ligger hel under mikroskopet i räknekammaren."},
   {"id": "f-klara-motiv", "titel": "Klaras protest mot professorn", "typ": "avledande", "galler": ["klara"], "text": "Klara ville protestera hos rektor för att Söderberg tänkte utelämna hennes namn ur kometkungörelsen.", "forklaring": "Ett tydligt motiv – men hon befann sig i paviljongen med Åström 22.14–22.24."},
   {"id": "f-klara-nystrom", "titel": "Docenten vid bordet", "typ": "nyckel", "galler": ["nystrom"], "text": "Klara lämnade räknekammaren kl. 22.05. Då satt docent Nyström kvar vid sitt bord. När hon kom tillbaka efter halv elva satt han där med rocken på."},
   {"id": "f-svarv", "titel": "Oljig trasa vid svarven", "typ": "avledande", "galler": ["ekstrom"], "text": "Vid Ekströms svarv ligger en oljedränkt trasa och färska mässingsspån, men inget blod.", "forklaring": "Helt vanlig maskinolja från kvällens arbete."},
   {"id": "f-ekstrom-motiv", "titel": "Det kasserade objektivet", "typ": "avledande", "galler": ["ekstrom"], "text": "Söderberg hade underkänt Ekströms objektiv och vägrat betala 1 400 kr.", "forklaring": "Ett ekonomiskt motiv – men gångtiderna utesluter Ekström helt."},
   {"id": "f-portlogg", "titel": "Portvaktsloggen", "typ": "nyckel", "text": "Bloms portlogg i svensk normaltid: Rydberg 21.55, Klara 22.09 & 22.29, Ekström 22.12, Nyström 22.28."},
-  {"id": "f-blom", "titel": "Vaktmästarens iakttagelser", "typ": "stod", "text": "Blom såg Klara till 22.05, Ekström i verkstaden till 22.00 och docent Nyström vid grinden 22.28."},
+  {"id": "f-blom", "titel": "Vaktmästarens iakttagelser", "typ": "stod", "text": "Blom såg Klara till 22.05, Ekström i verkstaden kl. 22.00 och docent Nyström vid grinden 22.28."},
   {"id": "f-rydberg-motiv", "titel": "Det nekade stipendiet", "typ": "avledande", "galler": ["rydberg"], "text": "Professorn hade just nekat Rydberg ett resestipendium.", "forklaring": "Rydberg spelade schack med Åström 22.05–22.40."},
-  {"id": "f-astrom-vader", "titel": "Molnfri stjärnhimmel", "typ": "nyckel", "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00."},
+  {"id": "f-astrom-vader", "titel": "Molnfri stjärnhimmel", "typ": "nyckel", "text": "Kandidat Åströms väderprotokoll: molnfritt mellan 21.00 och 23.00."},
   # Fynd från Dokumenten
   {"id": "f-kronograf-stopp", "titel": "Motvikten stannade kronografen", "typ": "nyckel", "text": "När mässingsmotvikten lyftes av som mordvapen stannade kronograftrumman omedelbart kl. 01.46 stjärntid."},
   {"id": "f-omrakning", "titel": "01.46 stjärntid = 22.16 normaltid", "typ": "nyckel", "text": "Med 3 timmar och 30 minuters skillnad motsvarar kronografens stopp 01.46 exakt kl. 22.16 svensk normaltid."},
@@ -486,54 +486,41 @@ fall["fynd"] = [
 
 # ---------- Slutsatser ----------
 fall["slutsatser"] = [
-  {"id": "s-brottstid", "kraver": ["f-kronograf-stopp", "f-omrakning", "f-lakare"], "ger_fynd": "f-brottstid",
-   "fraga": "Exakt när – i svensk normaltid – dödades professor Söderberg?",
-   "alternativ": [
-     {"text": "Kl. 01.46 normaltid, precis som kronografens bläckfläck anger.", "svar": "01.46 är stjärntid, inte normaltid. Läkaren fann honom redan kl. 22.45!"},
-     {"text": "Kl. 22.16 normaltid – 01.46 stjärntid minus 3 timmar och 30 minuter.", "ratt": True},
-     {"text": "Kl. 22.40 normaltid, när journalen anger att moln drog in över kupolen.", "svar": "Kronografen stannade redan 01.46 stjärntid – när mordvapnet lyftes av."}],
+  {"id": "s-brottstid", "kraver": ["f-kronograf-stopp", "f-omrakning", "f-lakare"], "ger_fynd": "f-brottstid", "fraga": "Exakt när – i svensk normaltid – dödades professor Söderberg?", "alternativ": [
+    {"text": "Kl. 01.46.", "svar": "Vilken klocka stämplar kronografen efter? Läkaren fann honom redan vid elva."},
+    {"text": "Kl. 05.16.", "svar": "Du har räknat åt fel håll. Vilket av uren går före?"},
+    {"text": "Kl. 22.16.", "ratt": True},
+    {"text": "Kl. 22.40.", "svar": "Det bygger på sista raden i journalen. Jämför den med kronografen."}],
    "slutsats": "Kronografen stannade kl. 01.46 stjärntid, vilket är exakt 22.16 svensk normaltid. Brottstiden syns nu på tidslinjen."},
-  {"id": "s-vag", "kraver": ["f-kupolspringan", "f-lakare"],
-   "fraga": "Kan professorn ha fallit själv, eller kom någon in utifrån?",
-   "alternativ": [
-     {"text": "Nej – mördaren gick uppför trappan inifrån räknekammaren.", "ratt": True},
-     {"text": "Professorn snubblade vid teleskopet och slog i mässingsmotvikten.", "svar": "Stadsläkaren: ett våldsamt slag bakifrån med den avlyfta motvikten – ingen olycka."},
-     {"text": "En inkräktare klättrade upp och tog sig in genom kupolspringan.", "svar": "Springan sitter fyra meter upp längs släta järnväggar."}],
+  {"id": "s-vag", "kraver": ["f-kupolspringan", "f-lakare"], "fraga": "Kan professorn ha fallit själv, eller kom någon in utifrån?", "alternativ": [
+    {"text": "Nej – mördaren kom uppför trappan.", "ratt": True},
+    {"text": "Professorn snubblade och slog i mässingsmotvikten.", "svar": "Fråga stadsläkaren om slaget."},
+    {"text": "En inkräktare tog sig in genom kupolspringan.", "svar": "Hur högt sitter den, och hur ser väggarna ut?"}],
    "slutsats": "Enda vägen in i kupolen är trappan från räknekammaren."},
-  {"id": "s-forfalskning", "kraver": ["f-forfalskad-rad", "f-blagront-black"], "efter": ["s-brottstid"],
-   "fraga": "Varför skrevs raden ”02.10 Moln drar in” i observationsjournalen?",
-   "alternativ": [
-     {"text": "Professorn lånade en penna nere i räknekammaren och skrev raden kl. 22.40.", "svar": "Professorn var redan död sedan 22.16 och himlen var helt molnfri."},
-     {"text": "Amanuens Rydberg fyllde i raden i förväg med bläck innan sitt pass tog slut.", "svar": "Rydberg skrev sin egen rad med blyerts kl. 01.15 och gick sedan. Han hade inget skäl att skriva i professorns namn."},
-     {"text": "Gärningspersonen skrev raden i professorns namn för att skjuta fram dödstiden.", "ratt": True}],
+  {"id": "s-forfalskning", "kraver": ["f-forfalskad-rad", "f-blagront-black"], "efter": ["s-brottstid"], "fraga": "Varför skrevs raden ”02.10 Moln drar in” i observationsjournalen?", "alternativ": [
+    {"text": "Professorn lånade en penna och skrev den kl. 22.40.", "svar": "När stannade kronografen? Och hur såg himlen ut?"},
+    {"text": "Rydberg fyllde i raden i förväg innan han gick.", "svar": "Rydberg skrev sin egen rad med blyerts och gick 21.45. Vem hade nytta av raden efteråt?"},
+    {"text": "Någon ville att professorn skulle verka leva längre.", "ratt": True}],
    "slutsats": "Raden var en förfalskning för att flytta dödstiden framåt till 22.40."},
-  {"id": "s-motiv", "kraver": ["f-kva", "f-plat47"],
-   "fraga": "Vad var det verkliga motivet bakom mordet?",
-   "alternativ": [
-     {"text": "Att stjäla eller krossa glasplåt 47 med den nya kometupptäckten.", "svar": "Glasplåt 47 ligger helt oskadd under mikroskopet i räknekammaren."},
-     {"text": "Att hindra en anmälan om fusk till Vetenskapsakademien.", "ratt": True},
-     {"text": "En bitter hämnd för det indragna resestipendiet dagen innan.", "svar": "Rydberg spelade schack i paviljongen – titta i professorns låsta skrivbordslåda."}],
+  {"id": "s-motiv", "kraver": ["f-kva", "f-plat47"], "fraga": "Vad var det verkliga motivet bakom mordet?", "alternativ": [
+    {"text": "Att stjäla eller krossa glasplåten med kometen.", "svar": "Titta under mikroskopet i räknekammaren."},
+    {"text": "Att stoppa en anmälan.", "ratt": True},
+    {"text": "Hämnd för det indragna resestipendiet.", "svar": "Den som förlorade stipendiet satt i paviljongen. Titta i professorns låsta låda."}],
    "slutsats": "Mordet skulle stoppa en anmälan om forskningsfusk som skulle skickas nästa morgon."},
-  {"id": "s-rydberg-klara", "kraver": ["f-rydberg-omojlig", "f-klara-omojlig"], "efter": ["s-brottstid"],
-   "fraga": "Kan Torsten Rydberg eller Klara Almqvist ha varit i kupolen kl. 22.16?",
-   "alternativ": [
-     {"text": "Nej – båda har vittne i meteorologiska paviljongen under hela brottstiden.", "ratt": True},
-     {"text": "Ja, Klara hade precis hunnit smita upp före sitt besök i paviljongen.", "svar": "Hon passerade portstugan kl. 22.09 och satt med Åström 22.14–22.24."},
-     {"text": "Ja, Rydberg kunde ha sprungit tillbaka från schackpartiet i pausen.", "svar": "Paviljongen ligger 11 minuter från kupolen och Åström intygar att han satt där 22.05–22.40."}],
+  {"id": "s-rydberg-klara", "kraver": ["f-rydberg-omojlig", "f-klara-omojlig"], "efter": ["s-brottstid"], "fraga": "Kan Torsten Rydberg eller Klara Almqvist ha varit i kupolen kl. 22.16?", "alternativ": [
+    {"text": "Nej – ingen av dem.", "ratt": True},
+    {"text": "Ja, Klara – hon gick inte raka vägen till paviljongen.", "svar": "Räkna från portloggen 22.09 till Åströms bord 22.14."},
+    {"text": "Ja, Rydberg – han kunde smita från schackpartiet.", "svar": "Hur långt är det från paviljongen till kupolen och tillbaka?"}],
    "slutsats": "Både Rydberg (22.05–22.40) och Klara (22.14–22.24) satt hos kandidat Åström i paviljongen kl. 22.16."},
-  {"id": "s-ekstrom", "kraver": ["f-ekstrom-ljog", "f-ekstrom-omojlig", "f-ekstrom-motiv"], "efter": ["s-brottstid"],
-   "fraga": "Ekström grälade om 1 400 kr och angav fel tid för verkstaden. Är han mördaren?",
-   "alternativ": [
-     {"text": "Ja – han hade starkt ekonomiskt motiv, verkstaden intill och ljög om tiden.", "svar": "Räkna gångtiden från portstugan (22.12) till kupolen (6 min) och vidare till paviljongen (11 min)!"},
-     {"text": "Ja – han hann smita upp mellan 22.00 och 22.06 innan han gick mot grinden.", "svar": "Kronografen stämplade oavbrutet ända till 22.16 utan någon tidigare bläckfläck."},
-     {"text": "Nej – han stod vid porten 22.12 och i paviljongen 22.18 och hann aldrig till kupolen.", "ratt": True}],
+  {"id": "s-ekstrom", "kraver": ["f-ekstrom-ljog", "f-ekstrom-omojlig", "f-ekstrom-motiv"], "efter": ["s-brottstid"], "fraga": "Ekström grälade om 1 400 kr och angav fel tid för verkstaden. Är han mördaren?", "alternativ": [
+    {"text": "Ja – han var kvar i verkstaden till kvart över tio.", "svar": "Så säger han. Vad säger portloggen?"},
+    {"text": "Ja – han hann upp i kupolen innan han gick till grinden.", "svar": "Han var vid grinden 22.12. När stannade kronografen?"},
+    {"text": "Nej – han hann aldrig dit.", "ratt": True}],
    "slutsats": "Gångtiderna utesluter Ekström helt: från portstugan 22.12 når han kupolen tidigast 22.18, då han redan stod i paviljongen."},
-  {"id": "s-nystrom", "kraver": ["f-nystrom-ljog", "f-nystrom-hinner", "f-klara-nystrom"], "efter": ["s-brottstid"],
-   "fraga": "Docent Nyström säger att han satt i räknekammaren 22.05–22.40. Stämmer det?",
-   "alternativ": [
-     {"text": "Ja – fröken Almqvist såg honom sitta där och läsa korrektur.", "svar": "Hon gick därifrån 22.05. Vem såg honom efter det – och var?"},
-     {"text": "Nej – 22.28 stod han ute vid portvaktsstugan enligt loggen.", "ratt": True},
-     {"text": "Ja – han gick ut först när han slog larm kvart i elva.", "svar": "Läs vaktmästare Bloms portlogg en gång till."}],
+  {"id": "s-nystrom", "kraver": ["f-nystrom-ljog", "f-nystrom-hinner", "f-klara-nystrom"], "efter": ["s-brottstid"], "fraga": "Docent Nyström säger att han satt i räknekammaren 22.05–22.40. Stämmer det?", "alternativ": [
+    {"text": "Ja – fröken Almqvist såg honom sitta där och läsa.", "svar": "Hon gick därifrån 22.05. Vem såg honom efter det – och var?"},
+    {"text": "Nej – han var ute en stund.", "ratt": True},
+    {"text": "Ja – han gick ut först när han slog larm kvart i elva.", "svar": "Läs vaktmästare Bloms portlogg en gång till."}],
    "slutsats": "Docent Nyströms uppgift stämmer inte: 22.28 stod han vid portvaktsstugan."},
 ]
 
@@ -580,8 +567,8 @@ fall["ledtradar"] = [
    "text": "Börja i fliken Dokumenten: hur hänger teleskopets motvikt ihop med bläckfläcken på 01.46 – och vad blir 01.46 stjärntid om du räknar om till svensk normaltid?"},
   {"niva": 2, "kostnad": 25, "kraver": ["f-brottstid", "f-gangtider", "f-portlogg"],
    "text": "När brottstiden är fastställd, lägg alla tidskort på Tidslinjen och pröva var och en mot kupolen. Två har vittne i paviljongen och en hinner inte på gångtiden – vem är den ende som har lucka nog?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-forfalskad-rad", "f-blagront-horn", "f-kva"],
-   "text": "Jämför den sista raden i kupolens journal (02.10) med det ovanliga blågröna bläckhornet i räknekammaren och utkastet till Vetenskapsakademien i professorns låsta låda."},
+  {"niva": 3, "kostnad": 50, "kraver": ["f-portlogg", "f-gangtider", "f-klara-nystrom"],
+   "text": "Någon säger sig ha suttit stilla mellan 22.05 och 22.40. Jämför det med portloggen, och räkna gångtiden från kupolen till portvaktsstugan. Vad betyder rocken?"},
 ]
 
 fall["aterkoppling"] = {

@@ -47,7 +47,7 @@ salen = {"id": "salen", "namn": "Salen", "mekanik": "scen", "payload": {"visning
     obj("blommor", "vas", [1.1, 0.77, -1.15]),
     obj("tavla", "tavla", [-3.48, 1.55, -0.5], rot=90, storlek=[0.7, 0.5], seed=12, modell={"fil": "modeller/fancy_picture_frame_01.glb", "passa": "box"}),
     obj("gunnar", "person", [-1.7, 0, 1.3], rot=140, rock="#e8e4d8", byxor="#3a4a5a", har="#9a9a96", glasogon=True, seed=2,
-        interaktiv=ia("Gunnar Sahlin", "Gunnar är röd om kinderna. ”Jag såg den halv fem, med sin gamla buckla på kanten – den har haft den sedan farfars tid. Kvart i sex var den borta! Jag var ensam här på gården hela dagen och fixade inför festen, ända tills bussen kom – ingen kunde ha kommit åt den då.”", ["f-gunnar-anmalan", "f-gunnar-ensam"])),
+        interaktiv=ia("Gunnar Sahlin", "Gunnar är röd om kinderna. ”Jag såg den halv fem, med sin gamla buckla på kanten – den har haft den sedan farfars tid. Kvart i sex var den borta! Jag gick här på gården hela dagen och fixade inför festen, ända tills bussen kom.”", ["f-gunnar-anmalan", "f-gunnar-ensam"])),
     obj("olle", "person", [2.3, 0, 1.2], rot=-120, rock="#2a3a5a", byxor="#3a3a40", har="#5a3a20", seed=4,
         interaktiv=ia("Olle Sahlin", "Olle skruvar på sig. ”Jag bar in tårtan vid fem och ställde mig vid skänken för att ta en bild åt farbror Gunnar. Skålen stod där när jag gick ut igen, det syns ju på bilden.” Han visar sin mobil.", material=["bild-d"])),
     obj("birgitta", "person", [-2.4, 0, -2.0], rot=-20, kon="k", rock="#c8a0b0", har="#b89a6a", forklade=True, seed=1,
@@ -150,12 +150,12 @@ fall["moment"] = [salen, garden, kontoret, bilder]
 fall["fynd"] = [
   {"id": "f-tom-plats", "titel": "Tom plats på skänken", "ikon": "🫙", "typ": "bakgrund", "text": "En ljus ring i dammet visar var skålen stod på skänken i salen."},
   {"id": "f-gunnar-anmalan", "titel": "Gunnars anmälan", "ikon": "🗣️", "typ": "nyckel", "galler": ["gunnar"], "text": "Gunnar: ”Jag såg den halv fem, med sin gamla buckla på kanten. Kvart i sex var den borta.”"},
-  {"id": "f-gunnar-ensam", "titel": "Ensam på gården", "ikon": "🏡", "typ": "nyckel", "galler": ["gunnar"], "text": "Gunnar var ensam på gården hela dagen tills bussen kom – det säger han själv."},
+  {"id": "f-gunnar-ensam", "titel": "Gunnars dag", "ikon": "🏡", "typ": "nyckel", "galler": ["gunnar"], "text": "Gunnar var på gården hela dagen och förberedde festen, tills bussen kom."},
   {"id": "f-forsakring", "titel": "Höjd försäkring", "ikon": "📄", "typ": "stod", "galler": ["gunnar"], "text": "I mars höjde Gunnar skålens försäkringsvärde från 180 000 kr till 650 000 kr."},
   {"id": "f-akta", "titel": "Morgonens skål", "ikon": "🏺", "typ": "nyckel", "text": "Skålen på Gunnars bild kl. 09.10 har samma buckla och samma S i handtaget som försäkringsfotot."},
   {"id": "f-bild-idag", "titel": "Dagens tidning", "ikon": "📰", "typ": "stod", "text": "På morgonbilden ligger dagens Dala-Demokraten bredvid skålen. Bilden togs i dag, kl. 09.10."},
   {"id": "f-kopia", "titel": "En annan skål", "ikon": "🔍", "typ": "nyckel", "text": "Skålen på alla bilder från 15.16 och framåt saknar bucklan och S:et."},
-  {"id": "f-kopian-hittad", "titel": "Skålen i kontoret", "ikon": "🥈", "typ": "nyckel", "galler": ["gunnar"], "text": "Högst upp på bokhyllan i Gunnars kontor står en silverskål med slät kant och släta handtag – ingen buckla, inget S."},
+  {"id": "f-kopian-hittad", "titel": "Skålen i kontoret", "ikon": "🥈", "typ": "nyckel", "galler": ["gunnar"], "text": "Högst upp på bokhyllan i Gunnars kontor står en silverskål med slät kant och släta handtag."},
   {"id": "f-borta", "titel": "Skänken blir tom", "ikon": "⌛", "typ": "bakgrund", "text": "Skålen på skänken försvann mellan 17.05 och 17.20."},
   {"id": "f-buss", "titel": "Bussen kom 15.14", "ikon": "🚌", "typ": "nyckel", "galler": ["mikael", "olle"], "text": "Alla gästerna, och maten, kom med samma buss. Den nådde gården kl. 15.14."},
   {"id": "f-parkering", "titel": "Parkeringskvittot", "ikon": "🅿️", "typ": "nyckel", "galler": ["lena"], "text": "Lenas bil stod på Arlanda 11.02–12.44."},
@@ -173,28 +173,29 @@ fall["slutsatser"] = [
     {"text": "En kopia.", "svar": "Bucklan och S:et stämmer med försäkringsfotot från 2019."}],
    "slutsats": "Kl. 09.10 i dag fanns den äkta brudskålen på gården."},
   {"id": "s-kopia", "kraver": ["f-kopia"], "efter": ["s-akta"], "fraga": "Skålen på eftermiddagens bilder saknar bucklan och S:et. Vad betyder det?", "alternativ": [
-    {"text": "Någon lagade bucklan under festen medan ingen såg.", "svar": "Bucklan saknas redan på bilden kl. 15.16, när gästerna klev in – och ett ingraverat S går inte att laga bort."},
-    {"text": "Bilderna är för suddiga för att avgöra saken säkert.", "svar": "Handtagen syns tydligt på alla bilder – släta."},
-    {"text": "En kopia – den äkta byttes ut mellan 09.10 och 15.16.", "ratt": True}],
+    {"text": "Det är samma skål – vinkeln döljer bucklan.", "svar": "Handtagen syns tydligt på alla bilder. Jämför dem med försäkringsfotot."},
+    {"text": "Det är en annan skål, som ställdes dit under kaffet.", "svar": "Titta på bilden kl. 15.16, när gästerna just kliver in. Vilken skål står där?"},
+    {"text": "Det är en annan skål, som stod där redan när festen började.", "ratt": True}],
    "slutsats": "Skålen gästerna såg var en kopia. Den äkta försvann mellan 09.10 och 15.16 – innan festen ens börjat."},
-  {"id": "s-vem", "kraver": ["f-buss", "f-parkering", "f-lena-resa", "f-lena-ankomst", "f-gunnar-ensam"], "efter": ["s-kopia"], "fraga": "Den äkta skålen byttes ut innan gästerna klev in. Kan gästerna eller Lena ha gjort det?", "alternativ": [
-    {"text": "Ja – någon av gästerna, i trängseln vid ankomsten.", "svar": "Alla gästerna kom med bussen kl. 15.14, och då var bytet redan gjort."},
-    {"text": "Ja – Lena, som kan ha kört hem en sväng på dagen.", "svar": "Lena åkte halv nio och stod på Arlanda 11.02–12.44. Hem är det två och en halv timme – hon körde in på gården först kl. 15.16."},
-    {"text": "Nej – ingen av dem var på gården under den tiden.", "ratt": True}],
-   "slutsats": "Varken gästerna eller Lena var på gården när skålen byttes ut."},
+  {"id": "s-vem", "kraver": ["f-buss", "f-parkering", "f-lena-resa", "f-lena-ankomst", "f-gunnar-ensam"], "efter": ["s-kopia"], "fraga": "Vem av de andra hade tillfälle att byta ut den äkta skålen?", "alternativ": [
+    {"text": "Mikael, som kan silver och hade en stor väska.", "svar": "När kom han till gården? Då var bytet redan gjort."},
+    {"text": "Lena, som körde till och från gården under dagen.", "svar": "Hon åkte halv nio, före morgonbilden, och Volvon lämnade Arlanda 12.44. Räkna på hemvägen."},
+    {"text": "Olle, som stod länge vid skänken med tårtan.", "svar": "Det var kl. 17.05. Då hade skålen redan varit utbytt i timmar."},
+    {"text": "Ingen av dem.", "ratt": True}],
+   "slutsats": "Varken Mikael, Olle eller Lena var på gården när skålen byttes ut."},
   {"id": "s-logn", "kraver": ["f-gunnar-anmalan", "f-kopia"], "efter": ["s-kopia"], "fraga": "Gunnar säger att han såg skålen ”med sin gamla buckla” kl. 16.30. Stämmer det?", "alternativ": [
-    {"text": "Nej – kl. 16.30 stod kopian utan buckla på skänken.", "ratt": True},
+    {"text": "Nej – då stod en annan skål på skänken.", "ratt": True},
     {"text": "Nej – kl. 16.30 var skänken redan tom.", "svar": "Skålen på skänken försvann först efter 17.05. Titta på bilderna."},
-    {"text": "Ja – han känner sin egen skål bäst av alla på gården.", "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."}],
+    {"text": "Ja – han känner sin egen skål bäst av alla på gården.", "svar": "Det är just det som är konstigt. Titta på bilderna från 16.05 och 17.05."}],
    "slutsats": "Skålen på skänken kl. 16.30 hade ingen buckla. Gunnars uppgift stämmer inte med bilderna."},
-  {"id": "s-stold", "kraver": ["f-borta"], "efter": ["s-kopia"], "fraga": "Kopian försvann mellan 17.05 och 17.20. Stals brudskålen då?", "alternativ": [
-    {"text": "Nej – skålen stod kvar på skänken hela kvällen.", "svar": "Platsen på skänken är tom. Något togs därifrån – men vad?"},
-    {"text": "Ja – den togs från skänken medan gästerna var där.", "svar": "Det som togs från skänken var bara kopian. Den äkta skålen var borta långt innan festen började."},
-    {"text": "Nej – den äkta skålen var redan borta före festen.", "ratt": True}],
+  {"id": "s-stold", "kraver": ["f-borta"], "efter": ["s-kopia"], "fraga": "Vad var det som försvann från skänken mellan 17.05 och 17.20?", "alternativ": [
+    {"text": "Den äkta brudskålen.", "svar": "Vilken skål stod på skänken kl. 17.05? Jämför handtagen."},
+    {"text": "Ingenting – skålen stod kvar hela kvällen.", "svar": "På skänken finns bara en ring i dammet kvar."},
+    {"text": "En kopia.", "ratt": True}],
    "slutsats": "Stölden under festen var ett skådespel med en kopia, inför tjugofem vittnen."},
   {"id": "s-motiv", "kraver": ["f-forsakring"], "efter": ["s-vem"], "fraga": "Varför skulle någon låta en kopia försvinna mitt under festen?", "alternativ": [
-    {"text": "För att en anmäld stöld ger 650 000 kr i försäkring.", "ratt": True},
-    {"text": "För att sälja skålen i smyg till Mikael under festen.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."},
+    {"text": "För försäkringens skull.", "ratt": True},
+    {"text": "För att sälja den på auktionen i Rättvik.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i papperen på kontoret."},
     {"text": "För att i smyg ställa tillbaka den äkta skålen.", "svar": "Den äkta skålen har inte synts till sedan i morse. Titta i papperen på kontoret."}],
    "slutsats": "Motivet är försäkringen, inte silvret: en anmäld stöld är värd 650 000 kr."}
 ]
@@ -214,7 +215,7 @@ fall["anklagelse"] = {"hur_fraga": "Hur försvann den äkta skålen?", "hur_alte
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["bild-a", "bild-f", "bild-b"], "text": "Börja med själva skålen. Jämför morgonens Instagrambild med försäkringsfotot och sedan med gästernas bilder från eftermiddagen – är det verkligen samma skål?"},
   {"niva": 2, "kostnad": 25, "kraver": ["f-akta", "f-kopia", "f-buss"], "text": "Om skålen på festen inte är samma skål som i morse: mellan vilka klockslag byttes den, och vem fanns på gården då? Ta reda på när bussen och Lenas bil kom fram."},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-buss", "f-parkering", "f-lena-ankomst", "f-gunnar-ensam", "f-gunnar-anmalan"], "text": "Skålen byttes efter morgonbilden 09.10 och innan gästerna kom med bussen 15.14. Lena åkte hemifrån halv nio och kom tillbaka först efter bussen – parkeringskvittot och vägen till Arlanda visar att hon inte hann hem emellan. Vem var på gården hela tiden – och vems berättelse om skålen stämmer inte med bilderna?"}]
+  {"niva": 3, "kostnad": 50, "kraver": ["f-buss", "f-parkering", "f-lena-ankomst", "f-gunnar-ensam", "f-gunnar-anmalan"], "text": "Skålen byttes efter morgonbilden och innan bussen kom. Räkna på Lenas resa: hann hon hem emellan? Jämför sedan det var och en säger om skålen med vad bilderna visar vid samma klockslag."}]
 fall["aterkoppling"] = {
   "ratt": "Den bästa stölden är den som aldrig händer. Gunnar bytte skålen i lugn och ro medan han var ensam på gården. Sedan lät han en kopia ”försvinna” inför tjugofem vittnen. Han glömde bara att han själv hade lagt ut beviset på Instagram.",
   "efterord": "Offret var gärningsmannen. Den äkta brudskålen hittades samma kväll i båthuset, inlindad i en gammal sovsäck. Kopian, skålen på bokhyllan i kontoret, hade han beställt av en silversmed i Falun i maj – ”för att kunna visa skålen utan att vara rädd om den”, som han sa.",

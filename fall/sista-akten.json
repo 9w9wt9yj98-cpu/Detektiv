@@ -43,7 +43,7 @@
       "namn": "Agnes Wall",
       "roll": "Sufflös",
       "misstankt": true,
-      "beskrivning": "Har sufflerat på Lyran i trettioett år och bor i ett litet rum högst upp i teaterhuset. Har alltid en blyertspenna bakom örat."
+      "beskrivning": "Har sufflerat på Lyran i trettioett år och bor i ett litet rum högst upp i teaterhuset."
     },
     {
       "id": "marta",
@@ -426,7 +426,7 @@
               "rot": -90,
               "interaktiv": {
                 "namn": "Inspicientens körbok",
-                "text": "Ruth Sandells körbok för kvällen, ifylld minut för minut: ”21.10 Ridå upp, akt II. 21.12 Fönsterduken ned – sista linkörningen till 21.45. 21.20 Regnmaskinen klar, Nilsson på plats. 21.30 Ågren tappar repliken i monologen – INGEN SUFFLERING! 21.31 Scen 2:3. 21.32 ’Nu eller aldrig, Henrik!’ – SANDSÄCK FALLER, lina 7. 21.33 Ridå.”",
+                "text": "Ruth Sandells körbok för kvällen, ifylld minut för minut: ”21.10 Ridå upp, akt II. 21.12 Fönsterduken ned – sista linkörningen till 21.45. 21.20 Regnmaskinen klar, Nilsson på plats. 21.30 Ågren tappar repliken i monologen, hittar på en mening. 21.31 Scen 2:3. 21.32 ’Nu eller aldrig, Henrik!’ – SANDSÄCK FALLER, lina 7. 21.33 Ridå.”",
                 "ger_fynd": "f-korbok"
               }
             },
@@ -951,7 +951,7 @@
               "rot": 200,
               "interaktiv": {
                 "namn": "Sufflörsexemplaret",
-                "text": "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.” Det finns ingen ändring från generalrepetitionen i går.",
+                "text": "Sufflösens manus ligger i dammet vid stegens fot, uppslaget i scen 2:3. Vid repliken ”Nu eller aldrig, Henrik!” står det i marginalen, med blyerts: ”V. vid krysset.”",
                 "ger_fynd": "f-exemplaret"
               }
             },
@@ -1767,7 +1767,7 @@
       "galler": [
         "wall"
       ],
-      "text": "Vid generalrepetitionen i går flyttades fru Sterner i scen 2:3 från kritkrysset till den vita tejpen. Alla var där utom fru Wall, som låg sjuk."
+      "text": "Vid generalrepetitionen i går flyttades fru Sterner i scen 2:3 från kritkrysset till den vita tejpen. Rapporten har en närvarolista."
     },
     {
       "id": "f-korbok",
@@ -1777,7 +1777,7 @@
       "galler": [
         "wall"
       ],
-      "text": "Inspicientens körbok: 21.30 Ågren tappar repliken – ingen sufflering. 21.32 sandsäcken faller på repliken ”Nu eller aldrig, Henrik!”. 21.33 ridå."
+      "text": "Inspicientens körbok: 21.30 Ågren tappar repliken. 21.32 sandsäcken faller på repliken ”Nu eller aldrig, Henrik!”. 21.33 ridå."
     },
     {
       "id": "f-persson",
@@ -1821,7 +1821,7 @@
       "titel": "Körschemat",
       "ikon": "🗒️",
       "typ": "stod",
-      "text": "Inga linkörningar mellan 21.12 och 21.45 – lindraget var tomt under scen 2:3. Körningarna görs på replik: man ser inte scengolvet därifrån, men hör varje ord."
+      "text": "Inga linkörningar mellan 21.12 och 21.45 – lindraget var tomt under scen 2:3. Körningarna görs på replik."
     },
     {
       "id": "f-penna",
@@ -1883,7 +1883,7 @@
       "galler": [
         "wall"
       ],
-      "text": "Sufflösens manus låg tappat vid stegens fot. Där står vid repliken ”Nu eller aldrig, Henrik!”: ”V. vid krysset.” Ändringen från generalrepetitionen finns inte med."
+      "text": "Sufflösens manus låg tappat vid stegens fot. Där står vid repliken ”Nu eller aldrig, Henrik!”: ”V. vid krysset.”"
     },
     {
       "id": "f-brevet",
@@ -2043,7 +2043,7 @@
           "svar": "Brandvakten såg honom komma ner 21.12. Var var han sedan?"
         },
         {
-          "text": "Nej – inspicienten såg honom vid regnmaskinen då.",
+          "text": "Nej – han var kvar nere vid scenen.",
           "ratt": true
         },
         {
@@ -2069,10 +2069,10 @@
         },
         {
           "text": "Ja – hon sufflerade Ågren när han kom av sig.",
-          "svar": "Läs vad inspicienten skrev i körboken kl. 21.30."
+          "svar": "Fråga Ågren själv vad han såg och hörde."
         },
         {
-          "text": "Nej – luckan var mörk och tom när Ågren kom av sig.",
+          "text": "Nej – luckan stod tom, åtminstone en stund.",
           "ratt": true
         }
       ],
@@ -2089,12 +2089,12 @@
       "fraga": "Sandsäcken föll på kritkrysset – fru Sterners plats fram till i går. Vem trodde fortfarande att hon stod där?",
       "alternativ": [
         {
-          "text": "Den som missade generalrepetitionen och ändringen.",
+          "text": "Den som inte var med på generalrepetitionen.",
           "ratt": true
         },
         {
           "text": "Alla skådespelare som stod på scenen i andra akten.",
-          "svar": "Alla i ensemblen var på generalrepetitionen när hon flyttades till tejpen."
+          "svar": "Läs närvarolistan från generalrepetitionen, då hon flyttades till tejpen."
         },
         {
           "text": "Regissören, som inte minns var han placerade henne.",
@@ -2102,6 +2102,30 @@
         }
       ],
       "slutsats": "Bara den som missade generalrepetitionen kunde tro att fru Sterner stod vid krysset."
+    },
+    {
+      "id": "s-blind",
+      "kraver": [
+        "f-korschema",
+        "f-tejpen",
+        "f-sandsack"
+      ],
+      "fraga": "Hur kunde den som släppte säcken missa att fru Sterner stod en meter fel?",
+      "alternativ": [
+        {
+          "text": "Scenen var mörklagd under den repliken.",
+          "svar": "Strålkastarna var tända. Läs vad som står i körschemat."
+        },
+        {
+          "text": "Uppifrån hör man replikerna men ser inte golvet.",
+          "ratt": true
+        },
+        {
+          "text": "Säcken var tänkt att falla på den vita tejpen.",
+          "svar": "Var föll den, och vad hänger rakt ovanför?"
+        }
+      ],
+      "slutsats": "Från lindraget ser man inte scengolvet. Den som släppte säcken gick på repliken och på var fru Sterner brukade stå."
     },
     {
       "id": "s-marta",
@@ -2120,7 +2144,7 @@
           "svar": "Var stod hon när hon ljög om var hon var?"
         },
         {
-          "text": "Nej – brandvakten såg henne i kulissen från 21.20.",
+          "text": "Nej – hon stod på ett annat ställe, och blev sedd där.",
           "ratt": true
         }
       ],
@@ -2227,7 +2251,7 @@
         "f-korbok",
         "f-exemplaret"
       ],
-      "text": "Scenmästaren syntes vid regnmaskinen hela tiden. Sandsäcken föll på det gamla kritkrysset – vem trodde fortfarande att fru Sterner stod där? Och vad hände när Ågren tappade repliken kl. 21.30?"
+      "text": "Sandsäcken föll på det gamla kritkrysset – vem trodde fortfarande att fru Sterner stod där? Och vad borde ha hänt när Ågren tappade repliken kl. 21.30? Har du fastnat på Märta: fråga brandvakten vem han hade bredvid sig."
     }
   ],
   "aterkoppling": {

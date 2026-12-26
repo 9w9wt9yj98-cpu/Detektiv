@@ -232,7 +232,7 @@
               "bruten": true,
               "interaktiv": {
                 "namn": "Låda sju",
-                "text": "Ritningsskåpets sjunde låda står på glänt. Förseglingsremsan – en pappersremsa klistrad över springan, till höger om handtaget – är avsliten på mitten. På bitarna står H.F., skrivet med blyerts. I lådan ligger mappen ”Transportplan mars–april. Hemlig” kvar. Den har åtta maskinskrivna blad, men de ligger i fel ordning: sidan 5 överst. Ingenting fattas.",
+                "text": "Ritningsskåpets sjunde låda står på glänt. Förseglingsremsan – en pappersremsa klistrad över springan – är avsliten på mitten. På bitarna står H.F., skrivet med blyerts. I lådan ligger mappen ”Transportplan mars–april. Hemlig” kvar. Den har åtta maskinskrivna blad, men de ligger i fel ordning: sidan 5 överst. Ingenting fattas.",
                 "ger_fynd": "f-ladan"
               }
             },
@@ -275,7 +275,7 @@
               "seed": 62,
               "interaktiv": {
                 "namn": "Fröken Lindgren",
-                "text": "Maj Lindgren ser dig rakt i ögonen. ”Jag satt vid ritbordet hela förmiddagen, från nio tills jag gick på lunch kvart i tolv. Skåpet står tre meter ifrån mig. Ingen rörde det – den ende som var här inne var Storm med veden, och han var borta igen på en minut. Gardinen drog jag ner för att snön bländade, och jag mätte upp några ritningar vid sidobordet innan jag gick – det sa jag till Falk och fotografen när vi möttes i dörren. På eftermiddagen var det värre: disponenten skickade mig till magasinet, och den tyske herrn satt här alldeles ensam.”",
+                "text": "Maj Lindgren ser dig rakt i ögonen. ”Jag satt vid ritbordet hela förmiddagen, från nio tills jag gick på lunch kvart i tolv. Skåpet står tre meter ifrån mig. Ingen rörde det – den ende som var här inne var Storm med veden, och han var borta igen på en minut. På eftermiddagen var det värre: disponenten skickade mig till magasinet, och den tyske herrn satt här alldeles ensam.”",
                 "ger_fynd": "f-maj-ensam"
               }
             },
@@ -290,7 +290,7 @@
               "rot": -90,
               "interaktiv": {
                 "namn": "Kameraskåpet",
-                "text": "Här står kontorets reprokamera: en liten kamera på en pelare, med två små lampor, som används när ritningar ska kopieras. Då lyfter man ut den, ställer den på ett bord och nålar fast papperet under den. ”Lamporna är svaga, så man får ta ritbordslampan till hjälp”, säger Falk. Skåpet är låst med ett patentlås, och låset är oskadat. Falk låser upp åt dig. ”Bara fröken Lindgren och jag har nyckel.” I liggaren läser han av räkneverket varje morgon. Dagens rad: ”8/3 kl. 8.30. Räkneverk 12. Låda 7 förseglad. H.F.” Kamerans räkneverk står nu på 20, och filmen som sitter i är ny och oexponerad. ”Räkneverket ställer man för hand när man byter film”, säger Falk tyst. ”Det har ingen gjort. Åtta bilder – och jag har inte rört kameran i dag.”",
+                "text": "Här står kontorets reprokamera: en liten kamera på en pelare, med två små lampor, som används när ritningar ska kopieras. Då lyfter man ut den, ställer den på ett bord och nålar fast papperet under den. ”Lamporna är svaga, så man får ta ritbordslampan till hjälp”, säger Falk. Skåpet är låst med ett patentlås, och låset är oskadat. Falk låser upp åt dig. ”Bara fröken Lindgren och jag har nyckel.” I liggaren läser han av räkneverket varje morgon. Dagens rad: ”8/3 kl. 8.30. Räkneverk 12. Låda 7 förseglad. H.F.” Kamerans räkneverk står nu på 20, och filmen som sitter i är ny och oexponerad. ”Räkneverket ställer man för hand när man byter film”, säger Falk tyst. ”Det har ingen gjort. Och jag har inte rört kameran i dag.”",
                 "ger_fynd": "f-kameran"
               }
             },
@@ -306,7 +306,7 @@
               "farg": "#3a4a5a",
               "interaktiv": {
                 "namn": "Fröken Lindgrens kappa",
-                "text": "En blå vinterkappa hänger på kroken innanför dörren. I fickan ligger ett postkvitto: ”Rekommenderat brev. Storberget 8.3.43 kl. 12.10. Till fru A. Hansen, Charlottenberg.” Strand vänder på det. ”Charlottenberg. Sista stationen före norska gränsen.”",
+                "text": "En blå vinterkappa hänger på kroken innanför dörren. I fickan ligger ett postkvitto: ”Rekommenderat brev. Storberget 8.3.43 kl. 12.10. Till fru A. Hansen, Charlottenberg.”",
                 "ger_fynd": "f-kvittot"
               }
             },
@@ -1012,7 +1012,7 @@
               "seed": 67,
               "interaktiv": {
                 "namn": "Vaktmästare Storm",
-                "text": "Albin Storm ställer ifrån sig vedkorgen. ”Halv elva bar jag in ved till ritkontoret, för låren var tom. Fröken Lindgren satt inte vid ritbordet. Hon stod vid det lilla bordet intill, och rullgardinen var nerdragen mitt på blanka förmiddagen – solen bländade i snön, sa hon. Jag tömde korgen och gick. En minut, inte mer.” Strand frågar om nycklar. ”Till skåpen där inne? Aldrig haft. Jag har vedboden och redskapsboden.”",
+                "text": "Albin Storm ställer ifrån sig vedkorgen. ”Halv elva bar jag in ved till ritkontoret, för låren var tom. Fröken Lindgren satt inte vid ritbordet. Hon stod vid det lilla bordet intill, och rullgardinen var nerdragen mitt på blanka förmiddagen – snön bländade, sa hon. Jag tömde korgen och gick. En minut, inte mer.” Strand frågar om nycklar. ”Till skåpen där inne? Aldrig haft. Jag har vedboden och redskapsboden.”",
                 "ger_fynd": "f-storm"
               }
             },
@@ -1330,7 +1330,7 @@
       "titel": "Låda sju",
       "ikon": "🗄️",
       "typ": "bakgrund",
-      "text": "Förseglingsremsan på låda sju är avsliten; den satt till höger om handtaget, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning."
+      "text": "Förseglingsremsan på låda sju är avsliten, och på den står H.F. med blyerts. Mappen med transportplanen ligger kvar, med alla åtta blad – men i fel ordning."
     },
     {
       "id": "f-falk-remsa",
@@ -1359,7 +1359,7 @@
         "maj",
         "falk"
       ],
-      "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20: åtta bilder har tagits i dag, och filmen är utbytt."
+      "text": "Kontorets reprokamera står i ett låst skåp med oskadat lås. Bara Falk och fröken Lindgren har nyckel. Räkneverket stod på 12 kl. 08.30 och står nu på 20. Filmen i kameran är ny."
     },
     {
       "id": "f-haftstift",
@@ -1376,7 +1376,7 @@
       "galler": [
         "maj"
       ],
-      "text": "I fröken Lindgrens kappficka ligger ett kvitto på ett rekommenderat brev, inlämnat i dag kl. 12.10, till fru A. Hansen i Charlottenberg vid norska gränsen."
+      "text": "I fröken Lindgrens kappficka ligger ett kvitto på ett rekommenderat brev, inlämnat i dag kl. 12.10, till fru A. Hansen i Charlottenberg."
     },
     {
       "id": "f-fotojournal",
@@ -1514,16 +1514,16 @@
       "fraga": "När öppnades låda sju första gången efter att Falk hade förseglat den?",
       "alternativ": [
         {
-          "text": "På eftermiddagen, när förseglingsremsan slets av.",
-          "svar": "Då slets remsan av. Men vilken remsa? Falk satte sin till vänster om handtaget."
+          "text": "På eftermiddagen, medan herr Kessler satt där ensam.",
+          "svar": "Då satt en hel remsa på lådan. Men var det Falks remsa? Titta på vilken sida om handtaget den sitter."
         },
         {
-          "text": "Mellan 09.15 och 11.40, när remsan bytte sida.",
+          "text": "Mellan 09.15 och 11.40.",
           "ratt": true
         },
         {
           "text": "Tidigt före 09.15, medan Falk ännu var på kontoret.",
-          "svar": "På bilden 09.15 sitter Falks egen remsa kvar, till vänster. Då var lådan orörd."
+          "svar": "Titta på bilden 09.15 och jämför med hur Falk alltid sätter sin remsa."
         }
       ],
       "slutsats": "Lådan öppnades första gången mellan 09.15 och 11.40. Remsan som slets av på eftermiddagen var redan en ny."
@@ -1539,7 +1539,7 @@
         "s-nar"
       ],
       "ger_fynd": "f-iscensatt",
-      "fraga": "Lådan var redan öppnad och omförseglad på förmiddagen. När slets remsan av på eftermiddagen – och varför?",
+      "fraga": "När slets remsan av på eftermiddagen – och varför?",
       "alternativ": [
         {
           "text": "Efter 16.15, för att kasta misstanken på herr Kessler.",
@@ -1547,11 +1547,11 @@
         },
         {
           "text": "Medan herr Kessler väntade ensam och blev nyfiken.",
-          "svar": "Disponenten såg remsan hel när han hämtade Kessler 16.15."
+          "svar": "Fråga disponenten hur remsan såg ut när han hämtade Kessler."
         },
         {
-          "text": "Någon öppnade lådan igen för att kopiera fler blad.",
-          "svar": "Räkneverket visar åtta bilder, och planen har åtta blad. Allt var redan kopierat."
+          "text": "När någon öppnade lådan igen för att kopiera fler blad.",
+          "svar": "Hur många blad har planen, och hur många bilder har kameran tagit?"
         }
       ],
       "slutsats": "Remsan satt hel när Kessler gick 16.15 och var avsliten 16.30. Under den kvarten slet någon av den och rörde om bladen, så att misstanken skulle falla på eftermiddagen och herr Kessler."
@@ -1568,16 +1568,16 @@
       "fraga": "Herr Kessler har en kamera och satt ensam i ritkontoret. Kan han ha kopierat planen?",
       "alternativ": [
         {
-          "text": "Nej – han hade ingen kamera med sig.",
-          "svar": "Han har en Leica i portföljen. Men var var han på förmiddagen?"
+          "text": "Ja – remsan slets av medan han satt där ensam.",
+          "svar": "Disponenten såg remsan hel när han hämtade honom. Och när öppnades lådan första gången?"
+        },
+        {
+          "text": "Nej – han hade inte kommit till Storberget än.",
+          "ratt": true
         },
         {
           "text": "Ja – han hade både gott om tid och en egen kamera.",
           "svar": "På eftermiddagen, ja. Men när öppnades lådan första gången – och var var han då?"
-        },
-        {
-          "text": "Nej – lådan öppnades innan hans tåg kom kl. 12.52.",
-          "ratt": true
         }
       ],
       "slutsats": "Kessler kan uteslutas. Han satt på tåget från Örebro när lådan öppnades."
@@ -1603,7 +1603,7 @@
           "svar": "Var var hon mellan 09.15 och 11.40?"
         },
         {
-          "text": "Nej – de var i gruvan; Storm såg gardinen nere 10.30.",
+          "text": "Nej – de var inte i huset när det hände.",
           "ratt": true
         }
       ],
@@ -1618,16 +1618,16 @@
       "fraga": "Hur kopierades planen?",
       "alternativ": [
         {
-          "text": "Den fotograferades med reprokameran: åtta bilder.",
+          "text": "Den fotograferades, blad för blad.",
           "ratt": true
         },
         {
           "text": "Den skrevs av för hand på lösa ark vid ritbordet.",
-          "svar": "Åtta maskinskrivna blad med tider och siffror tar timmar att skriva av."
+          "svar": "Åtta maskinskrivna blad med tider och siffror tar timmar att skriva av. Titta i kameraskåpet."
         },
         {
           "text": "Den bars ut ur kontoret och lämnades sedan åter.",
-          "svar": "Räkneverket på kontorets egen kamera har gått från 12 till 20 i dag."
+          "svar": "Jämför kamerans räkneverk i morse och nu."
         }
       ],
       "slutsats": "Planen fotograferades blad för blad med reprokameran. Den som gjorde det hade nyckel till kameraskåpet."
@@ -1644,12 +1644,12 @@
       "fraga": "Vaktmästare Storm var i ritkontoret på förmiddagen. Kan han ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – han var inne i rummet just vid halv elva.",
-          "svar": "En minut, med en vedkorg. Och med vilken kamera?"
+          "text": "Nej – han kunde inte ha använt kameran.",
+          "ratt": true
         },
         {
-          "text": "Nej – bara en minut inne och saknar kameranyckel.",
-          "ratt": true
+          "text": "Ja – han var inne i rummet just vid halv elva.",
+          "svar": "En minut, med en vedkorg. Och med vilken kamera?"
         },
         {
           "text": "Nej – han var nere i gruvan hela förmiddagen.",
@@ -1670,12 +1670,12 @@
       "fraga": "Fröken Lindgren säger att hon satt i ritkontoret hela förmiddagen och att ingen rörde skåpet. Stämmer det med fotografierna?",
       "alternativ": [
         {
-          "text": "Nej – remsan på lådan bytte sida under den tiden.",
+          "text": "Nej – någon öppnade en låda medan hon satt där.",
           "ratt": true
         },
         {
           "text": "Ja – lådan kan inte ha öppnats före klockan tolv.",
-          "svar": "Fotografierna visar att den öppnades då. Remsan bytte sida."
+          "svar": "Jämför bilderna 09.15 och 11.40."
         },
         {
           "text": "Ja – någon smög in utan att hon märkte någonting.",
@@ -1786,7 +1786,7 @@
         "f-taget",
         "f-kameran"
       ],
-      "text": "Remsan bytte sida mellan 09.15 och 11.40. Det är den tiden som räknas – inte eftermiddagen. Vilka var över huvud taget i kontoret då? Titta i nedfartsboken och besöksboken, och ta reda på vilken kamera som har tagit åtta bilder i dag."
+      "text": "Eftermiddagen är kanske inte den tid som räknas. Jämför remsan på bilderna 09.15 och 11.40 med hur Falk alltid sätter sin. Vilka var i huset då? Titta i nedfartsboken och besöksboken, och jämför kamerans räkneverk i morse och nu."
     },
     {
       "niva": 3,
@@ -1797,7 +1797,7 @@
         "f-storm",
         "f-kameran"
       ],
-      "text": "Mellan 09.15 och 11.40 var två personer inne i ritkontoret. Den ena bar in ved och gick efter en minut. Den andra säger sig ha suttit där hela tiden – och bara två personer har nyckel till kameraskåpet, varav en var nere i gruvan."
+      "text": "Titta på bilden från 11.40: gardinen, lampan, det lilla bordet. Vad behöver man för att fotografera åtta blad i lugn och ro – hur lång tid, och vilken nyckel? Pröva var och en mot det."
     }
   ],
   "aterkoppling": {

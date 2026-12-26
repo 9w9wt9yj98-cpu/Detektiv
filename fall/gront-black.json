@@ -71,7 +71,7 @@
       "namn": "Pettersson",
       "roll": "Nattsteward",
       "misstankt": false,
-      "beskrivning": "Ny ombord den här sommaren. Kan hyttnumren men inte namnen."
+      "beskrivning": "Ny ombord den här sommaren. Bäddar när hytterna är tomma, och kan bara hyttnumren."
     }
   ],
   "moment": [
@@ -497,7 +497,7 @@
               "seed": 52,
               "interaktiv": {
                 "namn": "Gerda Lilja",
-                "text": "Gerda Lilja häller upp kaffe åt de andra. ”Grönt bläck? Jag skriver mina brev med blyerts, det är det enda som inte kladdar på en båt. Jag sov hela natten – fråga stewarden, jag gick aldrig förbi honom.”"
+                "text": "Gerda Lilja häller upp kaffe åt de andra. ”Grönt bläck? Vem har sådant med sig på en båt? Jag sov hela natten – fråga stewarden, jag gick aldrig förbi honom.”"
               }
             },
             {
@@ -517,7 +517,7 @@
               "seed": 53,
               "interaktiv": {
                 "namn": "Teodor Kask",
-                "text": "Teodor Kask lägger ifrån sig tidningen. ”Jag har känt Fredriks far. Den sortens brev skriver man inte. Och jag har bara svart bläck i min reservoarpenna – har alltid haft.”"
+                "text": "Teodor Kask lägger ifrån sig tidningen. ”Jag har känt Fredriks far. Den sortens brev skriver man inte. Och skriver man ändå ett brev, så skriver man under det.”"
               }
             },
             {
@@ -535,7 +535,7 @@
               "seed": 54,
               "interaktiv": {
                 "namn": "Rut Malm",
-                "text": "Rut Malm ser på konsuln utan att blinka. ”Ja, jag vet vad som hände i Lövsund. Det är därför jag är här – jag skriver om det, öppet och under eget namn. Brev i grönt bläck under dörrar är inte min stil.”"
+                "text": "Rut Malm ser på konsuln utan att blinka. ”Ja, jag vet vad som hände i Lövsund. Det är därför jag är här – jag skriver om det, öppet och under eget namn. Brev under dörrar är inte min stil. Fråga stewarden, förresten – honom hörde jag gnola i trappan varje gång jag vaknade i natt.”"
               }
             },
             {
@@ -577,7 +577,7 @@
               "rot": -130,
               "interaktiv": {
                 "namn": "Purserns passagerarbok",
-                "text": "Purserns bok ligger på pulpeten. Bladet med hyttlistan är bortrivet – bara en rad pappersflagor sitter kvar vid ryggen. Pursern själv steg av i Borensberg i går kväll och kommer ombord igen först i Motala. Stewarden kan hyttnumren, men inte namnen. Ni får pussla ihop vem som bor var av det passagerarna och stewarden säger.",
+                "text": "Purserns bok ligger på pulpeten. Bladet med hyttlistan är bortrivet – bara en rad pappersflagor sitter kvar vid ryggen. Pursern själv steg av i Borensberg i går kväll och kommer ombord igen först i Motala. Stewarden kan hyttnumren, men inte namnen – han bäddar när hytterna är tomma. Ni får pussla ihop vem som bor var av det passagerarna och stewarden säger.",
                 "ger_fynd": "f-sidan"
               }
             },
@@ -610,7 +610,7 @@
               "rot": 180,
               "interaktiv": {
                 "namn": "Salongens skrivbord",
-                "text": "Ångarens brevpapper med tryckt vinjett och ett bläckhorn med svart bläck. Stewarden säger att det är det enda bläcket ombord, utom det passagerarna har med sig själva – och grönt bläck har bara en av dem. ”Flaskan står på hyllan i hytt 4. Jag såg den när jag bäddade klockan elva i går kväll och igen i morse. Hytterna är låsta när passagerarna inte är i dem – nycklarna har de själva och jag.”",
+                "text": "Ångarens brevpapper med tryckt vinjett och ett bläckhorn med svart bläck. Stewarden säger att det är det enda bläcket ombord, utom det passagerarna har med sig själva – och grönt bläck har bara en av dem. ”Flaskan står på hyllan i hytt 4. Jag såg den när jag bäddade klockan elva i går kväll och igen i morse. Hytterna är låsta när passagerarna inte är i dem – nycklarna har de själva, och min huvudnyckel lämnar jag till kaptenen över natten.”",
                 "ger_fynd": "f-ett-gront"
               }
             },
@@ -1273,19 +1273,19 @@
         "f-brevet",
         "f-ett-gront"
       ],
-      "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?",
+      "fraga": "Var kom bläcket till brevet ifrån?",
       "alternativ": [
         {
-          "text": "Att det kom från bläckhornet i salongen.",
-          "svar": "Bläckhornet i salongen har svart bläck."
+          "text": "Bläckhornet i salongen.",
+          "svar": "Vilken färg är det i det?"
         },
         {
-          "text": "Att bläcket kom från hytt 4, där flaskan står.",
+          "text": "Flaskan i hytt 4.",
           "ratt": true
         },
         {
-          "text": "Ingenting – vem som helst kan ha lånat bläcket.",
-          "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."
+          "text": "Vem som helst – det gick att låna.",
+          "svar": "Hytten är låst när passageraren inte är där, och huvudnyckeln låg hos kaptenen."
         }
       ],
       "slutsats": "Bläcket kom från hytt 4 – den enda flaskan ombord stod där inne bakom låst dörr."
@@ -1299,15 +1299,15 @@
       "fraga": "Varifrån kommer papperet brevet är skrivet på?",
       "alternativ": [
         {
-          "text": "Från salongens skrivbord med tryckt vinjett.",
-          "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."
+          "text": "Salongens skrivbord.",
+          "svar": "Ångarens brevpapper har tryckt vinjett. Hur ser brevets papper ut?"
         },
         {
-          "text": "Ur det rutade ritblocket som låg på däcksstolen.",
+          "text": "Ritblocket på däcksstolen.",
           "ratt": true
         },
         {
-          "text": "Ur purserns bok, där ett blad är bortrivet.",
+          "text": "Purserns bok, där ett blad är bortrivet.",
           "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"
         }
       ],
@@ -1316,28 +1316,24 @@
     {
       "id": "s-hytt4",
       "kraver": [
-        "f-hyttlistan"
+        "f-sidan"
       ],
-      "efter": [
-        "s-vagen",
-        "s-blacket"
-      ],
-      "fraga": "Vad måste stämma på brevskrivaren?",
+      "fraga": "Pröva Gerda Lilja i hytt 3 i rutnätet. Varför går det inte?",
       "alternativ": [
         {
-          "text": "Hytt akter om stewarden och en egen skrivmaskin.",
-          "svar": "Brevet är skrivet för hand, med grönt bläck – inte på maskin."
+          "text": "Då har hon bara en granne.",
+          "svar": "Hytt 3 har en granne på var sida. Pröva dem i rutnätet."
         },
         {
-          "text": "Hytt akter om stewarden och tillgång till det gröna bläcket.",
+          "text": "Då bor ingen som skriver på maskin bredvid henne.",
           "ratt": true
         },
         {
-          "text": "Hytt förut om stewarden och tillgång till det gröna bläcket.",
-          "svar": "Därifrån måste man gå förbi stewarden, och ingen gick förbi honom."
+          "text": "Då bor hon i samma hytt som ingenjören.",
+          "svar": "Ingenjören bor i hytt 4. Pröva vilka som då hamnar bredvid henne."
         }
       ],
-      "slutsats": "Brevskrivaren bor akter om stewarden och kommer åt det gröna bläcket. Båda måste stämma på samma person."
+      "slutsats": "Gerda Lilja bor i hytt 2."
     },
     {
       "id": "s-rut",
@@ -1348,18 +1344,18 @@
       "efter": [
         "s-vagen"
       ],
-      "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?",
+      "fraga": "Rut Malm skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?",
       "alternativ": [
         {
           "text": "Nej – hon bor förut om stewarden och kunde inte passera.",
-          "svar": "Hytt 3 ligger akter om stewarden. Hon kunde nå dörren. Något annat stämmer inte."
+          "svar": "Titta i hyttlistan igen. Hon kunde nå dörren. Något annat stämmer inte."
         },
         {
           "text": "Ja – hon bor akter om stewarden och har ett motiv.",
-          "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"
+          "svar": "Vad är brevet skrivet med – och kom hon åt det?"
         },
         {
-          "text": "Nej – inget grönt bläck och inte hennes ritblock.",
+          "text": "Nej – hon kom inte åt bläcket.",
           "ratt": true
         }
       ],
@@ -1452,7 +1448,7 @@
         "f-sidan",
         "f-ritblocket"
       ],
-      "text": "Brevskrivaren bor akter om stewarden och har det gröna bläcket. Lös hyttlistan i anteckningsboken: vem bor i hytt 3 och 4, och vem skriver med vad? Vems är ritblocket på däcket?"
+      "text": "Vilka hytter når konsulns dörr utan att någon går förbi stewarden, och i vilken hytt står bläcket? Lös sedan hyttlistan i anteckningsboken: vem bor var, och vem skriver med vad?"
     },
     {
       "niva": 3,
@@ -1462,7 +1458,7 @@
         "f-ett-gront",
         "f-ritblocket"
       ],
-      "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3 – och ingenjören bor i hytt 4. Det gröna bläcket står i hytt 4, två steg från konsulns dörr. Vem bor där – och vem använder rutat ritpapper?"
+      "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vem skriver då på maskin bredvid henne? När hon är på plats faller resten på plats en efter en."
     }
   ],
   "aterkoppling": {

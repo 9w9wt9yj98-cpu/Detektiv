@@ -1,5 +1,5 @@
 // Fall 7 – Sista akten: fyra rum (scenen, lindraget, undre maskineriet, logekorridoren), förhör (fel → 3 motsägelser),
-// 7 slutsatser, ledtråd, fel och rätt anklagelse.
+// 8 slutsatser, ledtråd, fel och rätt anklagelse.
 import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
 const ID = 'sista-akten';
 
@@ -49,7 +49,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('.bok-sida').evaluate((e) => (e.scrollTop = 0));
   await bild(p, 'f7-forhor');
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
-  assert.equal(await besvaraSlutsatser(p), 7);
+  assert.equal(await besvaraSlutsatser(p), 8);
   await bild(p, 'f7-slutsatser');
   await stangBok(p);
   // Ett fel först: ersättaren har motiv men stod bredvid brandvakten
@@ -60,7 +60,7 @@ export async function ratt(browser, mobil = true) {
   const txt = await upplosning(p, 'f7-upplosning-ratt');
   assert.match(txt, /Fallet är löst/);
   await p.context().close();
-  console.log('Fall 7: fyra rum, förhör (fel → 3 motsägelser), 7 slutsatser, fel → rätt anklagelse ✓');
+  console.log('Fall 7: fyra rum, förhör (fel → 3 motsägelser), 8 slutsatser, fel → rätt anklagelse ✓');
 }
 
 export async function fel(browser) {

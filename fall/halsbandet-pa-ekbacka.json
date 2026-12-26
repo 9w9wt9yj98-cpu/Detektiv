@@ -870,7 +870,7 @@
               "antal": 3,
               "interaktiv": {
                 "namn": "Gästernas vittnesmål",
-                "text": "Konstapel Strand har tagit upp vittnesmål från gästerna. Samstämmigt: friherrinnan satt vid bordets ände hela middagen, från det att de kom ner strax före åtta tills de gick upp klockan nio. Elsa Lund serverade förrätten, soppan och steken – kokerskan höll sig inne i köket utom synhåll från serveringstrappan och räckte in faten genom serveringsluckan – och Elsa lämnade inte salen förrän hon följde friherrinnan upp klockan nio. Gustav Wrede satt mitt emot friherrinnan och lämnade aldrig bordet. Holm gick ut genom serveringsdörren 20.30–20.40 – ”för att hämta 1919 års Bordeaux i källaren”, som han sa.",
+                "text": "Konstapel Strand har tagit upp vittnesmål från gästerna. Samstämmigt: friherrinnan satt vid bordets ände hela middagen, från det att de kom ner strax före åtta tills de gick upp klockan nio. Elsa Lund serverade förrätten, soppan och steken – kokerskan höll sig inne i köket utom synhåll från serveringstrappan och räckte in faten genom serveringsluckan – och Elsa lämnade inte salen förrän hon följde friherrinnan upp klockan nio. Gustav Wrede satt mitt emot friherrinnan och lämnade aldrig bordet. Holm gick ut genom serveringsdörren 20.30–20.40 – ”för att hämta 1919 års Bordeaux i källaren”, som han sa. Gästen närmast minns att flaskan var ljum när Holm ställde den på bordet.",
                 "ger_fynd": [
                   "f-servering",
                   "f-holm-borta"
@@ -1424,15 +1424,15 @@
       "fraga": "Håller förklaringen om vinet i källaren?",
       "alternativ": [
         {
-          "text": "Ja – han gick ju ut för att hämta vinet i källaren.",
+          "text": "Ja – han kom ju tillbaka med just den flaskan.",
           "svar": "Titta på flaskan och läs källarboken. Var kom vinet egentligen ifrån?"
         },
         {
-          "text": "Nej – flaskan stod redan uppe sedan kl. 15, rumsvarm.",
+          "text": "Nej – vinet hämtades inte ur källaren då.",
           "ratt": true
         },
         {
-          "text": "Det går inte att veta utan att fråga kokerskan först.",
+          "text": "Det går inte att veta utan att fråga kokerskan.",
           "svar": "Jämför källarboken med hur flaskan ser ut. En flaska direkt ur källaren är sval och dammig."
         }
       ],

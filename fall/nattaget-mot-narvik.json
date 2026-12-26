@@ -25,7 +25,7 @@
   },
   "intro": {
     "rubrik": "Nattåget Stockholm–Narvik. Februari 1934.",
-    "text": "Snöstormen har vräkt över Norrbotten hela natten. Du reser norrut med nattåget, och strax efter sex på morgonen bultar konduktör Lind på din dörr.\n\nGrosshandlare Anton Berg ligger död i kupé 3, med ett slag mot tinningen. Dörren mot korridoren var hakad med säkerhetskedjan inifrån – Lind fick klippa av kedjan för att komma in. Läkaren ombord bedömer att döden inträffade mellan klockan ett och två i natt.\n\nKriminalkonstapel Nils Strand, på väg till ett uppdrag i Narvik, står redan i kupédörren. ”Ett låst rum på ett tåg i full fart”, säger han. ”Någon här ombord vet mer än vad som har sagts hittills. Prata med dem – och lyssna efter det som inte går ihop.”",
+    "text": "Snöstormen har vräkt över Norrbotten hela natten. Du reser norrut med nattåget, och strax före halv sju på morgonen bultar konduktör Lind på din dörr.\n\nGrosshandlare Anton Berg ligger död i kupé 3, med ett slag mot tinningen. Dörren mot korridoren var hakad med säkerhetskedjan inifrån – Lind fick klippa av kedjan för att komma in. Läkaren ombord bedömer att döden inträffade mellan klockan ett och två i natt.\n\nKriminalkonstapel Nils Strand, på väg till ett uppdrag i Narvik, står redan i kupédörren. ”Ett låst rum på ett tåg i full fart”, säger han. ”Någon här ombord vet mer än vad som har sagts hittills. Prata med dem – och lyssna efter det som inte går ihop.”",
     "uppdrag": "Vem dödade grosshandlare Berg – och hur kom gärningspersonen ut ur kupén?",
     "bild": "bilder/fall2/sovvagnen.jpg",
     "berattare": "Kriminalkonstapel Nils Strand"
@@ -43,7 +43,7 @@
       "namn": "Margit Ahl",
       "roll": "Änka, kupé 2",
       "misstankt": true,
-      "beskrivning": "Tystlåten, i sorgflor. Kupé 2 delar mellandörr med kupé 3."
+      "beskrivning": "Tystlåten, i sorgflor."
     },
     {
       "id": "sundin",
@@ -160,7 +160,7 @@
               ],
               "interaktiv": {
                 "namn": "Grosshandlare Berg",
-                "text": "Anton Berg ligger under en filt på kojen – Lind fann honom på golvet, och doktorn har lagt upp honom. Ett hårt slag mot vänster tinning. Doktor Wiklund, som reser i andra vagnen, har skrivit på en lapp: ”Döden inträffade mellan kl. 01.00 och 02.00. Slaget kommer från ett tungt föremål, inte från ett fall. Inga tecken på kamp.”",
+                "text": "Anton Berg ligger under en filt på kojen – Lind fann honom på golvet, och doktorn har lagt upp honom. Ett hårt slag mot vänster tinning. Doktor Wiklund, som reser i andra vagnen, har skrivit på en lapp: ”Döden inträffade mellan kl. 01.00 och 02.00. Slaget kommer från ett tungt föremål, inte från ett fall. Han föll där han stod. Inga tecken på kamp.”",
                 "ger_fynd": "f-dodstid"
               }
             },
@@ -236,7 +236,7 @@
               "rot": 90,
               "interaktiv": {
                 "namn": "Mellandörren till kupé 2",
-                "text": "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Berg litade på kedjan mot korridoren och tycks inte ha brytt sig om vem som sov intill. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.",
+                "text": "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.",
                 "ger_fynd": "f-mellandorr"
               }
             },
@@ -893,7 +893,7 @@
               "antal": 3,
               "interaktiv": {
                 "namn": "Olssons notor",
-                "text": "Nattens notor från bord 4: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50. Varje rad är kvitterad av servitören när den bars fram.",
+                "text": "Nattens notor från bord 4: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50. Varje rad är signerad av servitören när den bars fram.",
                 "ger_fynd": "f-notan"
               }
             },
@@ -1192,7 +1192,7 @@
             "id": "u-ols",
             "person": "olsson",
             "titel": "Olsson om herr Sundin",
-            "text": "Herr Sundin satt vid bord 4 hela natten. Han lämnade aldrig vagnen, inte ens när konduktören gick ut i Boden. Jag höll ögonen på honom – han hade tre obetalda notor."
+            "text": "Herr Sundin satt vid bord 4 hela natten. Han lämnade aldrig vagnen, inte ens när konduktören gick ut i Boden. Jag höll ögonen på honom – han hade obetalda notor."
           },
           {
             "id": "u-lind-perrong",
@@ -1284,7 +1284,7 @@
       "titel": "Dödstiden",
       "ikon": "🕐",
       "typ": "nyckel",
-      "text": "Läkaren: Berg dog mellan kl. 01.00 och 02.00, av ett slag mot tinningen med ett tungt föremål – inte av ett fall. Inga tecken på kamp."
+      "text": "Läkaren: Berg dog mellan kl. 01.00 och 02.00, av ett slag mot tinningen med ett tungt föremål – inte av ett fall. Han föll där han stod. Inga tecken på kamp."
     },
     {
       "id": "f-skuldsedel",
@@ -1351,7 +1351,7 @@
       "galler": [
         "sundin"
       ],
-      "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4 – kvitterade vid bordet."
+      "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4, signerade när de bars fram."
     },
     {
       "id": "f-ahl-kedja",
@@ -1434,18 +1434,18 @@
       "efter": [
         "s-utvag"
       ],
-      "fraga": "Även kupé 2:s korridordörr var hakad inifrån, ända till kl. 06.15. Fönstret där är fastfruset, och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?",
+      "fraga": "Vart tog den vägen som gick genom mellandörren?",
       "alternativ": [
         {
-          "text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.",
-          "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."
+          "text": "Ut i korridoren, medan fröken Nyqvist var på toaletten.",
+          "svar": "Kupé 2 har en egen kedja. Hur satt den i morse, och vem hakade av den?"
         },
         {
-          "text": "Det spelar ingen roll – båda kedjorna kan vara falska.",
-          "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."
+          "text": "Vidare in i kupé 1, som stod tom hela resan.",
+          "svar": "Fråga konduktören vad han såg i kupé 2. Finns det någon dörr dit?"
         },
         {
-          "text": "Den måste ha stannat kvar i kupé 2 ända till morgonen.",
+          "text": "Ingenstans – den blev kvar i kupé 2 till morgonen.",
           "ratt": true
         }
       ],
@@ -1468,7 +1468,7 @@
           "svar": "Det har hon inte sagt. Läs hennes utsagor en gång till."
         },
         {
-          "text": "Nej – hon har berättat något som bara en vaken kan veta.",
+          "text": "Nej – hon måste ha varit vaken åtminstone en stund.",
           "ratt": true
         },
         {
@@ -1515,12 +1515,12 @@
       "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?",
       "alternativ": [
         {
-          "text": "Nej – nyckeln hjälper inte mot en kedja hakad inifrån.",
-          "ratt": true
-        },
-        {
           "text": "Ja – med huvudnyckeln kommer man in i varje kupé.",
           "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."
+        },
+        {
+          "text": "Nej – han kunde inte ha lämnat kupén efteråt.",
+          "ratt": true
         },
         {
           "text": "Nej – han lämnade aldrig restaurangvagnen den natten.",
@@ -1528,6 +1528,33 @@
         }
       ],
       "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."
+    },
+    {
+      "id": "s-nyqvist",
+      "kraver": [
+        "f-kedja",
+        "f-duns",
+        "f-ahl-kedja"
+      ],
+      "efter": [
+        "s-kupe2"
+      ],
+      "fraga": "Fröken Nyqvist var ensam i korridoren när dunsen hördes. Kan hon ha gjort det?",
+      "alternativ": [
+        {
+          "text": "Ja – hon stod ensam utanför när det hände.",
+          "svar": "Ensam, ja. Men hur skulle hon ha kommit tillbaka ut i korridoren?"
+        },
+        {
+          "text": "Nej – hon satt i restaurangvagnen med Sundin.",
+          "svar": "Hon stod i sovvagnens korridor. Det säger hon själv."
+        },
+        {
+          "text": "Nej – ingen kunde ta sig ut i korridoren efteråt.",
+          "ratt": true
+        }
+      ],
+      "slutsats": "Fröken Nyqvist kan uteslutas. Båda kupéerna var hakade inifrån, så från dem kom ingen ut i korridoren."
     }
   ],
   "losning": {
@@ -1631,7 +1658,7 @@
         "u-ahl-sov",
         "u-ahl-lykta"
       ],
-      "text": "Även kupé 2 var stängd inifrån i morse: kedjan på, fönstret fastfruset och ingen dörr mot kupé 1. Vad betyder det för den som gick genom mellandörren? Läs förhören igen – vems berättelse om natten går inte ihop med sig själv?"
+      "text": "Även kupé 2 var stängd inifrån i morse. Pröva det mot var och en av de misstänkta: vem kunde ha blivit kvar bakom båda kedjorna? Läs sedan förhören igen – vems berättelse om natten går inte ihop med sig själv?"
     }
   ],
   "aterkoppling": {

@@ -232,7 +232,7 @@
               ],
               "interaktiv": {
                 "namn": "Anteckningsblocket",
-                "text": "På skrivbordet ligger ett block med grevens prydliga handstil: ”Ring överste Rehnberg i kväll. Växeln på 20 000 kr – namnteckningen är INTE min.” Under det, hårt understruket: ”Han ska få veta det före tolvslaget.” Strand: ”Hovmästaren säger att greven hade ett bankpapper framför sig när han bar upp kaffet vid tio. Det finns inte här nu.”",
+                "text": "På skrivbordet ligger ett block med grevens prydliga handstil: ”Ring överste Rehnberg i kväll. Växeln på 20 000 kr – namnteckningen är INTE min.” Under det, hårt understruket: ”Han ska få veta det före tolvslaget.” Strand: ”Hovmästaren säger att greven hade ett bankpapper framför sig när han bar upp kaffet vid tio. Det finns inte här nu.” Han lägger till: ”En växel är ett löfte att betala. Den vars namn står där blir skyldig pengarna.”",
                 "ger_fynd": "f-blocket"
               }
             },
@@ -648,7 +648,7 @@
               "antal": 2,
               "interaktiv": {
                 "namn": "Strands skiss över slottet",
-                "text": "Strand har ritat en skiss över slottet och gått sträckorna med hovmästaren, med fickur, i rask takt. Balsalen–rökrummet 1 minut, rökrummet–biblioteket uppför östra trappan 3, balsalen–biblioteket uppför stora trappan och genom galleriet 4, balsalen–terrassen 1, terrassen–biblioteket 5, terrassen–rökrummet 2, balsalen–gästflygeln 4, gästflygeln–rökrummet 5 och gästflygeln–biblioteket 8. Snabbare än så går ingen, inte ens med brådska.",
+                "text": "Strand har ritat en skiss över slottet och gått sträckorna med hovmästaren, med fickur, i rask takt. Balsalen–rökrummet 1 minut, rökrummet–biblioteket uppför östra trappan 3, balsalen–biblioteket uppför stora trappan och genom galleriet 4, balsalen–terrassen 1, terrassen–biblioteket 5, terrassen–rökrummet 2, balsalen–gästflygeln 4, gästflygeln–rökrummet 5 och gästflygeln–biblioteket 8. Snabbare än så går ingen, inte ens med brådska. Slottets klockor har han jämfört med sin egen: de går lika.",
                 "ger_fynd": "f-gangtider"
               }
             },
@@ -1295,7 +1295,7 @@
               "seed": 29,
               "interaktiv": {
                 "namn": "Ryttmästare Ekwall",
-                "text": "Ryttmästare Bengt Ekwall, i dragonernas blå galauniform, står vid biljardbordet med kön i handen och händerna bara. ”En fruktansvärd natt. Jag satt här i rökrummet med tidningen ända till halv tolv – jag dansar inte gärna. Edvard var min bäste vän.”",
+                "text": "Ryttmästare Bengt Ekwall, i dragonernas blå galauniform, står vid biljardbordet med kön i handen. ”En fruktansvärd natt. Jag satt här i rökrummet med tidningen ända till halv tolv – jag dansar inte gärna. Edvard var min bäste vän.”",
                 "ger_material": [
                   "k-ekwall-pastar"
                 ]
@@ -1482,7 +1482,7 @@
               "seed": 30,
               "interaktiv": {
                 "namn": "Fröken Norén",
-                "text": "Elin Norén har fortfarande hörtelefonen om halsen. ”Jag kopplade greven till Ystad 23.12 och lade ifrån mig hörtelefonen – man lyssnar inte på grevens samtal. 23.16 föll klaffen: samtalet var brutet. Jag får inte lämna växeln, så jag ringde upp biblioteket igen och igen. Tio över tolv bad kommissarien mig koppla överste Rehnberg, och jag skrev ner vad översten sa, ord för ord: ’Edvard sa: Rehnberg, det gäller en av dina officerare – han har skrivit mitt namn på en växel. Sedan hörde jag en dörr, och Edvard sa skarpt: Vad vill du? Jag talar i telefon! Så en duns, och samtalet bröts tvärt. Han hann aldrig säga namnet. Klockan på mitt skrivbord i Ystad visade sexton över elva.’”",
+                "text": "Elin Norén har fortfarande hörtelefonen om halsen. ”Jag kopplade greven till Ystad 23.12 och lade ifrån mig hörtelefonen – man lyssnar inte på grevens samtal. 23.16 föll klaffen: samtalet var brutet. Jag får inte lämna växeln, så jag ringde upp biblioteket igen och igen. Tio över tolv bad kommissarien mig koppla överste Rehnberg, och jag skrev ner vad översten sa, ord för ord: ’Edvard sa: Rehnberg, det gäller en växel med mitt namn på. Du måste få veta det före alla andra. Sedan hörde jag en dörr, och Edvard sa skarpt: Vad vill du? Jag talar i telefon! Så en duns, och samtalet bröts tvärt. Jag trodde att ledningen hade brustit i ovädret. Klockan på mitt skrivbord i Ystad visade sexton över elva.’”",
                 "ger_fynd": "f-noren"
               }
             },
@@ -2080,7 +2080,7 @@
             "till": "23.30",
             "ikon": "💃",
             "kalla": "balkortet och danslistan",
-            "text": "Dansade valsen 23.24 – utan handskar."
+            "text": "Dansade valsen med fröken Linde 23.24."
           }
         ],
         "brott": {
@@ -2190,7 +2190,7 @@
       "titel": "Samtalet till Ystad",
       "ikon": "🎧",
       "typ": "nyckel",
-      "text": "Klaffen föll 23.16. Överste Rehnberg hörde greven säga ”det gäller en av dina officerare – han har skrivit mitt namn på en växel”, sedan en dörr, ”Vad vill du? Jag talar i telefon!” och en duns. Greven hann aldrig säga namnet."
+      "text": "Klaffen föll 23.16. Överste Rehnberg hörde greven säga ”det gäller en växel med mitt namn på – du måste få veta det före alla andra”, sedan en dörr, ”Vad vill du? Jag talar i telefon!” och en duns. Översten trodde att ledningen hade brustit i snöovädret."
     },
     {
       "id": "f-blocket",
@@ -2395,16 +2395,16 @@
       "fraga": "Kan någon ha kommit in utifrån, eller var det en olycka?",
       "alternativ": [
         {
-          "text": "Nej – gärningspersonen fanns i huset och tog en dörr.",
+          "text": "En inbrottstjuv klättrade in genom fönstret utifrån.",
+          "svar": "Titta på haspen och på snön utanför."
+        },
+        {
+          "text": "Nej – gärningspersonen fanns i huset.",
           "ratt": true
         },
         {
-          "text": "En inbrottstjuv klättrade in genom fönstret utifrån.",
-          "svar": "Fönstret är haspat inifrån och snön utanför är orörd."
-        },
-        {
           "text": "Greven föll baklänges mot skrivbordet av sig själv.",
-          "svar": "Doktorn: ett slag bakifrån med brevpressen. Han föll framåt – ett fall ger inte ett sådant sår i bakhuvudet."
+          "svar": "Fråga doktorn om slaget. Vart föll greven?"
         }
       ],
       "slutsats": "Gärningspersonen kom inifrån slottet, genom galleriet eller östra trappan."
@@ -2421,15 +2421,15 @@
       "fraga": "Vilken väg tog gärningspersonen till biblioteket?",
       "alternativ": [
         {
-          "text": "Från balsalen rakt upp genom det långa galleriet.",
-          "svar": "Hovmästaren stod i dörrarna till galleriet från 23.10. Ingen gick in där förrän han själv gick upp."
+          "text": "Från balsalen upp genom det långa galleriet.",
+          "svar": "Vem stod i dörrarna till galleriet från 23.10?"
         },
         {
-          "text": "Utifrån över terrassen och genom det låsta fönstret.",
+          "text": "Över terrassen och in genom fönstret.",
           "svar": "Fönstret var haspat inifrån och snön utanför orörd."
         },
         {
-          "text": "Uppför östra trappan ifrån det obevakade rökrummet.",
+          "text": "Uppför östra trappan från rökrummet.",
           "ratt": true
         }
       ],
@@ -2446,18 +2446,18 @@
       "alternativ": [
         {
           "text": "Att godsförvaltaren hade fifflat med virkespriserna.",
-          "svar": "Det gäller räkenskapsboken, inte översten. Greven sa ”en av dina officerare” till översten."
+          "svar": "Varför skulle greven ringa ett regemente om det? Läs blocket."
         },
         {
-          "text": "Att en officer förfalskat en växel på 20 000 kronor.",
+          "text": "Att en av överstens egna hade förfalskat hans namn.",
           "ratt": true
         },
         {
-          "text": "Att han bara ville ringa och önska gott nytt år nu.",
-          "svar": "Läs anteckningen på blocket."
+          "text": "Att han själv inte kunde betala en växel.",
+          "svar": "Läs blocket: är namnteckningen hans?"
         }
       ],
-      "slutsats": "Greven tänkte anmäla en officer för en förfalskad växel. Resterna av den ligger i rökrummets spis."
+      "slutsats": "Greven tänkte anmäla en förfalskad växel för översten i Ystad. Resterna av den ligger i rökrummets spis."
     },
     {
       "id": "s-handsken",
@@ -2468,16 +2468,16 @@
       "fraga": "En herrhandske låg under skrivbordet. Vems kan den vara?",
       "alternativ": [
         {
-          "text": "En manlig balgäst som sedan dansade utan handskar.",
+          "text": "En herre som inte längre har sina på sig.",
           "ratt": true
         },
         {
-          "text": "Grevens egen vita handske som han tappat tidigare.",
+          "text": "Greven själv, som tappade den tidigare.",
           "svar": "Greven bär båda sina handskar."
         },
         {
-          "text": "Ingenting – handskar tappas ständigt på stora baler.",
-          "svar": "Men vem saknade sina efteråt? Läs fröken Lindes balkort."
+          "text": "Vem som helst av gästerna – den säger ingenting.",
+          "svar": "Vem saknade sina efteråt? Läs fröken Lindes balkort."
         }
       ],
       "slutsats": "Handsken hör till en herre som dansade utan handskar senare på kvällen."
@@ -2553,7 +2553,7 @@
           "svar": "Kapellmästaren säger att han gick ut strax före elva. Vart?"
         },
         {
-          "text": "Nej – han hade sällskap ute på terrassen.",
+          "text": "Nej – han var inte ensam vid den tiden.",
           "ratt": true
         }
       ],
@@ -2575,7 +2575,7 @@
           "svar": "Det var Axel som gick 23.05. Ryttmästaren satt kvar då."
         },
         {
-          "text": "Nej – 23.24 dansade han vals med fröken Linde.",
+          "text": "Nej – han måste ha gått därifrån tidigare.",
           "ratt": true
         },
         {

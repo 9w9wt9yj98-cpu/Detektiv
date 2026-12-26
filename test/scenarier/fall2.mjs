@@ -59,7 +59,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('.bok-sida').evaluate((e) => (e.scrollTop = 0));
   await bild(p, 'f2-forhor');
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
-  assert.equal(await besvaraSlutsatser(p), 5);
+  assert.equal(await besvaraSlutsatser(p), 6);
   await bild(p, 'f2-slutsatser');
   await stangBok(p);
   // Ett fel först
@@ -70,7 +70,7 @@ export async function ratt(browser, mobil = true) {
   const txt = await upplosning(p, 'f2-upplosning-ratt');
   assert.match(txt, /Fallet är löst/);
   await p.context().close();
-  console.log('Fall 2: tre rum, förhör (fel → 3 motsägelser), 5 slutsatser, fel → rätt anklagelse ✓');
+  console.log('Fall 2: tre rum, förhör (fel → 3 motsägelser), 6 slutsatser, fel → rätt anklagelse ✓');
 }
 
 export async function fel(browser) {

@@ -29,7 +29,7 @@ fall = {
    {"id": "teodor", "namn": "Teodor Kask", "roll": "Passagerare", "misstankt": T, "beskrivning": "Allvarlig man i mörk kostym. Har känt konsulns familj i många år."},
    {"id": "rut", "namn": "Rut Malm", "roll": "Passagerare", "misstankt": T, "beskrivning": "Ung kvinna med kortklippt hår och skarpa frågor. Har bokat resan i sista stund."},
    {"id": "oskar", "namn": "Oskar Ring", "roll": "Passagerare", "misstankt": T, "beskrivning": "Tystlåten man i trettioårsåldern. Reser ensam och håller sig för sig själv."},
-   {"id": "pettersson", "namn": "Pettersson", "roll": "Nattsteward", "misstankt": False, "beskrivning": "Ny ombord den här sommaren. Kan hyttnumren men inte namnen."},
+   {"id": "pettersson", "namn": "Pettersson", "roll": "Nattsteward", "misstankt": False, "beskrivning": "Ny ombord den här sommaren. Bäddar när hytterna är tomma, och kan bara hyttnumren."},
  ],
  "moment": [], "fynd": [], "slutsatser": [],
 }
@@ -81,19 +81,19 @@ salong = {"id": "salongen", "namn": "Salongen", "mekanik": "scen", "last_upp_av"
     obj("bord1", "bord", [-1.4, 0, -0.6], storlek=[1.2, 0.74, 0.8], modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
     obj("bord2", "bord", [1.0, 0, -0.9], storlek=[1.2, 0.74, 0.8], modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
     obj("gerda", "person", [-2.0, 0, -0.1], rot=150, kon="k", rock="#4a5a6a", har="#8a6a4a", seed=52,
-        interaktiv=ia("Gerda Lilja", "Gerda Lilja häller upp kaffe åt de andra. ”Grönt bläck? Jag skriver mina brev med blyerts, det är det enda som inte kladdar på en båt. Jag sov hela natten – fråga stewarden, jag gick aldrig förbi honom.”")),
+        interaktiv=ia("Gerda Lilja", "Gerda Lilja häller upp kaffe åt de andra. ”Grönt bläck? Vem har sådant med sig på en båt? Jag sov hela natten – fråga stewarden, jag gick aldrig förbi honom.”")),
     obj("teodor", "person", [-0.8, 0, -1.3], rot=-20, rock="#1a1a1e", byxor="#1a1a1e", slips="#eeeeee", har="#6a6a6a", glasogon=True, seed=53,
-        interaktiv=ia("Teodor Kask", "Teodor Kask lägger ifrån sig tidningen. ”Jag har känt Fredriks far. Den sortens brev skriver man inte. Och jag har bara svart bläck i min reservoarpenna – har alltid haft.”")),
+        interaktiv=ia("Teodor Kask", "Teodor Kask lägger ifrån sig tidningen. ”Jag har känt Fredriks far. Den sortens brev skriver man inte. Och skriver man ändå ett brev, så skriver man under det.”")),
     obj("rut", "person", [1.6, 0, -0.3], rot=200, kon="k", rock="#2a3a2a", har="#2a1a10", seed=54,
-        interaktiv=ia("Rut Malm", "Rut Malm ser på konsuln utan att blinka. ”Ja, jag vet vad som hände i Lövsund. Det är därför jag är här – jag skriver om det, öppet och under eget namn. Brev i grönt bläck under dörrar är inte min stil.”")),
+        interaktiv=ia("Rut Malm", "Rut Malm ser på konsuln utan att blinka. ”Ja, jag vet vad som hände i Lövsund. Det är därför jag är här – jag skriver om det, öppet och under eget namn. Brev under dörrar är inte min stil. Fråga stewarden, förresten – honom hörde jag gnola i trappan varje gång jag vaknade i natt.”")),
     obj("oskar", "person", [0.4, 0, -1.6], rot=20, rock="#4a4034", byxor="#3a3428", har="#3a2a1a", seed=55,
         interaktiv=ia("Oskar Ring", "Oskar Ring rör om i kaffet och ser ut genom fönstret. ”Jag sov. Jag vet ingenting om något brev.” Mer säger han inte.")),
     obj("purser", "pulpet", [2.4, 0, 2.0], rot=-130),
     obj("passagerarboken", "liggare", [2.35, 1.12, 1.95], rot=-130, interaktiv=ia("Purserns passagerarbok",
-        "Purserns bok ligger på pulpeten. Bladet med hyttlistan är bortrivet – bara en rad pappersflagor sitter kvar vid ryggen. Pursern själv steg av i Borensberg i går kväll och kommer ombord igen först i Motala. Stewarden kan hyttnumren, men inte namnen. Ni får pussla ihop vem som bor var av det passagerarna och stewarden säger.", "f-sidan")),
+        "Purserns bok ligger på pulpeten. Bladet med hyttlistan är bortrivet – bara en rad pappersflagor sitter kvar vid ryggen. Pursern själv steg av i Borensberg i går kväll och kommer ombord igen först i Motala. Stewarden kan hyttnumren, men inte namnen – han bäddar när hytterna är tomma. Ni får pussla ihop vem som bor var av det passagerarna och stewarden säger.", "f-sidan")),
     obj("skrivbordet", "bord", [-1.6, 0, 2.3], storlek=[0.9, 0.74, 0.5], modell={"fil": "modeller/side_table_tall_01.glb", "passa": "box"}),
     obj("skrivdon", "skrivdon", [-1.6, 0.75, 2.3], rot=180, interaktiv=ia("Salongens skrivbord",
-        "Ångarens brevpapper med tryckt vinjett och ett bläckhorn med svart bläck. Stewarden säger att det är det enda bläcket ombord, utom det passagerarna har med sig själva – och grönt bläck har bara en av dem. ”Flaskan står på hyllan i hytt 4. Jag såg den när jag bäddade klockan elva i går kväll och igen i morse. Hytterna är låsta när passagerarna inte är i dem – nycklarna har de själva och jag.”", "f-ett-gront")),
+        "Ångarens brevpapper med tryckt vinjett och ett bläckhorn med svart bläck. Stewarden säger att det är det enda bläcket ombord, utom det passagerarna har med sig själva – och grönt bläck har bara en av dem. ”Flaskan står på hyllan i hytt 4. Jag såg den när jag bäddade klockan elva i går kväll och igen i morse. Hytterna är låsta när passagerarna inte är i dem – nycklarna har de själva, och min huvudnyckel lämnar jag till kaptenen över natten.”", "f-ett-gront")),
     obj("ljuskrona", "ljuskrona", [0, 2.5, -0.6], styrka=1.0, modell={"fil": "modeller/chandelier_01.glb", "passa": "skala", "skala": 0.5, "hanger": True}),
     obj("trappan", "dorr", [0.8, 0, 2.59], rot=180, gar_till="korridoren", interaktiv=ia("Trappan ner", "Ner till hyttkorridoren.")),
     obj("dackdorr", "dorr", [-2.99, 0, 1.8], rot=90, gar_till="dacket", interaktiv=ia("Ut på promenaddäcket", "Ut på det överbyggda promenaddäcket.")),
@@ -179,25 +179,25 @@ fall["slutsatser"] = [
     {"text": "Från hytt 1 eller hytt 2 i förliga änden.", "svar": "Då hade brevskrivaren måst gå förbi stewarden vid trappan."},
     {"text": "Från hytt 3 eller hytt 4, akter om stewarden.", "ratt": True}],
    "slutsats": "Brevskrivaren bor i hytt 3 eller 4. Bara därifrån når man konsulns dörr utan att passera stewarden."},
-  {"id": "s-blacket", "kraver": ["f-brevet", "f-ett-gront"], "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?", "alternativ": [
-    {"text": "Att det kom från bläckhornet i salongen.", "svar": "Bläckhornet i salongen har svart bläck."},
-    {"text": "Att bläcket kom från hytt 4, där flaskan står.", "ratt": True},
-    {"text": "Ingenting – vem som helst kan ha lånat bläcket.", "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."}],
+  {"id": "s-blacket", "kraver": ["f-brevet", "f-ett-gront"], "fraga": "Var kom bläcket till brevet ifrån?", "alternativ": [
+    {"text": "Bläckhornet i salongen.", "svar": "Vilken färg är det i det?"},
+    {"text": "Flaskan i hytt 4.", "ratt": True},
+    {"text": "Vem som helst – det gick att låna.", "svar": "Hytten är låst när passageraren inte är där, och huvudnyckeln låg hos kaptenen."}],
    "slutsats": "Bläcket kom från hytt 4 – den enda flaskan ombord stod där inne bakom låst dörr."},
   {"id": "s-papperet", "kraver": ["f-brevet", "f-ritblocket"], "fraga": "Varifrån kommer papperet brevet är skrivet på?", "alternativ": [
-    {"text": "Från salongens skrivbord med tryckt vinjett.", "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."},
-    {"text": "Ur det rutade ritblocket som låg på däcksstolen.", "ratt": True},
-    {"text": "Ur purserns bok, där ett blad är bortrivet.", "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"}],
+    {"text": "Salongens skrivbord.", "svar": "Ångarens brevpapper har tryckt vinjett. Hur ser brevets papper ut?"},
+    {"text": "Ritblocket på däcksstolen.", "ratt": True},
+    {"text": "Purserns bok, där ett blad är bortrivet.", "svar": "Där är hyttlistan bortriven. Brevet är skrivet på rutat papper – vilken kant passar?"}],
    "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."},
-  {"id": "s-hytt4", "kraver": ["f-hyttlistan"], "efter": ["s-vagen", "s-blacket"], "fraga": "Vad måste stämma på brevskrivaren?", "alternativ": [
-    {"text": "Hytt akter om stewarden och en egen skrivmaskin.", "svar": "Brevet är skrivet för hand, med grönt bläck – inte på maskin."},
-    {"text": "Hytt akter om stewarden och tillgång till det gröna bläcket.", "ratt": True},
-    {"text": "Hytt förut om stewarden och tillgång till det gröna bläcket.", "svar": "Därifrån måste man gå förbi stewarden, och ingen gick förbi honom."}],
-   "slutsats": "Brevskrivaren bor akter om stewarden och kommer åt det gröna bläcket. Båda måste stämma på samma person."},
-  {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
-    {"text": "Nej – hon bor förut om stewarden och kunde inte passera.", "svar": "Hytt 3 ligger akter om stewarden. Hon kunde nå dörren. Något annat stämmer inte."},
-    {"text": "Ja – hon bor akter om stewarden och har ett motiv.", "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"},
-    {"text": "Nej – inget grönt bläck och inte hennes ritblock.", "ratt": True}],
+  {"id": "s-hytt4", "kraver": ["f-sidan"], "fraga": "Pröva Gerda Lilja i hytt 3 i rutnätet. Varför går det inte?", "alternativ": [
+    {"text": "Då har hon bara en granne.", "svar": "Hytt 3 har en granne på var sida. Pröva dem i rutnätet."},
+    {"text": "Då bor ingen som skriver på maskin bredvid henne.", "ratt": True},
+    {"text": "Då bor hon i samma hytt som ingenjören.", "svar": "Ingenjören bor i hytt 4. Pröva vilka som då hamnar bredvid henne."}],
+   "slutsats": "Gerda Lilja bor i hytt 2."},
+  {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
+    {"text": "Nej – hon bor förut om stewarden och kunde inte passera.", "svar": "Titta i hyttlistan igen. Hon kunde nå dörren. Något annat stämmer inte."},
+    {"text": "Ja – hon bor akter om stewarden och har ett motiv.", "svar": "Vad är brevet skrivet med – och kom hon åt det?"},
+    {"text": "Nej – hon kom inte åt bläcket.", "ratt": True}],
    "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och saknar både grönt bläck och ingenjörsblocket."},
 ]
 
@@ -216,8 +216,8 @@ fall["anklagelse"] = {"hur_fraga": "Hur kom brevet under konsulns dörr?", "hur_
     {"id": "hytt2", "text": "Från hytt 2, medan stewarden slumrade till"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-brevet", "f-stewarden", "f-akterdorr"], "text": "Börja med vägen till konsulns dörr: var satt stewarden, och vilka hytter når man utan att gå förbi honom? Titta sedan noga på brevet – vad är det skrivet med, och på?"},
-  {"niva": 2, "kostnad": 25, "kraver": ["f-ett-gront", "f-sidan", "f-ritblocket"], "text": "Brevskrivaren bor akter om stewarden och har det gröna bläcket. Lös hyttlistan i anteckningsboken: vem bor i hytt 3 och 4, och vem skriver med vad? Vems är ritblocket på däcket?"},
-  {"niva": 3, "kostnad": 50, "kraver": ["f-sidan", "f-ett-gront", "f-ritblocket"], "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3 – och ingenjören bor i hytt 4. Det gröna bläcket står i hytt 4, två steg från konsulns dörr. Vem bor där – och vem använder rutat ritpapper?"}]
+  {"niva": 2, "kostnad": 25, "kraver": ["f-ett-gront", "f-sidan", "f-ritblocket"], "text": "Vilka hytter når konsulns dörr utan att någon går förbi stewarden, och i vilken hytt står bläcket? Lös sedan hyttlistan i anteckningsboken: vem bor var, och vem skriver med vad?"},
+  {"niva": 3, "kostnad": 50, "kraver": ["f-sidan", "f-ett-gront", "f-ritblocket"], "text": "Börja rutnätet med Gerda Lilja: hon har grannar på båda sidor, så hon bor i hytt 2 eller 3. Pröva 3 – vem skriver då på maskin bredvid henne? När hon är på plats faller resten på plats en efter en."}]
 fall["aterkoppling"] = {
   "ratt": "En korridor, en stol och en flaska bläck. Stewarden vid trappan stängde vägen för hytt 1 och 2, och av de två som bodde akter om honom skrev den ena allt på maskin. Den andra hade det gröna bläcket – och ett ritblock med ett blad för lite. Oskar Rings bror var arbetaren som dog i Lövsund. Pengarna skulle gå till änkan, sa han till Strand; konsulns ”ersättning” hade räckt till begravningen och inte mer.",
   "fel": {

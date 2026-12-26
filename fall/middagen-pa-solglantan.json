@@ -23,7 +23,7 @@
   },
   "intro": {
     "rubrik": "Villa Solgläntan, Saltsjöbaden. Augusti 1954.",
-    "text": "Middag för fem på verandan. Solen sjunker över fjärden. Överste Carl Rehnskiöld dricker sitt vin till förrätten, och en halvtimme senare, när varmrätten bärs in, segnar han ner över bordet.\n\nI glaset finns digitalis. Kriminalteknikern konstaterar att pulverspillet ligger på duken till vänster om överstens glas, och att glaset stod till vänster om tallriken. Alla vittnen är eniga: ingen reste sig under förrätten. Bara den som satt direkt till överstens vänster kunde nå glaset.\n\nMen placeringskorten har blåst ned från bordet och ut över verandan, och ingen minns säkert vem som satt var. Kommissarie Strand – numera grå vid tinningarna – lägger förhörsprotokollen framför dig. ”Som på Ekbacka”, säger han. ”Allt finns här. Det gäller bara att se det.”",
+    "text": "Middag för fem på verandan. Solen sjunker över fjärden. Överste Carl Rehnskiöld dricker sitt vin till förrätten, och en halvtimme senare, när varmrätten bärs in, segnar han ner över bordet.\n\nI glaset finns digitalis. Kriminalteknikern konstaterar att pulverspillet ligger på duken till vänster om överstens glas, och att glaset stod till vänster om tallriken. Alla vittnen är eniga: ingen reste sig under förrätten.\n\nMen placeringskorten har blåst ned från bordet och ut över verandan, och ingen minns säkert vem som satt var. Kommissarie Strand – numera grå vid tinningarna – lägger förhörsprotokollen framför dig. ”Som på Ekbacka”, säger han. ”Allt finns här. Det gäller bara att se det.”",
     "uppdrag": "Rekonstruera bordsplaceringen. Vem förgiftade översten?",
     "bild": "bilder/fall3/verandan.jpg",
     "berattare": "Kommissarie Nils Strand"
@@ -192,7 +192,7 @@
               "nummer": 4,
               "interaktiv": {
                 "namn": "Stol 4",
-                "text": "Stolen på överstens vänstra sida. Från den här platsen når man överstens glas utan att resa sig – från de andra gör man inte det."
+                "text": "Stolen på överstens vänstra sida. Härifrån är det en knapp armlängd till överstens glas. Från de andra stolarna är det betydligt längre."
               },
               "modell": {
                 "fil": "modeller/painted_wooden_chair_01.glb",
@@ -320,7 +320,7 @@
               ],
               "interaktiv": {
                 "namn": "Vinflaskan",
-                "text": "Vinet till förrätten serverades ur samma flaska till alla fem vid bordet. Ingen annan blev sjuk."
+                "text": "Glasen torkades och ställdes fram först när alla satt. Vinet till förrätten serverades ur samma flaska till alla fem, och sedan gick husan ut i köket. Ingen annan blev sjuk."
               }
             },
             {
@@ -878,7 +878,7 @@
     {
       "niva": 2,
       "kostnad": 25,
-      "text": "Advokaten satt bredvid översten (uppgift L3 i rutnätet), alltså på plats 1 eller 4. Pröva plats 4 och följ uppgifterna en i taget: var hamnar whiskyn, konstnären och läkaren, och var måste David sitta? Går det sedan att placera de två sista utan att bryta mot någon uppgift?",
+      "text": "Advokaten satt bredvid översten, alltså på plats 1 eller 4. Pröva plats 4 och följ uppgifterna en i taget: var hamnar whiskyn, konstnären och läkaren, och var måste David sitta? Går det sedan att placera de två sista utan att bryta mot någon uppgift?",
       "kraver": [
         "f-forhor"
       ]
@@ -950,11 +950,11 @@
           "svar": "Ingen reste sig under förrätten, och glaset stod på överstens vänstra sida."
         },
         {
-          "text": "Den som satt på plats 1, vid överstens högra sida.",
-          "svar": "Glaset och pulverspillet låg till vänster om översten – inte till höger."
+          "text": "Den som satt på plats 1, närmast överstens tallrik.",
+          "svar": "På vilken sida om översten stod glaset? Översten var vänsterhänt."
         },
         {
-          "text": "Bara den som satt på plats 4, till överstens vänster.",
+          "text": "Bara den som satt på plats 4.",
           "ratt": true
         }
       ],
@@ -968,22 +968,22 @@
       "efter": [
         "s-plats"
       ],
-      "fraga": "Var i bordsplaceringen är det klokt att börja? Enligt L3 satt advokaten bredvid översten. Vilka platser är möjliga för advokaten?",
+      "fraga": "Advokaten satt bredvid översten, alltså på plats 1 eller 4. Pröva plats 4 i tavlan. Varför går det inte?",
       "alternativ": [
         {
-          "text": "Plats 2 eller 3.",
-          "svar": "Plats 2 och 3 ligger inte bredvid översten. Bredvid honom sitter plats 1 och plats 4."
+          "text": "Då hamnar läkaren bredvid översten.",
+          "svar": "Då hamnar läkaren på plats 3, och det går bra. Fortsätt och placera resten."
         },
         {
-          "text": "Plats 1 eller 4.",
+          "text": "Då kan whiskyn inte stå mellan advokaten och konstnären.",
+          "svar": "Jo: whisky på 3 och konstnären på 2. Fortsätt och placera resten."
+        },
+        {
+          "text": "Då hamnar Bertil och Cecilia bredvid varandra.",
           "ratt": true
-        },
-        {
-          "text": "Vilken plats som helst.",
-          "svar": "L3 säger att advokaten satt bredvid översten. Vilka platser är det?"
         }
       ],
-      "slutsats": "Advokaten satt på plats 1 eller 4. Pröva båda i tavlan och se vilket alternativ som leder till en motsägelse."
+      "slutsats": "Advokaten satt på plats 1. Med advokaten på plats 4 går uppgifterna inte ihop."
     },
     {
       "id": "s-lakare",
@@ -996,15 +996,19 @@
       ],
       "fraga": "Läkaren hade digitalis i väskan. Gör det läkaren skyldig?",
       "alternativ": [
-    {
+        {
           "text": "Ja – läkaren hade både kunskapen och giftet i sin väska.",
           "svar": "Kunskap och medel räcker inte. Kunde läkaren nå glaset från sin plats?"
         },
-    {"text": "Nej – väskan stod låst under hela middagen.", "svar": "Väskan stod öppen vid dörren, och alla gick förbi den. Titta på bordsplaceringen i stället."},
-    {
-          "text": "Nej – läkaren satt på plats 2 och nådde inte glaset.",
+        {
+          "text": "Nej – väskan stod låst under hela middagen.",
+          "svar": "Väskan stod öppen vid dörren, och alla gick förbi den. Titta på bordsplaceringen i stället."
+        },
+        {
+          "text": "Nej – läkaren satt för långt från glaset.",
           "ratt": true
-        }],
+        }
+      ],
       "slutsats": "Läkaren är ett villospår: plats 2 är för långt från glaset."
     }
   ]

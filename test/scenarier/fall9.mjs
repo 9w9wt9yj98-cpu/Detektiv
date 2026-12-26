@@ -46,7 +46,7 @@ export async function ratt(browser, mobil = true) {
   const [, a, b] = (await raknare(p)).match(/(\d+)\/(\d+)/);
   assert.equal(a, b, 'allt borde vara hittat');
   await oppnaBok(p, 'slutsatser');
-  assert.equal(await besvaraSlutsatser(p), 1);
+  assert.equal(await besvaraSlutsatser(p), 0);
   await p.locator('[data-flik="mek:akten"]').click(); await vanta(250);
   await p.locator('.jamfor.dok').waitFor();
   assert.match(await p.locator('.jf-status').innerText(), /0 av 6/);
@@ -63,7 +63,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('[data-dok="dok-fyndrapport"]').click(); await vanta(150);
   await bild(p, 'f9-akten');
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
-  assert.equal(await besvaraSlutsatser(p, { provaFel: false }), 6);
+  assert.equal(await besvaraSlutsatser(p), 7);
   await stangBok(p);
   await anklaga(p, 'holst');
   assert.match(await p.locator('.reaktion').innerText(), /telefon/);

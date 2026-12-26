@@ -32,7 +32,7 @@ export async function ratt(browser, mobil = true) {
   const [, a, b] = (await raknare(p)).match(/(\d+)\/(\d+)/);
   assert.equal(a, b, 'allt borde vara hittat');
   await oppnaBok(p, 'slutsatser');
-  assert.equal(await besvaraSlutsatser(p), 3);
+  assert.equal(await besvaraSlutsatser(p), 4);
   await p.locator('[data-flik="mek:hyttlistan"]').click(); await vanta(250);
   await p.locator('.rutnat').waitFor();
   // Fel först: Rut och Oskar ombytta
@@ -48,7 +48,7 @@ export async function ratt(browser, mobil = true) {
   await p.locator('.bok-sida').evaluate((e) => (e.scrollTop = 0));
   await bild(p, 'f10-hyttlistan');
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
-  assert.equal(await besvaraSlutsatser(p, { provaFel: false }), 2);
+  assert.equal(await besvaraSlutsatser(p, { provaFel: false }), 1);
   await stangBok(p);
   await anklaga(p, 'rut');
   assert.match(await p.locator('.reaktion').innerText(), /gröna bläcket/);

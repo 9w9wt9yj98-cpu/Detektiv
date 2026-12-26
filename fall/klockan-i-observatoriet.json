@@ -300,7 +300,7 @@
               "seed": 41,
               "interaktiv": {
                 "namn": "Dr. Nils-Olof Hallberg",
-                "text": "Stadsläkaren knäpper sin svarta väska. ”Ett enda våldsamt slag i bakhuvudet med den tunga motvikten. Döden var ögonblicklig, och ingen faller baklänges och slår av sig nacken mot en rund mässingsvikt. Kroppstemperaturen säger mellan kvart i tio och kvart i elva normaltid.”",
+                "text": "Stadsläkaren knäpper sin svarta väska. ”Ett enda våldsamt slag i bakhuvudet med den tunga motvikten. Döden var ögonblicklig. Kroppstemperaturen säger mellan kvart i tio och kvart i elva normaltid.”",
                 "ger_fynd": "f-lakare"
               }
             },
@@ -541,7 +541,7 @@
               ],
               "interaktiv": {
                 "namn": "Docent Nyströms korrektur",
-                "text": "På förste assistentens bord ligger korrekturarken till hans berömda avhandling om 1905 års kometbana, med färska marginalanteckningar i säreget blågrönt anilinbläck.",
+                "text": "På förste assistentens bord ligger korrekturet till den nya upplagan av hans avhandling om 1905 års kometbana, med färska marginalanteckningar i säreget blågrönt anilinbläck.",
                 "ger_fynd": "f-avhandling",
                 "ger_material": [
                   "dok-avhandling"
@@ -558,7 +558,7 @@
               ],
               "interaktiv": {
                 "namn": "Det blågröna bläckhornet",
-                "text": "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets märkt ”E.N.”. På de andra borden står svart bläck.",
+                "text": "Bredvid korrekturen står ett bläckhorn med importerat blågrönt anilinbläck och en reservoarpenna med guldspets. På de andra borden står svart bläck.",
                 "ger_fynd": "f-blagront-horn"
               }
             },
@@ -1179,7 +1179,7 @@
               "seed": 45,
               "interaktiv": {
                 "namn": "Vaktmästare Oskar Blom",
-                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan 21.50 bar jag in te till fröken Almqvist i räknekammaren och såg Ekström stå vid svarven till tio. 22.05 hämtade jag brickan hos fröken Almqvist – då satt docenten där också. 22.28 kom docent Nyström hit ut, märkbart uppjagad, och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
+                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan tio bar jag in te till fröken Almqvist i räknekammaren, och då stod Ekström vid svarven. 22.05 tog jag brickan med mig tillbaka – då satt docenten där också. 22.28 kom docent Nyström hit ut och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
                 "ger_fynd": "f-blom",
                 "ger_material": [
                   "k-klara-rak1",
@@ -1228,7 +1228,7 @@
               "seed": 47,
               "interaktiv": {
                 "namn": "Kandidat Folke Åström",
-                "text": "Meteorologen bläddrar i sin väderbok. ”Jag gick just hit från paviljongen när jag hörde uppståndelsen. Hela kvällen har varit molnfri – noll åttondelar moln mellan nio och elva! Och jag hade fullt hus i paviljongen: Rydberg kom 22.05 och spelade schack med mig till 22.40. Fröken Almqvist kom in 22.14 och satt och jämförde refraktionstabellen till 22.24. Och Ekström kom förbi 22.18–22.25 för att hämta en sprucken kvicksilvertermometer.”",
+                "text": "Meteorologen bläddrar i sin väderbok. ”Jag gick just hit från paviljongen när jag hörde uppståndelsen. Hela kvällen har varit molnfri – inte ett moln mellan nio och elva! Och jag hade fullt hus i paviljongen: Rydberg kom 22.05 och spelade schack med mig till 22.40. Fröken Almqvist kom in 22.14 och satt och jämförde refraktionstabellen till 22.24. Och Ekström kom förbi 22.18–22.25 för att hämta en sprucken kvicksilvertermometer.”",
                 "ger_fynd": "f-astrom-vader",
                 "ger_material": [
                   "k-rydberg-pav",
@@ -1300,7 +1300,7 @@
               },
               {
                 "id": "i-journal",
-                "text": "§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom bläck tjocknar i kupolkylan."
+                "text": "§ 8. Alla anteckningar i kupolens observationsjournal införas i stjärntid och med blyerts, eftersom vanligt bläck tjocknar i kupolkylan."
               }
             ]
           },
@@ -1377,7 +1377,7 @@
           {
             "id": "dok-avhandling",
             "titel": "Docent Nyströms korrektur",
-            "underrubrik": "Särtryck med marginalanteckningar",
+            "underrubrik": "Ny upplaga, med marginalanteckningar",
             "stil": "tryck",
             "stycken": [
               {
@@ -1759,12 +1759,12 @@
             "id": "k-klara-rak1",
             "person": "klara",
             "plats": "raknekammaren",
-            "fran": "21.50",
+            "fran": "22.00",
             "titel": "Vid mikroskopet",
             "typ": "fakta",
             "till": "22.05",
             "kalla": "vaktmästare Blom",
-            "text": "Blom bar in te 21.50 och hämtade brickan 22.05."
+            "text": "Blom bar in te 22.00 och tog brickan 22.05."
           },
           {
             "id": "k-klara-port1",
@@ -1812,12 +1812,11 @@
             "id": "k-ekstrom-verk1",
             "person": "ekstrom",
             "plats": "verkstaden",
-            "fran": "21.50",
+            "fran": "22.00",
             "titel": "Vid svarven",
             "typ": "fakta",
-            "till": "22.00",
             "kalla": "vaktmästare Blom",
-            "text": "Blom såg honom arbeta vid svarven till 22.00."
+            "text": "Blom såg honom vid svarven när han kom med teet 22.00."
           },
           {
             "id": "k-ekstrom-pastar",
@@ -1992,7 +1991,7 @@
       "id": "f-kupolspringan",
       "titel": "Kupolspringan",
       "typ": "stod",
-      "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar. Enda vägen in i kupolen är trappan från räknekammaren."
+      "text": "Kupolspringan sitter fyra meter upp längs släta järnväggar."
     },
     {
       "id": "f-stjarnur",
@@ -2044,7 +2043,7 @@
       "galler": [
         "nystrom"
       ],
-      "text": "På Nyströms bord står ett bläckhorn med blågrönt anilinbläck och hans reservoarpenna ”E.N.”. På de andra borden står svart bläck."
+      "text": "Bredvid korrekturen står ett bläckhorn med blågrönt anilinbläck och en reservoarpenna. På de andra borden står svart bläck."
     },
     {
       "id": "f-plat47",
@@ -2101,7 +2100,7 @@
       "id": "f-blom",
       "titel": "Vaktmästarens iakttagelser",
       "typ": "stod",
-      "text": "Blom såg Klara till 22.05, Ekström i verkstaden till 22.00 och docent Nyström vid grinden 22.28."
+      "text": "Blom såg Klara till 22.05, Ekström i verkstaden kl. 22.00 och docent Nyström vid grinden 22.28."
     },
     {
       "id": "f-rydberg-motiv",
@@ -2117,7 +2116,7 @@
       "id": "f-astrom-vader",
       "titel": "Molnfri stjärnhimmel",
       "typ": "nyckel",
-      "text": "Kandidat Åströms väderprotokoll: 0/8 moln mellan 21.00 och 23.00."
+      "text": "Kandidat Åströms väderprotokoll: molnfritt mellan 21.00 och 23.00."
     },
     {
       "id": "f-kronograf-stopp",
@@ -2241,16 +2240,20 @@
       "fraga": "Exakt när – i svensk normaltid – dödades professor Söderberg?",
       "alternativ": [
         {
-          "text": "Kl. 01.46 normaltid, precis som kronografens bläckfläck anger.",
-          "svar": "01.46 är stjärntid, inte normaltid. Läkaren fann honom redan kl. 22.45!"
+          "text": "Kl. 01.46.",
+          "svar": "Vilken klocka stämplar kronografen efter? Läkaren fann honom redan vid elva."
         },
         {
-          "text": "Kl. 22.16 normaltid – 01.46 stjärntid minus 3 timmar och 30 minuter.",
+          "text": "Kl. 05.16.",
+          "svar": "Du har räknat åt fel håll. Vilket av uren går före?"
+        },
+        {
+          "text": "Kl. 22.16.",
           "ratt": true
         },
         {
-          "text": "Kl. 22.40 normaltid, när journalen anger att moln drog in över kupolen.",
-          "svar": "Kronografen stannade redan 01.46 stjärntid – när mordvapnet lyftes av."
+          "text": "Kl. 22.40.",
+          "svar": "Det bygger på sista raden i journalen. Jämför den med kronografen."
         }
       ],
       "slutsats": "Kronografen stannade kl. 01.46 stjärntid, vilket är exakt 22.16 svensk normaltid. Brottstiden syns nu på tidslinjen."
@@ -2264,16 +2267,16 @@
       "fraga": "Kan professorn ha fallit själv, eller kom någon in utifrån?",
       "alternativ": [
         {
-          "text": "Nej – mördaren gick uppför trappan inifrån räknekammaren.",
+          "text": "Nej – mördaren kom uppför trappan.",
           "ratt": true
         },
         {
-          "text": "Professorn snubblade vid teleskopet och slog i mässingsmotvikten.",
-          "svar": "Stadsläkaren: ett våldsamt slag bakifrån med den avlyfta motvikten – ingen olycka."
+          "text": "Professorn snubblade och slog i mässingsmotvikten.",
+          "svar": "Fråga stadsläkaren om slaget."
         },
         {
-          "text": "En inkräktare klättrade upp och tog sig in genom kupolspringan.",
-          "svar": "Springan sitter fyra meter upp längs släta järnväggar."
+          "text": "En inkräktare tog sig in genom kupolspringan.",
+          "svar": "Hur högt sitter den, och hur ser väggarna ut?"
         }
       ],
       "slutsats": "Enda vägen in i kupolen är trappan från räknekammaren."
@@ -2290,15 +2293,15 @@
       "fraga": "Varför skrevs raden ”02.10 Moln drar in” i observationsjournalen?",
       "alternativ": [
         {
-          "text": "Professorn lånade en penna nere i räknekammaren och skrev raden kl. 22.40.",
-          "svar": "Professorn var redan död sedan 22.16 och himlen var helt molnfri."
+          "text": "Professorn lånade en penna och skrev den kl. 22.40.",
+          "svar": "När stannade kronografen? Och hur såg himlen ut?"
         },
         {
-          "text": "Amanuens Rydberg fyllde i raden i förväg med bläck innan sitt pass tog slut.",
-          "svar": "Rydberg skrev sin egen rad med blyerts kl. 01.15 och gick sedan. Han hade inget skäl att skriva i professorns namn."
+          "text": "Rydberg fyllde i raden i förväg innan han gick.",
+          "svar": "Rydberg skrev sin egen rad med blyerts och gick 21.45. Vem hade nytta av raden efteråt?"
         },
         {
-          "text": "Gärningspersonen skrev raden i professorns namn för att skjuta fram dödstiden.",
+          "text": "Någon ville att professorn skulle verka leva längre.",
           "ratt": true
         }
       ],
@@ -2313,16 +2316,16 @@
       "fraga": "Vad var det verkliga motivet bakom mordet?",
       "alternativ": [
         {
-          "text": "Att stjäla eller krossa glasplåt 47 med den nya kometupptäckten.",
-          "svar": "Glasplåt 47 ligger helt oskadd under mikroskopet i räknekammaren."
+          "text": "Att stjäla eller krossa glasplåten med kometen.",
+          "svar": "Titta under mikroskopet i räknekammaren."
         },
         {
-          "text": "Att hindra en anmälan om fusk till Vetenskapsakademien.",
+          "text": "Att stoppa en anmälan.",
           "ratt": true
         },
         {
-          "text": "En bitter hämnd för det indragna resestipendiet dagen innan.",
-          "svar": "Rydberg spelade schack i paviljongen – titta i professorns låsta skrivbordslåda."
+          "text": "Hämnd för det indragna resestipendiet.",
+          "svar": "Den som förlorade stipendiet satt i paviljongen. Titta i professorns låsta låda."
         }
       ],
       "slutsats": "Mordet skulle stoppa en anmälan om forskningsfusk som skulle skickas nästa morgon."
@@ -2339,16 +2342,16 @@
       "fraga": "Kan Torsten Rydberg eller Klara Almqvist ha varit i kupolen kl. 22.16?",
       "alternativ": [
         {
-          "text": "Nej – båda har vittne i meteorologiska paviljongen under hela brottstiden.",
+          "text": "Nej – ingen av dem.",
           "ratt": true
         },
         {
-          "text": "Ja, Klara hade precis hunnit smita upp före sitt besök i paviljongen.",
-          "svar": "Hon passerade portstugan kl. 22.09 och satt med Åström 22.14–22.24."
+          "text": "Ja, Klara – hon gick inte raka vägen till paviljongen.",
+          "svar": "Räkna från portloggen 22.09 till Åströms bord 22.14."
         },
         {
-          "text": "Ja, Rydberg kunde ha sprungit tillbaka från schackpartiet i pausen.",
-          "svar": "Paviljongen ligger 11 minuter från kupolen och Åström intygar att han satt där 22.05–22.40."
+          "text": "Ja, Rydberg – han kunde smita från schackpartiet.",
+          "svar": "Hur långt är det från paviljongen till kupolen och tillbaka?"
         }
       ],
       "slutsats": "Både Rydberg (22.05–22.40) och Klara (22.14–22.24) satt hos kandidat Åström i paviljongen kl. 22.16."
@@ -2366,15 +2369,15 @@
       "fraga": "Ekström grälade om 1 400 kr och angav fel tid för verkstaden. Är han mördaren?",
       "alternativ": [
         {
-          "text": "Ja – han hade starkt ekonomiskt motiv, verkstaden intill och ljög om tiden.",
-          "svar": "Räkna gångtiden från portstugan (22.12) till kupolen (6 min) och vidare till paviljongen (11 min)!"
+          "text": "Ja – han var kvar i verkstaden till kvart över tio.",
+          "svar": "Så säger han. Vad säger portloggen?"
         },
         {
-          "text": "Ja – han hann smita upp mellan 22.00 och 22.06 innan han gick mot grinden.",
-          "svar": "Kronografen stämplade oavbrutet ända till 22.16 utan någon tidigare bläckfläck."
+          "text": "Ja – han hann upp i kupolen innan han gick till grinden.",
+          "svar": "Han var vid grinden 22.12. När stannade kronografen?"
         },
         {
-          "text": "Nej – han stod vid porten 22.12 och i paviljongen 22.18 och hann aldrig till kupolen.",
+          "text": "Nej – han hann aldrig dit.",
           "ratt": true
         }
       ],
@@ -2393,11 +2396,11 @@
       "fraga": "Docent Nyström säger att han satt i räknekammaren 22.05–22.40. Stämmer det?",
       "alternativ": [
         {
-          "text": "Ja – fröken Almqvist såg honom sitta där och läsa korrektur.",
+          "text": "Ja – fröken Almqvist såg honom sitta där och läsa.",
           "svar": "Hon gick därifrån 22.05. Vem såg honom efter det – och var?"
         },
         {
-          "text": "Nej – 22.28 stod han ute vid portvaktsstugan enligt loggen.",
+          "text": "Nej – han var ute en stund.",
           "ratt": true
         },
         {
@@ -2505,11 +2508,11 @@
       "niva": 3,
       "kostnad": 50,
       "kraver": [
-        "f-forfalskad-rad",
-        "f-blagront-horn",
-        "f-kva"
+        "f-portlogg",
+        "f-gangtider",
+        "f-klara-nystrom"
       ],
-      "text": "Jämför den sista raden i kupolens journal (02.10) med det ovanliga blågröna bläckhornet i räknekammaren och utkastet till Vetenskapsakademien i professorns låsta låda."
+      "text": "Någon säger sig ha suttit stilla mellan 22.05 och 22.40. Jämför det med portloggen, och räkna gångtiden från kupolen till portvaktsstugan. Vad betyder rocken?"
     }
   ],
   "aterkoppling": {
