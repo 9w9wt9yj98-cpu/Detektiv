@@ -1,11 +1,11 @@
 // Poäng och förstoringsglas enligt designförslaget (avsnitt 1.2 och 5.4).
 export const FEL_KOSTNAD = 30;
 export const MAX_FEL = 2;
-// Kraven är satta för elva fall (högst 33 förstoringsglas).
+// Kraven är satta för tolv fall (högst 36 förstoringsglas).
 // Höj dem när fler fall kommer till – Mästerdetektiv ska kräva nästan fullt på alla fall.
 export const RANGER = [
   { namn: 'Aspirant', krav: 0 }, { namn: 'Konstapel', krav: 6 }, { namn: 'Kriminalassistent', krav: 15 },
-  { namn: 'Kommissarie', krav: 22 }, { namn: 'Mästerdetektiv', krav: 29 },
+  { namn: 'Kommissarie', krav: 24 }, { namn: 'Mästerdetektiv', krav: 32 },
 ];
 
 export function ledtradKostnad(fall, antal) {
