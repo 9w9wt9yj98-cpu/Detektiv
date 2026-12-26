@@ -297,6 +297,52 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
   const axR = modell.getObjectByName('clavicle_r');
   const armL = modell.getObjectByName('upperarm_l');
   const armR = modell.getObjectByName('upperarm_r');
+  const underL = modell.getObjectByName('lowerarm_l');
+  const underR = modell.getObjectByName('lowerarm_r');
+
+  const xAx = new THREE.Vector3(1, 0, 0);
+  const yAx = new THREE.Vector3(0, 1, 0);
+  const zAx = new THREE.Vector3(0, 0, 1);
+  const qTmp = new THREE.Quaternion();
+  const qTmp2 = new THREE.Quaternion();
+  const laggRot = (ben, axel, vinkel) => {
+    if (!ben || !vinkel) return;
+    qTmp.setFromAxisAngle(axel, vinkel);
+    ben.quaternion.multiply(qTmp);
+  };
+
+  // Fler naturliga pose-variationer (stilla) baserat på seed – sparas in i bas-quaternions.
+  const seed = Math.abs(def.seed || 0);
+  const arSittande = pose === 'sitta';
+  if (arSittande) {
+    const varS = seed % 3;
+    if (varS === 1) {
+      // Lätt framåtlutad lyssnande sittställning
+      laggRot(spine1, xAx, 0.07);
+      laggRot(underL, xAx, -0.09);
+      laggRot(underR, xAx, -0.09);
+    } else if (varS === 2) {
+      // Lätt tillbakalutad, diskret vriden
+      laggRot(spine1, xAx, -0.05);
+      laggRot(spine1, yAx, seed % 2 === 0 ? 0.07 : -0.07);
+    }
+  } else {
+    const varSt = seed % 4;
+    if (varSt === 2) {
+      // Fundersam hållning: mjukt böjda underarmar och diskret huvudlutning
+      laggRot(armL, zAx, -0.06);
+      laggRot(armR, zAx, 0.06);
+      laggRot(underL, xAx, -0.18);
+      laggRot(underR, xAx, -0.20);
+      laggRot(huvud, zAx, 0.04);
+    } else if (varSt === 3) {
+      // Rak, auktoritär hållning
+      laggRot(brost, xAx, -0.055);
+      laggRot(brost, yAx, (seed % 8) < 4 ? 0.06 : -0.06);
+      laggRot(armL, zAx, -0.04);
+      laggRot(armR, zAx, 0.04);
+    }
+  }
 
   const basSpine1 = spine1 ? spine1.quaternion.clone() : null;
   const basBrost = brost ? brost.quaternion.clone() : null;
@@ -306,20 +352,24 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
   const basAxR = axR ? axR.quaternion.clone() : null;
   const basArmL = armL ? armL.quaternion.clone() : null;
   const basArmR = armR ? armR.quaternion.clone() : null;
+  const basUnderR = underR ? underR.quaternion.clone() : null;
 
-  const qTmp = new THREE.Quaternion();
-  const qTmp2 = new THREE.Quaternion();
-  const xAx = new THREE.Vector3(1, 0, 0);
-  const yAx = new THREE.Vector3(0, 1, 0);
-  const zAx = new THREE.Vector3(0, 0, 1);
   const vLokal = new THREE.Vector3();
   const fas = (def.seed || 0) * 1.7;
-  const arSittande = pose === 'sitta';
   let aktuellYaw = 0;
   let aktuellPitch = 0;
+  let aktuellBrostYaw = 0;
+  let iFokus = false;
+  let fokusNick = 0;
+  let reaktionTid = 0;
 
-  return (t, kameraPos, dt = 0.016) => {
+  const uppdatera = (t, kameraPos, dt = 0.016) => {
     for (let o = g; o; o = o.parent) if (!o.visible) return;
+    const sdt = Math.max(0.001, dt);
+
+    if (fokusNick > 0) fokusNick = Math.max(0, fokusNick - sdt);
+    if (reaktionTid > 0) reaktionTid = Math.max(0, reaktionTid - sdt);
+    const gestStyrka = reaktionTid > 0 ? Math.sin(Math.min(1, reaktionTid / 2.6) * Math.PI) : 0;
 
     // Naturlig tyngdöverföring och långsam livsrytm i bålen
     if (spine1 && basSpine1) {
@@ -328,11 +378,47 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
       spine1.quaternion.copy(basSpine1).multiply(qTmp).multiply(qTmp2);
     }
 
-    // Subtil andning i bröstkorg, axlar och överarmar
+    // Mänsklig blick delad mellan nacke (40 %) och huvud (60 %), starkare vid fokus/samtal
+    let malYaw = 0, malPitch = 0, malLut = 0;
+    if ((nacke || huvud) && kameraPos) {
+      vLokal.copy(kameraPos);
+      g.worldToLocal(vLokal);
+      const dist = Math.hypot(vLokal.x, vLokal.z);
+      const maxDist = iFokus || reaktionTid > 0 ? 5.2 : 4.2;
+      if (dist < maxDist && vLokal.z > 0.14) {
+        const vinkel = Math.atan2(vLokal.x, vLokal.z);
+        if (iFokus || reaktionTid > 0) {
+          malYaw = Math.max(-0.62, Math.min(0.62, vinkel * 0.88));
+        } else {
+          malYaw = Math.max(-0.48, Math.min(0.48, vinkel * 0.65));
+        }
+        const ogonY = arSittande ? 1.18 : 1.56;
+        const dy = Math.max(-0.8, Math.min(0.8, vLokal.y - ogonY));
+        malPitch = Math.max(-0.22, Math.min(0.22, -Math.atan2(dy, Math.max(0.55, dist)) * (iFokus || reaktionTid > 0 ? 0.68 : 0.55)));
+      } else {
+        malYaw = Math.sin(t * 0.31 + fas) * 0.09 + Math.sin(t * 0.73 + fas * 1.4) * 0.05;
+        malPitch = Math.sin(t * 0.27 + fas * 0.9) * 0.025;
+        malLut = Math.sin(t * 0.38 + fas * 1.2) * 0.03;
+      }
+    }
+
+    // Diskret välkomstnick vid fokus och naturlig dubbelnick under samtal
+    const nickFokus = fokusNick > 0 ? Math.sin((1 - fokusNick / 0.65) * Math.PI) * 0.095 : 0;
+    const nickSamtal = reaktionTid > 0 ? Math.sin(((2.6 - reaktionTid) / 2.6) * Math.PI * 2 * 1.8) * 0.085 * gestStyrka : 0;
+    malPitch = Math.max(-0.28, Math.min(0.28, malPitch + nickFokus + nickSamtal));
+
+    const damp = 1 - Math.exp(-(iFokus || reaktionTid > 0 ? 8 : 5) * sdt);
+    aktuellYaw += (malYaw - aktuellYaw) * damp;
+    aktuellPitch += (malPitch - aktuellPitch) * damp;
+    const malBrostYaw = iFokus || reaktionTid > 0 ? aktuellYaw * 0.25 : 0;
+    aktuellBrostYaw += (malBrostYaw - aktuellBrostYaw) * damp;
+
+    // Subtil andning i bröstkorg, axlar och överarmar + lätt samtalsgest
     const andning = Math.sin(t * 1.35 + fas);
     if (brost && basBrost) {
       qTmp.setFromAxisAngle(xAx, andning * 0.014);
-      brost.quaternion.copy(basBrost).multiply(qTmp);
+      qTmp2.setFromAxisAngle(yAx, aktuellBrostYaw);
+      brost.quaternion.copy(basBrost).multiply(qTmp).multiply(qTmp2);
     }
     if (axL && basAxL) {
       qTmp.setFromAxisAngle(zAx, -andning * 0.012);
@@ -347,45 +433,45 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
       armL.quaternion.copy(basArmL).multiply(qTmp);
     }
     if (armR && basArmR) {
-      qTmp.setFromAxisAngle(zAx, Math.sin(t * 1.35 + fas - 0.35) * 0.014);
-      armR.quaternion.copy(basArmR).multiply(qTmp);
+      const gestArm = gestStyrka * 0.14 * Math.sin(((2.6 - reaktionTid) / 2.6) * Math.PI);
+      qTmp.setFromAxisAngle(zAx, Math.sin(t * 1.35 + fas - 0.35) * 0.014 + gestArm * 0.4);
+      qTmp2.setFromAxisAngle(xAx, -gestArm);
+      armR.quaternion.copy(basArmR).multiply(qTmp).multiply(qTmp2);
+    }
+    if (underR && basUnderR) {
+      const gestUnder = gestStyrka * 0.18;
+      qTmp.setFromAxisAngle(xAx, -gestUnder);
+      underR.quaternion.copy(basUnderR).multiply(qTmp);
     }
 
-    // Mänsklig blick delad mellan nacke (40 %) och huvud (60 %), med diskret utblick när man står längre bort
-    if ((nacke || huvud) && kameraPos) {
-      vLokal.copy(kameraPos);
-      g.worldToLocal(vLokal);
-      const dist = Math.hypot(vLokal.x, vLokal.z);
-      let malYaw, malPitch, malLut = 0;
-      if (dist < 4.2 && vLokal.z > 0.22) {
-        const vinkel = Math.atan2(vLokal.x, vLokal.z);
-        malYaw = Math.max(-0.48, Math.min(0.48, vinkel * 0.65));
-        const ogonY = arSittande ? 1.18 : 1.56;
-        const dy = Math.max(-0.8, Math.min(0.8, vLokal.y - ogonY));
-        malPitch = Math.max(-0.20, Math.min(0.20, -Math.atan2(dy, Math.max(0.6, dist)) * 0.55));
-      } else {
-        malYaw = Math.sin(t * 0.31 + fas) * 0.09 + Math.sin(t * 0.73 + fas * 1.4) * 0.05;
-        malPitch = Math.sin(t * 0.27 + fas * 0.9) * 0.025;
-        malLut = Math.sin(t * 0.38 + fas * 1.2) * 0.03;
-      }
-      const damp = 1 - Math.exp(-5 * Math.max(0.001, dt));
-      aktuellYaw += (malYaw - aktuellYaw) * damp;
-      aktuellPitch += (malPitch - aktuellPitch) * damp;
-
-      if (nacke && basNacke) {
-        qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.40);
-        qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.40);
-        nacke.quaternion.copy(basNacke).multiply(qTmp).multiply(qTmp2);
-      }
-      if (huvud && basHuvud) {
-        qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.60);
-        qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.60);
-        huvud.quaternion.copy(basHuvud).multiply(qTmp).multiply(qTmp2);
-        if (malLut) {
-          qTmp.setFromAxisAngle(zAx, malLut);
-          huvud.quaternion.multiply(qTmp);
-        }
+    if (nacke && basNacke) {
+      qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.40);
+      qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.40);
+      nacke.quaternion.copy(basNacke).multiply(qTmp).multiply(qTmp2);
+    }
+    if (huvud && basHuvud) {
+      qTmp.setFromAxisAngle(yAx, aktuellYaw * 0.60);
+      qTmp2.setFromAxisAngle(xAx, aktuellPitch * 0.60);
+      huvud.quaternion.copy(basHuvud).multiply(qTmp).multiply(qTmp2);
+      if (malLut) {
+        qTmp.setFromAxisAngle(zAx, malLut);
+        huvud.quaternion.multiply(qTmp);
       }
     }
   };
+
+  uppdatera.sattFokus = (aktivFokus) => {
+    const ny = !!aktivFokus;
+    if (ny && !iFokus) fokusNick = 0.65;
+    iFokus = ny;
+  };
+  uppdatera.reagera = (kameraPos) => {
+    reaktionTid = 2.6;
+    if (kameraPos) {
+      uppdatera(0, kameraPos, 0.25);
+      uppdatera(0, kameraPos, 0.25);
+    }
+  };
+  uppdatera.poseInfo = () => ({ pose, arSittande, varNr: arSittande ? seed % 3 : seed % 4, iFokus, reaktionTid });
+  return uppdatera;
 }

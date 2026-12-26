@@ -203,6 +203,28 @@ async function bygg3DRam({ fil, w, h, bildFil = null, spegel = false, klickId = 
     const duk = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), matDuk);
     duk.position.set((cb.min.x + cb.max.x) / 2, (cb.min.y + cb.max.y) / 2, cb.max.z + 0.002);
     klon.add(duk);
+  } else if (spegel) {
+    const ob = new THREE.Box3().setFromObject(klon);
+    const os = ob.getSize(new THREE.Vector3());
+    const x0 = ob.min.x + os.x * 0.08, x1 = ob.max.x - os.x * 0.08;
+    const y0 = ob.min.y + os.y * 0.055, yTop = ob.max.y - os.y * 0.065, yS = ob.min.y + os.y * 0.72;
+    const cx = (x0 + x1) / 2, rx = (x1 - x0) / 2, ry = Math.max(0.01, yTop - yS);
+    const shape = new THREE.Shape();
+    shape.moveTo(x0, y0);
+    shape.lineTo(x1, y0);
+    shape.lineTo(x1, yS);
+    shape.absellipse(cx, yS, rx, ry, 0, Math.PI, false, 0);
+    shape.closePath();
+    const geo = new THREE.ShapeGeometry(shape, 24);
+    const uv = geo.attributes.uv;
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      uv.setXY(i, (pos.getX(i) - x0) / Math.max(0.001, x1 - x0), (pos.getY(i) - y0) / Math.max(0.001, yTop - y0));
+    }
+    uv.needsUpdate = true;
+    const duk = new THREE.Mesh(geo, spegelMaterial());
+    duk.position.z = ob.min.z + os.z * 0.52;
+    klon.add(duk);
   }
   klon.updateMatrixWorld(true);
   const fb = new THREE.Box3().setFromObject(klon);
@@ -651,7 +673,9 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
         }
 
         const arSpegel = sort === 'spegel';
-        const glb = arSpegel || kSpec.ori === 'P' ? 'modeller/fancy_picture_frame_02.glb' : 'modeller/fancy_picture_frame_01.glb';
+        const glb = arSpegel && (profil.tema === 'herrgard' || profil.tema === 'teater')
+          ? 'modeller/ornate_mirror_01.glb'
+          : (arSpegel || kSpec.ori === 'P' ? 'modeller/fancy_picture_frame_02.glb' : 'modeller/fancy_picture_frame_01.glb');
         const anvandGLB = VERKLIG && !korridor && (profil.tema === 'herrgard' || profil.tema === 'teater' || arSpegel || r() < 0.45);
         const fargRam = profil.tema === 'kontor' ? '#3a2618' : profil.tema === 'resa' ? MAHOGNY : '#4a2e18';
 

@@ -756,7 +756,7 @@ Refaktorering utan beteendeförändring för att ta bort duplicerad logik och d�
 - **Service worker:** bumpad till `detektiv-v62` (72 kärnfiler, `detektiv-resurser-v2`).
 - **Verifiering (Playwright, `halsbandet-pa-ekbacka` `saldorr`):** `PointLight` `7 → 7`, shader-program `37 → 37` (+0), GPU-texturer `113 → 113` (+0), första bildrutan vid dörröppning **`6 904 ms → 23,5 ms`**, `haloPos.y = 1,3 m` (öppna-knappen visas nu även `0,4 m` från dörren på mobil), 0 konsol-/HTTP-fel.
 
-## Grafiskt lyft och levande 3D-värld (december 2026) – väntar på beslut
+## Grafiskt lyft och levande 3D-värld (december 2026) – godkänt av Martin (#44)
 
 Lyfter realismen och livskänslan i `VERKLIG` stil med **0 KB extra filnedladdningar**, bibehållen snabb dörröppning och oförändrad `?stil=vanlig`:
 
@@ -771,3 +771,20 @@ Lyfter realismen och livskänslan i `VERKLIG` stil med **0 KB extra filnedladdni
 - **Service worker:** bumpad till `detektiv-v63` (72 kärnfiler, `detektiv-resurser-v2`).
 - **Verifiering (Playwright i verklig stil + 6 manuellt granskade skärmbilder):** dörrbenchmark `halsbandet-pa-ekbacka` `saldorr`: `PointLight` `7 → 7`, shader-program **`40 → 40` (+0)**, GPU-texturer **`115 → 115` (+0)**, första bildruta **`25,0 ms`**; PBR-kartor (`dorrNor: 30`, `traNor: 18`, `jarnNor: 4` i Fall 6 / `7` i Fall 11), `tygNor`, `ogonRough: 0.1`, animerade lågor/gardiner/snöyra/regn/karaktärer, natt-HDRI i Fall 5 och 0 konsol-/HTTP-fel.
 
+## Nya 3D-modeller, mer liv, positionellt ljud, mobilkänsla & karta (december 2026) – väntar på beslut
+
+Samlar tre parallella lyft i PR #45 med bibehållen `?stil=vanlig` (0 `.glb`/GLTFLoader-hämtningar):
+
+- **Spår 1 – 9 nya Poly Haven CC0-modeller + detaljlyft (`modeller/*.glb`, `js/tre/modelltabell.js`, `js/tre/modeller.js`, `js/tre/inredning.js`, `js/tre/foremal/{belysning,smasaker,mobler,gruva}.js`):**
+  - *Nya `.glb`-modeller:* `industrial_wall_sconce`, `binder_notebook` (stängd/öppen), `wine_bottle_bordeaux`, `tea_set_01` (kopp, kanna, tallrik), `steel_frame_shelves_01`, `gothic_cabinet_01`, `vintage_suitcase_02`, `ornate_mirror_01` och `brass_candleholders` (3- och 7-armad), samt återanvändning av `wall_clock.glb` (`vaggur`) och `dining_chair_02.glb` (`stolModern` i fall 4). Källor i `modeller/KALLOR.md`.
+  - *Ny importfri tabell:* `js/tre/modelltabell.js` kopplar standardmodeller i `VERKLIG` stil (med respekt för skyddade ledtrådar som sovrummets bokhylla, kontorets skålhylla och fall 4-salens ljusstake). `modeller.js` fick nodfiltrering (`spec.nod`) och färgtoning (`spec.tona`).
+  - *Uppgraderade procedurella föremål:* solfjäderformade `papper()` med reservoarpenna, 20-segments `LatheGeometry`-`vinglas()`, detaljerad `pulpet()`, dynsydd `sittbank()` med mahognyarmstöd samt `ritbord()` med ritningsrulle och emaljerad grön lampskärm.
+- **Spår 2 – Levande karaktärer, djupare fönster, bloom & positionellt ljud (`js/tre/personmodell.js`, `js/tre/texturer.js`, `js/tre/stamning.js`, `js/ljud.js`, `js/tre/motor3d.js`):**
+  - *Karaktärer:* 4 stående och 3 sittande posvarianter utifrån `seed`, starkare ögonkontakt (`±0.62 rad`) och 25 % bröstkorgsvridning vid fokus/samtal, välkomstnick (`0.65 s`) vid fokus (`sattFokus`) samt dubbelnick + högerarmsgest (`2.6 s`) via `reageraPerson()`.
+  - *Fönster & mobilvänlig bloom:* rikare natt-, snöstorms- och stormnattsvyer med måne, horisontljus, silhuetter och diskret inre glasreflektion; tvålagers `bloomAura`-sprites på lampor/eldstäder/lins som automatiskt döljs efter 3 s under 28 FPS utan shader-omkompilering.
+  - *Positionellt ljud:* nytt `regn`-lager (automatiskt vid `storm` + `stormfonster`/`lanternglas`), `StereoPannerNode` + `posGain` per miljölager, strypt `uppdateraLyssnare()` (~65 ms) samt stereopanorerade dörrljud (`dorr`, `dorr-stang`, `last`).
+- **Spår 3 – Mobilkänsla & interaktiv planritningskarta (`js/tre/kontroller.js`, `js/tre/motor3d.js`, `js/vyer/anteckningsbok.js`, `js/vyer/utredning.js`, `css/stil.css`):**
+  - *Mobilkontroll:* separata touch/mus-deltan, snabbare horisontell touchblick med hastighetsboost och dämpad tröghet (`Math.exp(-15 * dt)`), 6 px deadzone + kurva `1.2` + följande joystickbas, 16 px touch-tap-tolerans och 56 px markörträffradie på mobil.
+  - *Interaktiv karta:* klickbar HUD-rumstitel (`▾`) öppnar *Platser* med skalad SVG-planritning (roteras automatiskt till liggande för höga hus/tåg, tydlig *Här nu*-markering, låsta rum med förklarande toast och *Gå hit*-knappar i rumslistan).
+- **Service worker:** bumpad till `detektiv-v64` (73 kärnfiler inkl. `js/tre/modelltabell.js`, `detektiv-resurser-v2`).
+- **Verifiering (Playwright i verklig stil + 13 granskade skärmbilder + `?stil=vanlig`):** dörrbenchmark `halsbandet-pa-ekbacka` `saldorr`: `PointLight` `7 → 7`, shader-program **`44 → 44` (+0)**, GPU-texturer **`130 → 130` (+0)**, första bildruta **`48,6 ms`** (`26,5 ms` i varm körning); positionellt ljud (`brasa`): `pan` `+0,717` höger / `−0,714` vänster, `gain` `1,449` nära / `0,661` långt bort; Fall 2 karaktärer: 5 riggade figurer (`varNr` `0/1/2/3/1`), `sattFokus` och `reagera` (`reaktionTid: 2,1 s`); mobil (`390×844`): snabb touch-swipe roterade **`195,6°`**, låst rum visar toast utan byte, upplåst rum (`f-dorr`) byter till *Köksgången* med toast, SVG-kartor verifierade i Fall 1, Fall 2 (roterat tåg) och Fall 8 (6-rumsslott); `?stil=vanlig`: `0` `.glb`-förfrågningar; `0` konsol-/HTTP-fel. `test/spela.mjs` (`fall1`, `fall2`, `fall6`, `fall9`) passerade samtliga scenarier utan konsolfel i både `verklig` stil (med `UTAN_BILDER=1`) och `vanlig` stil (inkl. bilder). Under bildgranskningen lades bågformad antik spegelyta in i `ornate_mirror_01.glb` (`js/tre/inredning.js`) och textskalningen i `byggPlanritningSvg()` (`js/vyer/anteckningsbok.js`) finjusterades för Fall 8.

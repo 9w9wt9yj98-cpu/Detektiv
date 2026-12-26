@@ -54,6 +54,37 @@ export function laddaModell(fil) {
 export async function byggModell(spec, prefabBox) {
   const original = await laddaModell(spec.fil);
   const modell = original.clone();
+  if (spec.nod) {
+    const valda = new Set([].concat(spec.nod));
+    const behall = new Set();
+    modell.traverse((o) => {
+      if (!valda.has(o.name)) return;
+      behall.add(o);
+      o.traverse((b) => behall.add(b));
+      for (let p = o.parent; p; p = p.parent) behall.add(p);
+    });
+    const taBort = [];
+    modell.traverse((o) => {
+      if (o !== modell && !behall.has(o)) taBort.push(o);
+    });
+    for (const o of taBort) o.parent?.remove(o);
+  }
+  if (spec.tona) {
+    const ton = new THREE.Color(spec.tona);
+    const klonade = new Map();
+    modell.traverse((o) => {
+      if (!o.isMesh) return;
+      const byta = (m) => {
+        if (klonade.has(m)) return klonade.get(m);
+        if (m.name && /paper|page|label|flame|bulb|glass/i.test(m.name)) return m;
+        const nm = m.clone();
+        nm.color.lerp(ton, 0.45);
+        klonade.set(m, nm);
+        return nm;
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(byta) : byta(o.material);
+    });
+  }
   const [rx = 0, ry = 0, rz = 0] = spec.rot || [];
   modell.rotation.set(rad(rx), rad(ry), rad(rz), 'YXZ');
   const vridd = new THREE.Group(); vridd.add(modell);
@@ -62,8 +93,8 @@ export async function byggModell(spec, prefabBox) {
   const ps = prefabBox.getSize(new THREE.Vector3());
   const passa = spec.passa || 'box', extra = spec.skala ?? 1;
   let s;
-  if (passa === 'box') s = new THREE.Vector3(ps.x / ms.x, ps.y / ms.y, ps.z / ms.z).multiplyScalar(extra);
-  else if (passa === 'golv') { const sx = ps.x / ms.x, sz = ps.z / ms.z; s = new THREE.Vector3(sx, (sx + sz) / 2, sz).multiplyScalar(extra); }
+  if (passa === 'box') s = new THREE.Vector3(ps.x / Math.max(0.001, ms.x), ps.y / Math.max(0.001, ms.y), ps.z / Math.max(0.001, ms.z)).multiplyScalar(extra);
+  else if (passa === 'golv') { const sx = ps.x / Math.max(0.001, ms.x), sz = ps.z / Math.max(0.001, ms.z); s = new THREE.Vector3(sx, (sx + sz) / 2, sz).multiplyScalar(extra); }
   else s = new THREE.Vector3(extra, extra, extra);
   const yttre = new THREE.Group(); yttre.add(vridd);
   vridd.scale.copy(s);
@@ -132,8 +163,9 @@ function lokalBox(del) {
  * till sin egen låda. `arLampa`: föremålet är en ljuskälla, och modellen ska då inte kasta skugga (som
  * prefabens lampdelar). Returnerar false om någon modell inte gick att ladda – då står den delen av prefaben kvar.
  */
-export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klickId = null, aktiv = () => true } = {}) {
-  const spec = def.modell;
+export async function ersattMedModell(g, def, prefabBox, { arLampa = false, klickId = null, aktiv = () => true, spec: specOverride = null } = {}) {
+  const spec = specOverride || def.modell;
+  if (!spec) return false;
   const forbered = (m) => {
     m.traverse((o) => {
       if (!o.isMesh) return;

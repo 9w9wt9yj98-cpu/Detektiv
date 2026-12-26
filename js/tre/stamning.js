@@ -224,7 +224,7 @@ export function byggRumLiv(mal, objPoster, rum, { mobil = false } = {}) {
   const W = rum.bredd || 6, D = rum.djup || 6;
   const blixtar = [];
 
-  const laggGloria = (x, y, z, skala, basOp) => {
+  const laggGloria = (x, y, z, skala, basOp, auraSkala = null, auraOp = null) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({
       map: T.ljusgloria(), transparent: true, opacity: basOp, depthWrite: false, blending: THREE.AdditiveBlending,
     }));
@@ -236,19 +236,32 @@ export function byggRumLiv(mal, objPoster, rum, { mobil = false } = {}) {
     s.userData.basOp = basOp;
     s.raycast = INGEN_TRAFF;
     mal.add(s);
+    if (auraSkala) {
+      const a = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: T.ljusgloria(), color: '#ffcb80', transparent: true, opacity: auraOp ?? 0.11, depthWrite: false, blending: THREE.AdditiveBlending,
+      }));
+      a.position.set(x, y, z);
+      a.scale.setScalar(auraSkala);
+      a.userData.ejSkugga = true;
+      a.userData.bloomAura = true;
+      a.userData.basSkala = auraSkala;
+      a.userData.basOp = auraOp ?? 0.11;
+      a.raycast = INGEN_TRAFF;
+      mal.add(a);
+    }
     return s;
   };
 
   for (const { def, grupp } of objPoster) {
     const [px, py = 0, pz] = def.pos || [0, 0, 0];
 
-    // A. Lampglorior som överlever GLB-utbyte + gatlyktans nedåtriktade ljuskägla
+    // A. Lampglorior + yttre mobilvänlig bloom-aura (överlever GLB-utbyte)
     if (def.typ === 'ljuskrona') {
-      laggGloria(px, py - 0.55, pz, 0.95, 0.22);
+      laggGloria(px, py - 0.55, pz, 0.95, 0.22, 2.25, 0.12);
     } else if (def.typ === 'oljelampa' && def.modell) {
-      laggGloria(px, py + 0.28, pz, 0.26, 0.26);
+      laggGloria(px, py + 0.28, pz, 0.26, 0.26, 0.72, 0.11);
     } else if (def.typ === 'gaslykta') {
-      laggGloria(px, py + 3.08, pz, 0.85, 0.34);
+      laggGloria(px, py + 3.08, pz, 0.85, 0.34, 2.15, 0.15);
       const kon = new THREE.Mesh(
         new THREE.ConeGeometry(1.55, 2.95, mobil ? 14 : 20, 1, true),
         new THREE.MeshBasicMaterial({
@@ -260,9 +273,30 @@ export function byggRumLiv(mal, objPoster, rum, { mobil = false } = {}) {
       kon.userData.ejSkugga = true;
       kon.raycast = INGEN_TRAFF;
       mal.add(kon);
+    } else if (def.typ === 'vagglampa' && def.ljus !== false) {
+      const a = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: T.ljusgloria(), color: '#ffca7a', transparent: true, opacity: 0.10, depthWrite: false, blending: THREE.AdditiveBlending,
+      }));
+      a.position.set(0, 0.06, 0.22);
+      a.scale.setScalar(1.05);
+      a.userData.ejSkugga = true;
+      a.userData.bloomAura = true;
+      a.userData.behall = true;
+      a.raycast = INGEN_TRAFF;
+      grupp.add(a);
+    } else if (def.typ === 'ljusstake' && def.ljus) {
+      laggGloria(px, py + 0.48, pz, 0.36, 0.20, 0.92, 0.10);
+    } else if (def.typ === 'kandelaber' && def.lyser) {
+      laggGloria(px, py + 1.38, pz, 0.52, 0.22, 1.35, 0.12);
+    } else if (def.typ === 'eldstad') {
+      laggGloria(px, py + 0.34, pz, 0.72, 0.16, 1.75, 0.11);
+    } else if (def.typ === 'vedspis' || (def.typ === 'kamin' && def.lyser !== false)) {
+      laggGloria(px, py + 0.42, pz, 0.45, 0.14, 1.15, 0.09);
+    } else if (def.typ === 'lins' && def.ljus !== false) {
+      laggGloria(px, py + 1.32, pz, 1.1, 0.28, 2.75, 0.16);
     }
 
-    // B. Rörligt fönsterväder och fönsterljus på golvet
+    // B. Rörligt fönsterväder, svag inre glasreflektion och fönsterljus på golvet
     if (!FONSTER_TYPER.has(def.typ)) continue;
     const fg = new THREE.Group();
     fg.position.copy(grupp.position);
@@ -319,6 +353,23 @@ export function byggRumLiv(mal, objPoster, rum, { mobil = false } = {}) {
       bp.raycast = INGEN_TRAFF;
       fg.add(bp);
       blixtar.push(blixtMat);
+    }
+
+    // Diskret varm inre fönsterspegling på stängda nattfönster
+    const arNattFonster = def.typ === 'fonster' || def.typ === 'tagfonster' || def.typ === 'stormfonster' || (def.typ === 'dagfonster' && def.natt);
+    if (arNattFonster && !def.oppet && !def.dragen && rum.miljo !== 'ute') {
+      const refl = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw * 0.96, fh * 0.96),
+        new THREE.MeshBasicMaterial({
+          map: T.ljusgloria(), color: '#ffc98a', transparent: true, opacity: 0.065,
+          depthWrite: false, blending: THREE.AdditiveBlending,
+        }),
+      );
+      refl.position.set(0, fcy + fh * 0.08, 0.022);
+      refl.renderOrder = 1;
+      refl.userData.ejSkugga = true;
+      refl.raycast = INGEN_TRAFF;
+      fg.add(refl);
     }
 
     if (!def.dragen && rum.miljo !== 'ute' && def.typ !== 'lanternglas') {

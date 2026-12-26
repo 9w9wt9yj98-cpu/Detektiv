@@ -122,22 +122,46 @@ function karaff() {
 
 function papper(d) {
   const g = new THREE.Group();
-  const n = d.antal || 1;
-  for (let i = 0; i < n; i++) box(g, 0.22, 0.004, 0.3, mat('#ffffff', { map: T.papper() }), i * 0.02, 0.002 + i * 0.004, i * 0.015, 0, i * 0.12, 0);
-  const p = cyl(g, 0.006, 0.006, 0.14, mat('#111'), 0.15, 0.008, 0.05, 6); p.rotation.z = Math.PI / 2; p.rotation.y = 0.8;
+  const n = Math.max(1, d.antal || 1);
+  const pMat = mat('#ffffff', { map: T.papper(), glans: 0.92 });
+  for (let i = 0; i < n; i++) {
+    const vrid = i * 0.14 - (n > 1 ? 0.06 : 0);
+    box(g, 0.215, 0.0035, 0.295, pMat, i * 0.018, 0.002 + i * 0.0038, i * 0.012, 0, vrid, 0);
+  }
+  // Reservoarpenna med mässingsklips, band och stiftspets
+  const penna = new THREE.Group();
+  penna.position.set(0.145, 0.007, 0.04);
+  penna.rotation.y = 0.72;
+  const kropp = cyl(penna, 0.0055, 0.0062, 0.115, mat('#1b191b', { glans: 0.28 }), 0, 0, 0, 10);
+  kropp.rotation.z = Math.PI / 2;
+  const band = cyl(penna, 0.0065, 0.0065, 0.008, massing(), 0.018, 0, 0, 10);
+  band.rotation.z = Math.PI / 2;
+  const spets = cyl(penna, 0.0008, 0.0048, 0.022, massing(), 0.068, 0, 0, 8);
+  spets.rotation.z = -Math.PI / 2;
+  box(penna, 0.042, 0.002, 0.003, massing(), -0.028, 0.0068, 0);
+  g.add(penna);
   return { grupp: g, kollision: false };
 }
 
 function vinglas(d) {
   const g = new THREE.Group();
-  const m = mat('#e8f0f0', { transparent: true, opacity: 0.45 });
+  const m = mat('#eef5f6', { transparent: true, opacity: 0.38, glans: 0.08, metall: 0.06, side: THREE.DoubleSide });
   const inner = new THREE.Group(); g.add(inner);
-  cyl(inner, 0.035, 0.035, 0.005, m, 0, 0.003, 0, 10);
-  cyl(inner, 0.005, 0.005, 0.09, m, 0, 0.05, 0, 6);
-  cyl(inner, 0.04, 0.02, 0.08, m, 0, 0.13, 0, 10);
+  const profil = [
+    [0.0, 0.001], [0.036, 0.001], [0.036, 0.004], [0.011, 0.008],
+    [0.0042, 0.016], [0.0038, 0.086], [0.009, 0.094], [0.028, 0.104],
+    [0.041, 0.122], [0.043, 0.146], [0.038, 0.172], [0.034, 0.186],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const kupa = new THREE.Mesh(new THREE.LatheGeometry(profil, 20), m);
+  kupa.renderOrder = 2;
+  inner.add(kupa);
+  const vinM = mat('#4e0f18', { transparent: true, opacity: 0.78, glans: 0.12 });
   if (d.valt) {
-    inner.rotation.z = Math.PI / 2; inner.position.y = 0.04;
-    cyl(g, 0.09, 0.09, 0.002, mat('#6a1a22', { transparent: true, opacity: 0.6 }), 0.12, 0.002, 0.02, 12);
+    inner.rotation.z = Math.PI / 2; inner.position.y = 0.042;
+    cyl(g, 0.095, 0.095, 0.002, mat('#5c141d', { transparent: true, opacity: 0.65, glans: 0.18 }), 0.12, 0.002, 0.02, 16);
+  } else {
+    const vinProfil = [[0.0, 0.098], [0.026, 0.106], [0.039, 0.124], [0.0395, 0.136], [0.0, 0.136]].map(([r, y]) => new THREE.Vector2(r, y));
+    inner.add(new THREE.Mesh(new THREE.LatheGeometry(vinProfil, 16), vinM));
   }
   if (d.pulver) cyl(g, 0.05, 0.05, 0.002, mat('#f6f3ea', { emissive: '#333' }), d.pulver[0], 0.004, d.pulver[1], 10);
   return { grupp: g, kollision: false };

@@ -8,7 +8,104 @@ import { visaSaLoserDu } from './salosdu.js';
 import { renderaSlutsatser } from './slutsatser.js';
 import { esc, html, modal, medaljong, lampa, lasIkon, fyndIkon, bekrafta, toast, $, $$ } from './gemensamt.js';
 
-export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, onNyttFynd, onVisaLosning, onGuide, banner } = {}) {
+function byggPlanritningSvg(f, r, aktuelltRumId) {
+  const pr = f.planritning;
+  if (!pr?.rum) return '';
+  const rumMap = new Map(rumMoment(f).map((m) => [m.id, m]));
+  const rotPt = (lx, lz, deg) => {
+    const rad = ((deg || 0) * Math.PI) / 180;
+    return [lx * Math.cos(rad) + lz * Math.sin(rad), -lx * Math.sin(rad) + lz * Math.cos(rad)];
+  };
+  const raPoster = [];
+  let rawMinX = Infinity, rawMaxX = -Infinity, rawMinZ = Infinity, rawMaxZ = -Infinity;
+  for (const [id, plac] of Object.entries(pr.rum)) {
+    const m = rumMap.get(id);
+    if (!m) continue;
+    const W = m.payload.rum.bredd || 6, D = m.payload.rum.djup || 6;
+    const [px, , pz] = plac.pos || [0, 0, 0];
+    const deg = plac.rot || 0;
+    const h = [[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]].map(([lx, lz]) => {
+      const [rx, rz] = rotPt(lx, lz, deg);
+      return [px + rx, pz + rz];
+    });
+    for (const [hx, hz] of h) {
+      rawMinX = Math.min(rawMinX, hx); rawMaxX = Math.max(rawMaxX, hx);
+      rawMinZ = Math.min(rawMinZ, hz); rawMaxZ = Math.max(rawMaxZ, hz);
+    }
+    raPoster.push({ id, m, h, pos: plac.pos || [0, 0, 0], rot: deg });
+  }
+  if (!raPoster.length) return '';
+
+  const rotera = (rawMaxZ - rawMinZ) > (rawMaxX - rawMinX) * 1.35;
+  const mapPt = (x, z) => (rotera ? [z, -x] : [x, z]);
+  const boxar = [];
+  const infoMap = new Map();
+  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  for (const { id, m, h, pos, rot } of raPoster) {
+    const mh = h.map(([hx, hz]) => mapPt(hx, hz));
+    const bx0 = Math.min(...mh.map((p) => p[0])), bx1 = Math.max(...mh.map((p) => p[0]));
+    const bz0 = Math.min(...mh.map((p) => p[1])), bz1 = Math.max(...mh.map((p) => p[1]));
+    minX = Math.min(minX, bx0); maxX = Math.max(maxX, bx1);
+    minZ = Math.min(minZ, bz0); maxZ = Math.max(maxZ, bz1);
+    const stat = r.perRum[id] || { namn: m.namn, hittat: 0, total: 0, upplast: true };
+    const item = { id, m, stat, cx: (bx0 + bx1) / 2, cz: (bz0 + bz1) / 2, w: bx1 - bx0, d: bz1 - bz0, x0: bx0, z0: bz0, pos, rot };
+    boxar.push(item);
+    infoMap.set(id, item);
+  }
+  const pad = Math.max(maxX - minX, maxZ - minZ, 4) * 0.08;
+  minX -= pad; maxX += pad; minZ -= pad; maxZ += pad;
+  const vbW = Math.max(4, maxX - minX), vbH = Math.max(4, maxZ - minZ);
+  const skala = Math.max(vbW, vbH) / 14;
+  const dorrPos = (ref) => {
+    const it = infoMap.get(ref.rum);
+    const def = it?.m?.payload?.rum?.objekt?.find((o) => o.id === ref.dorr);
+    if (!it || !def) return it ? [it.cx, it.cz] : null;
+    const [lx, , lz] = def.pos || [0, 0, 0];
+    const [rx, rz] = rotPt(lx, lz, it.rot);
+    return mapPt(it.pos[0] + rx, it.pos[2] + rz);
+  };
+  const koppSvg = (pr.kopplingar || []).map((k) => {
+    const a = dorrPos(k.fran), b = dorrPos(k.till);
+    if (!a || !b) return '';
+    const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    if (k.typ === 'trappa') {
+      return `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" class="pk-trappa"/>
+        <circle cx="${mx.toFixed(2)}" cy="${mz.toFixed(2)}" r="${(0.24 * skala).toFixed(2)}" class="pk-dorr"/>`;
+    }
+    return `<line x1="${a[0].toFixed(2)}" y1="${a[1].toFixed(2)}" x2="${b[0].toFixed(2)}" y2="${b[1].toFixed(2)}" class="pk-passage"/>
+      <circle cx="${mx.toFixed(2)}" cy="${mz.toFixed(2)}" r="${(0.18 * skala).toFixed(2)}" class="pk-dorr"/>`;
+  }).join('');
+  const kort = (s) => (s.length > 14 ? s.slice(0, 13) + '…' : s);
+  const rumSvg = boxar.map(({ id, stat, x0, z0, w, d, cx, cz }) => {
+    const arHar = id === aktuelltRumId;
+    const kvar = Math.max(0, stat.total - stat.hittat);
+    const klass = ['pk-rum', arHar ? 'har' : '', !stat.upplast ? 'last' : kvar === 0 ? 'klar' : 'kvar'].filter(Boolean).join(' ');
+    const sub = !stat.upplast ? 'Låst' : kvar === 0 ? '✓ Klar' : `${kvar} kvar`;
+    const etikett = kort(stat.namn);
+    const fsBredd = (w * 0.86) / Math.max(4, etikett.length * 0.56);
+    const fsNamn = Math.max(0.24 * skala, Math.min(fsBredd, d * 0.28, 0.72 * skala));
+    const fsStat = fsNamn * 0.78;
+    const namnY = cz + (arHar ? fsNamn * 0.08 : -fsNamn * 0.30);
+    const statY = namnY + fsNamn * 1.15;
+    const prickR = Math.min(0.20 * skala, Math.max(0.10 * skala, d * 0.08));
+    const prickY = Math.max(z0 + prickR * 1.65, namnY - fsNamn * 1.05);
+    return `<g class="${klass}" role="button" tabindex="0" data-karta-rum="${esc(id)}" aria-label="${esc(stat.namn)} (${esc(sub)})">
+      <rect x="${x0.toFixed(2)}" y="${z0.toFixed(2)}" width="${w.toFixed(2)}" height="${d.toFixed(2)}" rx="${(0.22 * skala).toFixed(2)}"/>
+      ${arHar ? `<circle cx="${cx.toFixed(2)}" cy="${prickY.toFixed(2)}" r="${prickR.toFixed(2)}" class="pk-har-prick"/>` : ''}
+      <text x="${cx.toFixed(2)}" y="${namnY.toFixed(2)}" class="pk-namn" style="font-size:${fsNamn.toFixed(3)}px">${esc(etikett)}</text>
+      <text x="${cx.toFixed(2)}" y="${statY.toFixed(2)}" class="pk-status" style="font-size:${fsStat.toFixed(3)}px">${esc(sub)}</text>
+    </g>`;
+  }).join('');
+  return `<div class="platskarta">
+    <p class="pk-rubrik">Karta – tryck på ett rum för att gå dit</p>
+    <svg viewBox="${minX.toFixed(2)} ${minZ.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}" class="pk-svg" style="--pk-s:${skala.toFixed(3)}" role="img" aria-label="Planritning över rummen">
+      ${koppSvg}
+      ${rumSvg}
+    </svg>
+  </div>`;
+}
+
+export function oppnaAnteckningsbok(f, st, { flik = 'fynd', aktuelltRumId = null, onBytRum, onAnklaga, onStang, onNyttFynd, onVisaLosning, onGuide, banner } = {}) {
   const fynd = fyndMap(f);
   const mek = bokMoment(f);
   st.kopplingar ||= {};
@@ -62,6 +159,18 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
     }
   }
 
+  const valjRum = (rumId) => {
+    const m = rumMoment(f).find((x) => x.id === rumId);
+    if (!m) return;
+    if (!arUpplast(m, st)) { toast(m.last_text || 'Rummet är låst ännu.'); return; }
+    if (rumId === aktuelltRumId) { stang(); return; }
+    if (stangd) return;
+    stangd = true;
+    el.remove();
+    spara();
+    onBytRum?.(m);
+  };
+
   function visa(id) {
     aktiv = id;
     const mekAktuell = id.startsWith('mek:') ? f.moment.find((x) => x.id === id.slice(4)) : null;
@@ -86,13 +195,19 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
       renderaSlutsatser(sida, f, st, { geFynd, onAndrat: () => { spara(); prickar(); } });
     } else if (id === 'platser') {
       const steg = nastaSteg(f, st);
+      const karta = byggPlanritningSvg(f, r, aktuelltRumId);
       sida.innerHTML = `<div class="platser">
         <p class="mal-rad"><span>Uppdrag</span>${esc(f.intro.uppdrag)}</p>
         ${steg ? `<p class="nasta-steg">➜ ${esc(steg)}</p>` : ''}
+        ${karta}
         <ul class="platslista">${rumMoment(f).map((m) => {
           const x = r.perRum[m.id];
+          const arHar = m.id === aktuelltRumId;
           const status = !x.upplast ? `<span class="pstatus last">${lasIkon(13)} Låst</span>` : x.hittat >= x.total ? `<span class="pstatus klar">✓ Allt hittat</span>` : `<span class="pstatus kvar">${x.total - x.hittat} kvar</span>`;
-          return `<li class="${x.upplast ? '' : 'last'}"><div><strong>${esc(m.namn)}</strong>${!x.upplast ? `<small>${esc(m.last_text || 'Hitta mer för att komma hit.')}</small>` : `<small>${x.hittat} av ${x.total} fynd</small>`}</div>${status}</li>`;
+          const knapp = onBytRum && x.upplast
+            ? (arHar ? '<span class="pstatus har-nu">Här nu</span>' : `<button class="knapp liten sekundar pk-ga" data-ga-rum="${esc(m.id)}">Gå hit</button>`)
+            : '';
+          return `<li class="${x.upplast ? '' : 'last'}${arHar ? ' aktiv' : ''}"><div><strong>${esc(m.namn)}</strong>${!x.upplast ? `<small>${esc(m.last_text || 'Hitta mer för att komma hit.')}</small>` : `<small>${x.hittat} av ${x.total} fynd</small>`}</div><div class="pstatus-rad">${status}${knapp}</div></li>`;
         }).join('')}</ul>
         ${mek.length ? `<ul class="platslista">${mek.map((m) => {
           const upp = arUpplast(m, st), klar = MEKANIKER[m.mekanik].klar?.(m, st);
@@ -102,6 +217,12 @@ export function oppnaAnteckningsbok(f, st, { flik = 'fynd', onAnklaga, onStang, 
         ${onGuide ? '<button class="lank" data-guide>Visa guiden för styrning igen</button>' : ''}
       </div>`;
       $$('[data-ga]', sida).forEach((b) => b.onclick = () => visa(b.dataset.ga));
+      $$('[data-ga-rum]', sida).forEach((b) => b.onclick = () => valjRum(b.dataset.gaRum));
+      $$('[data-karta-rum]', sida).forEach((g) => {
+        const rid = g.dataset.kartaRum;
+        g.onclick = () => valjRum(rid);
+        g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); valjRum(rid); } };
+      });
       const g = $('[data-guide]', sida); if (g) g.onclick = () => { el.remove(); spara(); onGuide(); };
     } else if (id.startsWith('mek:')) {
       const m = f.moment.find((x) => x.id === id.slice(4));

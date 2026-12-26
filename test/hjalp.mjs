@@ -26,19 +26,28 @@ export async function nySida(browser, mobil, namn, { guideKlar = true } = {}) {
   return p;
 }
 export async function bild(p, namn, fullPage = false) {
+  if (process.env.UTAN_BILDER) return;
   const varKor = await p.evaluate(() => {
     const m = window.__detektiv?.motor;
-    if (!m || !m.kor) return false;
-    m.pausa();
-    m.renderer.domElement.style.transition = 'none';
-    m.renderer.domElement.style.opacity = '1';
-    m._dold = false;
-    m.renderer.render(m.scen, m.kamera);
-    m.renderer.getContext()?.finish?.();
-    return true;
+    if (!m) return false;
+    const k = !!m.kor;
+    if (k) m.pausa();
+    return k;
   }).catch(() => false);
+  if (varKor) await vanta(60);
+  await p.evaluate(() => {
+    const m = window.__detektiv?.motor;
+    if (!m) return;
+    if (m.scen && m.kamera) {
+      m.renderer.domElement.style.transition = 'none';
+      m.renderer.domElement.style.opacity = '1';
+      m._dold = false;
+      m.renderer.render(m.scen, m.kamera);
+    }
+    m.renderer.getContext()?.finish?.();
+  }).catch(() => {});
   try {
-    await p.screenshot({ path: `shots/${namn}.png`, fullPage });
+    await p.screenshot({ path: `shots/${namn}.png`, fullPage, animations: 'disabled' });
   } finally {
     if (varKor) await p.evaluate(() => window.__detektiv?.motor?.starta()).catch(() => {});
   }

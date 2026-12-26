@@ -213,13 +213,25 @@ function hylla(d) {
 
 function pulpet() {
   const g = new THREE.Group();
-  const m = mat(TRA);
-  box(g, 0.7, 1.0, 0.5, m, 0, 0.5, 0);
+  const m = mat(TRA), mork = mat(MORKTRA), mM = massing();
+  // Sockel, sidostycken, frontpanel med spegelram och fotlist
+  box(g, 0.74, 0.08, 0.54, mork, 0, 0.04, 0);
+  for (const sx of [-1, 1]) box(g, 0.045, 0.94, 0.48, m, sx * 0.32, 0.54, 0);
+  box(g, 0.60, 0.90, 0.03, m, 0, 0.53, -0.225);
+  box(g, 0.60, 0.84, 0.03, m, 0, 0.50, 0.225);
+  box(g, 0.46, 0.58, 0.012, mork, 0, 0.52, 0.242);
+  box(g, 0.38, 0.50, 0.014, m, 0, 0.52, 0.246);
+  // Profilerad skrivskiva med stopplist och mässingshörn
   const top = new THREE.Group(); top.position.set(0, 1.05, 0); top.rotation.x = 0.25; g.add(top);
-  box(top, 0.8, 0.05, 0.6, m, 0, 0, 0);
-  box(top, 0.32, 0.02, 0.42, mat('#ffffff', { map: T.papper() }), -0.17, 0.035, 0, 0, 0, 0.06);
-  box(top, 0.32, 0.02, 0.42, mat('#ffffff', { map: T.papper() }), 0.17, 0.035, 0, 0, 0, -0.06);
-  cyl(g, 0.04, 0.045, 0.07, mat('#1a1a22'), -0.3, 1.16, -0.2, 8);
+  box(top, 0.82, 0.045, 0.62, m, 0, 0, 0);
+  box(top, 0.84, 0.025, 0.03, mork, 0, 0.03, 0.295);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(top, 0.045, 0.05, 0.045, mM, sx * 0.39, 0, sz * 0.29);
+  box(top, 0.32, 0.018, 0.42, mat('#ffffff', { map: T.papper() }), -0.17, 0.032, 0, 0, 0, 0.05);
+  box(top, 0.32, 0.018, 0.42, mat('#ffffff', { map: T.papper() }), 0.17, 0.032, 0, 0, 0, -0.05);
+  // Detaljerat glasbläckhorn med mässingskrage och lock
+  cyl(g, 0.034, 0.038, 0.048, mat('#1b2a3c', { transparent: true, opacity: 0.82, glans: 0.12 }), -0.29, 1.155, -0.19, 12);
+  cyl(g, 0.022, 0.024, 0.018, mM, -0.29, 1.186, -0.19, 10);
+  sph(g, 0.014, mM, -0.29, 1.20, -0.19, 8);
   return { grupp: g };
 }
 
@@ -261,11 +273,39 @@ function koj(d) {
 function sittbank(d) {
   const g = new THREE.Group();
   const w = d.bredd || 1.0;
-  const tyg = mat(d.tyg || '#3d4a36'), tra = mat(MAHOGNY);
-  box(g, w, 0.42, 0.5, tra, 0, 0.21, 0);
-  box(g, w - 0.04, 0.1, 0.46, tyg, 0, 0.47, 0.01);
-  box(g, w, 0.7, 0.1, tra, 0, 0.8, -0.22);
-  box(g, w - 0.06, 0.55, 0.06, tyg, 0, 0.8, -0.16);
+  const farg = d.tyg || '#3d4a36';
+  const tyg = mat('#ffffff', { map: T.tyg(farg), glans: 0.94 });
+  const somm = mat('#' + new THREE.Color(farg).multiplyScalar(0.68).getHexString(), { glans: 0.96 });
+  const tra = mat(MAHOGNY, { glans: 0.48 }), mM = massing();
+  // Trästomme och indragen sockel
+  box(g, w, 0.36, 0.48, tra, 0, 0.21, -0.01);
+  box(g, w - 0.06, 0.06, 0.42, mat(MORKTRA), 0, 0.03, -0.01);
+  // Rundad sittdyna med mjuka framkanter
+  box(g, w - 0.04, 0.095, 0.43, tyg, 0, 0.46, 0.015);
+  const kant = cyl(g, 0.048, 0.048, w - 0.04, tyg, 0, 0.46, 0.225, 12);
+  kant.rotation.z = Math.PI / 2;
+  // Ryggstöd med pikerade vertikala segment
+  box(g, w, 0.72, 0.09, tra, 0, 0.80, -0.22);
+  const seg = Math.max(3, Math.round(w / 0.22));
+  const sw = (w - 0.08) / seg;
+  for (let i = 0; i < seg; i++) {
+    const sx = -w / 2 + 0.04 + (i + 0.5) * sw;
+    const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.48, 4, 10), tyg);
+    p.scale.set((sw * 0.48) / 0.032, 1, 0.95);
+    p.position.set(sx, 0.80, -0.155);
+    g.add(p);
+    if (i < seg - 1) box(g, 0.008, 0.52, 0.018, somm, sx + sw / 2, 0.80, -0.132);
+  }
+  // Sidokarmar i mahogny och mässingsstång längs ryggens överkant
+  for (const s of [-1, 1]) {
+    box(g, 0.045, 0.62, 0.48, tra, s * (w / 2 - 0.022), 0.31, 0.0);
+    const arm = box(g, 0.055, 0.038, 0.46, tra, s * (w / 2 - 0.022), 0.62, 0.01);
+    arm.rotation.x = 0.02;
+    cyl(g, 0.012, 0.012, 0.08, mM, s * (w / 2 - 0.06), 1.18, -0.22, 8);
+  }
+  const stang = cyl(g, 0.011, 0.011, w - 0.12, mM, 0, 1.22, -0.22, 10);
+  stang.rotation.z = Math.PI / 2;
+  for (const s of [-1, 1]) sph(g, 0.018, mM, s * (w / 2 - 0.06), 1.22, -0.22, 8);
   return { grupp: g };
 }
 
