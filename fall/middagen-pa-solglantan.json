@@ -822,11 +822,11 @@
       },
       {
         "id": "reste",
-        "text": "Någon reste sig och gick fram till glaset"
+        "text": "Någon reste sig från sin stol och gick fram till glaset"
       },
       {
         "id": "flaskan",
-        "text": "Giftet fanns redan i vinflaskan"
+        "text": "Giftet hälldes i vinflaskan redan före middagen i köket"
       }
     ],
     "hur_kravs": false,
@@ -946,15 +946,15 @@
       "fraga": "Vem kunde komma åt överstens glas?",
       "alternativ": [
         {
-          "text": "Vem som helst vid bordet.",
+          "text": "Vem som helst som satt vid middagsbordet den kvällen.",
           "svar": "Ingen reste sig under förrätten, och glaset stod på överstens vänstra sida."
         },
         {
-          "text": "Den som satt på plats 1, överstens högra sida.",
+          "text": "Den som satt på plats 1, vid överstens högra sida.",
           "svar": "Glaset och pulverspillet låg till vänster om översten – inte till höger."
         },
         {
-          "text": "Bara den som satt på plats 4, direkt till överstens vänster.",
+          "text": "Bara den som satt på plats 4, till överstens vänster.",
           "ratt": true
         }
       ],
@@ -997,11 +997,11 @@
       "fraga": "Läkaren hade digitalis i väskan. Gör det läkaren skyldig?",
       "alternativ": [
         {
-          "text": "Ja – läkaren hade både kunskapen och giftet.",
+          "text": "Ja – läkaren hade både kunskapen och giftet i sin väska.",
           "svar": "Kunskap och medel räcker inte. Kunde läkaren nå glaset från sin plats?"
         },
         {
-          "text": "Nej – läkaren satt på plats 2 och kunde inte nå glaset utan att resa sig.",
+          "text": "Nej – läkaren satt på plats 2 och nådde inte glaset.",
           "ratt": true
         }
       ],

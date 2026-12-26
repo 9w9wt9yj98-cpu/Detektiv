@@ -57,7 +57,7 @@ export function arEgennamn(fall, namn) {
 }
 /** Hur ett rum skrivs i löptext: ”på scenen”, ”i sovrummet” (fältet text_i), och utan preposition: ”scenen”. */
 export function rumI(m) { return m?.text_i || `i ${m?.namn ?? ''}`; }
-export function rumTill(m) { return rumI(m).replace(/^(i|på) /, ''); }
+export function rumTill(m) { return rumI(m).replace(/^(i|på|vid) /, ''); }
 /** Var varje fynd/material kan hittas i 3D-rummen: id -> [{ rum, rumNamn, objekt, objektNamn }]. */
 export function kallor(fall) {
   if (fall._kallor) return fall._kallor;

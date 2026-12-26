@@ -108,7 +108,7 @@ kontoret = {"id": "kontoret", "namn": "Gunnars kontor", "mekanik": "scen", "last
         "Överst ligger ett brev från försäkringsbolaget, daterat i mars: ”Vi bekräftar att försäkringsvärdet för silverskål, 1760-tal, höjts från 180 000 kr till 650 000 kr.” Bakom brevet: försäkringsfotot av skålen från 2019.", "f-forsakring", ["bild-f"])),
     obj("hylla", "bokhylla", [1.79, 0, 0.2], rot=-90, storlek=[1.2, 2.0]),
     obj("kopian", "skal", [1.66, 1.915, 0.2], rot=90, interaktiv=ia("Silverskålen på bokhyllan",
-        "Högst upp på bokhyllan, ovanför ögonhöjd, står en silverskål med två handtag. Kanten är slät och handtagen är släta – ingen buckla, inget S.", "f-kopian-hittad")),
+        "Längst in bakom en pärm högst upp på bokhyllan, ovanför ögonhöjd, skymtar en blank silverskål med släta handtag – helt slät längs kanten.", "f-kopian-hittad")),
     obj("bok", "anteckningsbok", [-0.3, 0.75, -1.1], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
     obj("dorr", "dorr", [-1.79, 0, 0.6], rot=90, farg="#6a5a40", gar_till="salen", interaktiv=ia("Till salen", "Tillbaka ut i salen.")),
   ]}}}
@@ -173,9 +173,9 @@ fall["slutsatser"] = [
     {"text": "En kopia.", "svar": "Bucklan och S:et stämmer med försäkringsfotot från 2019."}],
    "slutsats": "Kl. 09.10 i dag fanns den äkta brudskålen på gården."},
   {"id": "s-kopia", "kraver": ["f-kopia"], "efter": ["s-akta"], "fraga": "Skålen på eftermiddagens bilder saknar bucklan och S:et. Vad betyder det?", "alternativ": [
-    {"text": "Någon har lagat bucklan under festen.", "svar": "Bucklan saknas redan på bilden kl. 15.16, när gästerna klev in – och ett ingraverat S går inte att laga bort."},
-    {"text": "Det är en kopia. Den äkta skålen byttes ut mellan 09.10 och 15.16.", "ratt": True},
-    {"text": "Bilderna är för dåliga för att säga något.", "svar": "Handtagen syns tydligt på alla bilder – släta."}],
+    {"text": "Någon lagade bucklan under festen medan ingen såg.", "svar": "Bucklan saknas redan på bilden kl. 15.16, när gästerna klev in – och ett ingraverat S går inte att laga bort."},
+    {"text": "Bilderna är för suddiga för att avgöra saken säkert.", "svar": "Handtagen syns tydligt på alla bilder – släta."},
+    {"text": "En kopia – den äkta byttes ut mellan 09.10 och 15.16.", "ratt": True}],
    "slutsats": "Skålen gästerna såg var en kopia. Den äkta försvann mellan 09.10 och 15.16 – innan festen ens börjat."},
   {"id": "s-vem", "kraver": ["f-buss", "f-parkering", "f-lena-resa", "f-lena-ankomst", "f-gunnar-ensam"], "efter": ["s-kopia"], "fraga": "Vem var på gården mellan 09.10 och bussens ankomst 15.14?", "alternativ": [
     {"text": "Gästerna.", "svar": "Alla gästerna kom med bussen kl. 15.14, och då var bytet redan gjort."},
@@ -183,16 +183,16 @@ fall["slutsatser"] = [
     {"text": "Bara Gunnar.", "ratt": True}],
    "slutsats": "Under hela tiden då skålen kan ha bytts ut fanns bara en person på gården: Gunnar själv."},
   {"id": "s-logn", "kraver": ["f-gunnar-anmalan", "f-kopia"], "efter": ["s-kopia"], "fraga": "Gunnar säger att han såg skålen ”med sin gamla buckla” kl. 16.30. Stämmer det?", "alternativ": [
-    {"text": "Ja – han känner väl sin egen skål.", "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."},
-    {"text": "Nej. Kl. 16.30 stod kopian där, utan buckla. Han beskriver skålen han vet att den ska vara.", "ratt": True}],
+    {"text": "Nej – kl. 16.30 stod kopian utan buckla på skänken.", "ratt": True},
+    {"text": "Ja – han känner sin egen skål bäst av alla på gården.", "svar": "Det var just det han gjorde. Men kl. 16.30 stod kopian där – utan buckla."}],
    "slutsats": "Gunnar ljuger om bucklan. Han visste inte att bilderna skulle avslöja bytet."},
   {"id": "s-stold", "kraver": ["f-borta"], "efter": ["s-kopia"], "fraga": "Kopian försvann mellan 17.05 och 17.20. Stals brudskålen då?", "alternativ": [
-    {"text": "Ja – den togs från skänken under festen.", "svar": "Det som togs från skänken var bara kopian. Den äkta skålen var borta långt innan festen började."},
-    {"text": "Nej. Den ”stölden” var iscensatt – den äkta skålen var redan borta.", "ratt": True}],
+    {"text": "Ja – den togs från skänken medan gästerna var där.", "svar": "Det som togs från skänken var bara kopian. Den äkta skålen var borta långt innan festen började."},
+    {"text": "Nej – den äkta skålen var redan borta före festen.", "ratt": True}],
    "slutsats": "Stölden under festen var ett skådespel med en kopia, inför tjugofem vittnen."},
   {"id": "s-motiv", "kraver": ["f-forsakring"], "efter": ["s-vem"], "fraga": "Varför skulle någon ”stjäla” sin egen skål?", "alternativ": [
-    {"text": "För att sälja den till Mikael.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."},
-    {"text": "För försäkringspengarna: värdet höjdes nyss från 180 000 till 650 000 kr.", "ratt": True}],
+    {"text": "För försäkringen – värdet höjdes nyss till 650 000 kr.", "ratt": True},
+    {"text": "För att sälja skålen i smyg till Mikael under festen.", "svar": "Mikaels väska innehöll bara kakfatet. Titta i Gunnars papper."}],
    "slutsats": "Motivet: försäkringen. Gunnar skulle få 650 000 kr för en skål han fortfarande hade kvar."}
 ]
 
@@ -205,9 +205,9 @@ fall["losning"] = {"skyldig": "gunnar", "hur": "byte", "hur_text": "Gunnar bytte
     "olle": "Olle kom med bussen 15.14. Skålen stod kvar när han gick från skänken – och det var bara kopian."}}
 fall["anklagelse"] = {"hur_fraga": "Hur försvann den äkta skålen?", "hur_alternativ": [
     {"id": "fest", "text": "Någon tog den från skänken mellan 17.05 och 17.20"},
-    {"id": "vaska", "text": "Den bars ut i en väska under festen"},
-    {"id": "byte", "text": "Den byttes ut mot en kopia under dagen, innan gästerna kom"},
-    {"id": "fonster", "text": "Någon lyfte ut den genom fönstret under kaffet"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "vaska", "text": "Den bars ut i en väska när en av gästerna gick hem"},
+    {"id": "byte", "text": "Den byttes ut mot en kopia innan gästerna kom fram"},
+    {"id": "fonster", "text": "Någon lyfte ut den genom fönstret under kaffepausen"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["bild-a", "bild-f", "bild-b"], "text": "Börja med själva skålen. Jämför morgonens Instagrambild med försäkringsfotot och sedan med gästernas bilder från eftermiddagen – är det verkligen samma skål?"},
   {"niva": 2, "kostnad": 25, "kraver": ["f-akta", "f-kopia", "f-buss"], "text": "Om skålen på festen inte är samma skål som i morse: mellan vilka klockslag byttes den, och vem fanns på gården då? Ta reda på när bussen och Lenas bil kom fram."},

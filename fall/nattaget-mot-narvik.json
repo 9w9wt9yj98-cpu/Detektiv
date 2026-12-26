@@ -236,7 +236,7 @@
               "rot": 90,
               "interaktiv": {
                 "namn": "Mellandörren till kupé 2",
-                "text": "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.",
+                "text": "En smal dörr in till kupé 2. Den har en regel på var sida. Regeln här, på kupé 3:s sida, är ifrånskjuten – öppen. Berg litade på kedjan mot korridoren och tycks inte ha brytt sig om vem som sov intill. Du känner på dörren: den sitter fast. Den är reglad från kupé 2:s sida.",
                 "ger_fynd": "f-mellandorr"
               }
             },
@@ -1236,6 +1236,10 @@
               [
                 "u-sun-kort",
                 "u-lind-perrong"
+              ],
+              [
+                "u-sun-kort",
+                "u-ols"
               ]
             ],
             "ger_fynd": "f-sundin-patiens",
@@ -1433,16 +1437,16 @@
       "fraga": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15, fönstret är fastfruset och mot kupé 1 finns ingen dörr. Vad betyder det för den som gick genom mellandörren?",
       "alternativ": [
         {
-          "text": "Den kunde gå vidare ut i korridoren.",
+          "text": "Den kunde gå vidare ut i sovvagnskorridoren obemärkt.",
           "svar": "Inte utan att haka av kedjan på kupé 2 – och den satt på inifrån ända till morgonen."
         },
         {
-          "text": "Den måste ha stannat i kupé 2 – och där fanns bara fru Ahl.",
-          "ratt": true
+          "text": "Det spelar ingen roll – båda kedjorna kan vara falska.",
+          "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."
         },
         {
-          "text": "Det spelar ingen roll.",
-          "svar": "Jo. Två kedjor inifrån stänger alla vägar utom en."
+          "text": "Den måste ha stannat i kupé 2, där bara fru Ahl fanns.",
+          "ratt": true
         }
       ],
       "slutsats": "Den som gick genom mellandörren stannade i kupé 2. Där fanns bara fru Ahl."
@@ -1460,12 +1464,12 @@
       "fraga": "Fru Ahl säger att hon sov hela natten. Stämmer det?",
       "alternativ": [
         {
-          "text": "Ja – ingen har sett henne vaken.",
-          "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."
+          "text": "Nej – hon minns lyktan i Boden, precis före dunsen.",
+          "ratt": true
         },
         {
-          "text": "Nej – hon minns lyktan i Boden, så hon var vaken under stoppet, som slutade med dunsen kl. 01.25.",
-          "ratt": true
+          "text": "Ja – ingen annan har sett henne vaken under resan.",
+          "svar": "Lyssna på vad hon själv berättar om stoppet i Boden."
         }
       ],
       "slutsats": "Fru Ahl ljuger om sömnen. Hon var vaken under stoppet i Boden, som slutade med dunsen kl. 01.25 – mitt i läkarens tidsfönster."
@@ -1481,7 +1485,7 @@
       "fraga": "Sundin hade en skuld till Berg. Kan han vara gärningsmannen?",
       "alternativ": [
         {
-          "text": "Ja – han hade motiv och ljög om att han knappt kände Berg.",
+          "text": "Ja – han hade motiv och ljög om att han kände Berg.",
           "svar": "Ett motiv är inget bevis. Var befann han sig?"
         },
         {
@@ -1503,12 +1507,12 @@
       "fraga": "Konduktören har huvudnyckel till alla kupéer. Kan han ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – med huvudnyckeln kommer man in var som helst.",
-          "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."
+          "text": "Nej – nyckeln hjälper inte mot en kedja hakad inifrån.",
+          "ratt": true
         },
         {
-          "text": "Nej – nyckeln hjälper inte mot kedjan, och han var på perrongen när dunsen hördes.",
-          "ratt": true
+          "text": "Ja – med huvudnyckeln kommer man in i varje kupé.",
+          "svar": "En nyckel öppnar låset – men inte en säkerhetskedja som är hakad inifrån."
         }
       ],
       "slutsats": "Lind kan uteslutas: huvudnyckeln rår inte på kedjorna, och han var ute i Boden."
@@ -1567,19 +1571,19 @@
     "hur_alternativ": [
       {
         "id": "korridor",
-        "text": "Genom korridordörren, med huvudnyckeln"
+        "text": "Genom korridordörren, upplåst med huvudnyckeln"
       },
       {
         "id": "fonster",
-        "text": "Genom fönstret, under stoppet i Boden"
+        "text": "Genom fönstret utifrån, under stoppet i Boden"
       },
       {
         "id": "mellandorr",
-        "text": "Genom mellandörren från kupé 2, när tåget lämnade Boden"
+        "text": "Genom mellandörren från kupé 2, vid avgången"
       },
       {
         "id": "olycka",
-        "text": "Ingen – Berg föll och slog sig"
+        "text": "Ingen gjorde det – Berg föll och slog sig själv"
       }
     ],
     "hur_kravs": false,

@@ -806,3 +806,28 @@ Nytt mordfall i **Kapitel III – Kriminalassistent** (Uppsala astronomiska obse
 - **Service worker:** bumpad till `detektiv-v65` (75 kärnfiler inkl. `js/tre/foremal/observatorium.js` och `fall/klockan-i-observatoriet.json`, `detektiv-resurser-v2`).
 - **Verifiering:** `node verktyg/validera_fall.mjs` (12/12 giltiga, `kan ha varit på platsen: nystrom`, 32 fynd, 28 material, 7 slutsatser), `node test/framkomlighet.mjs` (12/12 ✓), `node verktyg/release.mjs --kontrollera` (`detektiv-v65` ✓), nytt Playwright-scenario `test/scenarier/fall12.mjs` i både `STIL=vanlig` och `verklig` stil utan konsol-/HTTP-fel, samt visuell granskning av skärmbilder för meny, alla fyra rum, mobilkarta och båda bokflikarna.
 
+### Blindtest och finslipning av samtliga tolv fall (december 2026)
+
+Efter att en live-blindtestare spelade igenom *Klockan i observatoriet* i webbläsaren och fyra oberoende blindtestare granskade fall 1–12 utan tillgång till facit (samtliga 12/12 löstes korrekt på första försöket) åtgärdades alla verifierade motor-, UI-, CSS-, fokus- och fallförbättringar i samma PR:
+
+- **Motor, UI, CSS och 3D-fokus:**
+  - `js/motor/fall.js`: `rumTill()` tar nu även bort inledande `vid ` (rättar *”Gå till vid portvaktsstugan”*).
+  - `css/stil.css`: `.stil-logg` använder `linear-gradient` i `background` i stället för `inset`-skugga och `.st-blacke` tog bort `skewX(-6deg)`, så att loggboken får en enda ren röd marginal utan upprepade ränder inuti knappar.
+  - `js/vyer/gemensamt.js`, `js/vyer/slutsatser.js`, `js/vyer/anklagelse.js`: ny deterministisk `blanda(lista, nyckel)` (FNV-1a + Fisher-Yates) blandar svarsalternativ i slutsatser och anklagelsens *hur*-fråga stabilt per fråga/fall med bevarade originalindex.
+  - `js/tre/motor3d.js` och `js/tre/foremal/observatorium.js`: `raknaFokus()` breddar nedåtkonen nära golvet (`minY = -0.78` vid `d < 2.3 m`) och prioriterar oundersökta fynd/personer före anteckningsbok (`0.22`) och redan undersökta dörrar (`0.16`)/föremål (`0.36`); `motvikt()` lyfte `haloPos.y` från `0.34` till `0.72`.
+  - `js/vyer/utredning.js`: `fortsatt()` suddar `document.activeElement` när sista modalen stängs så att `W/A/S/D` fortsätter fungera direkt.
+- **Fall 12 (`verktyg/fall/observatoriet.py`):** motiv för Nyströms portstugebesök i Bloms dialog, förtydligad instruktion i *Dokumenten*, `f-portlogg` tillagd i `fynd_valbara`, extra giltiga motsägelsepar (`i-kronograf↔f-motvikt`, `ny-moln↔f-kronograf-stopp`, `ny-penna↔kr-stopp/av-penna/f-astrom-vader` samt extra `m-nystrom-port` i dokumentfliken), förtydligat stjärntidsutdrag i `dok-kronograf` och `(jfr plåt 47)` i `j-soderberg`, rättad tid `22.08 → 22.06` i `s-ekstrom`, utjämnade svarslängder och rikare `losning.hur_text`.
+- **Fall 1–11 (generatorer + direkt-JSON för fall 1 och 3):**
+  - *Fall 1:* `19.55–20.00` och kokerskans siktlinje i vittnesmålet/`f-servering`, diskret spelskuldsantydan för Holm, tydligare `s-borta`-fråga.
+  - *Fall 2:* förklarande rad på `mellandorr`, nytt `m-kortspel`-par (`u-sun-kort↔u-ols`), borttagen obekräftad perrongfras i `s-lind`.
+  - *Fall 3–4:* balanserade svarsalternativ (fall 3 & 4) och mjukare förhandsbeskrivning av silverskålen i Gunnars kontor (fall 4).
+  - *Fall 5:* förtydligat klockfall på vägen ut i `vaggur`, korrigerad matte i `s-rapp` (`9 min extra gång plus 11 där`), bruten `BBBBBB`-serie (`ACABAB`).
+  - *Fall 6:* synkroniserade rumsur (`koket` `06.55`, `stationen` `07.00`), mjukare `d-penna`-formulering, extra giltiga par i `m-penna`, `m-visslade` och `m-lanat`.
+  - *Fall 7:* rättad 40 kg-fysik (*löste upp låsslaget och lät linan löpa av*), extra `m-wall`-par (`f-spar`, `f-exemplaret`).
+  - *Fall 8:* rensad `ekwall`-beskrivning, tydliggjord Ystad-klocka hos Norén, tändsticksmotiv i Holgerssons utsaga, `k-ingeborg-bal` `till="22.56"` (tar bort röd lucka `22.58→23.00`), förtydligad `23.14`-polka i `s-axel`.
+  - *Fall 9:* rättad kronologi i Sunes förhör 1968 (`s-bom` före `s-last`, *”Fem i tio…”*), extra par i `m-skidor`/`m-vanner`, omskriven `s-ovriga` A och bruten `BBBBBBB`-serie (`ABACABA`).
+  - *Fall 10:* förtydligade `s-blacket` och `s-rut`, bror-motivet även i `losning.hur_text`.
+  - *Fall 11:* naturlig snöbländningsförklaring i Majs dialog (`11.40`), stängd `16.15–16.30`-lucka i Brandels dialog, Storms `10.30`-observation i `s-gruvan`.
+  - *Samtliga fall:* utjämnade svarslängder och varierade positioner i `slutsatser` och `anklagelse.hur_alternativ` (utöver `blanda()` i motorn); `ankl-langst` minskades från `12/12` till `4/12` (enbart med 1–3 teckens marginal).
+- **Service worker:** bumpad till `detektiv-v66`.
+- **Verifiering:** `node --check` på samtliga ändrade JS-filer, `node verktyg/validera_fall.mjs` (12/12 giltiga), `node test/framkomlighet.mjs` (12/12 ✓), kontroll att ingen ledtråd innehåller gärningspersonens namn, Playwright (`STIL=vanlig TIDSFAKTOR=3`) genom samtliga 12 fall samt `fall12` i `verklig` stil (`UTAN_BILDER=1`) utan konsolfel, plus omtagen och visuellt kontrollerad `08_mobil_dokument.png`.

@@ -2,7 +2,7 @@
 import { fyndMap } from '../motor/fall.js';
 import { spara } from '../motor/lagring.js';
 import { resultat, MAX_FEL, FEL_KOSTNAD } from '../motor/poang.js';
-import { esc, modal, medaljong, $, $$ } from './gemensamt.js';
+import { esc, blanda, modal, medaljong, $, $$ } from './gemensamt.js';
 
 export function oppnaAnklagelse(f, st, { onAvslutat, onTillbaka } = {}) {
   const fynd = fyndMap(f);
@@ -11,6 +11,7 @@ export function oppnaAnklagelse(f, st, { onAvslutat, onTillbaka } = {}) {
   const kvar = MAX_FEL - st.fel.length;
   const misstankta = f.personer.filter((p) => p.misstankt);
   const klaraSlutsatser = (f.slutsatser || []).filter((s) => st.slutsatser?.[s.id]);
+  const hurAlt = a.hur_alternativ ? blanda(a.hur_alternativ, `${f.id}:hur`) : null;
   const m = modal(`<div class="anklagelse">
     <h2>Anklagelse</h2>
     <p class="bok-not">Du har <strong>${kvar}</strong> försök kvar. En felaktig anklagelse kostar ${FEL_KOSTNAD} poäng${kvar === 1 ? ' – efter nästa fel visas lösningen' : ''}.</p>
@@ -18,8 +19,8 @@ export function oppnaAnklagelse(f, st, { onAvslutat, onTillbaka } = {}) {
     <fieldset><legend>1. Vem är skyldig?</legend>
       <div class="val-personer">${misstankta.map((p) => `<label class="valkort"><input type="radio" name="vem" value="${p.id}">${medaljong(p)}<span><strong>${esc(p.namn)}</strong><em>${esc(p.roll)}</em></span></label>`).join('')}</div>
     </fieldset>
-    ${a.hur_alternativ ? `<fieldset><legend>2. ${esc(a.hur_fraga || 'Hur gick det till?')} <small>(frivilligt – ger bonus)</small></legend>
-      ${a.hur_alternativ.map((h) => `<label class="valrad"><input type="radio" name="hur" value="${h.id}"> <span>${esc(h.text)}</span></label>`).join('')}</fieldset>` : ''}
+    ${hurAlt ? `<fieldset><legend>2. ${esc(a.hur_fraga || 'Hur gick det till?')} <small>(frivilligt – ger bonus)</small></legend>
+      ${hurAlt.map((h) => `<label class="valrad"><input type="radio" name="hur" value="${h.id}"> <span>${esc(h.text)}</span></label>`).join('')}</fieldset>` : ''}
     <fieldset><legend>3. Bevis – välj 1–${maxBevis} fynd <small>(frivilligt – rätt bevis ger ett extra förstoringsglas)</small></legend>
       ${st.fynd.length ? st.fynd.map((fid) => `<label class="valrad"><input type="checkbox" name="bevis" value="${fid}"> <span><strong>${esc(fynd[fid]?.titel || '')}</strong> – ${esc(fynd[fid]?.text || '')}</span></label>`).join('') : '<p class="tomt">Din anteckningsbok är tom.</p>'}
     </fieldset>

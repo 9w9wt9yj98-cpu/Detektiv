@@ -118,7 +118,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   let modalOppen = 0;
   let nyttToastTimer = null;
   const pausa = () => { modalOppen++; doljToast(); motor.pausa(); fokusKnapp.hidden = true; };
-  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) motor.starta(); uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
+  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); motor.starta(); } uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
 
   const fokusKnapp = $('[data-fokus]', app);
   let fokusDef = null, fokusNyckel = null;

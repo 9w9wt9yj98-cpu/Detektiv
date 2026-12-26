@@ -1179,7 +1179,7 @@
               "seed": 45,
               "interaktiv": {
                 "namn": "Vaktmästare Oskar Blom",
-                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan 21.50 bar jag in te till fröken Almqvist i räknekammaren och såg Ekström stå vid svarven till tio. 22.05 hämtade jag brickan hos fröken Almqvist – då satt docenten där också. 22.28 kom docent Nyström hit ut och frågade när telegrafbudet stänger. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
+                "text": "Vaktmästaren lutar sig mot lyktstolpen med sin mässingsklocka i fickan. ”Jag håller koll på varje själ som passerar grinden, efter svensk normaltid. Klockan 21.50 bar jag in te till fröken Almqvist i räknekammaren och såg Ekström stå vid svarven till tio. 22.05 hämtade jag brickan hos fröken Almqvist – då satt docenten där också. 22.28 kom docent Nyström hit ut, märkbart uppjagad, och ville veta om kvällens telegrafbud redan hade stängt så inget kunde skickas före morgonen. Och kvart i elva skrek han från kupoltrappan att professorn var död.”",
                 "ger_fynd": "f-blom",
                 "ger_material": [
                   "k-klara-rak1",
@@ -1270,7 +1270,7 @@
       "payload": {
         "visning": "dokument",
         "kort_instruktion": "Granska dokumenten och avslöja klocktricket och förfalskningen i journalen.",
-        "instruktion": "Läs noga och jämför stjärntid med normaltid. Tryck på två stycken – eller ett stycke och ett fynd – som inte kan stämma samtidigt och tryck Invänd! Fel kostar ingenting.",
+        "instruktion": "Läs noga och jämför stjärntid med normaltid. Tryck på två stycken – eller ett stycke och ett fynd – som motsäger varandra eller tillsammans avslöjar ett viktigt samband, och tryck Invänd! Fel kostar ingenting.",
         "fel_text": "De två kan mycket väl stämma samtidigt. Titta på stjärntiden (+3 t. 30 m.), kronografens stopp, bläcket och vädret.",
         "fynd_valbara": [
           "f-motvikt",
@@ -1280,7 +1280,8 @@
           "f-forfalskad-rad",
           "f-blagront-horn",
           "f-astrom-vader",
-          "f-kva"
+          "f-kva",
+          "f-portlogg"
         ],
         "dokument": [
           {
@@ -1311,7 +1312,7 @@
             "stycken": [
               {
                 "id": "kr-stopp",
-                "text": "Sekundmarkeringar i stjärntid: 01.15 (passbyte) · 01.30 · 01.38 · 01.44 · 01.46 [trumman tvärstannad – tung svart bläckfläck på sekundstrecket 01.46]."
+                "text": "Tidsmarkeringar i stjärntid (utdrag): 01.15 (passbyte) · 01.30 · 01.38 · 01.44 · 01.46 [trumman tvärstannad – tung svart bläckfläck på sekundstrecket 01.46]."
               },
               {
                 "text": "(Inga markeringar eller nya streck efter 01.46 stjärntid.)"
@@ -1331,7 +1332,7 @@
               },
               {
                 "id": "j-soderberg",
-                "text": "01.30  Komet 1906-c återfunnen på plåt 47, klar sikt.  – H.S.",
+                "text": "01.30  Komet 1906-c återfunnen (jfr plåt 47), klar sikt.  – H.S.",
                 "stil": "blyerts"
               },
               {
@@ -1480,6 +1481,10 @@
               [
                 "kr-stopp",
                 "f-motvikt"
+              ],
+              [
+                "i-kronograf",
+                "f-motvikt"
               ]
             ],
             "ger_fynd": "f-kronograf-stopp",
@@ -1568,6 +1573,10 @@
               [
                 "ny-moln",
                 "f-astrom-vader"
+              ],
+              [
+                "ny-moln",
+                "f-kronograf-stopp"
               ]
             ],
             "ger_fynd": "f-nystrom-forsvar",
@@ -1588,10 +1597,38 @@
               [
                 "ny-penna",
                 "i-journal"
+              ],
+              [
+                "ny-penna",
+                "kr-stopp"
+              ],
+              [
+                "ny-penna",
+                "av-penna"
+              ],
+              [
+                "ny-penna",
+                "f-astrom-vader"
               ]
             ],
             "ger_fynd": "f-nystrom-logn-penna",
-            "text": "En död man lånar ingen penna – Söderberg dog 22.16 med sin egen blyertspenna kvar i bröstfickan."
+            "text": "En död man lånar ingen penna – Söderberg dog 22.16 med sin egen blyertspenna kvar i bröstfickan, och raden har dessutom Nyströms egen framåtlutade stil."
+          },
+          {
+            "id": "m-nystrom-port",
+            "kravs": false,
+            "par": [
+              [
+                "ny-alibi",
+                "pl-nystrom"
+              ],
+              [
+                "ny-alibi",
+                "f-portlogg"
+              ]
+            ],
+            "ger_fynd": "f-nystrom-ljog",
+            "text": "Nyström säger att han satt ensam i räknekammaren från 22.05 till 22.40 – men vaktmästarens portlogg visar att han stod ute vid portvaktsstugan kl. 22.28."
           }
         ]
       }
@@ -2333,7 +2370,7 @@
           "svar": "Räkna gångtiden från portstugan (22.12) till kupolen (6 min) och vidare till paviljongen (11 min)!"
         },
         {
-          "text": "Ja – han hann smita upp mellan 22.00 och 22.08 innan han passerade grinden.",
+          "text": "Ja – han hann smita upp mellan 22.00 och 22.06 innan han gick mot grinden.",
           "svar": "Kronografen stämplade oavbrutet ända till 22.16 utan någon tidigare bläckfläck."
         },
         {
@@ -2360,7 +2397,7 @@
           "svar": "Vaktmästare Blom loggade honom ute vid portstugan kl. 22.28."
         },
         {
-          "text": "Att han blev ensam vid kupoltrappan 22.05, har 19 oförklarade minuter (utöver 4 min gångtid) och hinner till kupolen 22.16.",
+          "text": "Att han var ensam vid trappan 22.05 och med 19 min lucka hinner till kupolen 22.16.",
           "ratt": true
         },
         {
@@ -2374,7 +2411,7 @@
   "losning": {
     "skyldig": "nystrom",
     "hur": "trappan-klocktrick",
-    "hur_text": "När Klara gick kl. 22.05 blev docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 för att kontrollera telegrafbudet och skaffa sig ett vittne.",
+    "hur_text": "När Klara gick kl. 22.05 blev docent Nyström ensam vid kupoltrappan. Han gick upp (2 min), slog ihjäl professor Söderberg kl. 22.16 (01.46 stjärntid) med teleskopets mässingsmotvikt, förfalskade raden ”02.10 Moln drar in” med sin egen blågröna reservoarpenna för att flytta dödstiden fram till 22.40, och gick ned till portvaktsstugan 22.28 – nervös över om kvällens telegrafbud redan stängt, och för att samtidigt synas på annat håll.",
     "bevisgrupper": [
       [
         "f-nystrom-hinner",
@@ -2425,19 +2462,19 @@
     "hur_alternativ": [
       {
         "id": "trappan-klocktrick",
-        "text": "Uppför kupoltrappan 22.16, slog med motvikten och förfalskade 02.10-raden i stjärntid"
+        "text": "Uppför trappan 22.16, slog med motvikten och skrev falsk 02.10-rad"
       },
       {
         "id": "utifran",
-        "text": "Klättrade in utifrån genom kupolspringan kl. 22.40"
+        "text": "Klättrade in utifrån genom den öppna kupolspringan omkring kl. 22.40"
       },
       {
         "id": "forstora-plat",
-        "text": "Försökte stjäla eller förstöra glasplåt 47 under en uppgörelse"
+        "text": "Försökte stjäla eller förstöra glasplåt 47 under en häftig uppgörelse"
       },
       {
         "id": "olycka",
-        "text": "Ingen – professorn föll själv och slog i motvikten"
+        "text": "Ingen – professorn halkade själv vid teleskopet och slog i motvikten"
       }
     ],
     "hur_kravs": false,

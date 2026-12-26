@@ -191,7 +191,7 @@
               ],
               "interaktiv": {
                 "namn": "Den krossade väggklockan",
-                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
+                "text": "Väggklockan har slitits ned från sin krok bredvid fönstret – troligen i brådskan när tjuven klättrade ut – och ligger krossad på golvet. Visarna har stannat på 22.47. Fältskog: ”Den gick på sekunden – jag ställde den efter Storkyrkan i förrgår.”",
                 "ger_fynd": "f-klockan"
               }
             },
@@ -1683,19 +1683,19 @@
       "fraga": "När skedde inbrottet?",
       "alternativ": [
         {
-          "text": "Mellan 22.00 och 22.30.",
-          "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."
-        },
-        {
-          "text": "Strax efter 22.45 – klockan stannade 22.47.",
+          "text": "Strax efter 22.45 – väggklockan stannade på 22.47.",
           "ratt": true
         },
         {
-          "text": "Efter 23.00, när väktaren slog larm.",
+          "text": "Mellan 22.00 och 22.30, innan väktarens andra runda.",
+          "svar": "Väktaren känner på luckan varje runda. Halv elva var den hel."
+        },
+        {
+          "text": "Efter 23.00, strax efter att nattväktaren slagit larm.",
           "svar": "Kl. 23.00 var luckan redan bruten. Och grannen hörde skrällen strax efter tre kvart."
         },
         {
-          "text": "Det går inte att veta – klockan kan ha ställts om.",
+          "text": "Det går inte att avgöra – klockan kan ha ställts om.",
           "svar": "Klockan kan man ställa om, men inte väktarens runda och Storkyrkans slag. Tre oberoende källor säger samma sak."
         }
       ],
@@ -1712,16 +1712,16 @@
       "fraga": "Luckan bröts upp, men montern öppnades med nyckel. Vem kan ha tagit kronometern?",
       "alternativ": [
         {
-          "text": "Vem som helst som tog sig in genom luckan.",
+          "text": "Vem som helst som lyckades bryta upp fönsterluckan.",
           "svar": "In kommer vem som helst – men monterns lås har inte en repa. Den som öppnade det hade nyckel."
         },
         {
-          "text": "Bara någon av de tre med nyckel: Fältskog, Karl Ek eller Rapp.",
-          "ratt": true
+          "text": "Fru Lindh, vars handske låg innanför butiksdörren.",
+          "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."
         },
         {
-          "text": "Fru Lindh – hennes handske låg ju innanför dörren.",
-          "svar": "Handsken förklarar inte hur montern öppnades utan en repa. Fru Lindh har ingen nyckel."
+          "text": "Bara en av de tre med nyckel: Fältskog, Karl eller Rapp.",
+          "ratt": true
         }
       ],
       "slutsats": "Bara de tre nyckelinnehavarna kan ha öppnat montern: Fältskog, Karl Ek och Rapp. Luckan bröts nog upp för att det skulle se ut som ett vanligt inbrott."
@@ -1738,12 +1738,12 @@
       "fraga": "Karl ljög om var han var. Betyder det att han är tjuven?",
       "alternativ": [
         {
-          "text": "Ja – den som ljuger har något att dölja.",
-          "svar": "Han hade något att dölja – men vad? Räkna på gångtiden från där han faktiskt var."
+          "text": "Nej – kl. 22.40 var han 20 min bort och hann inte dit.",
+          "ratt": true
         },
         {
-          "text": "Nej – kl. 22.40 var han på Hornsgatan, 20 minuter bort. Han hann inte.",
-          "ratt": true
+          "text": "Ja – den som ljuger om kvällen har något att dölja.",
+          "svar": "Han hade något att dölja – men vad? Räkna på gångtiden från där han faktiskt var."
         }
       ],
       "slutsats": "Karl ljög av skam för pantsättningen, inte för stölden. Han kan inte ha varit i butiken 22.45."
@@ -1760,15 +1760,15 @@
       "fraga": "Rapp kom hem 20 minuter senare än raka vägen. Vad räcker 20 minuter till?",
       "alternativ": [
         {
-          "text": "En promenad i snön – det säger ingenting.",
+          "text": "En långsam promenad i snön, vilket inte bevisar något.",
           "svar": "Kanske – men räkna på omvägen: gillet → urmakeriet → hem."
         },
         {
-          "text": "En omväg via urmakeriet: 6 + 18 minuter, plus några minuter vid montern.",
+          "text": "Omväg via butiken: 9 min extra gång plus 11 där.",
           "ratt": true
         },
         {
-          "text": "Han tog en droska och var hemma tidigare.",
+          "text": "Han tog en droska och var hemma tidigare än han sade.",
           "svar": "Hustrun och köksuret säger 23.05 – inte tidigare."
         }
       ],
@@ -1784,12 +1784,12 @@
       "fraga": "Rapp säger att han inte varit i butiken på sex år. Vad säger spånen i hans rock?",
       "alternativ": [
         {
-          "text": "Ingenting – spån finns överallt.",
-          "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
+          "text": "Att han faktiskt var inne i Fältskogs verkstad i kväll.",
+          "ratt": true
         },
         {
-          "text": "Att han har varit i Fältskogs verkstad – i kväll.",
-          "ratt": true
+          "text": "Ingenting – sådana ekspån finns lite varstans i staden.",
+          "svar": "Färska ekspån i en rock som fortfarande är våt av kvällens snö?"
         }
       ],
       "slutsats": "Rapp ljuger: färska ekspån från verkstadsgolvet sitter i hans snövåta rock."
@@ -1803,11 +1803,11 @@
       "fraga": "Varför låg fru Lindhs handske i butiken?",
       "alternativ": [
         {
-          "text": "Hon tappade den under inbrottet.",
+          "text": "Hon tappade den när hon flydde efter inbrottet.",
           "svar": "Handsken var torr, och hon har ingen nyckel."
         },
         {
-          "text": "Hon tappade den vid sitt besök kl. 17.00.",
+          "text": "Hon tappade den vid sitt besök i butiken kl. 17.00.",
           "ratt": true
         }
       ],
@@ -1874,7 +1874,7 @@
       },
       {
         "id": "omvag",
-        "text": "På väg hem från gillet: bröt upp luckan och öppnade montern med en gammal nyckel"
+        "text": "En omväg från gillet: bröt luckan, använde gammal nyckel"
       },
       {
         "id": "lanad",
@@ -1882,7 +1882,7 @@
       },
       {
         "id": "efter",
-        "text": "Efter elva, sedan väktaren gått förbi"
+        "text": "Efter klockan elva, sedan nattväktaren gått sin runda"
       }
     ],
     "hur_kravs": false,

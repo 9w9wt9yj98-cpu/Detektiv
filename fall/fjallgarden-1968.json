@@ -1007,16 +1007,16 @@
             "stil": "maskin",
             "stycken": [
               {
-                "id": "s-last",
-                "text": "Jag tog över receptionen halv tio. Tio i tio gick jag ner och låste skiddörren, som man ska när det stormar. Det finns bara en nyckel till den, och den hade jag i fickan till klockan sju."
-              },
-              {
                 "id": "s-bom",
                 "text": "Varuintaget bommade jag vid nio, som varje kväll. Då var bommen på."
               },
               {
+                "id": "s-last",
+                "text": "Jag tog över receptionen halv tio. Tio i tio gick jag ner och låste skiddörren, som man ska när det stormar. Det finns bara en nyckel till den, och den hade jag i fickan till klockan sju."
+              },
+              {
                 "id": "s-ner",
-                "text": "Fem minuter senare gick fröken Hallström ner i källaren med sin resväska. Hon sa att hon skulle ställa den vid skiddörren, så att hon kunde gå direkt till stationen i gryningen. Hon sa god natt."
+                "text": "Fem i tio gick fröken Hallström ner i källaren med sin resväska. Hon sa att hon skulle ställa den vid skiddörren, så att hon kunde gå direkt till stationen i gryningen. Hon sa god natt."
               },
               {
                 "id": "s-upp",
@@ -1238,6 +1238,10 @@
               [
                 "n-tofflor",
                 "fr-skidor"
+              ],
+              [
+                "c-skiddorr",
+                "f-fyndet"
               ]
             ],
             "ger_fynd": "f-skidorna",
@@ -1272,6 +1276,10 @@
               [
                 "e-aldrig",
                 "fr-brev"
+              ],
+              [
+                "e-aldrig",
+                "f-fotot"
               ]
             ],
             "ger_fynd": "f-forlovade",
@@ -1454,15 +1462,15 @@
       "fraga": "Gav sig Birgit ut i stormen på skidor, som man trodde 1968?",
       "alternativ": [
         {
-          "text": "Ja – skidorna saknades i skidstället.",
-          "svar": "De saknades i stället – men nu har de hittats bakom panelen."
-        },
-        {
-          "text": "Nej – skidorna, pjäxorna och anoraken låg bakom panelen, och hon hittades i tofflor.",
+          "text": "Nej – skidorna och anoraken låg bakom panelen i källaren.",
           "ratt": true
         },
         {
-          "text": "Ja – men hon vände och kom in igen.",
+          "text": "Ja – skidorna saknades ju från stället på morgonen.",
+          "svar": "De saknades i stället – men nu har de hittats bakom panelen."
+        },
+        {
+          "text": "Ja – hon gick ut men vände tillbaka i snöstormen.",
           "svar": "I tofflor och kofta, utan anorak? Hon gick aldrig ut på skidor."
         }
       ],
@@ -1476,11 +1484,11 @@
       "fraga": "Kunde Birgit ha gått ut genom skiddörren klockan tio över tio?",
       "alternativ": [
         {
-          "text": "Ja – den kan ha stått olåst.",
+          "text": "Ja – dörren kan mycket väl ha stått olåst den kvällen.",
           "svar": "Sune låste den med kistlås tio i tio och hade nyckeln i fickan."
         },
         {
-          "text": "Nej – den var låst med kistlås från 21.50, och nyckeln låg i Sunes ficka.",
+          "text": "Nej – den var låst med kistlås och nyckeln hos Sune.",
           "ratt": true
         }
       ],
@@ -1494,12 +1502,12 @@
       "fraga": "Direktören sa 1968 att portierpojken hade läst fel på klockan. Stämmer det?",
       "alternativ": [
         {
-          "text": "Ja – receptionsklockan gick före hela vintern.",
-          "svar": "Holst kontrollerade den själv mot Fröken Ur klockan sex samma kväll."
+          "text": "Nej – Holst hade kontrollerat klockan samma kväll.",
+          "ratt": true
         },
         {
-          "text": "Nej – klockan gick rätt. Sunes tider håller.",
-          "ratt": true
+          "text": "Ja – receptionsklockan gick före under hela vintern.",
+          "svar": "Holst kontrollerade den själv mot Fröken Ur klockan sex samma kväll."
         }
       ],
       "slutsats": "Receptionsklockan gick rätt. Sunes tider från 1968 stämmer."
@@ -1516,16 +1524,16 @@
       "fraga": "Birgit gick ner i källaren 21.55 och kom aldrig ut på skidor. Vem kan ha varit där nere med henne?",
       "alternativ": [
         {
-          "text": "Vem som helst på hotellet.",
+          "text": "Vem som helst som befann sig på hotellet den kvällen.",
           "svar": "Källartrappan gick rakt bakom receptionen, och skiddörren var låst."
         },
         {
-          "text": "Bara Claes Rydén – han gick ner strax efter henne och kom upp 22.20 med snö i håret.",
-          "ratt": true
+          "text": "Någon som kom in utifrån genom det låsta varuintaget.",
+          "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."
         },
         {
-          "text": "Någon som kom in utifrån genom varuintaget.",
-          "svar": "Sune bommade varuintaget vid nio, och utifrån går det inte att öppna."
+          "text": "Bara Claes – han gick ner efter henne med snö senare.",
+          "ratt": true
         }
       ],
       "slutsats": "Bara Claes Rydén var i källaren med Birgit. Snön i hans hår kom inte från skiddörren – den var låst. Han hade varit ute genom varuintaget, vars bom var avlyft på morgonen."
@@ -1542,12 +1550,12 @@
       "fraga": "Per Hjort ljög om grälet. Kan han ha något med försvinnandet att göra?",
       "alternativ": [
         {
-          "text": "Ja – han grälade med henne och ljög om det.",
-          "svar": "Grälet var klockan nio. Var satt han efter kvart i tio?"
+          "text": "Nej – han satt vid bardisken från 21.45 till 23.30.",
+          "ratt": true
         },
         {
-          "text": "Nej – han satt i baren 21.45–23.30, och han gick aldrig ner i källaren.",
-          "ratt": true
+          "text": "Ja – han grälade med henne och ljög sedan om saken.",
+          "svar": "Grälet var klockan nio. Var satt han efter kvart i tio?"
         }
       ],
       "slutsats": "Hjort ljög om grälet av skam. Han satt vid bardisken hela kvällen."
@@ -1564,11 +1572,11 @@
       "fraga": "Direktören och fru Rydén försvarade Claes 1968. Kan någon av dem ha gjort det?",
       "alternativ": [
         {
-          "text": "Ja – de ljög båda för att skydda Claes.",
+          "text": "Ja – båda var på hotellet och hade skäl att tysta henne.",
           "svar": "Att skydda någon är inte att ha gjort det. Var var de när Birgit och Claes var i källaren?"
         },
         {
-          "text": "Nej – direktören talade i telefon 21.50–22.25 och fru Rydén spelade bridge 21.30–23.15. Ingen av dem gick ner i källaren.",
+          "text": "Nej – båda hade alibin och gick aldrig ner i källaren.",
           "ratt": true
         }
       ],
@@ -1583,12 +1591,12 @@
       "fraga": "Vem lät spika igen panelen som skidorna låg bakom?",
       "alternativ": [
         {
-          "text": "Snickaren, på eget initiativ.",
-          "svar": "Snickarboken säger vem som beställde arbetet."
+          "text": "Claes Rydén beställde arbetet tre dagar efteråt.",
+          "ratt": true
         },
         {
-          "text": "Claes Rydén – tre dagar efter försvinnandet.",
-          "ratt": true
+          "text": "Snickaren spikade igen den på eget bevåg i februari.",
+          "svar": "Snickarboken säger vem som beställde arbetet."
         }
       ],
       "slutsats": "Den 20 februari 1968 lät Claes spika igen panelen i skidrummet, med Birgits skidor och väska bakom."
@@ -1654,15 +1662,15 @@
       },
       {
         "id": "motte",
-        "text": "Hon gick ut genom skiddörren och mötte någon där ute"
+        "text": "Hon gick ut genom skiddörren och mötte någon ute"
       },
       {
         "id": "panelen",
-        "text": "Hon kom aldrig ut på skidor – hennes skidor och väska gömdes bakom panelen för att det skulle se ut som en skidtur"
+        "text": "Skidorna gömdes bakom panelen som en falsk skidtur"
       },
       {
         "id": "rymde",
-        "text": "Hon rymde till Stockholm med morgontåget"
+        "text": "Hon rymde till Stockholm med morgontåget i smyg"
       }
     ],
     "hur_kravs": false,

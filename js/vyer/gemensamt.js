@@ -142,3 +142,23 @@ export function bekrafta(fraga, { ja = 'Ja', nej = 'Avbryt' } = {}) {
     $('[data-ja]', m.el).onclick = () => { res(true); m.el.remove(); };
   });
 }
+
+/** Deterministisk blandning (FNV-1a + Fisher-Yates) så ordningen är stabil per fråga/fall utan att alltid lägga rätt svar på samma plats. */
+export function blanda(lista, nyckel) {
+  const ut = [...lista];
+  const s = String(nyckel ?? '');
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  const nasta = () => {
+    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+    return h / 4294967296;
+  };
+  for (let i = ut.length - 1; i > 0; i--) {
+    const j = Math.floor(nasta() * (i + 1));
+    [ut[i], ut[j]] = [ut[j], ut[i]];
+  }
+  return ut;
+}

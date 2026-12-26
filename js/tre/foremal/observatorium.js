@@ -111,7 +111,7 @@ function motvikt(d) {
     b.rotation.z = Math.PI / 2;
     b.rotation.y = 0.25;
   }
-  return { grupp: g, kollision: false, haloPos: new THREE.Vector3(0, 0.34, 0) };
+  return { grupp: g, kollision: false, haloPos: new THREE.Vector3(0, 0.72, 0) };
 }
 
 /**

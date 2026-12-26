@@ -174,32 +174,32 @@ fall["fynd"] = [
 
 fall["slutsatser"] = [
   {"id": "s-vagen", "kraver": ["f-stewarden", "f-akterdorr", "f-dorren"], "fraga": "Varifrån kom den som sköt in brevet under konsulns dörr?", "alternativ": [
-    {"text": "Uppifrån, nerför trappan.", "svar": "Stewarden satt vid trappan hela natten. Ingen kom ned."},
-    {"text": "Utifrån, genom akterdörren.", "svar": "Kaptenen låste den klockan tolv, och låset är oskadat."},
-    {"text": "Från hytt 1 eller 2.", "svar": "Då hade brevskrivaren måst gå förbi stewarden vid trappan."},
-    {"text": "Från hytt 3 eller 4 – akter om stewarden.", "ratt": True}],
+    {"text": "Uppifrån, nerför trappan från salongen.", "svar": "Stewarden satt vid trappan hela natten. Ingen kom ned."},
+    {"text": "Utifrån, in genom den låsta akterdörren.", "svar": "Kaptenen låste den klockan tolv, och låset är oskadat."},
+    {"text": "Från hytt 1 eller hytt 2 i förliga änden.", "svar": "Då hade brevskrivaren måst gå förbi stewarden vid trappan."},
+    {"text": "Från hytt 3 eller hytt 4, akter om stewarden.", "ratt": True}],
    "slutsats": "Brevskrivaren bor i hytt 3 eller 4. Bara därifrån når man konsulns dörr utan att passera stewarden."},
   {"id": "s-blacket", "kraver": ["f-brevet", "f-ett-gront"], "fraga": "Brevet är skrivet med grönt bläck. Vad betyder det?", "alternativ": [
-    {"text": "Ingenting – vem som helst kan ha lånat bläck.", "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."},
-    {"text": "Att brevet skrevs i hytt 4, där den enda flaskan grönt bläck står.", "ratt": True}],
-   "slutsats": "Brevet skrevs av den som bor i hytt 4 – där står det gröna bläcket."},
+    {"text": "Att bläcket kom från hytt 4, där flaskan står.", "ratt": True},
+    {"text": "Ingenting – vem som helst kan ha lånat bläcket.", "svar": "Den enda flaskan står i hytt 4, och hytten är låst när passageraren inte är där."}],
+   "slutsats": "Bläcket kom från hytt 4 – den enda flaskan ombord stod där inne bakom låst dörr."},
   {"id": "s-papperet", "kraver": ["f-brevet", "f-ritblocket"], "fraga": "Varifrån kommer papperet brevet är skrivet på?", "alternativ": [
-    {"text": "Från salongens skrivbord.", "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."},
-    {"text": "Ur ritblocket på däcket – rutat ritpapper av det slag ingenjörer använder.", "ratt": True}],
+    {"text": "Från salongens skrivbord med tryckt vinjett.", "svar": "Ångarens brevpapper har tryckt vinjett. Brevet är skrivet på rutat ritpapper."},
+    {"text": "Ur det rutade ritblocket som låg på däcksstolen.", "ratt": True}],
    "slutsats": "Bladet är utrivet ur ritblocket på däcket. Kanten passar."},
   {"id": "s-hytt4", "kraver": ["f-hyttlistan"], "efter": ["s-vagen", "s-blacket"], "fraga": "Vem bor akter om stewarden och skriver med grönt bläck?", "alternativ": [
-    {"text": "Rut Malm i hytt 3.", "svar": "Hon bor akter om stewarden – men hon skriver allt på maskin."},
-    {"text": "Oskar Ring i hytt 4.", "ratt": True},
-    {"text": "Gerda Lilja i hytt 2.", "svar": "Hytt 2 ligger förut om stewarden, och Gerda skriver med blyerts."}],
+    {"text": "Rut Malm, i hytt 3.", "svar": "Hon bor akter om stewarden – men hon skriver allt på maskin."},
+    {"text": "Oskar Ring, i hytt 4.", "ratt": True},
+    {"text": "Gerda Lilja, i hytt 2.", "svar": "Hytt 2 ligger förut om stewarden, och Gerda skriver med blyerts."}],
    "slutsats": "Oskar Ring, ingenjör i hytt 4, skriver med grönt bläck – och kan nå konsulns dörr utan att passera stewarden."},
   {"id": "s-rut", "kraver": ["f-manuset", "f-hyttlistan"], "efter": ["s-vagen"], "fraga": "Rut Malm bor i hytt 3 och skriver om olyckan i Lövsund. Kan hon ha skrivit brevet?", "alternativ": [
-    {"text": "Ja – hon bor akter om stewarden och har motiv.", "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"},
-    {"text": "Nej – hon har inget grönt bläck. Den enda flaskan står i den låsta hytt 4.", "ratt": True}],
-   "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och har inget grönt bläck."},
+    {"text": "Ja – hon bor akter om stewarden och har ett motiv.", "svar": "Var finns det gröna bläcket – och vad skriver hon själv med?"},
+    {"text": "Nej – inget grönt bläck och inte hennes ritblock.", "ratt": True}],
+   "slutsats": "Rut Malm granskar konsuln öppet. Hon skriver på maskin och saknar både grönt bläck och ingenjörsblocket."},
 ]
 
 fall["losning"] = {"skyldig": "oskar", "hur": "hytt4",
-  "hur_text": "Från hytt 4, akter om stewarden. Oskar Ring rev ett blad ur sitt ritblock, skrev brevet med sitt gröna bläck i tryckbokstäver och sköt in det under konsulns dörr, två steg bort – utan att passera stewarden vid trappan.",
+  "hur_text": "Från hytt 4, akter om stewarden. Oskar Ring rev ett blad ur sitt ritblock, skrev brevet med sitt gröna bläck i tryckbokstäver och sköt in det under konsulns dörr, två steg bort – utan att passera stewarden vid trappan. Hans bror var arbetaren som dog på konsulns sågverk.",
   "bevisgrupper": [["f-hyttlistan", "f-stewarden", "f-ett-gront"], ["f-hyttlistan", "f-ritblocket"], ["f-hyttlistan", "f-ett-gront"], ["f-stewarden", "f-ritblocket", "f-hyttlistan"]],
   "uteslutningar": {"teodor": ["f-stewarden", "f-hyttlistan"], "gerda": ["f-stewarden", "f-hyttlistan"], "rut": ["f-ett-gront", "f-hyttlistan"]},
   "uteslutningar_text": {
@@ -208,9 +208,9 @@ fall["losning"] = {"skyldig": "oskar", "hur": "hytt4",
     "rut": "Bor i hytt 3 och vet om Lövsund, men skriver allt på maskin. Det gröna bläcket står i hytt 4."}}
 fall["anklagelse"] = {"hur_fraga": "Hur kom brevet under konsulns dörr?", "hur_alternativ": [
     {"id": "trappan", "text": "Någon kom ned för trappan från salongen i natt"},
-    {"id": "akter", "text": "Någon kom in utifrån genom akterdörren"},
-    {"id": "hytt4", "text": "Från hytt 4, akter om stewarden, utan att passera honom"},
-    {"id": "hytt2", "text": "Från hytt 2, medan stewarden slumrade"}], "hur_kravs": False, "bevis_max": 3}
+    {"id": "akter", "text": "Någon kom in utifrån genom akterdörren i natt"},
+    {"id": "hytt4", "text": "Från hytt 4, utan att passera stewarden där"},
+    {"id": "hytt2", "text": "Från hytt 2, medan stewarden slumrade till"}], "hur_kravs": False, "bevis_max": 3}
 fall["ledtradar"] = [
   {"niva": 1, "kostnad": 10, "kraver": ["f-brevet", "f-stewarden", "f-akterdorr"], "text": "Börja med vägen till konsulns dörr: var satt stewarden, och vilka hytter når man utan att gå förbi honom? Titta sedan noga på brevet – vad är det skrivet med, och på?"},
   {"niva": 2, "kostnad": 25, "kraver": ["f-ett-gront", "f-sidan", "f-ritblocket"], "text": "Brevskrivaren bor akter om stewarden och har det gröna bläcket. Lös hyttlistan i anteckningsboken: vem bor i hytt 3 och 4, och vem skriver med vad? Vems är ritblocket på däcket?"},
