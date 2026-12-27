@@ -32,11 +32,11 @@ async function himmel(grupp, sol, y) {
 }
 
 /** Vattenyta med krusningar som rör sig. */
-async function vatten(grupp, y, { z0 = null } = {}) {
+async function vatten(grupp, y, { z0 = null, vag = 0.5 } = {}) {
   const n = await tex('texturer/vagor_nor.webp');
   n.wrapS = n.wrapT = THREE.RepeatWrapping; n.repeat.set(16, 16);
   const m = new THREE.MeshStandardMaterial({ color: '#0f2a33', roughness: 0.07, metalness: 0, normalMap: n, fog: false });
-  m.normalScale.set(0.55, 0.55);
+  m.normalScale.set(vag, vag);
   const djup = z0 === null ? 2 * R : R + z0;
   const v = new THREE.Mesh(new THREE.PlaneGeometry(2 * R, djup), m);
   v.rotation.x = -Math.PI / 2; v.position.set(0, y, z0 === null ? 0 : z0 - djup / 2);
@@ -61,6 +61,43 @@ async function mark(grupp, y, { z0 = null, farg = '#ffffff' } = {}) {
   const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, color: farg, vertexColors: true, roughness: 1 }));
   m.rotation.x = -Math.PI / 2; m.position.set(0, y, z0 === null ? 0 : z0 + djup / 2);
   m.raycast = INGEN_TRAFF; m.receiveShadow = true; grupp.add(m);
+}
+
+/** Grusgångar med ojämn kant mot gräset. grus: [[x, z, bredd, djup], …] */
+async function grusgangar(grupp, grus) {
+  if (!grus.length) return;
+  const [d, n] = await Promise.all([tex('texturer/grus_diff.webp', true), tex('texturer/grus_nor.webp')]);
+  for (const t of [d, n]) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  const m = new THREE.MeshStandardMaterial({ map: d, normalMap: n, roughness: 0.95, color: '#fff4e2' });
+  for (const [x, z, w, dj] of grus) {
+    const nx = Math.ceil(w / 0.25), nz = Math.ceil(dj / 0.25), geo = new THREE.PlaneGeometry(w, dj, nx, nz), p = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      let px = p.getX(i), pz = p.getY(i); const wx = px + x, wz = -pz + z;
+      if (Math.abs(Math.abs(px) - w / 2) < 0.01) px += 0.07 * Math.sin(wz * 5.1) + 0.05 * Math.sin(wz * 11.7);
+      if (Math.abs(Math.abs(pz) - dj / 2) < 0.01) pz += 0.07 * Math.sin(wx * 4.7) + 0.05 * Math.sin(wx * 12.3);
+      p.setXYZ(i, px, pz, 0); uv.setXY(i, wx / 1.6, wz / 1.6);
+    }
+    const g = new THREE.Mesh(geo, m); g.rotation.x = -Math.PI / 2; g.position.set(x, 0.006, z); g.receiveShadow = true; g.raycast = INGEN_TRAFF; grupp.add(g);
+  }
+}
+
+/** Klär midsommarstången, tvärslån och kransarna med löv (samma mått som i foremal/ute.js). */
+async function lovaStang(grupp, def) {
+  const org = await laddaModell('modeller/natur_buske.glb'); let bladMat = null;
+  org.traverse((o) => { if (o.isMesh && o.material.name === 'blad') bladMat = o.material; });
+  if (!bladMat) return;
+  const r = slump(71), H = def.hojd || 6, [x0, y0, z0] = def.pos, vr = ((def.rot || 0) * Math.PI) / 180, pos = [], nor = [], uv = [], farg = [], idx = [];
+  const lagg = (px, py, pz, ux, uy, uz, s) => { // ett blad-kort som pekar i riktningen u
+    const u = new THREE.Vector3(ux, uy, uz).normalize(), v = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).cross(u).normalize(), k = pos.length / 3, l = 0.75 + r() * 0.4;
+    for (const [a, b] of [[-0.5, 0], [0.5, 0], [0.5, 1], [-0.5, 1]]) { pos.push(px + v.x * a * s + u.x * b * s, py + v.y * a * s + u.y * b * s, pz + v.z * a * s + u.z * b * s); nor.push(u.x, u.y * 0.5 + 0.4, u.z); uv.push(a + 0.5, 1 - b); farg.push(l, l, l); }
+    idx.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  };
+  for (let i = 0; i < 520; i++) { const a = r() * 6.283, y = 0.35 + r() * (H - 0.45); lagg(Math.cos(a) * 0.09, y, Math.sin(a) * 0.09, Math.cos(a), -0.5 + r() * 1.2, Math.sin(a), 0.2 + r() * 0.12); }
+  for (let i = 0; i < 130; i++) { const a = r() * 6.283; lagg((r() - 0.5) * 2.6, H * 0.72 + Math.cos(a) * 0.08, Math.sin(a) * 0.08, r() - 0.5, Math.cos(a), Math.sin(a), 0.2 + r() * 0.08); }
+  for (const sx of [-1, 1]) for (let i = 0; i < 150; i++) { const a = r() * 6.283, b = r() * 6.283, c = Math.cos(b); lagg(sx * 1.05 + Math.cos(a) * (0.55 + c * 0.07), H * 0.72 - 0.6 + Math.sin(a) * (0.55 + c * 0.07), Math.sin(b) * 0.07, Math.cos(a) * c - Math.sin(a) * 0.6, Math.sin(a) * c + Math.cos(a) * 0.6, Math.sin(b), 0.15 + r() * 0.07); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(farg, 3)); geo.setIndex(idx);
+  const m = new THREE.Mesh(geo, bladMat); m.position.set(x0, y0 || 0, z0); m.rotation.y = vr; m.castShadow = true; m.receiveShadow = true; m.raycast = INGEN_TRAFF; grupp.add(m);
 }
 
 /** En tuva: smala, böjda strån med mörk fot och ljus spets. */
@@ -127,12 +164,12 @@ async function dunge(grupp, fil, platser, { skugga = true } = {}) {
  * Bygger omgivningen. typ: 'gard' (gräsmatta runt om), 'veranda' (trädgård ned mot en fjärd) eller 'hav' (öppet vatten runt ett däck).
  * undvik: [{ x, z, r }] eller [{ x0, x1, z0, z1 }] där inget gräs får växa (föremål, grusgångar). Returnerar en uppdaterare.
  */
-export async function byggNatur(scen, { typ, W, D, sol, undvik = [], mobil = false, aktiv = () => true }) {
+export async function byggNatur(scen, { typ, W, D, sol, undvik = [], grus = [], stang = null, mobil = false, aktiv = () => true }) {
   const g = new THREE.Group(), r = slump(23), uppd = [(t) => { tid.value = t; }];
   const fri = (x, z) => !undvik.some((u) => (u.r ? Math.hypot(x - u.x, z - u.z) < u.r : x > u.x0 && x < u.x1 && z > u.z0 && z < u.z1));
   if (typ === 'hav') {
     await himmel(g, sol, -2.6);
-    uppd.push(await vatten(g, -4.6));
+    uppd.push(await vatten(g, -4.6, { vag: 0.22 }));
   } else if (typ === 'veranda') {
     const y = -0.4, strand = -D / 2 - 10;
     await himmel(g, sol, -0.1);
@@ -154,6 +191,8 @@ export async function byggNatur(scen, { typ, W, D, sol, undvik = [], mobil = fal
   } else {
     await himmel(g, sol, 0.7);
     await mark(g, 0);
+    await grusgangar(g, grus);
+    if (stang) await lovaStang(g, stang);
     const p = [], b = [], hW = W / 2, hD = D / 2;
     for (let i = 0; i < (mobil ? 5200 : 11000); i++) {
       const x = (r() - 0.5) * (W + 14), z = (r() - 0.5) * (D + 14);

@@ -72,6 +72,16 @@ export async function byggModell(spec, prefabBox) {
   }
   // tyg: hela modellen får spelets vävda tygmaterial i den färgen (t.ex. filten över en kropp)
   if (spec.tyg) modell.traverse((o) => { if (o.isMesh) o.material = mat(spec.tyg, { glans: 0.97, side: THREE.DoubleSide }); });
+  // farger: { materialnamn: färg } – t.ex. bilens kaross
+  if (spec.farger) {
+    const nya = new Map();
+    modell.traverse((o) => {
+      const f = o.isMesh && spec.farger[o.material.name];
+      if (!f) return;
+      if (!nya.has(o.material)) { const m = o.material.clone(); m.color.set(f); nya.set(o.material, m); }
+      o.material = nya.get(o.material);
+    });
+  }
   if (spec.tona) {
     const ton = new THREE.Color(spec.tona);
     const klonade = new Map();

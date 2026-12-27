@@ -99,6 +99,10 @@ export function standardModell(def, { fallId = null, rumId = null } = {}) {
   switch (def.typ) {
     case 'bjork':
       return { fil: `modeller/natur_bjork_${(def.seed || 1) % 2 ? 'a' : 'b'}.glb`, passa: 'skala', skala: (def.hojd || 5) / 6.4 * 1.15, rot: [0, (def.seed || 1) * 67, 0] };
+    case 'buss':
+      return { fil: 'modeller/buss.glb', passa: 'skala', skala: 1, farger: { kaross: def.farg || '#e8e2d0', rand: def.rand || '#2e4a6a' } };
+    case 'bil':
+      return { fil: 'modeller/bil.glb', passa: 'skala', skala: 1, farger: { kaross: def.farg || '#7a2a22' } };
     case 'gran':
       return { fil: 'modeller/natur_gran.glb', passa: 'skala', skala: (def.hojd || 6) / 7 * 1.1 };
     case 'taeckt':

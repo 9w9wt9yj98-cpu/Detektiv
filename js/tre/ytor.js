@@ -254,6 +254,13 @@ export async function forbattraDetaljer(rot, { aktiv = () => true } = {}) {
       for (const m of tra) {
         // Ådringen läggs som ljusvariation ovanpå föremålets egen färg.
         const k = 1 / 1.3;
+        // Målat trä (ljust, grönt, blått …) visar ingen ådring, bara lite struktur under färgen.
+        const h = m.color.getHSL({}, THREE.SRGBColorSpace), malat = h.l > 0.5 || h.s < 0.12 || h.h > 0.14 && h.h < 0.94;
+        if (malat) {
+          m.normalMap = deladUpprepad(n, 'dark_wood_nor', k, k); m.normalScale.set(0.22, 0.22);
+          m.roughness = 0.5; m.bumpMap = null; m.userData.pbrKlar = true; m.needsUpdate = true;
+          continue;
+        }
         m.map = deladUpprepad(d, 'adring', k, k);
         m.normalMap = deladUpprepad(n, 'dark_wood_nor', k, k);
         m.normalScale.set(0.5, 0.5);

@@ -42,7 +42,7 @@ function bil(d) {
   for (const sx of [-1, 1]) for (const sz of [-1.4, 1.4]) { const h = cyl(g, 0.33, 0.33, 0.24, svart, sx * 0.82, 0.33, sz, 12); h.rotation.z = Math.PI / 2; }
   box(g, 1.78, 0.12, 0.1, krom, 0, 0.45, 2.21); box(g, 1.78, 0.12, 0.1, krom, 0, 0.45, -2.21);
   for (const sx of [-1, 1]) box(g, 0.3, 0.12, 0.03, mat('#fff6d8', { emissive: '#6a6040' }), sx * 0.6, 0.66, 2.21);
-  box(g, 0.5, 0.11, 0.02, mat('#ffffff', { map: T.skylt(d.regnr || 'ABC 123', { bredd: 256, hojd: 56, grund: '#f4f4f0', storlek: 34 }) }), 0, 0.42, 2.27);
+  box(g, 0.5, 0.11, 0.02, mat('#ffffff', { map: T.skylt(d.regnr || 'ABC 123', { bredd: 256, hojd: 56, grund: '#f4f4f0', storlek: 34 }) }), 0, 0.42, 2.305).userData.behall = true;
   return { grupp: g };
 }
 
@@ -56,7 +56,7 @@ function buss(d) {
   box(g, 2.54, 0.9, L - 1.2, ruta, 0, 2.4, -0.3);
   box(g, 2.3, 1.2, 0.05, ruta, 0, 2.2, L / 2 + 0.01);
   for (const sx of [-1, 1]) for (const sz of [-3.6, 3.4]) { const h = cyl(g, 0.5, 0.5, 0.3, svart, sx * 1.2, 0.5, sz, 12); h.rotation.z = Math.PI / 2; }
-  if (d.text) box(g, 1.8, 0.3, 0.03, mat('#ffffff', { map: T.skylt(d.text, { bredd: 512, hojd: 80, grund: '#1a1a1a', farg: '#ffb030', storlek: 44, kant: false }) }), 0, 3.0, L / 2 + 0.02);
+  if (d.text) box(g, 1.8, 0.3, 0.03, mat('#ffffff', { map: T.skylt(d.text, { bredd: 512, hojd: 80, grund: '#1a1a1a', farg: '#ffb030', storlek: 44, kant: false }) }), 0, 3.02, L / 2 + 0.03).userData.behall = true;
   return { grupp: g };
 }
 

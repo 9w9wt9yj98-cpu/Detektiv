@@ -296,6 +296,7 @@ export class Rum3D {
     scen.add(this._hemi = new THREE.HemisphereLight(ljus.omgivning || (natt ? '#748db0' : '#f0d8b6'), natt ? '#121720' : '#23262e', (ljus.omgivning_styrka ?? (natt ? 0.42 : 0.48)) * fyll));
     scen.add(this._amb = new THREE.AmbientLight(natt ? '#7a94b8' : '#c8d0dc', (ljus.bas ?? (natt ? 0.10 : 0.14)) * fyll));
     this._hemiBas = this._hemi.intensity; this._ambBas = this._amb.intensity;
+    if (VERKLIG && ute) { scen.fog.color.set('#93a08a'); scen.fog.near = 22; scen.fog.far = 75; } // diset i fotohimlens horisont
     this.sol = null; this.lampor = [];
     if (veranda || ute) { const sol = new THREE.DirectionalLight('#ffd49a', ljus.sol ?? 1.4); sol.position.set(4, 5, -8); scen.add(sol); this.sol = sol;
       if (VERKLIG) { sol.position.set(4, 3.6, -8); sol.color.set('#ffc588'); sol.intensity = (ljus.sol ?? 1.4) * 3.2; } }
@@ -401,7 +402,7 @@ export class Rum3D {
         ...(rum.grus || []).map(([x, z, w, d]) => ({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 })),
       ];
       const typ = ute ? 'gard' : ljudTyper.has('vatten') ? 'hav' : 'veranda';
-      modeller.push(import('./natur.js').then((m) => m.byggNatur(scen, { typ, W, D, sol: this.sol.position, undvik, mobil: this.mobil, aktiv }))
+      modeller.push(import('./natur.js').then((m) => m.byggNatur(scen, { typ, W, D, sol: this.sol.position, undvik, grus: rum.grus || [], stang: (rum.objekt || []).find((o) => o.typ === 'midsommarstang'), mobil: this.mobil, aktiv }))
         .then((f) => { if (f && aktiv()) { enkel.visible = false; this.levande.push(f); } }).catch((e) => console.warn('Naturen kunde inte laddas', e)));
     }
     this.modellerKlara = Promise.all(modeller).then(() => { if (aktiv()) this.renderer.shadowMap.needsUpdate = true; });
@@ -1166,7 +1167,7 @@ export class Rum3D {
     const gt = T.grasmark(rum.gras || '#6a8440'); 
     const mark = new THREE.Mesh(new THREE.PlaneGeometry(S, S), mat('#ffffff', { map: gt }));
     mark.rotation.x = -Math.PI / 2; this._enkelNatur.add(mark);
-    if (rum.grus) for (const [x, z, w, d] of rum.grus) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat('#b8a888')); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.005, z); scen.add(p); }
+    if (rum.grus) for (const [x, z, w, d] of rum.grus) { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat('#b8a888')); p.rotation.x = -Math.PI / 2; p.position.set(x, 0.005, z); this._enkelNatur.add(p); }
     const R = S / 2 - 2;
     const pano = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 30, 32, 1, true), new THREE.MeshBasicMaterial({ map: T.himmel('#8fb0c8', '#e9e4cc', { berg: '#5a6a5a', seed: 8 }), side: THREE.BackSide, fog: false }));
     pano.position.y = 10; this._enkelNatur.add(pano);
