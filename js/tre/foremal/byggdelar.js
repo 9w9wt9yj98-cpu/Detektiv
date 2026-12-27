@@ -190,7 +190,7 @@ let dagsM = null;
 function dagsutsikt() {
   if (dagsM) return dagsM;
   const t = new THREE.TextureLoader().load('texturer/himmel_kvall.webp');
-  t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(0.15, 0.34); t.offset.set(0.13, 0.12);
+  t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(0.15, 0.30); t.offset.set(0.13, 0.178); // från horisonten och uppåt, så att den passar både på land och till sjöss
   dagsM = new THREE.MeshBasicMaterial({ map: t, fog: false }); dagsM.color.setScalar(1.25);
   DELADE.add(dagsM); DELADE.add(t);
   return dagsM;

@@ -296,7 +296,7 @@ export class Rum3D {
     scen.add(this._hemi = new THREE.HemisphereLight(ljus.omgivning || (natt ? '#748db0' : '#f0d8b6'), natt ? '#121720' : '#23262e', (ljus.omgivning_styrka ?? (natt ? 0.42 : 0.48)) * fyll));
     scen.add(this._amb = new THREE.AmbientLight(natt ? '#7a94b8' : '#c8d0dc', (ljus.bas ?? (natt ? 0.10 : 0.14)) * fyll));
     this._hemiBas = this._hemi.intensity; this._ambBas = this._amb.intensity;
-    if (VERKLIG && ute) { scen.fog.color.set('#93a08a'); scen.fog.near = 22; scen.fog.far = 75; } // diset i fotohimlens horisont
+    if (VERKLIG && (ute || veranda)) { scen.fog.color.set('#93a08a'); scen.fog.near = 22; scen.fog.far = 75; } // diset i fotohimlens horisont
     this.sol = null; this.lampor = [];
     if (veranda || ute) { const sol = new THREE.DirectionalLight('#ffd49a', ljus.sol ?? 1.4); sol.position.set(4, 5, -8); scen.add(sol); this.sol = sol;
       if (VERKLIG) { sol.position.set(4, 3.6, -8); sol.color.set('#ffc588'); sol.intensity = (ljus.sol ?? 1.4) * 3.2; } }
@@ -1079,6 +1079,7 @@ export class Rum3D {
    * starkare än i den gamla vägen. De dämpas, och lågor och lampglas görs i stället riktigt ljusa så att glöden kommer från dem.
    */
   anpassaSken(scen) {
+    for (const { halo } of this.interaktiva.values()) if (halo?.material && !halo.material.userData.sken) { halo.material.userData.sken = true; halo.material.color.multiplyScalar(1.8); } // markörerna ska synas tydligt
     scen.traverse((o) => {
       for (const m of [].concat(o.material || [])) {
         if (!m || m.userData.sken) continue;
@@ -1554,7 +1555,7 @@ export class Rum3D {
           if (this._lastKvalitet) { /* låst med ?kvalitet=hog */ }
           else if (this.film?.niva === 2) this.film.niva = 1; // utan kontaktskuggor
           else if (this.pixelkvot > 1) { this.pixelkvot = Math.max(1, this.pixelkvot - 0.5); this.renderer.setPixelRatio(this.pixelkvot); this.anpassa(); }
-          else if (this.film) { this.film.forstor(); this.film = null; this.scen.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; }); }
+          else if (this.film) { this.renderer.toneMappingExposure = this.film.look.exp * 1.35; this.film.forstor(); this.film = null; this.scen.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; }); }
           else if (this.renderer.shadowMap.enabled) {
             this.renderer.shadowMap.enabled = false; this.utanSkuggor = true;
             this.scen.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; });

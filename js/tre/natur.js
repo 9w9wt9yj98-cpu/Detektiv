@@ -54,7 +54,7 @@ async function mark(grupp, y, { z0 = null, farg = '#ffffff' } = {}) {
     const x = p.getX(i), z = p.getY(i);
     uv.setXY(i, x / 2.6, z / 2.6);
     const v = 0.5 + 0.5 * Math.sin(x * 0.31 + Math.sin(z * 0.23) * 2) * Math.cos(z * 0.37 + Math.sin(x * 0.17) * 2);
-    f.set([2.0 + v * 0.7, 2.0 + v * 0.35, 1.3 + v * 0.25], i * 3);
+    f.set([1.45 + v * 0.55, 1.95 + v * 0.35, 1.2 + v * 0.25], i * 3);
     if (z0 !== null) p.setZ(i, -0.7 * (Math.max(0, (p.getY(i) - djup / 2 + 2.5) / 2.5) ** 2) + 0.03 * Math.sin(x * 1.7) * Math.sin(z * 1.3)); // strandkant
   }
   geo.setAttribute('color', new THREE.BufferAttribute(f, 3)); geo.computeVertexNormals();
