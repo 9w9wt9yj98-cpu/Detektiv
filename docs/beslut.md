@@ -876,7 +876,7 @@ Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på sv
 - **Text:** telefonsladden är avsliten (fall 8), så att det går ihop att samtalet bröts.
 - **Svårigheten** är lämnad som efter blindtesten: varje fall börjar med ett par lättare frågor och blir svårare, och Martin vill provspela först.
 
-## Filmisk grafik (27 december 2026) – på Martins begäran, väntar på hans godkännande
+## Filmisk grafik (27 december 2026) – godkänt av Martin (#48)
 
 Martin ville ha mer fotorealistiskt, nya 3D-modeller och en bild som känns som en film, och frågade om spelmotorn räcker. **Motorn behålls:** three.js klarade betydligt mer än vi använde. Bilden ritades rakt ut utan efterbehandling, och alla rum hade samma påhittade omgivningsljus. Ett byte till Unity eller Unreal skulle kräva en omskrivning och göra spelet tyngre på iPhone i webbläsaren, utan att lösa bristen på modeller. Allt nedan gäller den verkliga stilen; `?stil=vanlig` ser ut som förut.
 
