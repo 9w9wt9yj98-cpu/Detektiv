@@ -2,7 +2,9 @@
 // Konventioner: se foremal/grund.js.
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
-import { mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
+import { VERKLIG } from '../stil.js';
+import { fyllningGeo, foderGeo } from './snickeri.js';
+import { DELADE, tramat, mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
 
 function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
   const n = Math.max(2, antal);
@@ -28,14 +30,15 @@ function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
 function dorr(d) {
   const g = new THREE.Group();
   const farg = d.farg || '#4a2c16';
-  const m = mat('#ffffff', { map: T.traDorr(farg), glans: 0.62 });
+  const m = tramat(farg, 0.5);
   const spegelFarg = '#' + new THREE.Color(farg).multiplyScalar(0.76).getHexString();
-  const spegelM = mat('#ffffff', { map: T.traDorr(spegelFarg), glans: 0.66 });
+  const spegelM = tramat(spegelFarg, 0.55);
   const listM = mat('#' + new THREE.Color(farg).multiplyScalar(0.55).getHexString(), { glans: 0.58 });
-  const karmM = mat('#ffffff', { map: T.traDorr(MORKTRA), glans: 0.58 });
+  const karmM = tramat(MORKTRA, 0.5);
   box(g, 1.2, 0.1, 0.12, karmM, 0, 2.29, 0.03);
   box(g, 0.1, 2.34, 0.12, karmM, -0.55, 1.17, 0.03);
   box(g, 0.1, 2.34, 0.12, karmM, 0.55, 1.17, 0.03);
+  if (VERKLIG) { const f = new THREE.Mesh(foderGeo(1.0, 2.24), karmM); f.position.z = 0.09; g.add(f); }
   let blad = null;
   if (!d.utanBlad) {
     blad = new THREE.Group(); blad.position.set(-0.51, 0, 0.03); g.add(blad);
@@ -46,6 +49,11 @@ function dorr(d) {
     for (const s of [1, -1]) {
       // Fasade spegelramar och innerfält på båda sidor
       for (const [y, sh] of [[0.52, 0.68], [1.58, 0.80]]) {
+        if (VERKLIG) {
+          const f = new THREE.Mesh(fyllningGeo(0.74, sh + 0.02), m); f.position.set(0.51, y, s * 0.03);
+          if (s < 0) f.rotation.y = Math.PI;
+          blad.add(f); continue;
+        }
         box(blad, 0.72, sh, 0.014, listM, 0.51, y, s * 0.031);
         box(blad, 0.62, sh - 0.1, 0.016, spegelM, 0.51, y, s * 0.035);
       }
@@ -70,7 +78,7 @@ function kallardorr(d, ctx) {
 function kupedorr(d) {
   const g = new THREE.Group();
   const farg = d.farg || MAHOGNY;
-  const tra = mat('#ffffff', { map: T.traDorr(farg), glans: 0.56 }), ram = mat('#2a120a', { glans: 0.58 });
+  const tra = tramat(farg, 0.45), ram = mat('#2a120a', { glans: 0.58 });
   const mM = massing();
   box(g, 0.95, 0.08, 0.1, ram, 0, 2.06, 0.03); box(g, 0.07, 2.06, 0.1, ram, -0.47, 1.03, 0.03); box(g, 0.07, 2.06, 0.1, ram, 0.47, 1.03, 0.03);
   // Övre skjutskena från vänster karm till öppet blads kant (sticker inte ut i luften)
@@ -107,7 +115,7 @@ function kupedorr(d) {
 
 function mellandorr(d) {
   const g = new THREE.Group();
-  const tra = mat('#ffffff', { map: T.traDorr(d.farg || '#55291a'), glans: 0.62 });
+  const tra = tramat(d.farg || '#55291a', 0.5);
   box(g, 0.7, 0.06, 0.08, mat('#2a120a'), 0, 1.93, 0.02);
   box(g, 0.62, 1.9, 0.05, tra, 0, 0.95, 0.03);
   for (const y of [0.5, 1.35]) box(g, 0.44, 0.6, 0.02, mat('#3e1c10'), 0, y, 0.06);
@@ -177,12 +185,24 @@ function tagfonster(d) {
 }
 
 /** Dagsljusfönster med spröjs, valfritt med gardiner. */
+/** Utsikt i dagsljus: ett utsnitt ur det fotograferade himmelspanoramat (samma som naturen utomhus använder). */
+let dagsM = null;
+function dagsutsikt() {
+  if (dagsM) return dagsM;
+  const t = new THREE.TextureLoader().load('texturer/himmel_kvall.webp');
+  t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(0.15, 0.30); t.offset.set(0.13, 0.178); // från horisonten och uppåt, så att den passar både på land och till sjöss
+  dagsM = new THREE.MeshBasicMaterial({ map: t, fog: false }); dagsM.color.setScalar(1.25);
+  DELADE.add(dagsM); DELADE.add(t);
+  return dagsM;
+}
 /**
  * Gemensam stomme för korsfönster: utsikt bakom glaset, karm, fönsterbleck och ett spröjskors.
  * `karm` är karmens bredd; överstycket är 2 cm högre och blecket sticker ut 2 cm per sida.
  */
-function korsfonster(g, { W, H, y0, utsikt, sken, ram, karm, sprojs }) {
-  plan(g, W, H, mat('#ffffff', { map: utsikt, emissive: sken }), 0, y0 + H / 2, 0.01);
+function korsfonster(g, { W, H, y0, utsikt, sken, ram, karm, sprojs, dag = false }) {
+  plan(g, W, H, VERKLIG && dag ? dagsutsikt() : mat('#ffffff', { map: utsikt, emissive: sken }), 0, y0 + H / 2, 0.01);
+  // Fönsterglas som speglar rummet svagt
+  if (VERKLIG) { const gl = plan(g, W, H, mat('#dfe8ee', { transparent: true, opacity: 0.10, glans: 0.03 }), 0, y0 + H / 2, 0.022); gl.userData.ejSkugga = true; }
   const ov = karm + 0.02;
   box(g, W + 2 * karm, ov, 0.1, ram, 0, y0 + H + ov / 2, 0.04); box(g, W + 2 * karm + 0.04, 0.05, 2 * karm + 0.1, ram, 0, y0 - 0.02, 0.08);
   for (const sx of [-1, 1]) box(g, karm, H, 0.1, ram, sx * (W / 2 + karm / 2), y0 + H / 2, 0.04);
@@ -193,7 +213,7 @@ function dagfonster(d) {
   const g = new THREE.Group();
   const W = d.bredd || 1.0, H = d.hojd || 1.3, y0 = d.y0 ?? 0.9;
   // natt: true – mörker utanför (t.ex. nyårsnatten i fall 8) i stället för dagsljus.
-  korsfonster(g, { W, H, y0, utsikt: d.natt ? T.natt() : T.dagsljus(), sken: d.natt ? '#0a0e12' : '#3a3a30', ram: mat(d.ram || VIT), karm: 0.06, sprojs: 0.04 });
+  korsfonster(g, { W, H, y0, utsikt: d.natt ? T.natt() : T.dagsljus(), sken: d.natt ? '#0a0e12' : '#3a3a30', dag: !d.natt, ram: mat(d.ram || VIT), karm: 0.06, sprojs: 0.04 });
   if (d.gardin) {
     const tyg = mat(d.gardin === true ? '#dfd6c2' : d.gardin, { glans: 0.94 });
     if (d.dragen) gardinDraperi(g, 0, y0 + H / 2, 0.125, W + 0.22, H + 0.24, tyg, 8);

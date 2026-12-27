@@ -1,7 +1,7 @@
 # 3D-modeller – källor och licenser
 
 Modellerna används i den verkliga stilen, som är spelets standard sedan november 2026 (inte i den enkla `?stil=vanlig`; se `js/tre/modeller.js` och `docs/beslut.md`).
-Alla kommer från [Poly Haven](https://polyhaven.com) och är licensierade **CC0 1.0** (public domain) –
+Möblerna och småsakerna kommer från [Poly Haven](https://polyhaven.com) och är licensierade **CC0 1.0** (public domain) –
 fria att använda, ändra och sprida, även kommersiellt, utan krav på erkännande. Vi anger ändå upphovspersonerna.
 
 Bearbetning: Poly Havens 1k-version (glTF) har gjorts om till en enda `.glb` med
@@ -50,6 +50,10 @@ Utseendet i övrigt är oförändrat.
 | `brass_candleholders.glb` | Brass Candleholders | Tina | https://polyhaven.com/a/brass_candleholders | CC0 1.0 | 3-armad `ljusstake` (ej fall 4 salen) och 7-armad `kandelaber` via `js/tre/modelltabell.js` |
 | `person_man.glb` | Basfigur, hud, ögon, hår (`short01`), skor (`shoes03`), kostym (`toigo_male_suit_tie_and_jacket`) | MakeHuman-projektet, Margaret Toigo | https://static.makehumancommunity.org/assets/assetpacks/ | CC0 1.0 | Alla manliga personer (fall 1–11), färgas och poseras i `js/tre/personmodell.js` |
 | `person_kvinna.glb` | Basfigur, hud, ögon, hår (`bob02`), skor (`shoes03`), dräkt (`toigo_female_suit`) | MakeHuman-projektet, Margaret Toigo | https://static.makehumancommunity.org/assets/assetpacks/ | CC0 1.0 | Alla kvinnliga personer (fall 1–11), färgas och poseras i `js/tre/personmodell.js` |
+| `person_har.glb` | Frisyrerna `short02`, `short03`, `short04` och `ponytail01` (svansen är utbytt mot en egen hårknut) | MakeHuman-projektet; hårknuten egen | https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html | CC0 1.0 | Personerna i alla fall, väljs i `js/tre/personmodell.js` |
+| `tacke.glb` | Filt över en kropp (tygsimulering i Blender) | Egen | `verktyg/modeller/tacke.py` | Spelets egen | Fall 2, 6, 8 och 12: den döda |
+| `buss.glb`, `bil.glb` | Turistbuss och herrgårdsvagn | Egna | `verktyg/modeller/fordon.py` | Spelets egna | Fall 4, gården |
+| `natur_bjork_a.glb`, `natur_bjork_b.glb`, `natur_gran.glb`, `natur_ek.glb`, `natur_buske.glb` | Träd och buske, genererade med EZ-Tree (egna inställningar, normaler och färger) | Dan Greenheck; barktexturer från TextureCan och Poly Haven | https://github.com/dgreenheck/ez-tree | MIT (`modeller/LICENS-ez-tree.txt`) | Fall 3 och 4: trädgården och gården |
 
 Licenstext: https://creativecommons.org/publicdomain/zero/1.0/ – Poly Havens licensvillkor: https://polyhaven.com/license – MakeHumans tillgångar i systempaketet och `suits01` är släppta under CC0 1.0 (MPFB2 används enbart som byggverktyg i Blender och följer inte med i spelet).
 

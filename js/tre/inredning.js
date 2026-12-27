@@ -90,7 +90,7 @@ function spegelMaterial() {
   if (!bildMatCache.has('__spegel__')) {
     const tex = T.spegel();
     const m = VERKLIG
-      ? new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 0.16, metalness: 0.14, emissive: '#6e7b7e', emissiveMap: tex, emissiveIntensity: 0.32 })
+      ? new THREE.MeshStandardMaterial({ color: '#c9d2d0', roughness: 0.04, metalness: 1 }) // speglar rummets egen reflektionssond
       : mat('#ffffff', { map: tex });
     DELADE.add(m);
     bildMatCache.set('__spegel__', m);
@@ -339,9 +339,9 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
   const g = new THREE.Group();
   const aoGrupp = new THREE.Group();
   const aoTex = T.aoRemsa();
-  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.30, depthWrite: false });
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.15, depthWrite: false });
   const harHornAo = rum.tak !== false && rum.miljo !== 'ute' && rum.miljo !== 'veranda';
-  const hornAoMat = harHornAo ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.24, depthWrite: false }) : null;
+  const hornAoMat = harHornAo ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.12, depthWrite: false }) : null;
   const panFarg = rum.panel && typeof rum.panel === 'string' ? rum.panel : rum.panelfarg || '#4a2e18';
   const listFarg = '#' + new THREE.Color(panFarg).multiplyScalar(0.65).getHexString();
   const listMat = mat(listFarg);

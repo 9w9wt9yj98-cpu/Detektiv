@@ -6,6 +6,7 @@
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
 import { VERKLIG } from '../stil.js';
+import { fasadLada, meterUv } from './snickeri.js';
 
 const geoCache = new Map();
 const matCache = new Map();
@@ -27,7 +28,8 @@ export function mat(farg, { map = null, emissive = null, transparent = false, op
       if (!transparent && !emissive) {
         if (pbr) m.userData.pbr = pbr;
         else if (!map && (farg === JARN || (metall >= 0.35 && metall <= 0.65 && (glans ?? 0.68) >= 0.45))) m.userData.pbr = 'jarn';
-        else if (!map && metall === 0 && (farg === TRA || farg === MORKTRA || farg === MAHOGNY)) m.userData.pbr = 'tra';
+        else if (!map && metall === 0 && arTrafarg(farg, glans)) m.userData.pbr = 'tra';
+        else if (!map && metall === 0 && glans >= 0.9) m.userData.pbr = 'tyg';
       }
     } else m = new THREE.MeshLambertMaterial({ color: farg, map, transparent, opacity, side });
     if (emissive) { m.emissive = new THREE.Color(emissive); m.emissiveIntensity = 1; }
@@ -36,10 +38,21 @@ export function mat(farg, { map = null, emissive = null, transparent = false, op
   }
   return matCache.get(k);
 }
+/** Bruna, halvblanka ytor utan eget mönster är trä: de får ådring och lackyta när texturerna laddats (tre/ytor.js). */
+function arTrafarg(farg, glans) {
+  if (farg === TRA || farg === MORKTRA || farg === MAHOGNY) return true;
+  if (glans !== null && glans > 0.72) return false;
+  const h = {}; new THREE.Color(farg).getHSL(h, THREE.SRGBColorSpace);
+  return h.h > 0.015 && h.h < 0.115 && h.s > 0.24 && h.s < 0.72 && h.l > 0.07 && h.l < 0.46;
+}
+/** Trämaterial i en viss färg: fotograferad ådring i den verkliga stilen, ritad i den enkla. */
+export const tramat = (farg, glans = 0.55) => (VERKLIG ? mat(farg, { pbr: 'tra', glans }) : mat('#ffffff', { map: T.traDorr(farg), glans }));
 const delad = (k, skapa) => { if (!geoCache.has(k)) { const g = skapa(); geoCache.set(k, g); DELADE.add(g); } return geoCache.get(k); };
-const BOXG = (w, h, d) => delad(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d));
-const CYLG = (rt, rb, h, s) => delad(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, s));
-const SPHG = (r, s = 10) => delad(`s${r},${s}`, () => new THREE.SphereGeometry(r, s, Math.max(6, s * 0.7 | 0)));
+// Den verkliga stilen får rundare former: fler sidor ju större föremålet är.
+const rundare = (s, r) => (!VERKLIG || s <= 6 ? s : Math.max(s, r > 0.25 ? 36 : r > 0.08 ? 24 : r > 0.02 ? 16 : 10));
+const BOXG = (w, h, d) => delad(`b${w},${h},${d}`, () => (VERKLIG ? fasadLada(w, h, d) : new THREE.BoxGeometry(w, h, d)));
+const CYLG = (rt, rb, h, s) => delad(`c${rt},${rb},${h},${s}`, () => new THREE.CylinderGeometry(rt, rb, h, rundare(s, Math.max(rt, rb))));
+const SPHG = (r, s = 10) => delad(`s${r},${s}`, () => new THREE.SphereGeometry(r, rundare(s, r), Math.max(6, rundare(s, r) * 0.7 | 0)));
 const KAPG = (r, l, s = 8) => delad(`k${r},${l},${s}`, () => new THREE.CapsuleGeometry(r, l, 3, s));
 
 export function box(g, w, h, d, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
@@ -61,7 +74,7 @@ export function plan(g, w, h, m, x, y, z, rx = 0, ry = 0) {
 export const TRA = '#5e3b20', MORKTRA = '#3d2614', MASSING = '#b8893a', MARMOR = '#d9ccb4', TYG = '#7d5a3a';
 export const HUD = ['#e8c4a0', '#d9b08c', '#c99a74', '#f0d2b4'], MAHOGNY = '#4a2216';
 export const FALU = '#8a2a1e', VIT = '#efe9dc', JARN = '#2a2a2c';
-export const massing = () => mat(MASSING, { emissive: '#2a1a05', glans: 0.26, metall: 0.75 });
+export const massing = () => (VERKLIG ? mat('#c79a4e', { glans: 0.27, metall: 1 }) : mat(MASSING, { emissive: '#2a1a05', glans: 0.26, metall: 0.75 }));
 export const glas = () => mat('#dce8ea', { transparent: true, opacity: 0.20, glans: 0.05 });
 export const flamma = () => mat('#ffd27a', { emissive: '#ffb030' });
 
@@ -81,6 +94,8 @@ export function slaIhop(rot, { utomDelar = false } = {}) {
   const iDel = (o) => { for (let p = o; p && p !== rot; p = p.parent) if (p.userData.del) return true; return false; };
   const inv = new THREE.Matrix4().copy(rot.matrixWorld).invert();
   const perMaterial = new Map();
+  // Trä och tyg får UV i meter, så att ådringen och väven har rätt storlek och riktning på varje del.
+  const iMeter = (m) => VERKLIG && (m.userData.pbr === 'tra' || m.userData.pbr === 'tyg' || m.userData.pbr === 'jarn');
   rot.traverse((o) => {
     if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
     const g = o.geometry, a = g.attributes;
@@ -92,7 +107,13 @@ export function slaIhop(rot, { utomDelar = false } = {}) {
   });
   const m4 = new THREE.Matrix4(), n3 = new THREE.Matrix3(), v = new THREE.Vector3();
   for (const [k, delar] of perMaterial) {
-    if (delar.length < 2) continue;
+    if (delar.length < 2) {
+      const o = delar[0];
+      if (iMeter(o.material) && !o.geometry.userData.meterUv) {
+        o.geometry = o.geometry.clone(); o.geometry.setAttribute('uv', new THREE.BufferAttribute(meterUv(o.geometry), 2)); o.geometry.userData.meterUv = true;
+      }
+      continue;
+    }
     const material = delar[0].material;
     let nv = 0, ni = 0;
     for (const o of delar) { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
@@ -100,7 +121,8 @@ export function slaIhop(rot, { utomDelar = false } = {}) {
     const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
     let ov = 0, oi = 0;
     for (const o of delar) {
-      const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, t = g.attributes.uv, ix = g.index;
+      const g = o.geometry, p = g.attributes.position, n = g.attributes.normal, ix = g.index;
+      const t = iMeter(material) ? new THREE.BufferAttribute(meterUv(g), 2) : g.attributes.uv;
       m4.multiplyMatrices(inv, o.matrixWorld); n3.getNormalMatrix(m4);
       const vand = m4.determinant() < 0; // spegling vänder trianglarnas ordning
       for (let i = 0; i < p.count; i++) {

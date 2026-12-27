@@ -29,6 +29,9 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 | `js/motor/` | Laddning av fall, sparning, poäng och en generisk lösare för logikrutnät. |
 | `js/tre/` | 3D-motorn: rum från JSON (`motor3d.js`), canvastexturer och kontroller. |
 | `js/tre/foremal/` | Föremålsbiblioteket, en fil per sort: `byggdelar`, `mobler`, `belysning`, `smasaker`, `personer`, `ute`. `grund.js` har registret, delade geometrier/material och färger. |
+| `js/tre/film.js` | Den verkliga stilens filmbild: HDR, kontaktskuggor, ljusglöd, automatisk exponering, färgsättning, kantutjämning och korn. `?film=0` stänger av, `?kvalitet=hog` låser full kvalitet. |
+| `js/tre/natur.js`, `js/tre/lov.js` | Himmel, vatten, gräs, träd och buskar utomhus (verkliga stilen). |
+| `js/tre/foremal/snickeri.js` | Profilerade paneler, dörrar, lister, bordsben och dukar som räknas ut i exakta mått. |
 | `js/tre/modeller.js` | Den verkliga stilen (standard, se `js/tre/stil.js`): ersätter ett föremåls utseende med en glTF-modell ur `modeller/` (fältet `objekt.modell`). Källor och licenser i `modeller/KALLOR.md`. |
 | `js/ljud.js` | Miljöljud och effekter, syntetiserade med Web Audio (inga ljudfiler). |
 | `js/vyer/` | Meny, presentation, utredning, anteckningsbok, anklagelse och upplösning. |

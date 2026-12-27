@@ -589,15 +589,16 @@ export function snostorm() {
 }
 /** Frost i fönsterkanten. */
 export function frost() {
-  return skapa('frost', 128, 128, (g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    const r = rng(79);
-    for (let i = 0; i < 220; i++) {
-      const kant = r() < 0.5 ? (r() < 0.5 ? r() * 18 : w - r() * 18) : r() * w;
-      const y = kant < 20 || kant > w - 20 ? r() * h : (r() < 0.5 ? r() * 18 : h - r() * 18);
-      g.strokeStyle = `rgba(235,242,250,${0.3 + r() * 0.5})`; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(kant, y); g.lineTo(kant + (r() - 0.5) * 14, y + (r() - 0.5) * 14); g.stroke();
+  return skapa('frost', 256, 256, (g, w, h) => {
+    // Rimfrost som kryper in från rutans kanter: tät och vit ytterst, med fjäderformade kristaller inåt
+    const id = g.createImageData(w, h), d = id.data, r = rng(79), N = 64, brus = new Float32Array(N * N).map(() => r());
+    const n = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), fx = x - X, fy = y - Y, b = (i, k) => brus[((k % N + N) % N) * N + ((i % N + N) % N)], sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy); return (b(X, Y) * (1 - sx) + b(X + 1, Y) * sx) * (1 - sy) + (b(X, Y + 1) * (1 - sx) + b(X + 1, Y + 1) * sx) * sy; };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const kant = Math.min(x, w - 1 - x, (h - 1 - y) * 0.6, y * 1.5) / w, f = n(x / 21, y / 21) * 0.55 + n(x / 9, y / 9) * 0.3 + n(x / 3.5, y / 3.5) * 0.15;
+      const a = Math.max(0, Math.min(1, (0.30 * f + 0.05 - kant) / 0.13)), fj = 0.6 + 0.4 * Math.abs(Math.sin((x + y) * 0.35 + f * 26) * Math.sin((x - y) * 0.35 + f * 22));
+      const i = (y * w + x) * 4; d[i] = 214; d[i + 1] = 226; d[i + 2] = 240; d[i + 3] = 235 * a * fj * (0.55 + 0.45 * f * 1.6);
     }
+    g.putImageData(id, 0, 0);
   });
 }
 /** Urtavla med valfri tid (timme, minut). */

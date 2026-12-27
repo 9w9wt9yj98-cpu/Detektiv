@@ -875,3 +875,19 @@ Martin: man ska behöva tänka, men inte gissa, och det ska gå att komma på sv
 - **Fyndräknaren** på bokens ikon visar nu samma tal som ”Fynd x/y”.
 - **Text:** telefonsladden är avsliten (fall 8), så att det går ihop att samtalet bröts.
 - **Svårigheten** är lämnad som efter blindtesten: varje fall börjar med ett par lättare frågor och blir svårare, och Martin vill provspela först.
+
+## Filmisk grafik (27 december 2026) – godkänt av Martin (#48)
+
+Martin ville ha mer fotorealistiskt, nya 3D-modeller och en bild som känns som en film, och frågade om spelmotorn räcker. **Motorn behålls:** three.js klarade betydligt mer än vi använde. Bilden ritades rakt ut utan efterbehandling, och alla rum hade samma påhittade omgivningsljus. Ett byte till Unity eller Unreal skulle kräva en omskrivning och göra spelet tyngre på iPhone i webbläsaren, utan att lösa bristen på modeller. Allt nedan gäller den verkliga stilen; `?stil=vanlig` ser ut som förut.
+
+- **Filmbild (`js/tre/film.js`):** HDR, kontaktskuggor i vrår, ljusglöd runt lågor och lampor, automatisk exponering som ögat, varm/kall färgsättning, svag vinjett, filmkorn och kantutjämning.
+- **Ljus:** lampor avtar som riktigt ljus och är vitare, två (mobil) eller tre lampor per rum kastar skugga, och varje rum fotas från sin mitt så att blanka ytor speglar det riktiga rummet (även speglarna).
+- **Snickerier i exakta mått (`foremal/snickeri.js`):** bröstpaneler med speglar, dörrar med karnislist och foder, taklister i gips eller trä, skrivbord med lådor och svarvade ben, dukar som faller i veck, avfasade kanter på alla lådformer. Trä får fotograferad ådring i föremålets egen färg; målat trä får ingen ådring.
+- **Natur (`natur.js`):** fotograferad kvällshimmel, vatten, gräs, blommor, björkar, granar, ekar och buskar i fall 3 och 4. Däcket i fall 10 har nu hav runt sig i stället för en trädgård. Inget gräs växer vid föremålen, så fynd på marken syns.
+- **Nya modeller:** filt över den döda (tygsimulering), turistbuss, herrgårdsvagn, lövad midsommarstång, grusgångar.
+- **Personer:** varje person har egna ansiktsdrag, tre åldrar på huden, fyra herr- och tre damfrisyrer (hårknut till fotsida kjolar och gråhåriga damer), smalare axlar, ljus blus och läsbara mörka tyger. `alder` (`ung`, `medel`, `aldre`) och `frisyr` kan sättas i fallens JSON men behövs inte.
+- **Prestanda:** kvaliteten sänks stegvis om bildfrekvensen inte räcker: först kontaktskuggorna, sedan upplösningen, sedan hela filmbilden, sist skuggorna. Nya filer: cirka 4 MB, hämtas bara i de rum som behöver dem.
+- **Fallen är orörda:** ingen JSON, text, ledtråd eller poäng är ändrad.
+- **Känt kvar:** natthimlen och granarna vid portvaktsstugan (fall 12) och husfasaderna i nattscenerna är fortfarande tecknade, och kvinnorna i knäkort dräkt har samma kläder. Inte provat på en riktig iPhone.
+
+Före- och efterbilder: `docs/bilder/filmisk-grafik/`.

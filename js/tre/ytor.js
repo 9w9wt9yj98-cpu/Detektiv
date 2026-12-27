@@ -5,6 +5,7 @@
 // mönster ligger kvar med putsens struktur under.
 import * as THREE from '../../vendor/three/three.module.min.js';
 import { DELADE } from './foremal/grund.js';
+import * as T from './texturer.js';
 
 const laddare = new THREE.TextureLoader();
 const cache = new Map();
@@ -14,7 +15,7 @@ function tex(namn, { farg = false } = {}) {
     const p = laddare.loadAsync(`texturer/${namn}.webp`).then((t) => {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.colorSpace = farg ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      t.anisotropy = 4;
+      t.anisotropy = 8;
       return t;
     });
     p.catch(() => cache.delete(namn));
@@ -80,6 +81,7 @@ function ton(farg, medel) {
 /** Hämtar texturerna ett rum kommer att behöva (för rum man kan gå till härnäst). */
 export function forladdaYtor(rum) {
   if (rum.miljo === 'ute') return;
+  tex(TRA.namn + '_diff', { farg: true }).catch(() => {});
   const namn = [PUTS.namn + '_nor', PUTS.namn + '_rough', TRA.namn + '_nor', TRA.namn + '_rough'];
   for (const s of [golvSort(rum), vaggSort(rum)]) if (s) { namn.push(s.namn + '_nor', s.namn + '_rough'); tex(s.namn + '_diff', { farg: true }).catch(() => {}); }
   for (const n of namn) tex(n).catch(() => {});
@@ -200,39 +202,72 @@ export async function forbattraTrappa(ty, { aktiv = () => true } = {}) {
 }
 
 /**
+ * Träådring utan egen färg: fotot av mörkt trä delas med sin medelfärg, så att samma bild kan färgas till vilket träslag
+ * som helst. Bilden är mörkare än neutral (0,62) för att ljusa ådror ska få plats; färgen lyfts lika mycket (ADRING_LYFT).
+ */
+const ADRING_MITT = 0.62, ADRING_LYFT = 1 / new THREE.Color().setRGB(ADRING_MITT, ADRING_MITT, ADRING_MITT, THREE.SRGBColorSpace).r;
+let adring = null;
+function neutralAdring() {
+  adring ||= tex('dark_wood_diff', { farg: true }).then((t) => {
+    const b = t.image, c = document.createElement('canvas'); c.width = b.width; c.height = b.height;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(b, 0, 0);
+    const id = g.getImageData(0, 0, c.width, c.height), d = id.data, [mr, mg, mb] = TRA.medel;
+    for (let i = 0; i < d.length; i += 4) {
+      const l = (d[i] / mr + d[i + 1] / mg + d[i + 2] / mb) / 3;
+      for (const [k, m] of [[0, mr], [1, mg], [2, mb]]) d[i + k] = 255 * ADRING_MITT * (0.18 + 0.82 * (0.65 * l + 0.35 * d[i + k] / m));
+    }
+    g.putImageData(id, 0, 0);
+    const ny = new THREE.CanvasTexture(c);
+    ny.wrapS = ny.wrapT = THREE.RepeatWrapping; ny.colorSpace = THREE.SRGBColorSpace; ny.anisotropy = 8;
+    return ny;
+  });
+  adring.catch(() => { adring = null; });
+  return adring;
+}
+
+/**
  * Lägger befintliga PBR normal- och roughness-texturer (0 KB extra nedladdning) på dörrar,
  * procedurellt möbelträ och gjutjärn/plåt som annars bara använder 2D-bumpMap.
  */
 export async function forbattraDetaljer(rot, { aktiv = () => true } = {}) {
   if (!rot) return false;
-  const dorrar = new Set(), tra = new Set(), jarn = new Set();
+  const tra = new Set(), jarn = new Set(), tyg = new Set();
   rot.traverse((o) => {
     if (!o.isMesh) return;
     for (const m of [].concat(o.material || [])) {
       if (!m || !m.isMeshStandardMaterial || m.userData?.pbrKlar || m.normalMap) continue;
-      if (m.map?.userData?.pbr === 'traDorr') dorrar.add(m);
-      else if (m.userData?.pbr === 'tra') tra.add(m);
+      if (m.userData?.pbr === 'tra') tra.add(m);
       else if (m.userData?.pbr === 'jarn') jarn.add(m);
+      else if (m.userData?.pbr === 'tyg') tyg.add(m);
     }
   });
   const jobb = [];
-  if (dorrar.size || tra.size) {
-    jobb.push(Promise.all([tex('dark_wood_nor'), tex('dark_wood_rough')]).then(([n, r]) => {
+  // Tyg: vävstruktur i rätt storlek (UV i meter, se slaIhop i foremal/grund.js)
+  for (const m of tyg) {
+    m.normalMap = deladUpprepad(T.tygNormal(), 'tygnormal', 9, 9);
+    m.normalScale.set(0.5, 0.5);
+    m.userData.pbrKlar = true; m.needsUpdate = true;
+  }
+  if (tra.size) {
+    jobb.push(Promise.all([neutralAdring(), tex('dark_wood_nor'), tex('dark_wood_rough')]).then(([d, n, r]) => {
       if (!aktiv()) return;
-      for (const m of dorrar) {
-        m.normalMap = deladUpprepad(n, 'dark_wood_nor', 1, 2);
-        m.normalScale.set(0.45, 0.45);
-        m.roughnessMap = deladUpprepad(r, 'dark_wood_rough', 1, 2);
-        m.roughness = 0.80;
-        m.bumpMap = null;
-        m.userData.pbrKlar = true;
-        m.needsUpdate = true;
-      }
       for (const m of tra) {
-        m.normalMap = deladUpprepad(n, 'dark_wood_nor', 1.5, 1.5);
-        m.normalScale.set(0.36, 0.36);
-        m.roughnessMap = deladUpprepad(r, 'dark_wood_rough', 1.5, 1.5);
-        m.roughness = 0.82;
+        // Ådringen läggs som ljusvariation ovanpå föremålets egen färg.
+        const k = 1 / 1.3;
+        // Målat trä (ljust, grönt, blått …) visar ingen ådring, bara lite struktur under färgen.
+        const h = m.color.getHSL({}, THREE.SRGBColorSpace), malat = h.l > 0.5 || h.s < 0.12 || h.h > 0.14 && h.h < 0.94;
+        if (malat) {
+          m.normalMap = deladUpprepad(n, 'dark_wood_nor', k, k); m.normalScale.set(0.22, 0.22);
+          m.roughness = 0.5; m.bumpMap = null; m.userData.pbrKlar = true; m.needsUpdate = true;
+          continue;
+        }
+        m.map = deladUpprepad(d, 'adring', k, k);
+        m.normalMap = deladUpprepad(n, 'dark_wood_nor', k, k);
+        m.normalScale.set(0.5, 0.5);
+        m.roughnessMap = deladUpprepad(r, 'dark_wood_rough', k, k);
+        m.roughness = Math.min(1, (m.roughness || 0.55) * 1.35);
+        m.color.multiplyScalar(ADRING_LYFT);
+        m.bumpMap = null;
         m.userData.pbrKlar = true;
         m.needsUpdate = true;
       }
