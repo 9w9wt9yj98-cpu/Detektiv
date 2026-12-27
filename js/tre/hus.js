@@ -1,15 +1,25 @@
 // Sammanhängande hus: dörrhål i väggar, träklädda dörrsmygar och gåbara trapphus
 // som binder ihop rum placerade enligt fallets `planritning`.
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { mat, box, cyl, sph, massing, slaIhop, MORKTRA } from './foremal/grund.js';
+import { tramat, mat, box, cyl, sph, massing, slaIhop, MORKTRA } from './foremal/grund.js';
 import * as T from './texturer.js';
 import { VERKLIG } from './stil.js';
+import { brostpanelGeo, listGeo, TAKLIST, TAKLIST_LITEN } from './foremal/snickeri.js';
 import { ejKlickbar as ejKlickbarBas, uvRekt, friaSpan as friaSegment } from './hjalp.js';
 
 const DORR_HAL_BREDD = 1.02;
 const DORR_HAL_HOJD = 2.22;
 const PANEL_HOJD = 0.9;
 const ejKlickbar = (rot) => ejKlickbarBas(rot, { ejSkugga: true });
+
+/** Profilerad taklist i den verkliga stilen: gips i tapetserade och putsade rum, trä i låga rum och vagnar. */
+export function taklistMesh(rum, L, H) {
+  if (!VERKLIG) return null;
+  const gips = H >= 2.65 && !rum.verklig_vagg && rum.vagg !== 'trapanel';
+  const m = new THREE.Mesh(listGeo(L, H >= 2.65 ? TAKLIST : TAKLIST_LITEN), gips ? mat('#cfc6b4', { glans: 0.85 }) : tramat('#3a2412', 0.5));
+  m.position.y = H;
+  return m;
+}
 
 /**
  * Bygger de fyra väggarna i ett rum, med riktiga genomgångshål för kopplade dörrar.
@@ -27,10 +37,10 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
   const tapet = mat('#ffffff', { map: vtex, glans: 0.92 });
   // rum.vagg_sidor: enstaka väggar kan i stället visa en park, t.ex. { S: 'park' } i ett uterum vid ett hus.
   const parkMat = Object.values(rum.vagg_sidor || {}).includes('park') ? new THREE.MeshBasicMaterial({ map: T.park(rum.bakgrund), fog: false }) : null;
-  const pan = mat('#ffffff', { map: T.panel(rum.panel || '#5a3b22'), glans: 0.55 });
+  const pan = VERKLIG ? tramat(rum.panel || '#5a3b22', 0.5) : mat('#ffffff', { map: T.panel(rum.panel || '#5a3b22'), glans: 0.55 });
   const taklistMat = mat('#3a2412');
   if (vtyp === 'tapet' || vtyp === 'puts' || vtyp === 'fasad') { ytor.vagg = tapet; ytor.vaggTyp = vtyp; ytor.H = H; }
-  if (rum.panel !== false) ytor.panel = pan;
+  if (rum.panel !== false && !VERKLIG) ytor.panel = pan;
 
   const sidor = [
     ['N', W, [0, -D / 2], 0],
@@ -77,8 +87,8 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
 
     // 2. Taklist (oavbruten längs hela väggen, endast inomhusrum med tak)
     if (rum.tak !== false && rum.panel !== false) {
-      const taklist = new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, 0.06), taklistMat);
-      taklist.position.set(0, H - 0.05, 0.03);
+      const taklist = taklistMesh(rum, L, H) || new THREE.Mesh(new THREE.BoxGeometry(L, 0.1, 0.06), taklistMat);
+      if (!VERKLIG) taklist.position.set(0, H - 0.05, 0.03);
       vaggGrupp.add(taklist);
     }
 
@@ -87,6 +97,7 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
       const panIntervall = hal.map((h) => [h.u - h.bredd / 2 - 0.03, h.u + h.bredd / 2 + 0.03]);
       for (const [a, b] of friaSegment(-L / 2, L / 2, panIntervall)) {
         const sw = b - a;
+        if (VERKLIG) { vaggGrupp.add(new THREE.Mesh(brostpanelGeo(a, b, PANEL_HOJD), pan)); continue; }
         const geo = uvRekt(new THREE.BoxGeometry(sw, PANEL_HOJD, 0.03), a + L / 2, b + L / 2, 0, 1, 1 / 1.6, 1);
         const p = new THREE.Mesh(geo, pan);
         p.position.set((a + b) / 2, PANEL_HOJD / 2, 0.015);

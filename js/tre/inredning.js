@@ -339,9 +339,9 @@ function byggLister(scen, rum, vaggMeta, objPoster, harPanel) {
   const g = new THREE.Group();
   const aoGrupp = new THREE.Group();
   const aoTex = T.aoRemsa();
-  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.30, depthWrite: false });
+  const aoMat = new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.15, depthWrite: false });
   const harHornAo = rum.tak !== false && rum.miljo !== 'ute' && rum.miljo !== 'veranda';
-  const hornAoMat = harHornAo ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.24, depthWrite: false }) : null;
+  const hornAoMat = harHornAo ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.12, depthWrite: false }) : null;
   const panFarg = rum.panel && typeof rum.panel === 'string' ? rum.panel : rum.panelfarg || '#4a2e18';
   const listFarg = '#' + new THREE.Color(panFarg).multiplyScalar(0.65).getHexString();
   const listMat = mat(listFarg);

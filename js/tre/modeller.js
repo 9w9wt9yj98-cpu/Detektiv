@@ -25,6 +25,7 @@ import { GLTFLoader } from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import { DELADE, mat, glas } from './foremal/grund.js';
 import * as T from './texturer.js';
 import { doljMesh } from './hjalp.js';
+import { lovMaterial } from './lov.js';
 
 const laddare = new GLTFLoader();
 const cache = new Map();
@@ -37,7 +38,7 @@ export function laddaModell(fil) {
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         DELADE.add(o.geometry);
-        for (const m of [].concat(o.material)) DELADE.add(m);
+        for (const m of [].concat(o.material)) { DELADE.add(m); if (m.name === 'blad') lovMaterial(m); }
       });
       return gltf.scene;
     });
@@ -69,6 +70,8 @@ export async function byggModell(spec, prefabBox) {
     });
     for (const o of taBort) o.parent?.remove(o);
   }
+  // tyg: hela modellen får spelets vävda tygmaterial i den färgen (t.ex. filten över en kropp)
+  if (spec.tyg) modell.traverse((o) => { if (o.isMesh) o.material = mat(spec.tyg, { glans: 0.97, side: THREE.DoubleSide }); });
   if (spec.tona) {
     const ton = new THREE.Color(spec.tona);
     const klonade = new Map();

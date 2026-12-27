@@ -2,7 +2,9 @@
 // Konventioner: se foremal/grund.js.
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
-import { mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
+import { VERKLIG } from '../stil.js';
+import { fyllningGeo, foderGeo } from './snickeri.js';
+import { tramat, mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
 
 function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
   const n = Math.max(2, antal);
@@ -28,14 +30,15 @@ function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
 function dorr(d) {
   const g = new THREE.Group();
   const farg = d.farg || '#4a2c16';
-  const m = mat('#ffffff', { map: T.traDorr(farg), glans: 0.62 });
+  const m = tramat(farg, 0.5);
   const spegelFarg = '#' + new THREE.Color(farg).multiplyScalar(0.76).getHexString();
-  const spegelM = mat('#ffffff', { map: T.traDorr(spegelFarg), glans: 0.66 });
+  const spegelM = tramat(spegelFarg, 0.55);
   const listM = mat('#' + new THREE.Color(farg).multiplyScalar(0.55).getHexString(), { glans: 0.58 });
-  const karmM = mat('#ffffff', { map: T.traDorr(MORKTRA), glans: 0.58 });
+  const karmM = tramat(MORKTRA, 0.5);
   box(g, 1.2, 0.1, 0.12, karmM, 0, 2.29, 0.03);
   box(g, 0.1, 2.34, 0.12, karmM, -0.55, 1.17, 0.03);
   box(g, 0.1, 2.34, 0.12, karmM, 0.55, 1.17, 0.03);
+  if (VERKLIG) { const f = new THREE.Mesh(foderGeo(1.0, 2.24), karmM); f.position.z = 0.09; g.add(f); }
   let blad = null;
   if (!d.utanBlad) {
     blad = new THREE.Group(); blad.position.set(-0.51, 0, 0.03); g.add(blad);
@@ -46,6 +49,11 @@ function dorr(d) {
     for (const s of [1, -1]) {
       // Fasade spegelramar och innerfält på båda sidor
       for (const [y, sh] of [[0.52, 0.68], [1.58, 0.80]]) {
+        if (VERKLIG) {
+          const f = new THREE.Mesh(fyllningGeo(0.74, sh + 0.02), m); f.position.set(0.51, y, s * 0.03);
+          if (s < 0) f.rotation.y = Math.PI;
+          blad.add(f); continue;
+        }
         box(blad, 0.72, sh, 0.014, listM, 0.51, y, s * 0.031);
         box(blad, 0.62, sh - 0.1, 0.016, spegelM, 0.51, y, s * 0.035);
       }
@@ -70,7 +78,7 @@ function kallardorr(d, ctx) {
 function kupedorr(d) {
   const g = new THREE.Group();
   const farg = d.farg || MAHOGNY;
-  const tra = mat('#ffffff', { map: T.traDorr(farg), glans: 0.56 }), ram = mat('#2a120a', { glans: 0.58 });
+  const tra = tramat(farg, 0.45), ram = mat('#2a120a', { glans: 0.58 });
   const mM = massing();
   box(g, 0.95, 0.08, 0.1, ram, 0, 2.06, 0.03); box(g, 0.07, 2.06, 0.1, ram, -0.47, 1.03, 0.03); box(g, 0.07, 2.06, 0.1, ram, 0.47, 1.03, 0.03);
   // Övre skjutskena från vänster karm till öppet blads kant (sticker inte ut i luften)
@@ -107,7 +115,7 @@ function kupedorr(d) {
 
 function mellandorr(d) {
   const g = new THREE.Group();
-  const tra = mat('#ffffff', { map: T.traDorr(d.farg || '#55291a'), glans: 0.62 });
+  const tra = tramat(d.farg || '#55291a', 0.5);
   box(g, 0.7, 0.06, 0.08, mat('#2a120a'), 0, 1.93, 0.02);
   box(g, 0.62, 1.9, 0.05, tra, 0, 0.95, 0.03);
   for (const y of [0.5, 1.35]) box(g, 0.44, 0.6, 0.02, mat('#3e1c10'), 0, y, 0.06);

@@ -2,7 +2,9 @@
 // Konventioner: se foremal/grund.js.
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
-import { mat, box, cyl, sph, plan, massing, glas, flamma, prefabs, TRA, MORKTRA, MARMOR, TYG, MAHOGNY, JARN } from './grund.js';
+import { VERKLIG } from '../stil.js';
+import { dukGeo, fyllningGeo, fyllningSkiva, svarvatBen, tallrikGeo } from './snickeri.js';
+import { tramat, mat, box, cyl, sph, plan, massing, glas, flamma, prefabs, TRA, MORKTRA, MARMOR, TYG, MAHOGNY, JARN } from './grund.js';
 
 function matta(d) {
   const g = new THREE.Group();
@@ -11,7 +13,43 @@ function matta(d) {
   return { grupp: g, kollision: false };
 }
 
+/** Skrivbord/matbord i den verkliga stilen: profilerad skiva, sarg med lådor och svarvade ben, byggt i exakta mått. */
+function fintBord(d) {
+  const g = new THREE.Group();
+  const [w, h, dj] = d.storlek || [1, 0.75, 0.6];
+  const farg = d.farg || '#4a2c18', m = tramat(farg, 0.42);
+  const skiva = new THREE.Mesh(skivaGeo(w, dj, 0.034), m); skiva.position.y = h; g.add(skiva);
+  const lang = Math.max(w, dj), sarg = h < 0.5 ? 0.06 : Math.min(0.13, h * 0.17), r = Math.min(0.036, Math.max(0.022, lang * 0.028)), ben = h - 0.034;
+  const bx = w / 2 - r - 0.035, bz = dj / 2 - r - 0.035;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const b = new THREE.Mesh(svarvatBen(ben - sarg * 0.02, r), m); b.position.set(sx * bx, 0, sz * bz); g.add(b);
+    const blockH = Math.max(sarg + 0.02, ben * 0.2);
+    box(g, r * 1.75, blockH, r * 1.75, m, sx * bx, ben - blockH / 2, sz * bz);
+  }
+  for (const sz of [-1, 1]) box(g, 2 * bx, sarg, 0.022, m, 0, ben - sarg / 2, sz * (bz + r * 0.35));
+  for (const sx of [-1, 1]) box(g, 0.022, sarg, 2 * bz, m, sx * (bx + r * 0.35), ben - sarg / 2, 0);
+  // Lådor på framsidan
+  if (sarg > 0.09 && w > 0.5) {
+    const n = w > 1.15 ? 2 : 1, plats = (2 * bx - r * 2) / n, zf = bz + r * 0.35 + 0.011;
+    for (let i = 0; i < n; i++) {
+      const x = -bx + r + plats * (i + 0.5), lw = Math.min(plats - 0.05, 0.62);
+      const f = new THREE.Mesh(fyllningGeo(lw, sarg - 0.03, { liten: true }), m); f.position.set(x, ben - sarg / 2, zf); g.add(f);
+      cyl(g, 0.006, 0.006, 0.016, massing(), x, ben - sarg / 2, zf + 0.014, 8).rotation.x = Math.PI / 2;
+      sph(g, 0.011, massing(), x, ben - sarg / 2, zf + 0.026, 10);
+    }
+  }
+  if (d.duk) { const t = new THREE.Mesh(dukGeo(w + 0.01, dj + 0.01, 0.17, { fro: w * 3 }), linne()); t.position.y = h + 0.004; t.userData.behall = true; g.add(t); }
+  return { grupp: g };
+}
+/** Bordsskiva med karnisprofil runt kanten; ovansidan i y = 0. */
+function skivaGeo(w, d, t) {
+  const g = fyllningSkiva(w, d, t); g.rotateX(-Math.PI / 2); g.userData.meterUv = true; return g;
+}
+/** Linneduk: tätt vävt, matt tyg. */
+const linne = () => mat('#e9e4d8', { glans: 0.95, side: THREE.DoubleSide });
+
 function bord(d) {
+  if (VERKLIG && !d.rund) return fintBord(d);
   const g = new THREE.Group();
   const [w, h, dj] = d.storlek || [1, 0.75, 0.6];
   const m = mat(d.farg || TRA);
@@ -135,19 +173,30 @@ function fatolj() {
 function langbord(d, ctx) {
   const g = new THREE.Group();
   const [w, h, l] = d.storlek || [1.1, 0.76, 4];
+  if (VERKLIG) {
+    const t = new THREE.Mesh(dukGeo(w + 0.04, l + 0.04, 0.3, { fro: l }), linne()); t.position.y = h + 0.012; g.add(t);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const b = new THREE.Mesh(svarvatBen(h - 0.05, 0.045), tramat(MORKTRA, 0.45)); b.position.set(sx * (w / 2 - 0.1), 0, sz * (l / 2 - 0.12)); g.add(b); }
+  } else {
   box(g, w, 0.06, l, mat(TRA), 0, h - 0.03, 0);
   const dukM = mat('#ffffff', { map: T.duk(), glans: 0.92 });
   box(g, w + 0.1, 0.012, l + 0.1, dukM, 0, h + 0.006, 0);
   box(g, w + 0.1, 0.25, 0.01, dukM, 0, h - 0.12, l / 2 + 0.05); box(g, w + 0.1, 0.25, 0.01, dukM, 0, h - 0.12, -l / 2 - 0.05);
   box(g, 0.01, 0.25, l + 0.1, dukM, w / 2 + 0.05, h - 0.12, 0); box(g, 0.01, 0.25, l + 0.1, dukM, -w / 2 - 0.05, h - 0.12, 0);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.07, h - 0.06, 0.07, mat(MORKTRA), sx * (w / 2 - 0.08), (h - 0.06) / 2, sz * (l / 2 - 0.1));
-  const tall = mat('#f5f1e8', { glans: 0.26 }), kant = mat('#b89a5a', { glans: 0.30, metall: 0.50 }), servett = mat('#ffffff', { map: T.tyg('#e8e0d0'), glans: 0.94 }), skugga = mat('#8f8470', { transparent: true, opacity: 0.34, glans: 1 });
+  }
+  const tall = mat('#f5f1e8', { glans: VERKLIG ? 0.12 : 0.26 }), kant = mat('#b89a5a', { glans: 0.30, metall: 0.50 }), servett = mat('#ffffff', { map: T.tyg('#e8e0d0'), glans: 0.94 }), skugga = mat('#8f8470', { transparent: true, opacity: 0.34, glans: 1 });
   const kuvert = d.kuvert || 0;
   const perSida = Math.ceil(kuvert / 2);
   for (let i = 0; i < kuvert; i++) {
     const sida = i % 2 ? 1 : -1, idx = Math.floor(i / 2);
     const z = -l / 2 + 0.4 + (idx * (l - 0.8)) / Math.max(1, perSida - 1);
     const px = sida * (w / 2 - 0.2);
+    if (VERKLIG) {
+      const t = new THREE.Mesh(tallrikGeo(0.13), tall); t.position.set(px, h + 0.0125, z); g.add(t);
+      const kr = new THREE.Mesh(new THREE.TorusGeometry(0.127, 0.0014, 5, 40), kant); kr.rotation.x = Math.PI / 2; kr.position.set(px, h + 0.0345, z); g.add(kr);
+      box(g, 0.085, 0.014, 0.13, servett, px, h + 0.0255, z, 0, sida * 0.08, 0);
+      continue;
+    }
     cyl(g, 0.126, 0.126, 0.002, skugga, px, h + 0.012, z, 14);
     cyl(g, 0.122, 0.114, 0.007, kant, px, h + 0.0155, z, 18);
     cyl(g, 0.116, 0.106, 0.008, tall, px, h + 0.0165, z, 18);

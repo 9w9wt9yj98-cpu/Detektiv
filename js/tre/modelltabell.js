@@ -92,9 +92,17 @@ const KONTORSSTOL = {
  */
 export function standardModell(def, { fallId = null, rumId = null } = {}) {
   if (def.modell === false) return null;
+  // Skrivborden byggs numera i exakta mått med svarvade ben och lådor (foremal/mobler.js) i stället för att en modell sträcks.
+  if (def.typ === 'bord' && def.modell?.fil === 'modeller/wooden_table_02.glb') return null;
   if (def.modell) return def.modell;
 
   switch (def.typ) {
+    case 'bjork':
+      return { fil: `modeller/natur_bjork_${(def.seed || 1) % 2 ? 'a' : 'b'}.glb`, passa: 'skala', skala: (def.hojd || 5) / 6.4 * 1.15, rot: [0, (def.seed || 1) * 67, 0] };
+    case 'gran':
+      return { fil: 'modeller/natur_gran.glb', passa: 'skala', skala: (def.hojd || 6) / 7 * 1.1 };
+    case 'taeckt':
+      return { fil: 'modeller/tacke.glb', passa: 'skala', skala: 0.95, tyg: def.farg || '#6b6456' };
     case 'anteckningsbok':
       return ANTECKNINGSBOK;
     case 'liggare':

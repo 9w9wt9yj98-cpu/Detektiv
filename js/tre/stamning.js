@@ -76,7 +76,7 @@ export function byggEld(def, grupp) {
       new THREE.MeshBasicMaterial({ color: '#ff6a18', transparent: true, opacity: 0.58, depthWrite: false, blending: THREE.AdditiveBlending }),
     );
     yttre.position.set(-0.02, 0.16, 0);
-    yttre.raycast = INGEN_TRAFF;
+    yttre.raycast = INGEN_TRAFF; yttre.userData.eld = true;
     rot.add(yttre);
 
     const inre = new THREE.Mesh(
@@ -84,7 +84,7 @@ export function byggEld(def, grupp) {
       new THREE.MeshBasicMaterial({ color: '#ffd26a', transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending }),
     );
     inre.position.set(0.03, 0.12, 0.02);
-    inre.raycast = INGEN_TRAFF;
+    inre.raycast = INGEN_TRAFF; inre.userData.eld = true;
     rot.add(inre);
 
     const N = 16;
