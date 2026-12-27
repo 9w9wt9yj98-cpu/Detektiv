@@ -78,7 +78,7 @@ const UPP = `precision highp float; varying vec2 vUv; uniform sampler2D tBild; u
     gl_FragColor = vec4(s / 16.0 * uVikt, 1.0);
   }`;
 const SLUT = `precision highp float; varying vec2 vUv;
-  uniform sampler2D tBild, tAo, tGlod, tSnitt; uniform float uAnpassa; uniform vec2 uStorlek; uniform float uExp, uAo, uGlod, uTid, uKorn, uVinjett, uKontrast, uMattnad, uAber;
+  uniform sampler2D tBild, tAo, tGlod, tSnitt; uniform float uAnpassa; uniform vec2 uStorlek; uniform float uExp, uAo, uGlod, uVinjett, uKontrast, uMattnad, uAber;
   uniform vec3 uSkugga, uDager, uVb;
   const mat3 TILL2020 = mat3(vec3(0.6274,0.0691,0.0164), vec3(0.3293,0.9195,0.0880), vec3(0.0433,0.0113,0.8956));
   const mat3 FRAN2020 = mat3(vec3(1.6605,-0.1246,-0.0182), vec3(-0.5876,1.1329,-0.1006), vec3(-0.0728,-0.0083,1.1187));
@@ -120,6 +120,30 @@ const SLUT = `precision highp float; varying vec2 vUv;
     c = pow(max(c, 0.0), vec3(2.2));
     c = clamp(FRAN2020 * c, 0.0, 1.0);
     c = mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0031308)), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+    gl_FragColor = vec4(c, 1.0);
+  }`;
+
+// Sista steget: kantutjämning på den färdiga bilden (FXAA; tar de taggiga kanter som blir kvar mellan mycket ljusa och
+// mörka ytor) och filmkornet ovanpå.
+const KANT = `precision highp float; varying vec2 vUv; uniform sampler2D tBild; uniform vec2 uStorlek; uniform float uTid, uKorn;
+  float slump(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+  float L(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+  void main(){
+    vec2 px = 1.0 / uStorlek;
+    vec3 m = texture2D(tBild, vUv).rgb;
+    float nv = L(texture2D(tBild, vUv + vec2(-0.5, 0.5) * px).rgb), no = L(texture2D(tBild, vUv + vec2(0.5, 0.5) * px).rgb);
+    float sv = L(texture2D(tBild, vUv + vec2(-0.5, -0.5) * px).rgb), so = L(texture2D(tBild, vUv + vec2(0.5, -0.5) * px).rgb), lm = L(m);
+    float lo = min(lm, min(min(nv, no), min(sv, so))), hi = max(lm, max(max(nv, no), max(sv, so)));
+    vec3 c = m;
+    if (hi - lo > max(0.03, hi * 0.10)) {
+      vec2 d = vec2((nv + no) - (sv + so), -((nv + sv) - (no + so)));
+      d = vec2(-d.x, -d.y);
+      float r = max((nv + no + sv + so) * 0.03125, 0.0078);
+      d = clamp(d / (min(abs(d.x), abs(d.y)) + r), -6.0, 6.0) * px;
+      vec3 a = 0.5 * (texture2D(tBild, vUv + d * (1.0 / 3.0 - 0.5)).rgb + texture2D(tBild, vUv + d * (2.0 / 3.0 - 0.5)).rgb);
+      vec3 q = a * 0.5 + 0.25 * (texture2D(tBild, vUv - d * 0.5).rgb + texture2D(tBild, vUv + d * 0.5).rgb);
+      float lq = L(q); c = (lq < lo || lq > hi) ? a : q;
+    }
     // Filmkorn, starkast i mellantonerna. Det tar också bort ränder i mjuka övergångar.
     vec2 k = floor(vUv * uStorlek);
     float g = slump(k + fract(uTid * 13.7) * 311.0) + slump(k * 1.37 + fract(uTid * 7.3) * 173.0) - 1.0;
@@ -148,7 +172,8 @@ export class Film {
     this.mNer = m(NER, { tBild: null, uPx: v2(), uForsta: 0 });
     this.mUpp = m(UPP, { tBild: null, uPx: v2(), uVikt: 1 });
     this.mUpp.blending = THREE.CustomBlending; this.mUpp.blendSrc = THREE.OneFactor; this.mUpp.blendDst = THREE.OneFactor; this.mUpp.transparent = true;
-    this.mSlut = m(SLUT, { tBild: null, tAo: null, tGlod: null, tSnitt: null, uAnpassa: 0.7, uStorlek: v2(), uExp: 1, uAo: 1, uGlod: 0.07, uTid: 0, uKorn: 0.03, uVinjett: 0.4, uKontrast: 1.1, uMattnad: 1, uAber: mobil ? 0.006 : 0.008, uVb: new THREE.Vector3(1, 1, 1), uSkugga: new THREE.Vector3(), uDager: new THREE.Vector3() });
+    this.mSlut = m(SLUT, { tBild: null, tAo: null, tGlod: null, tSnitt: null, uAnpassa: 0.7, uStorlek: v2(), uExp: 1, uAo: 1, uGlod: 0.07, uVinjett: 0.4, uKontrast: 1.1, uMattnad: 1, uAber: mobil ? 0.006 : 0.008, uVb: new THREE.Vector3(1, 1, 1), uSkugga: new THREE.Vector3(), uDager: new THREE.Vector3() });
+    this.mKant = m(KANT, { tBild: null, uStorlek: v2(), uTid: 0, uKorn: 0.03 });
     this.vit = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); this.vit.needsUpdate = true;
     this.look = LOOK.inne; this.expJustering = 1;
     this._w = 0; this._h = 0; this.glod = [];
@@ -172,6 +197,7 @@ export class Film {
     this._w = w; this._h = h; this._n = this.niva;
     const djup = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
     this.hdr = this._rt(w, h, { depthBuffer: true, depthTexture: djup, samples: this.niva >= 2 ? 4 : 2 });
+    this.ldr = this._rt(w, h, { type: THREE.UnsignedByteType });
     if (this.niva >= 2) { this.ao1 = this._rt(w / 2, h / 2); this.ao2 = this._rt(w / 2, h / 2); }
     let gw = w / 2, gh = h / 2;
     const antal = this.niva >= 2 ? 6 : 4;
@@ -207,20 +233,22 @@ export class Film {
     for (let i = g.length - 1; i > 0; i--) { u.tBild.value = g[i].texture; u.uPx.value.set(1 / g[i].width, 1 / g[i].height); u.uVikt.value = 0.95; this._pass(this.mUpp, g[i - 1]); }
     const f = this.mSlut.uniforms, L = this.look;
     f.tBild.value = this.hdr.texture; f.tAo.value = ao; f.tGlod.value = g[0].texture; f.tSnitt.value = g[g.length - 1].texture; f.uAnpassa.value = L.anpassa;
-    f.uStorlek.value.set(this._w, this._h); f.uExp.value = L.exp * this.expJustering; f.uTid.value = tid % 100;
-    f.uGlod.value = L.glod / g.length * 1.6; f.uKorn.value = L.korn; f.uVinjett.value = L.vinjett; f.uKontrast.value = L.kontrast; f.uMattnad.value = L.mattnad;
+    f.uStorlek.value.set(this._w, this._h); f.uExp.value = L.exp * this.expJustering;
+    f.uGlod.value = L.glod / g.length * 1.6; f.uVinjett.value = L.vinjett; f.uKontrast.value = L.kontrast; f.uMattnad.value = L.mattnad;
     f.uVb.value.fromArray(L.vb); f.uSkugga.value.fromArray(L.skugga); f.uDager.value.fromArray(L.dager);
-    this._pass(this.mSlut, null);
+    this._pass(this.mSlut, this.ldr);
+    const k = this.mKant.uniforms; k.tBild.value = this.ldr.texture; k.uStorlek.value.set(this._w, this._h); k.uTid.value = tid % 100; k.uKorn.value = L.korn;
+    this._pass(this.mKant, null);
     r.autoClear = autoClear; r.toneMapping = tm; r.shadowMap.autoUpdate = su;
   }
 
   frigorYtor() {
-    this.hdr?.depthTexture?.dispose(); this.hdr?.dispose(); this.ao1?.dispose(); this.ao2?.dispose();
+    this.hdr?.depthTexture?.dispose(); this.hdr?.dispose(); this.ao1?.dispose(); this.ao2?.dispose(); this.ldr?.dispose();
     for (const t of this.glod) t.dispose();
     this.hdr = this.ao1 = this.ao2 = null; this.glod = []; this._w = 0;
   }
   forstor() {
     this.frigorYtor(); this.vit.dispose(); this.yta.geometry.dispose();
-    for (const m of [this.mAo, this.mMjuk, this.mNer, this.mUpp, this.mSlut]) m.dispose();
+    for (const m of [this.mAo, this.mMjuk, this.mNer, this.mUpp, this.mSlut, this.mKant]) m.dispose();
   }
 }

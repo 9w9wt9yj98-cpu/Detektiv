@@ -9,6 +9,7 @@ import { clone as klonaSkelett } from '../../vendor/three/addons/utils/SkeletonU
 import { DELADE, mat, box, cyl, sph, massing, HUD } from './foremal/grund.js';
 import * as T from './texturer.js';
 import { doljMesh, INGEN_TRAFF } from './hjalp.js';
+import { VERKLIG } from './stil.js';
 
 const FILER = {
   m: 'modeller/person_man.glb',
@@ -20,6 +21,10 @@ const cache = new Map();
 /** Laddar en personmodell (scen + poseklipp) en gång. Geometrier delas och frigörs inte vid rumsbyte. */
 export function laddaPersonModell(kon) {
   const fil = FILER[kon === 'k' ? 'k' : 'm'];
+  if (VERKLIG) laddaModellfil(HARFIL).catch(() => {});
+  return laddaModellfil(fil);
+}
+function laddaModellfil(fil) {
   if (!cache.has(fil)) {
     const p = laddare.loadAsync(fil).then((gltf) => {
       gltf.scene.traverse((o) => {
@@ -39,7 +44,7 @@ export function laddaPersonModell(kon) {
  * Färgar materialzonerna på en klonad personmodell utifrån personens fält i fallets JSON.
  * Varje person får egna materialkloner så att färger inte delas mellan olika personer i samma rum.
  */
-function fargaMaterial(rot, def) {
+function fargaMaterial(rot, def, hudTex = null) {
   const kvinna = def.kon === 'k';
   const rockFarg = def.rock || '#3b3a44';
   const byxFarg = def.byxor || (kvinna ? rockFarg : '#2a2a30');
@@ -48,6 +53,8 @@ function fargaMaterial(rot, def) {
   const harFarg = def.har || '#4a3420';
   const hudBas = def.hud || HUD[(def.seed || 0) % HUD.length];
 
+  // Nästan svarta tyger lyfts en aning så att veck och sömmar syns i filmbilden (riktig svart ull reflekterar ca 4 %).
+  const tyg = (f) => { const c = new THREE.Color(f), h = c.getHSL({}, THREE.SRGBColorSpace); if (h.l < 0.32) c.setHSL(h.h, h.s * 0.9, h.l + 0.11 * (1 - h.l / 0.32), THREE.SRGBColorSpace); return c; };
   const tygN = T.tygNormal();
   const klonade = new Map();
   const byt = (m) => {
@@ -55,34 +62,38 @@ function fargaMaterial(rot, def) {
     const nm = m.clone();
     const namn = (m.name || '').replace(/\.\d+$/, '');
     if (namn === 'rock') {
-      nm.color.set(rockFarg);
+      nm.color.copy(tyg(rockFarg));
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
       nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'byxor') {
-      nm.color.set(byxFarg);
+      nm.color.copy(tyg(byxFarg));
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
       nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'kjol') {
-      nm.color.set(def.byxor || rockFarg);
+      nm.color.copy(tyg(def.byxor || rockFarg));
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.94;
       nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'skjorta') {
-      nm.color.set(skjortFarg);
+      nm.color.copy(tyg(skjortFarg));
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.92;
       nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.35, 0.35);
     } else if (namn === 'slips') {
-      nm.color.set(slipsFarg);
+      nm.color.copy(tyg(slipsFarg));
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.65;
     } else if (namn === 'ogon') {
       nm.roughness = 0.10; nm.metalness = 0.04;
     } else if (namn === 'skor') {
       nm.roughness = 0.34; nm.metalness = 0.06;
+    } else if (namn === 'knappar' && kvinna) {
+      // Kvinnofigurens blus ligger i samma materialzon som knapparna
+      nm.color.copy(tyg(def.skjorta || '#d8cfbc')).multiplyScalar(0.8);
+      nm.metalness = 0; nm.roughness = 0.82; nm.normalMap = tygN; nm.normalScale = new THREE.Vector2(0.3, 0.3);
     } else if (namn === 'knappar') {
       nm.roughness = 0.28; nm.metalness = 0.65;
     } else if (namn === 'har') {
       nm.color.set(harFarg);
       nm.transparent = false;
-      nm.alphaTest = 0.35;
+      nm.alphaTest = kvinna && m.name === 'har' ? 0.46 : 0.35; // smalare ögonbryn på kvinnorna
       nm.depthWrite = true;
       nm.side = THREE.DoubleSide;
       nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.86;
@@ -95,7 +106,9 @@ function fargaMaterial(rot, def) {
         Math.min(1.12, 0.72 + 0.28 * (c.g / Math.max(0.1, ref.g))),
         Math.min(1.12, 0.72 + 0.28 * (c.b / Math.max(0.1, ref.b))),
       );
-      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.78;
+      if (hudTex) nm.map = hudTex;
+      nm.vertexColors = true;
+      nm.metalness = 0; nm.roughnessMap = null; nm.roughness = 0.62;
     }
     nm.needsUpdate = true;
     klonade.set(m, nm);
@@ -105,6 +118,83 @@ function fargaMaterial(rot, def) {
   rot.traverse((o) => {
     if (!o.isMesh) return;
     o.material = Array.isArray(o.material) ? o.material.map(byt) : byt(o.material);
+  });
+}
+
+const HARFIL = 'modeller/person_har.glb';
+const hudCache = new Map();
+/** Hud för medelålders och äldre personer (samma UV som grundfigurens hud). */
+function laddaHud(fil) {
+  if (!hudCache.has(fil)) {
+    const p = new THREE.TextureLoader().loadAsync(fil).then((t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; DELADE.add(t); return t; });
+    p.catch(() => hudCache.delete(fil)); hudCache.set(fil, p);
+  }
+  return hudCache.get(fil);
+}
+/** Ålder och frisyr ur personens fält: gråhåriga är äldre, fotsida kjolar bär hårknut. "alder" och "frisyr" i JSON går före. */
+export function utseende(def) {
+  const kvinna = def.kon === 'k', seed = Math.abs(def.seed || 0);
+  const h = new THREE.Color(def.har || '#4a3420').getHSL({}, THREE.SRGBColorSpace);
+  const alder = def.alder || (h.l > 0.42 && h.s < 0.22 ? 'aldre' : seed % 3 === 1 ? 'medel' : 'ung');
+  const frisyr = def.frisyr || (kvinna
+    ? (def.kjol === 'lang' || alder === 'aldre' ? 'knut' : ['page', 'knut', 'short03'][seed % 3])
+    : ['kort', 'short04', 'short02', 'short03'][seed % 4]);
+  return { alder, frisyr };
+}
+/** Byter frisyr: den inbyggda göms och en ny fästs på huvudbenet (modeller/person_har.glb är byggd i benets koordinater). */
+async function bytFrisyr(modell, def, frisyr) {
+  if (frisyr === 'kort' || frisyr === 'page') return;
+  const gltf = await laddaModellfil(HARFIL);
+  const org = gltf.scene.getObjectByName(`${def.kon === 'k' ? 'k' : 'm'}_${frisyr}`), huvud = modell.getObjectByName('head');
+  if (!org || !huvud) return;
+  modell.traverse((o) => { if (o.isMesh && [].concat(o.material).some((m) => m.name === 'har.001')) { o.visible = false; o.userData.gomd = true; } });
+  const har = new THREE.Group(); har.add(org.clone()); // kvantiserade modeller har egen skala på noden
+  har.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = o.material.clone();
+    o.material.color.set(def.har || '#4a3420').multiplyScalar(1.55);
+    Object.assign(o.material, { transparent: false, alphaTest: 0.35, depthWrite: true, side: THREE.DoubleSide, metalness: 0, roughness: 0.62 });
+  });
+  if (frisyr === 'knut') { har.scale.setScalar(1.05); har.position.y = 0.002; } // lite mer volym i det uppsatta håret
+  huvud.add(har);
+}
+/**
+ * Egna ansiktsdrag för varje person: käke, haka, näsa, kinder och läppar flyttas några millimeter utifrån personens id.
+ * Ögon och ögonbryn rörs inte, så att de fortsätter att passa.
+ */
+function formaAnsikte(modell, def) {
+  let fro = 7 + Math.abs(def.seed || 0) * 131; for (const c of String(def.id || '')) fro = (fro * 31 + c.charCodeAt(0)) % 2147483647;
+  const r = () => { fro = (fro * 16807) % 2147483647; return (fro / 2147483647) * 2 - 1; }; r(); r();
+  const kvinna = def.kon === 'k', y0 = kvinna ? -0.175 : 0, k = kvinna ? 0.75 : 1;
+  const d = { kak: r() * 0.10 * k - (kvinna ? 0.07 : 0), haka: r() * 0.007 * k, hakaZ: r() * 0.005 * k, nasaZ: r() * 0.006, nasaY: r() * 0.004, nasaB: r() * 0.22, kind: r() * 0.05, mun: r() * 0.10 };
+  const mjuk = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  modell.traverse((o) => {
+    if (!o.isSkinnedMesh || !/^hud/.test([].concat(o.material)[0].name)) return;
+    const ben = o.skeleton.bones.findIndex((b) => b.name === 'head'); if (ben < 0) return;
+    const geo = o.geometry.clone(), p = geo.attributes.position, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
+    const till = o.skeleton.boneInverses[ben].clone().multiply(o.bindMatrix), fran = till.clone().invert(), v = new THREE.Vector3();
+    const ny = new Float32Array(p.count * 3), farg = new Float32Array(p.count * 3).fill(1);
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      let w = 0; for (let j = 0; j < 4; j++) if (si.getComponent(i, j) === ben) w += sw.getComponent(i, j);
+      if (w > 0.4) {
+        v.applyMatrix4(till);
+        const y = v.y - y0, fram = mjuk(0.0, 0.05, v.z), ned = 1 - mjuk(0.055, 0.105, y);
+        v.x *= 1 + w * (d.kak * ned + d.kind * fram * Math.exp(-(((y - 0.09) / 0.02) ** 2)));
+        const h = w * fram * (1 - mjuk(0.035, 0.065, y)); v.y -= d.haka * h; v.z += d.hakaZ * h;
+        const n = w * Math.exp(-((v.x / 0.014) ** 2)) * mjuk(0.075, 0.09, y) * (1 - mjuk(0.112, 0.13, y)) * mjuk(0.085, 0.105, v.z);
+        v.z += d.nasaZ * n; v.y -= d.nasaY * n; v.x *= 1 + d.nasaB * n;
+        v.x *= 1 + d.mun * w * Math.exp(-(((y - 0.067) / 0.009) ** 2)) * mjuk(0.07, 0.09, v.z);
+        if (kvinna) { // läppar och kinder får lite mer färg
+          const lapp = Math.exp(-(((y - 0.066) / 0.0075) ** 2)) * Math.exp(-((v.x / 0.021) ** 4)) * mjuk(0.078, 0.09, v.z), kind = Math.exp(-(((y - 0.088) / 0.018) ** 2 + ((Math.abs(v.x) - 0.042) / 0.018) ** 2)) * fram;
+          farg.set([1, 1 - 0.42 * lapp - 0.10 * kind, 1 - 0.36 * lapp - 0.08 * kind], i * 3);
+        }
+        v.applyMatrix4(fran);
+      }
+      ny.set([v.x, v.y, v.z], i * 3);
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(ny, 3)); geo.setAttribute('color', new THREE.BufferAttribute(farg, 3));
+    o.geometry = geo;
   });
 }
 
@@ -237,8 +327,14 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
   }
   if (!aktiv()) return null;
 
+  const { alder, frisyr } = utseende(def);
+  const kv = def.kon === 'k';
+  const hudTex = alder === 'ung' ? null : await laddaHud(`texturer/hud_${kv ? 'kvinna' : 'man'}_${alder}.webp`).catch(() => null);
   const modell = klonaSkelett(gltf.scene);
-  fargaMaterial(modell, def);
+  await bytFrisyr(modell, def, frisyr).catch((e) => console.warn('Frisyren kunde inte laddas', e));
+  if (!aktiv()) return null;
+  formaAnsikte(modell, def);
+  fargaMaterial(modell, def, hudTex);
 
   // Välj bakad pose: sittande, liggande (alltid avslappnad 'sta') eller en av två stående varianter utifrån seed.
   const pose = def.pose || 'sta';
@@ -249,6 +345,7 @@ export async function ersattPerson(g, def, { klickId = null, aktiv = () => true 
     mixer.clipAction(klipp).play();
     mixer.update(0);
   }
+  if (!kv) for (const n of ['upperarm_l', 'upperarm_r']) modell.getObjectByName(n)?.position.multiplyScalar(0.84); // smalare axlar än grundfigurens
 
   if (def.kjol === 'lang' && pose === 'sta') {
     // För ut armarna en aning så att händerna hänger utanför kjolen

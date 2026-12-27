@@ -74,7 +74,7 @@ export function plan(g, w, h, m, x, y, z, rx = 0, ry = 0) {
 export const TRA = '#5e3b20', MORKTRA = '#3d2614', MASSING = '#b8893a', MARMOR = '#d9ccb4', TYG = '#7d5a3a';
 export const HUD = ['#e8c4a0', '#d9b08c', '#c99a74', '#f0d2b4'], MAHOGNY = '#4a2216';
 export const FALU = '#8a2a1e', VIT = '#efe9dc', JARN = '#2a2a2c';
-export const massing = () => mat(MASSING, { emissive: '#2a1a05', glans: 0.26, metall: 0.75 });
+export const massing = () => (VERKLIG ? mat('#c79a4e', { glans: 0.27, metall: 1 }) : mat(MASSING, { emissive: '#2a1a05', glans: 0.26, metall: 0.75 }));
 export const glas = () => mat('#dce8ea', { transparent: true, opacity: 0.20, glans: 0.05 });
 export const flamma = () => mat('#ffd27a', { emissive: '#ffb030' });
 

@@ -178,7 +178,7 @@ export class Rum3D {
 
   /** Prefabens låda i föremålets egna koordinater, utan delar som står kvar bredvid modellen (duk, sjal, blommor). */
   beraknaPrefabBox(g, def, spec = null) {
-    const eff = spec || def.modell;
+    const eff = VERKLIG ? spec : def.modell; // spec kommer från effektivModell(); null = föremålet behåller sin prefab
     if (!VERKLIG || !eff) return null;
     const prefabBox = new THREE.Box3();
     g.updateMatrixWorld(true);
@@ -1086,7 +1086,7 @@ export class Rum3D {
           m.userData.sken = true;
           m.color.multiplyScalar(o.userData.eld ? 5 : o.isPoints ? 0.25 : o.userData.gloria || o.userData.bloomAura ? 0.3 : 0.16);
         } else if (m.emissive && (o.userData.flamma || o.userData.lampglas || (m.emissive.r + m.emissive.g + m.emissive.b > 0.35))) {
-          m.userData.sken = true; m.emissiveIntensity *= o.userData.flamma ? 14 : 3;
+          m.userData.sken = true; m.emissiveIntensity *= o.userData.flamma ? 9 : 2.2;
         }
       }
     });

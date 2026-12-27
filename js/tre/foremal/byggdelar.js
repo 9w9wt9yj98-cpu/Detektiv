@@ -4,7 +4,7 @@ import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
 import { VERKLIG } from '../stil.js';
 import { fyllningGeo, foderGeo } from './snickeri.js';
-import { tramat, mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
+import { DELADE, tramat, mat, box, cyl, sph, plan, massing, glas, prefabs, MORKTRA, MAHOGNY, VIT, JARN } from './grund.js';
 
 function gardinDraperi(g, x, yMitt, z, bredd, hojd, m, antal = 4) {
   const n = Math.max(2, antal);
@@ -185,12 +185,24 @@ function tagfonster(d) {
 }
 
 /** Dagsljusfönster med spröjs, valfritt med gardiner. */
+/** Utsikt i dagsljus: ett utsnitt ur det fotograferade himmelspanoramat (samma som naturen utomhus använder). */
+let dagsM = null;
+function dagsutsikt() {
+  if (dagsM) return dagsM;
+  const t = new THREE.TextureLoader().load('texturer/himmel_kvall.webp');
+  t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(0.15, 0.34); t.offset.set(0.13, 0.12);
+  dagsM = new THREE.MeshBasicMaterial({ map: t, fog: false }); dagsM.color.setScalar(1.25);
+  DELADE.add(dagsM); DELADE.add(t);
+  return dagsM;
+}
 /**
  * Gemensam stomme för korsfönster: utsikt bakom glaset, karm, fönsterbleck och ett spröjskors.
  * `karm` är karmens bredd; överstycket är 2 cm högre och blecket sticker ut 2 cm per sida.
  */
-function korsfonster(g, { W, H, y0, utsikt, sken, ram, karm, sprojs }) {
-  plan(g, W, H, mat('#ffffff', { map: utsikt, emissive: sken }), 0, y0 + H / 2, 0.01);
+function korsfonster(g, { W, H, y0, utsikt, sken, ram, karm, sprojs, dag = false }) {
+  plan(g, W, H, VERKLIG && dag ? dagsutsikt() : mat('#ffffff', { map: utsikt, emissive: sken }), 0, y0 + H / 2, 0.01);
+  // Fönsterglas som speglar rummet svagt
+  if (VERKLIG) { const gl = plan(g, W, H, mat('#dfe8ee', { transparent: true, opacity: 0.10, glans: 0.03 }), 0, y0 + H / 2, 0.022); gl.userData.ejSkugga = true; }
   const ov = karm + 0.02;
   box(g, W + 2 * karm, ov, 0.1, ram, 0, y0 + H + ov / 2, 0.04); box(g, W + 2 * karm + 0.04, 0.05, 2 * karm + 0.1, ram, 0, y0 - 0.02, 0.08);
   for (const sx of [-1, 1]) box(g, karm, H, 0.1, ram, sx * (W / 2 + karm / 2), y0 + H / 2, 0.04);
@@ -201,7 +213,7 @@ function dagfonster(d) {
   const g = new THREE.Group();
   const W = d.bredd || 1.0, H = d.hojd || 1.3, y0 = d.y0 ?? 0.9;
   // natt: true – mörker utanför (t.ex. nyårsnatten i fall 8) i stället för dagsljus.
-  korsfonster(g, { W, H, y0, utsikt: d.natt ? T.natt() : T.dagsljus(), sken: d.natt ? '#0a0e12' : '#3a3a30', ram: mat(d.ram || VIT), karm: 0.06, sprojs: 0.04 });
+  korsfonster(g, { W, H, y0, utsikt: d.natt ? T.natt() : T.dagsljus(), sken: d.natt ? '#0a0e12' : '#3a3a30', dag: !d.natt, ram: mat(d.ram || VIT), karm: 0.06, sprojs: 0.04 });
   if (d.gardin) {
     const tyg = mat(d.gardin === true ? '#dfd6c2' : d.gardin, { glans: 0.94 });
     if (d.dragen) gardinDraperi(g, 0, y0 + H / 2, 0.125, W + 0.22, H + 0.24, tyg, 8);
