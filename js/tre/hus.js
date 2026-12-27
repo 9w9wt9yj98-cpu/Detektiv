@@ -108,6 +108,38 @@ export function byggVaggarMedHal(rumGrupp, rum, W, D, H, halPerSida = {}, ytor =
 }
 
 /**
+ * Källartrappan bakom en dörr på glänt: stensteg ned i mörkret mellan murade väggar. Bara till för ögat – hålet i
+ * väggen går inte att gå igenom. Lokalt: väggplanet i z = 0, trappan går mot −z och ned.
+ */
+export function byggKallarschakt() {
+  const g = new THREE.Group(), B = 0.53, steg = 10, djup = 0.25, hojd = 0.19, vil = 0.3, slut = -(vil + steg * djup), botten = -steg * hojd;
+  // Mörkret kommer ur hörnfärgerna: ytorna blir svartare ju längre in och ned de ligger.
+  const morker = (z, y) => Math.max(0.02, Math.exp(z * 0.95 + Math.min(0, y) * 0.35));
+  const farga = (geo) => { const p = geo.attributes.position, f = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) f.fill(morker(p.getZ(i), p.getY(i)), i * 3, i * 3 + 3); geo.setAttribute('color', new THREE.BufferAttribute(f, 3)); return geo; };
+  const Mat = VERKLIG ? THREE.MeshStandardMaterial : THREE.MeshLambertMaterial, skrov = VERKLIG ? { roughness: 0.95 } : {};
+  const foto = (fil, farg) => { const t = new THREE.TextureLoader().load(fil); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (farg) t.colorSpace = THREE.SRGBColorSpace; t.userData.frigor = true; return t; };
+  const mur = new Mat({ map: VERKLIG ? foto('texturer/castle_wall_slates_diff.webp', true) : T.stenvagg(), color: '#b9ac98', vertexColors: true, side: THREE.DoubleSide, ...skrov });
+  if (VERKLIG) mur.normalMap = foto('texturer/castle_wall_slates_nor.webp');
+  const sten = new Mat({ color: '#6d6558', vertexColors: true, ...skrov });
+  mur.userData.studs = sten.userData.studs = 0.4; // nere i schaktet når rummets studsljus knappt
+  const lagg = (geo, m) => { const o = new THREE.Mesh(farga(geo), m); o.receiveShadow = true; g.add(o); };
+  for (const s of [-1, 1]) { // sidoväggar
+    const L = -slut, H = 2.3 - botten, geo = new THREE.PlaneGeometry(L, H, 12, 12); geo.rotateY(-s * Math.PI / 2); geo.translate(s * B, botten + H / 2, -L / 2);
+    const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getZ(i) / 2.2, p.getY(i) / 2.2);
+    lagg(geo, mur);
+  }
+  const tak = new THREE.PlaneGeometry(2 * B, 2.9, 1, 8); tak.rotateX(Math.PI / 2 - 0.65); tak.translate(0, 1.44, -1.2); lagg(tak, mur); // snett tak följer trappan
+  const over = new THREE.PlaneGeometry(2 * B, 0.3, 1, 1); over.rotateX(Math.PI / 2); over.translate(0, 2.26, -0.1); lagg(over, mur);
+  const gavel = new THREE.PlaneGeometry(2 * B, 2.6); gavel.translate(0, botten + 1.3, slut); lagg(gavel, mur);
+  const plan = new THREE.BoxGeometry(2 * B, 0.12, vil + 0.03); plan.translate(0, -0.055, -vil / 2 + 0.015); lagg(plan, sten);
+  for (let i = 0; i < steg; i++) { const b = new THREE.BoxGeometry(2 * B, hojd + 0.02, djup + 0.03); b.translate(0, -(i + 1) * hojd - hojd / 2, -vil - (i + 0.5) * djup); lagg(b, sten); }
+  const ledare = new THREE.CylinderGeometry(0.018, 0.018, 3.1, 10, 6); ledare.rotateX(Math.PI / 2 - Math.atan2(hojd, djup)); ledare.translate(B - 0.07, -0.05, -vil - 1.2);
+  lagg(ledare, new Mat({ color: '#5a3a20', vertexColors: true, ...(VERKLIG ? { roughness: 0.5 } : {}) }));
+  ejKlickbar(g);
+  return g;
+}
+
+/**
  * Bygger en tät träklädd dörrsmyg med låg ektröskel mellan två världspunkter (golvcentrum).
  */
 export function byggDorrSmyg(scen, punktA, punktB, { hojd = 2.26, bredd = 1.06, farg = MORKTRA, troskel = true } = {}) {
