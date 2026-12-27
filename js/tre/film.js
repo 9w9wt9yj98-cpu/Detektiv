@@ -77,8 +77,21 @@ const UPP = `precision highp float; varying vec2 vUv; uniform sampler2D tBild; u
     s += texture2D(tBild, vUv + uPx).rgb + texture2D(tBild, vUv - uPx).rgb + texture2D(tBild, vUv + vec2(uPx.x,-uPx.y)).rgb + texture2D(tBild, vUv + vec2(-uPx.x,uPx.y)).rgb;
     gl_FragColor = vec4(s / 16.0 * uVikt, 1.0);
   }`;
+// Ljusmätaren: bildens medelljus (log2) i en enda bildpunkt som följer med långsamt, som ögat när man går från ett mörkt
+// till ett ljust rum. Slutsteget ställer in exponeringen efter den (delvis, så att mörka rum förblir mörka).
+const MATT = `precision highp float; varying vec2 vUv; uniform sampler2D tSnitt, tForra; uniform float uTakt;
+  void main(){
+    float s = 0.0, w = 0.0;
+    for (int i = 0; i < 6; i++) for (int k = 0; k < 6; k++) {
+      vec2 q = (vec2(float(i), float(k)) + 0.5) / 6.0; float v = 1.0 - 0.6 * length(q - 0.5);
+      s += v * log2(clamp(dot(texture2D(tSnitt, q).rgb, vec3(0.25, 0.6, 0.15)), 0.002, 64.0)); w += v;
+    }
+    float ny = s / w, forra = texture2D(tForra, vec2(0.5)).x;
+    ny = (ny > -12.0 && ny < 12.0) ? ny : -3.6; forra = (forra > -12.0 && forra < 12.0) ? forra : ny;
+    gl_FragColor = vec4(mix(forra, ny, uTakt), 0.0, 0.0, 1.0);
+  }`;
 const SLUT = `precision highp float; varying vec2 vUv;
-  uniform sampler2D tBild, tAo, tGlod, tSnitt; uniform float uAnpassa; uniform vec2 uStorlek; uniform float uExp, uAo, uGlod, uVinjett, uKontrast, uMattnad, uAber;
+  uniform sampler2D tBild, tAo, tGlod, tMatt; uniform float uAnpassa; uniform vec2 uStorlek; uniform float uExp, uAo, uGlod, uVinjett, uKontrast, uMattnad, uAber;
   uniform vec3 uSkugga, uDager, uVb;
   const mat3 TILL2020 = mat3(vec3(0.6274,0.0691,0.0164), vec3(0.3293,0.9195,0.0880), vec3(0.0433,0.0113,0.8956));
   const mat3 FRAN2020 = mat3(vec3(1.6605,-0.1246,-0.0182), vec3(-0.5876,1.1329,-0.1006), vec3(-0.0728,-0.0083,1.1187));
@@ -86,15 +99,6 @@ const SLUT = `precision highp float; varying vec2 vUv;
   const mat3 UTS = mat3(vec3(1.1271005818144368,-0.1413297634984383,-0.14132976349843826), vec3(-0.11060664309660323,1.157823702216272,-0.11060664309660294), vec3(-0.016493938717834573,-0.016493938717834257,1.2519364065950405));
   vec3 kurva(vec3 x){ vec3 x2 = x*x, x4 = x2*x2; return 15.5*x4*x2 - 40.14*x4*x + 31.96*x4 - 6.868*x2*x + 0.4298*x2 + 0.1191*x - 0.00232; }
   float slump(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-  // Automatisk exponering, som ögat och en kamera: bildens medelljus styr hur ljus bilden blir (delvis, så att mörka rum förblir mörka).
-  float ljusmatning(){
-    float s = 0.0, w = 0.0;
-    for (int i = 0; i < 6; i++) for (int k = 0; k < 6; k++) {
-      vec2 q = (vec2(float(i), float(k)) + 0.5) / 6.0; float v = 1.0 - 0.6 * length(q - 0.5);
-      s += v * log2(max(dot(texture2D(tSnitt, q).rgb, vec3(0.25, 0.6, 0.15)), 0.002)); w += v;
-    }
-    return clamp(exp2((-3.6 - s / w) * uAnpassa), 0.45, 5.0);
-  }
   void main(){
     vec2 m = vUv - 0.5; float r2 = dot(m, m);
     vec2 ab = m * r2 * uAber;
@@ -107,7 +111,7 @@ const SLUT = `precision highp float; varying vec2 vUv;
     c *= mix(fa, vec3(1.0), stark);
     c = mix(c, texture2D(tGlod, vUv).rgb, uGlod);
     float v = 1.0 - uVinjett * smoothstep(0.10, 0.62, r2 * mix(1.0, 1.25, step(uStorlek.x, uStorlek.y)));
-    c *= uExp * ljusmatning() * v * uVb;
+    c *= uExp * clamp(exp2((-3.6 - texture2D(tMatt, vec2(0.5)).x) * uAnpassa), 0.45, 5.0) * v * uVb;
     c = INS * (TILL2020 * c);
     c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.5, 0.0, 1.0);
     c = kurva(c);
@@ -172,10 +176,13 @@ export class Film {
     this.mNer = m(NER, { tBild: null, uPx: v2(), uForsta: 0 });
     this.mUpp = m(UPP, { tBild: null, uPx: v2(), uVikt: 1 });
     this.mUpp.blending = THREE.CustomBlending; this.mUpp.blendSrc = THREE.OneFactor; this.mUpp.blendDst = THREE.OneFactor; this.mUpp.transparent = true;
-    this.mSlut = m(SLUT, { tBild: null, tAo: null, tGlod: null, tSnitt: null, uAnpassa: 0.7, uStorlek: v2(), uExp: 1, uAo: 1, uGlod: 0.07, uVinjett: 0.4, uKontrast: 1.1, uMattnad: 1, uAber: mobil ? 0.006 : 0.008, uVb: new THREE.Vector3(1, 1, 1), uSkugga: new THREE.Vector3(), uDager: new THREE.Vector3() });
+    this.mSlut = m(SLUT, { tBild: null, tAo: null, tGlod: null, tMatt: null, uAnpassa: 0.7, uStorlek: v2(), uExp: 1, uAo: 1, uGlod: 0.07, uVinjett: 0.4, uKontrast: 1.1, uMattnad: 1, uAber: mobil ? 0.006 : 0.008, uVb: new THREE.Vector3(1, 1, 1), uSkugga: new THREE.Vector3(), uDager: new THREE.Vector3() });
+    this.mMatt = m(MATT, { tSnitt: null, tForra: null, uTakt: 1 });
+    this.matt = [0, 1].map(() => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }));
+    this.nollstall = true; this._forraTid = -1; // nollstall: ställ in exponeringen direkt vid nästa bild (nytt rum, förflyttning)
     this.mKant = m(KANT, { tBild: null, uStorlek: v2(), uTid: 0, uKorn: 0.03 });
     this.vit = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); this.vit.needsUpdate = true;
-    this.look = LOOK.inne; this.expJustering = 1;
+    this.look = { ...LOOK.inne }; this.malLook = LOOK.inne; this.expJustering = 1;
     this._w = 0; this._h = 0; this.glod = [];
   }
 
@@ -205,12 +212,21 @@ export class Film {
     for (let i = 0; i < antal && Math.min(gw, gh) > 6; i++) { this.glod.push(this._rt(gw, gh)); gw /= 2; gh /= 2; }
   }
 
+  /** Byter färgsättning: direkt när ett rum laddas, annars mjukt över ungefär en sekund. */
+  sattLook(look, direkt = false) { this.malLook = look; if (direkt) { this.look = { ...look }; this.nollstall = true; } }
+  _tonaLook(k) {
+    for (const [n, v] of Object.entries(this.malLook)) this.look[n] = Array.isArray(v) ? v.map((x, i) => this.look[n][i] + (x - this.look[n][i]) * k) : this.look[n] + (v - this.look[n]) * k;
+  }
+
   _pass(mat, mal) { this.yta.material = mat; this.r.setRenderTarget(mal); this.r.render(this.scen, this.kamera); }
 
-  rita(scen, kamera, tid = 0) {
+  rita(scen, kamera, tid = 0, { stillaKorn = false } = {}) {
     const r = this.r;
     this.anpassa();
     const { autoClear } = r, tm = r.toneMapping;
+    // Går tiden inte framåt (stillbild) eller har spelaren flyttats ställs allt in direkt.
+    const dt = tid - this._forraTid, direkt = this.nollstall || !(dt > 0 && dt < 2); this._forraTid = tid; this.nollstall = false;
+    this._tonaLook(direkt ? 1 : 1 - Math.exp(-dt * 3));
     r.toneMapping = THREE.NoToneMapping;
     r.setRenderTarget(this.hdr); r.autoClear = true; r.render(scen, kamera);
     const su = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
@@ -231,13 +247,16 @@ export class Film {
     let kalla = this.hdr;
     g.forEach((mal, i) => { n.tBild.value = kalla.texture; n.uPx.value.set(1 / kalla.width, 1 / kalla.height); n.uForsta.value = i === 0 ? 1 : 0; this._pass(this.mNer, mal); kalla = mal; });
     for (let i = g.length - 1; i > 0; i--) { u.tBild.value = g[i].texture; u.uPx.value.set(1 / g[i].width, 1 / g[i].height); u.uVikt.value = 0.95; this._pass(this.mUpp, g[i - 1]); }
+    const q = this.mMatt.uniforms;
+    q.tSnitt.value = g[g.length - 1].texture; q.tForra.value = this.matt[0].texture; q.uTakt.value = direkt ? 1 : 1 - Math.exp(-dt * 1.4);
+    this._pass(this.mMatt, this.matt[1]); this.matt.reverse();
     const f = this.mSlut.uniforms, L = this.look;
-    f.tBild.value = this.hdr.texture; f.tAo.value = ao; f.tGlod.value = g[0].texture; f.tSnitt.value = g[g.length - 1].texture; f.uAnpassa.value = L.anpassa;
+    f.tBild.value = this.hdr.texture; f.tAo.value = ao; f.tGlod.value = g[0].texture; f.tMatt.value = this.matt[0].texture; f.uAnpassa.value = L.anpassa;
     f.uStorlek.value.set(this._w, this._h); f.uExp.value = L.exp * this.expJustering;
     f.uGlod.value = L.glod / g.length * 1.6; f.uVinjett.value = L.vinjett; f.uKontrast.value = L.kontrast; f.uMattnad.value = L.mattnad;
     f.uVb.value.fromArray(L.vb); f.uSkugga.value.fromArray(L.skugga); f.uDager.value.fromArray(L.dager);
     this._pass(this.mSlut, this.ldr);
-    const k = this.mKant.uniforms; k.tBild.value = this.ldr.texture; k.uStorlek.value.set(this._w, this._h); k.uTid.value = tid % 100; k.uKorn.value = L.korn;
+    const k = this.mKant.uniforms; k.tBild.value = this.ldr.texture; k.uStorlek.value.set(this._w, this._h); k.uTid.value = stillaKorn ? 0 : tid % 100; k.uKorn.value = L.korn;
     this._pass(this.mKant, null);
     r.autoClear = autoClear; r.toneMapping = tm; r.shadowMap.autoUpdate = su;
   }
@@ -248,7 +267,7 @@ export class Film {
     this.hdr = this.ao1 = this.ao2 = null; this.glod = []; this._w = 0;
   }
   forstor() {
-    this.frigorYtor(); this.vit.dispose(); this.yta.geometry.dispose();
-    for (const m of [this.mAo, this.mMjuk, this.mNer, this.mUpp, this.mSlut, this.mKant]) m.dispose();
+    this.frigorYtor(); this.vit.dispose(); for (const t of this.matt) t.dispose(); this.yta.geometry.dispose();
+    for (const m of [this.mAo, this.mMjuk, this.mNer, this.mUpp, this.mSlut, this.mKant, this.mMatt]) m.dispose();
   }
 }

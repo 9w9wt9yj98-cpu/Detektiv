@@ -72,7 +72,8 @@ function dorr(d) {
 }
 
 function kallardorr(d, ctx) {
-  return prefabs.dorr({ ...d, oppen: 0.7, morker: true, farg: '#3e2614' }, ctx);
+  // I ett hus är öppningen ett riktigt hål med en trappa bakom (byggKallarschakt i tre/hus.js), annars bara mörker.
+  return prefabs.dorr({ ...d, oppen: 0.7, morker: !d.schakt, farg: '#3e2614' }, ctx);
 }
 
 function kupedorr(d) {

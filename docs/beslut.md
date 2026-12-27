@@ -891,3 +891,13 @@ Martin ville ha mer fotorealistiskt, nya 3D-modeller och en bild som känns som 
 - **Känt kvar:** natthimlen och granarna vid portvaktsstugan (fall 12) och husfasaderna i nattscenerna är fortfarande tecknade, och kvinnorna i knäkort dräkt har samma kläder. Inte provat på en riktig iPhone.
 
 Före- och efterbilder: `docs/bilder/filmisk-grafik/`.
+
+### Rättningar efter Martins första provspelning på telefonen (27 december 2026)
+
+- **Bilden ändras inte längre när man går in i ett rum.** Spegelljus, grundljus och skuggor hörde till hela huset och byttes i samma ögonblick som spelaren passerade tröskeln, så att även rummet man lämnade ändrade utseende. Nu är de bundna till varje rums egna material (`js/tre/rumsljus.js`, `bindRumsljus()` i `motor3d.js`), och ett rum ser likadant ut inifrån som genom dörren. Mätt i dörröppningen med stillastående kamera: 9 % av bilden ändrades synligt vid tröskeln i fall 1, 35 % i fall 8 och 78 % i fall 12. Nu är det 0 % i alla tre.
+- **Exponeringen följer med mjukt** på ungefär en sekund, som ögat, i stället för direkt. Dis och färgton tonas på samma sätt.
+- **Bildkvaliteten sänks inte av dörrar och laddning.** Bara fyra tröga sekunder i lugnt läge räknas, och nivån sparas i tre dygn, så att den inte räknas ned på nytt i varje fall.
+- **Källardörren i stora salen (fall 1):** väggens bröstpanel gick rakt genom dörröppningen. Nu är det ett riktigt hål med en murad trappa ned i mörkret (`byggKallarschakt()` i `hus.js`). Gäller båda stilarna.
+- **Ljuskäglor:** strålkastaren på scenen (fall 7) lade en grå slöja med skarp kant över bilden. Käglorna har nu mjuka kanter.
+- **Skuggor i mobilen:** en lampa per rum kastar skugga (förut två i rummet man stod i och ingen i nästa), så att skuggorna inte kommer och går. På dator två per rum.
+
