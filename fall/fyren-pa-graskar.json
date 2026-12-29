@@ -552,6 +552,10 @@
             ],
             "titta": 0
           },
+          "matta": {
+            "monster": "trasmatta",
+            "ton": "brun"
+          },
           "objekt": [
             {
               "id": "spis",
@@ -827,6 +831,10 @@
             ],
             "titta": 10
           },
+          "matta": {
+            "monster": "trasmatta",
+            "ton": "gron"
+          },
           "objekt": [
             {
               "id": "sang",
@@ -1018,6 +1026,10 @@
               1.1
             ],
             "titta": 0
+          },
+          "matta": {
+            "monster": "slat",
+            "ton": "gron"
           },
           "objekt": [
             {

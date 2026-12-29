@@ -58,7 +58,7 @@ bibl = {"id": "biblioteket", "namn": "Biblioteket", "mekanik": "scen", "payload"
   "ljus": INNE,
   "start": {"pos": [1.8, 2.2], "titta": 40},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0.2], storlek=[3.6, 2.6], kollision=False),
+    obj("matta", "matta", [0, 0, 0.2], storlek=[3.6, 2.6], monster="perser", ton="bla", kollision=False),
     obj("skrivbord", "bord", [-0.6, 0, -1.6], storlek=[1.6, 0.76, 0.8], modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
     obj("greven", "taeckt", [-2.0, 0, -2.35], rot=90, interaktiv=ia("Greve Vinge",
         "Greven ligger på golvet bakom skrivbordet, rakt under väggtelefonen, under en filt som doktor Sjöstedt har lagt över honom. Han har ett hårt slag i bakhuvudet. Bredvid ligger mässingsbrevpressen från skrivbordet – ett lejon på en marmorfot – med blod på foten.", "f-slaget")),
@@ -96,7 +96,7 @@ galleri = {"id": "galleriet", "namn": "Porträttgalleriet", "mekanik": "scen", "
   "ljus": INNE,
   "start": {"pos": [0, -6.6], "titta": 180},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0], storlek=[1.4, 14.5], kollision=False),
+    obj("matta", "matta", [0, 0, 0], storlek=[1.4, 14.5], monster="perser", ton="rod", kollision=False),
     *[obj(f"portratt{i}", "tavla", [-1.69, 1.9, z], rot=90, storlek=[0.9, 1.2], seed=30 + i, motiv="portratt") for i, z in enumerate([-5.5, -2.5, 0.5, 3.5])],
     *[obj(f"rustning{i}", "rustning", [1.35, 0, z], rot=-90, vapen=v) for i, (z, v) in enumerate([(-4.0, "hillebard"), (2.0, "svard")])],
     obj("gobelang", "gobelang", [1.69, 0, -1.0], rot=-90, storlek=[2.2, 1.7], motiv="jakt", seed=4),
@@ -123,7 +123,8 @@ bal = {"id": "balsalen", "namn": "Balsalen", "mekanik": "scen", "last_upp_av": [
   "bredd": 14.0, "djup": 10.0, "hojd": 6.0, "miljo": "inomhus", "bakgrund": "#140e08", "dimma": [12, 28, "#1a120a"],
   "golv": "#6a4a2c", "verklig_golv": "fiskben", "tapet": {"grund": "#d8c8a0", "monster": "#c8b890"}, "panel": "#8a6a48",
   "ljus": {"omgivning": "#ffe2b8", "omgivning_styrka": 0.8, "bas": 0.4},
-  "start": {"pos": [0, 3.6], "titta": 0},
+  "start": {"pos": [2.6, 4.0], "titta": 35},
+  "matta": False,
   "objekt": [
     *[obj(f"pelare{i}", "pelare", [x, 0, z], hojd=6.0, radie=0.28) for i, (x, z) in enumerate([(-4.5, -2.5), (4.5, -2.5), (-4.5, 2.5), (4.5, 2.5)])],
     CHANDELIER("krona1", [-2.5, 6.0, 0]), CHANDELIER("krona2", [2.5, 6.0, 0]),
@@ -142,6 +143,12 @@ bal = {"id": "balsalen", "namn": "Balsalen", "mekanik": "scen", "last_upp_av": [
     obj("rokdorr", "dorr", [6.99, 0, 1.5], rot=-90, gar_till="rokrummet", interaktiv=ia("Till rökrummet", "En dörr till herrarnas rökrum, alldeles intill balsalen.")),
     obj("terrdorr", "dorr", [0, 0, 4.99], rot=180, gar_till="terrassen", interaktiv=ia("Ut på terrassen", "Dörren ut mot terrassen. Snön yr utanför.")),
     obj("galldorr", "dorr", [0, 0, -4.99], gar_till="galleriet", interaktiv=ia("Till galleriet", "Ut till stora trappan och upp till porträttgalleriet och östra flygeln.")),
+    # Festen som avbröts: champagnen till tolvslaget vid dörren till galleriet, stolar längs väggen och kandelabrar
+    obj("champagnebord", "langbord", [2.4, 0, -4.35], rot=90, storlek=[0.8, 0.8, 2.0], kuvert=0),
+    *[obj(f"champ{i}", "flaska", [1.75 + i * 0.16, 0.82, -4.5], farg="#2c3a1e") for i in range(3)],
+    *[obj(f"champglas{i}", "vinglas", [2.35 + (i % 4) * 0.2, 0.82, -4.5 + (i // 4) * 0.2]) for i in range(8)],
+    *[obj(f"vaggstol{i}", "stol", [-6.55, 0, -1.6 + i * 0.95], rot=90, modell=STOL) for i in range(3)],
+    *[obj(f"balkand{i}", "kandelaber", [x, 0, z], lampa=False) for i, (x, z) in enumerate([(-6.4, -3.0), (1.05, -4.5)])],
     obj("bord", "bord", [-5.4, 0, 2.6], storlek=[0.9, 0.76, 0.6], modell={"fil": "modeller/side_table_tall_01.glb", "passa": "box"}),
     obj("bok", "anteckningsbok", [-5.4, 0.77, 2.6], funktion="anteckningsbok", interaktiv={"namn": "Anteckningsboken"}),
   ]}}}
@@ -154,6 +161,7 @@ rok = {"id": "rokrummet", "namn": "Rökrummet", "mekanik": "scen", "last_upp_av"
   "golv": "#4a3020", "verklig_golv": "plankor", "vagg": "trapanel", "panelfarg": "#4a2a18", "panel": False,
   "ljus": INNE,
   "start": {"pos": [-2.3, 0.4], "titta": -90},
+  "matta": {"monster": "perser", "ton": "gron"},
   "objekt": [
     obj("biljard", "biljardbord", [0.6, 0, 0.4], rot=90),
     obj("eldstad", "eldstad", [3.3, 0, -1.4], rot=-90, interaktiv=ia("Den öppna spisen",
@@ -182,6 +190,7 @@ vaxel = {"id": "vaxeln", "namn": "Telefonväxeln", "mekanik": "scen", "last_upp_
   "golv": "#6a5038", "vagg": "puts", "putsfarg": "#d8ccb0", "panel": "#5a5a4a",
   "ljus": INNE,
   "start": {"pos": [0.8, 1.0], "titta": 0},
+  "matta": {"monster": "slat", "ton": "brun"},
   "objekt": [
     obj("vaxelbordet", "telefonvaxel", [-0.6, 0, -1.8]),
     obj("stol", "stol", [-0.6, 0, -0.75], rot=180, modell=STOL),

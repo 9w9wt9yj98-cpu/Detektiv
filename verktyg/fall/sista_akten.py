@@ -171,7 +171,7 @@ loger = {"id": "logerna", "namn": "Logekorridoren", "mekanik": "scen", "last_upp
   "ljus": {"omgivning": "#ffdcae", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [0.0, 3.6], "titta": 0},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0], storlek=[1.2, 8.0], kollision=False),
+    obj("matta", "matta", [0, 0, 0], storlek=[1.2, 8.0], monster="rolakan", ton="rod", kollision=False),
     obj("dorr", "dorr", [0, 0, 4.49], rot=180, gar_till="scenen", interaktiv=ia("Till scenen", "Tillbaka till scenen.")),
     obj("maskindorr", "dorr", [1.39, 0, 3.75], rot=-90, interaktiv=ia("Dörren till undre maskineriet", "En låst dörr alldeles intill scendörren, med emaljskylt: ”Undre maskineriet. Obehöriga äga ej tillträde.” Innanför går en trappa ner under scenen.")),
     # Fru Sterners loge längst in: sminkbordet med brevutkastet och Werns lapp

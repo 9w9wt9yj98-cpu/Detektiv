@@ -21,7 +21,7 @@ for (const id of alla.filter((x) => !valda.length || valda.includes(x))) {
     for (const rid of rum) {
       await p.evaluate((rid) => {
         const d = window.__detektiv, m = d.motor, s = d.f.moment.find((x) => x.id === rid).payload.rum.start;
-        if (m.husRum.has(rid)) m.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rid); else if (d.rum() !== rid) d.byt(rid);
+        if (m.husRum.has(rid)) m.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rid, { lutning: s.lutning }); else if (d.rum() !== rid) d.byt(rid);
       }, rid);
       await vanta(300); await klart(rid); await vanta(700);
       const r = await p.evaluate(() => {

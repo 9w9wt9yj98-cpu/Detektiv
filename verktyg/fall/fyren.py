@@ -81,6 +81,7 @@ koket = {"id": "koket", "namn": "Fyrmästarbostadens kök", "mekanik": "scen", "
   "golv": "#7a5a3a",
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [0.4, 1.3], "titta": 0},
+  "matta": {"monster": "trasmatta", "ton": "brun"},
   "objekt": [
     obj("spis", "vedspis", [-1.5, 0, -1.55], styrka=1.6),
     obj("bank", "koj", [1.65, 0, -0.5], bredd=0.8, langd=1.9, overkoj=False, tyg="#6a5a4a"),
@@ -104,6 +105,7 @@ stugan = {"id": "stugan", "namn": "Biträdesstugan", "mekanik": "scen", "payload
   "golv": "#6a4a2c",
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.5, "bas": 0.28},
   "start": {"pos": [-0.6, 1.1], "titta": 10},
+  "matta": {"monster": "trasmatta", "ton": "gron"},
   "objekt": [
     obj("sang", "sang", [1.0, 0, -0.6]),
     obj("bord", "bord", [-0.9, 0, -1.2], storlek=[0.9, 0.75, 0.6], farg="#6a4a2c", modell=BORD),
@@ -122,6 +124,7 @@ stationen = {"id": "stationen", "namn": "Väderstationen", "mekanik": "scen", "p
   "golv": "#5a4a34",
   "ljus": {"omgivning": "#ffe2b8", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [-0.4, 1.1], "titta": 0},
+  "matta": {"monster": "slat", "ton": "gron"},
   "objekt": [
     obj("bord", "bord", [0.0, 0, -1.2], storlek=[1.4, 0.78, 0.6], farg="#6a5a40", modell=BORD),
     obj("barografen", "barograf", [0.35, 0.78, -1.25], interaktiv=ia("Barografen", "Barografens trumma vrids av ett urverk. Rullen från natten mot den fjortonde sitter kvar. Vid varje observation har doktorn tryckt ned tidsmärkespaken, som slår ett litet hack i kurvan.", "f-barograf", ["dok-barograf"])),

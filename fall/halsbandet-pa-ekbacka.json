@@ -90,6 +90,8 @@
             {
               "id": "matta",
               "typ": "matta",
+              "monster": "blom",
+              "ton": "gron",
               "pos": [
                 0.2,
                 0,
@@ -489,6 +491,10 @@
             ],
             "titta": 0
           },
+          "matta": {
+            "monster": "trasmatta",
+            "ton": "bla"
+          },
           "objekt": [
             {
               "id": "trappdorr",
@@ -697,15 +703,17 @@
           },
           "start": {
             "pos": [
-              -2.0,
-              2.2
+              -2.6,
+              2.4
             ],
-            "titta": -15
+            "titta": -38
           },
           "objekt": [
             {
               "id": "matta",
               "typ": "matta",
+              "monster": "perser",
+              "ton": "rod",
               "pos": [
                 0,
                 0,

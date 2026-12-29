@@ -43,7 +43,7 @@ korr = {"id": "korridoren", "namn": "Hyttkorridoren", "mekanik": "scen", "payloa
   "ljus": {"omgivning": "#ffe2b8", "omgivning_styrka": 0.6, "bas": 0.32},
   "start": {"pos": [-0.3, 4.6], "titta": 0},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0], storlek=[0.9, 10.2], kollision=False),
+    obj("matta", "matta", [0, 0, 0], storlek=[0.9, 10.2], monster="slat", ton="rod", kollision=False),
     *[obj(f"hytt{n}", "kupedorr", [1.09, 0, z], rot=-90, nummer=n, interaktiv=ia(f"Hytt {n}", txt)) for n, z, txt in [
         (1, 3.8, "Hytt 1, längst förut. Dörren är stängd; passageraren sitter uppe i salongen."),
         (2, 2.0, "Hytt 2. Dörren är stängd; passageraren sitter uppe i salongen."),
@@ -75,6 +75,7 @@ salong = {"id": "salongen", "namn": "Salongen", "mekanik": "scen", "last_upp_av"
   "golv": "#6a4a2c", "verklig_golv": "fiskben", "vagg": "trapanel", "panelfarg": "#8a6a48", "panel": False,
   "ljus": {"omgivning": "#fff0d8", "omgivning_styrka": 0.75, "bas": 0.38},
   "start": {"pos": [0.9, 1.5], "titta": 20},
+  "matta": {"monster": "blom", "ton": "gron"},
   "objekt": [
     *[obj(f"fv{i}", "dagfonster", [-2.99, 0, z], rot=90) for i, z in enumerate([-1.4, 0.4])],
     *[obj(f"fh{i}", "dagfonster", [2.99, 0, z], rot=-90) for i, z in enumerate([-1.4, 0.4])],

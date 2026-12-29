@@ -48,7 +48,7 @@ skid = {"id": "skidrummet", "namn": "Skidrummet", "mekanik": "scen", "payload": 
   "bredd": 6.0, "djup": 5.0, "hojd": 2.6, "miljo": "inomhus", "bakgrund": "#101418", "dimma": [6, 14, "#14181c"],
   "golv": {"typ": "sten"}, "verklig_golv": "hallar", "vagg": "puts", "putsfarg": "#c8c0b0", "panel": "#6a5a44",
   "ljus": KALLARE,
-  "start": {"pos": [0.6, 1.4], "titta": 0},
+  "start": {"pos": [0.3, 1.6], "titta": 18},
   "objekt": [
     obj("panelen", "panelhal", [-0.6, 0, -2.5], interaktiv=ia("Den uppbrutna panelen",
         "Snickaren har brutit loss tre brädor i den gamla furupanelen vid norra väggen. Bakom dem finns ett hålrum, och där låg skidorna, pjäxorna och resväskan. Brädorna är gulnade av åren och spikarna rostiga – den här panelen har inte rörts på mycket länge.", "f-fyndet")),
@@ -78,7 +78,7 @@ lobby = {"id": "lobbyn", "namn": "Lobbyn", "mekanik": "scen", "last_upp_av": ["f
   "bredd": 8.0, "djup": 6.0, "hojd": 3.2, "miljo": "inomhus", "bakgrund": "#14100c", "dimma": [8, 18, "#18140f"],
   "golv": "#6a4a30", "verklig_golv": "plankor", "vagg": "trapanel", "panelfarg": "#8a6a48", "panel": False,
   "ljus": {"omgivning": "#ffe2c0", "omgivning_styrka": 0.6, "bas": 0.32},
-  "start": {"pos": [0.2, 2.2], "titta": 10},
+  "start": {"pos": [1.9, 1.6], "titta": 38},
   "objekt": [
     obj("disken", "bardisk", [1.6, 0, -2.0], storlek=[2.4, 1.05, 0.6]),
     obj("nyckeltavlan", "nyckelskap", [1.6, 1.3, -2.97]),
@@ -111,6 +111,7 @@ arkiv = {"id": "arkivet", "namn": "Polisens arkiv i Östersund", "mekanik": "sce
   "golv": "#5a5a5a", "vagg": "puts", "putsfarg": "#e0ddd4", "panel": False,
   "ljus": {"omgivning": "#eef2ff", "omgivning_styrka": 0.7, "bas": 0.4},
   "start": {"pos": [0, 1.6], "titta": 0},
+  "matta": False,
   "objekt": [
     *[obj(f"hylla{i}", "hylla", [x, 0, -2.2], storlek=[1.6]) for i, x in enumerate([-2.0, 0.0, 2.0])],
     *[obj(f"lada{i}", "arkivlada", [x, 0, z], rot=r, antal=n, text="ÄRENDE\n1968") for i, (x, z, r, n) in enumerate([(-2.5, -1.3, 20, 3), (2.5, -1.3, -15, 2), (2.4, 1.6, -100, 3)])],

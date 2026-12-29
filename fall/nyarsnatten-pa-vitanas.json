@@ -173,6 +173,8 @@
                 3.6,
                 2.6
               ],
+              "monster": "perser",
+              "ton": "bla",
               "kollision": false
             },
             {
@@ -495,6 +497,8 @@
                 1.4,
                 14.5
               ],
+              "monster": "perser",
+              "ton": "rod",
               "kollision": false
             },
             {
@@ -834,11 +838,12 @@
           },
           "start": {
             "pos": [
-              0,
-              3.6
+              2.6,
+              4.0
             ],
-            "titta": 0
+            "titta": 35
           },
+          "matta": false,
           "objekt": [
             {
               "id": "pelare0",
@@ -1101,6 +1106,186 @@
               }
             },
             {
+              "id": "champagnebord",
+              "typ": "langbord",
+              "pos": [
+                2.4,
+                0,
+                -4.35
+              ],
+              "rot": 90,
+              "storlek": [
+                0.8,
+                0.8,
+                2.0
+              ],
+              "kuvert": 0
+            },
+            {
+              "id": "champ0",
+              "typ": "flaska",
+              "pos": [
+                1.75,
+                0.82,
+                -4.5
+              ],
+              "farg": "#2c3a1e"
+            },
+            {
+              "id": "champ1",
+              "typ": "flaska",
+              "pos": [
+                1.91,
+                0.82,
+                -4.5
+              ],
+              "farg": "#2c3a1e"
+            },
+            {
+              "id": "champ2",
+              "typ": "flaska",
+              "pos": [
+                2.07,
+                0.82,
+                -4.5
+              ],
+              "farg": "#2c3a1e"
+            },
+            {
+              "id": "champglas0",
+              "typ": "vinglas",
+              "pos": [
+                2.35,
+                0.82,
+                -4.5
+              ]
+            },
+            {
+              "id": "champglas1",
+              "typ": "vinglas",
+              "pos": [
+                2.5500000000000003,
+                0.82,
+                -4.5
+              ]
+            },
+            {
+              "id": "champglas2",
+              "typ": "vinglas",
+              "pos": [
+                2.75,
+                0.82,
+                -4.5
+              ]
+            },
+            {
+              "id": "champglas3",
+              "typ": "vinglas",
+              "pos": [
+                2.95,
+                0.82,
+                -4.5
+              ]
+            },
+            {
+              "id": "champglas4",
+              "typ": "vinglas",
+              "pos": [
+                2.35,
+                0.82,
+                -4.3
+              ]
+            },
+            {
+              "id": "champglas5",
+              "typ": "vinglas",
+              "pos": [
+                2.5500000000000003,
+                0.82,
+                -4.3
+              ]
+            },
+            {
+              "id": "champglas6",
+              "typ": "vinglas",
+              "pos": [
+                2.75,
+                0.82,
+                -4.3
+              ]
+            },
+            {
+              "id": "champglas7",
+              "typ": "vinglas",
+              "pos": [
+                2.95,
+                0.82,
+                -4.3
+              ]
+            },
+            {
+              "id": "vaggstol0",
+              "typ": "stol",
+              "pos": [
+                -6.55,
+                0,
+                -1.6
+              ],
+              "rot": 90,
+              "modell": {
+                "fil": "modeller/dining_chair_02.glb",
+                "passa": "box"
+              }
+            },
+            {
+              "id": "vaggstol1",
+              "typ": "stol",
+              "pos": [
+                -6.55,
+                0,
+                -0.6500000000000001
+              ],
+              "rot": 90,
+              "modell": {
+                "fil": "modeller/dining_chair_02.glb",
+                "passa": "box"
+              }
+            },
+            {
+              "id": "vaggstol2",
+              "typ": "stol",
+              "pos": [
+                -6.55,
+                0,
+                0.2999999999999998
+              ],
+              "rot": 90,
+              "modell": {
+                "fil": "modeller/dining_chair_02.glb",
+                "passa": "box"
+              }
+            },
+            {
+              "id": "balkand0",
+              "typ": "kandelaber",
+              "pos": [
+                -6.4,
+                0,
+                -3.0
+              ],
+              "lampa": false
+            },
+            {
+              "id": "balkand1",
+              "typ": "kandelaber",
+              "pos": [
+                1.05,
+                0,
+                -4.5
+              ],
+              "lampa": false
+            },
+            {
               "id": "bord",
               "typ": "bord",
               "pos": [
@@ -1179,6 +1364,10 @@
               0.4
             ],
             "titta": -90
+          },
+          "matta": {
+            "monster": "perser",
+            "ton": "gron"
           },
           "objekt": [
             {
@@ -1413,6 +1602,10 @@
               1.0
             ],
             "titta": 0
+          },
+          "matta": {
+            "monster": "slat",
+            "ton": "brun"
           },
           "objekt": [
             {

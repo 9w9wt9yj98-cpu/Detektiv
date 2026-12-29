@@ -443,10 +443,10 @@
           },
           "start": {
             "pos": [
-              0.0,
-              -1.85
+              1.9,
+              2.2
             ],
-            "titta": 180
+            "titta": 40
           },
           "objekt": [
             {
@@ -461,6 +461,8 @@
                 3.2,
                 2.4
               ],
+              "monster": "blom",
+              "ton": "bla",
               "kollision": false
             },
             {
@@ -858,6 +860,7 @@
             ],
             "titta": -90
           },
+          "matta": false,
           "objekt": [
             {
               "id": "arbetsbank",
