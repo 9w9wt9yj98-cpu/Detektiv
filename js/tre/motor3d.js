@@ -40,6 +40,11 @@ function lampLjus(farg, styrka, avst) {
 }
 
 const KVALITET = 'detektiv:kvalitet';
+/**
+ * Reflektionssonden står en aning vid sidan av rummets mitt. Marken i natur.js är ett rutnät med hörn på jämna metrar, och
+ * ett hörn precis i sondkamerans sidoplan kan ge ogiltiga värden (NaN) som svärtar hela bilden (fall 3).
+ */
+const sondPlats = (hojd) => new THREE.Vector3(0.013, Math.min(1.5, hojd * 0.5), 0.017);
 
 /** Ljuskägla med mjuka kanter: svagare där man ser ytan på snedden och nära kameran, så att ingen skarp slöja syns. */
 function mjukKagla(m) {
@@ -927,7 +932,7 @@ export class Rum3D {
       if (this._hemi) this._hemi.intensity *= 1.6; // sonden fotas utan eget studsljus och får lite mer grundljus i stället
       scen.environment = this.miljoKarta(natt ? 'natt' : 'inne'); scen.environmentIntensity = natt ? 0.34 : 0.55;
       this.fordelaSkuggor([rm.id]);
-      this._sonder.set(rm.id, pm.fromScene(scen, 0.03, 0.12, 80, { position: rm.grupp.localToWorld(new THREE.Vector3(0, Math.min(1.5, H * 0.5), 0)) }));
+      this._sonder.set(rm.id, pm.fromScene(scen, 0.03, 0.12, 80, { position: rm.grupp.localToWorld(sondPlats(H)) }));
     }
     pm.dispose();
     for (const [id, lista] of this._rumsMat) {
@@ -1154,7 +1159,7 @@ export class Rum3D {
     if (!this.film || !scen) return;
     const nyckel = 'rum'; // hus med flera rum: se bindRumsljus()
     if (!this._sonder.has(nyckel)) {
-      const rum = this.rum, H = rum.hojd || 3, mitt = new THREE.Vector3(0, Math.min(1.5, H * 0.5), 0);
+      const rum = this.rum, H = rum.hojd || 3, mitt = sondPlats(H);
       const dolda = [];
       scen.traverse((o) => { if (o.visible && (o.isSprite || o.isPoints || o.userData.gloria || o.userData.ejSond)) { o.visible = false; dolda.push(o); } });
       const { environment, environmentIntensity, fog } = scen;

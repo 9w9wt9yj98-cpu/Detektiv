@@ -75,8 +75,9 @@ npm run validera                        # validerar fallen och kontrollerar fill
 npm test                                # samma sak + spelar alla fall (ca 9 min); skärmbilder hamnar i shots/
 node test/spela.mjs fall1               # bara ett fall (fall1, fall2, fall3 …)
 STIL=vanlig node test/spela.mjs fall1   # samma test i den enkla stilen ?stil=vanlig (standard är den verkliga)
-TIDSFAKTOR=6 node test/spela.mjs fall1  # längre tidsgränser, om webbläsaren ritar långsamt utan grafikkort
+TIDSFAKTOR=6 node test/spela.mjs fall1  # ännu längre tidsgränser på en långsam dator (3 är standard i den verkliga stilen)
 node test/framkomlighet.mjs             # går det att gå fram till varje dörr och föremål i alla rum?
+node test/rumsbilder.mjs                # syns varje rum i den verkliga stilen? (inga svarta bilder; sparar en bild per rum i shots/)
 node test/rundtur.mjs <fall-id> <prefix> # skärmbilder från alla 3D-rum (kräver en server, t.ex. python3 -m http.server 18431)
 npm run release                         # före varje release: höjer service workerns cacheversion
 ```

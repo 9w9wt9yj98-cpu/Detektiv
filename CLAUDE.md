@@ -29,7 +29,8 @@ node verktyg/validera_fall.mjs          # validera alla fall (logik, nåbarhet, 
 python3 -m http.server 18431 &          # valfritt: test/spela.mjs startar annars en egen server
 node test/spela.mjs                     # spela alla fall i iPhone-vy och på dator (ca 9 min); fall1 … fall11 för ett fall
 STIL=vanlig node test/spela.mjs         # samma test i den enkla stilen (utan STIL körs standardstilen, den verkliga)
-TIDSFAKTOR=3 node test/spela.mjs fall1  # längre tidsgränser; fall 1 behöver det i verklig stil när datorn saknar grafikkort
+TIDSFAKTOR=6 node test/spela.mjs fall1  # ännu längre tidsgränser på en långsam dator (3 är standard i den verkliga stilen)
+node test/rumsbilder.mjs                # kontrollerar att inget rum är svart i den verkliga stilen; bilder i shots/
 node verktyg/release.mjs                # före varje release: höjer service workerns cacheversion och fillista
 node verktyg/release.mjs --kontrollera  # kontrollerar att sw.js stämmer med filerna
 npm test                                # validering + sw-kontroll + alla speltester
