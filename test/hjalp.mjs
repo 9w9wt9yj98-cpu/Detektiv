@@ -2,8 +2,9 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 export { assert };
-// TIDSFAKTOR=6 förlänger alla tidsgränser, t.ex. när webbläsaren ritar den verkliga stilen utan grafikkort.
-export const TID = Math.max(1, +(process.env.TIDSFAKTOR || 1));
+// Testerna ritar alltid utan grafikkort (se ARGS). Den verkliga stilen laddar då ett rum på 10–20 s, så tidsgränserna är tre
+// gånger längre i den. TIDSFAKTOR=6 förlänger dem ytterligare på en långsam dator.
+export const TID = Math.max(1, +(process.env.TIDSFAKTOR || (process.env.STIL === 'vanlig' ? 1 : 3)));
 export const BAS = (process.env.BAS || 'http://localhost:18431/').replace(/\/?$/, '/');
 export const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 export const fel = [];
@@ -42,7 +43,7 @@ export async function bild(p, namn, fullPage = false) {
       m.renderer.domElement.style.transition = 'none';
       m.renderer.domElement.style.opacity = '1';
       m._dold = false;
-      m.renderer.render(m.scen, m.kamera);
+      m.rita(); // samma väg som i spelet, med filmbilden
     }
     m.renderer.getContext()?.finish?.();
   }).catch(() => {});

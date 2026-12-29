@@ -63,7 +63,7 @@ const AO_MJUK = `precision highp float; varying vec2 vUv; uniform sampler2D tAo;
   }`;
 // Glöd: bilden halveras stegvis och läggs ihop igen, som ljusspridningen i ett riktigt objektiv.
 const NER = `precision highp float; varying vec2 vUv; uniform sampler2D tBild; uniform vec2 uPx; uniform float uForsta;
-  vec3 h(vec2 o){ vec3 c = min(texture2D(tBild, vUv + o * uPx).rgb, vec3(60.0)); return c; }
+  vec3 h(vec2 o){ vec3 c = texture2D(tBild, vUv + o * uPx).rgb; return any(isnan(c)) ? vec3(0.0) : min(c, vec3(60.0)); } // en ogiltig punkt får inte spridas av glöden
   vec3 k(vec3 a, vec3 b, vec3 c, vec3 d){ vec3 m = (a + b + c + d) * 0.25; if (uForsta < 0.5) return m; return m / (1.0 + max(m.r, max(m.g, m.b)) * 0.25); }
   void main(){
     vec3 a=h(vec2(-2,2)),b=h(vec2(0,2)),c=h(vec2(2,2)),d=h(vec2(-2,0)),e=h(vec2(0)),f=h(vec2(2,0)),g=h(vec2(-2,-2)),i=h(vec2(0,-2)),j=h(vec2(2,-2));
@@ -103,6 +103,7 @@ const SLUT = `precision highp float; varying vec2 vUv;
     vec2 m = vUv - 0.5; float r2 = dot(m, m);
     vec2 ab = m * r2 * uAber;
     vec3 c = vec3(texture2D(tBild, vUv - ab).r, texture2D(tBild, vUv).g, texture2D(tBild, vUv + ab).b);
+    if (any(isnan(c))) c = vec3(0.0);
     float ao = mix(1.0, texture2D(tAo, vUv).x, uAo);
     // Ljusa och starkt färgade ytor studsar ljus ned i vrån: skuggan blir varmare och mjukare i stället för grå.
     vec3 alb = clamp(c / (max(c.r, max(c.g, c.b)) + 1e-4), 0.0, 1.0) * 0.55;

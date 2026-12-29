@@ -901,3 +901,10 @@ Före- och efterbilder: `docs/bilder/filmisk-grafik/`.
 - **Ljuskäglor:** strålkastaren på scenen (fall 7) lade en grå slöja med skarp kant över bilden. Käglorna har nu mjuka kanter.
 - **Skuggor i mobilen:** en lampa per rum kastar skugga (förut två i rummet man stod i och ingen i nästa), så att skuggorna inte kommer och går. På dator två per rum.
 
+
+## Buggfix: svart veranda i fall 3 och pålitligare tester (28 december 2026)
+
+- **Fall 3, verandan:** nästan hela bilden var svart i den verkliga stilen när spelet ritades utan grafikkort. Kameran som fotar rummets omgivningsljus stod exakt i linje med hörn i markens rutnät, och sådana punkter gav ogiltiga värden (NaN) som smittade hela bilden. Kameran står nu en dryg centimeter vid sidan av (`sondPlats()` i `motor3d.js`), och filmbilden släpper inte igenom ogiltiga punkter (`film.js`). Felet fanns sedan den filmiska grafiken (#48). Det är inte känt om det syntes på en riktig iPhone.
+- **Varför testerna inte såg det:** testernas skärmbilder ritades förbi filmbilden. Nu tas de på samma sätt som i spelet.
+- **Nytt test, `test/rumsbilder.mjs`:** går in i alla 42 rum och underkänner svarta bilder och ogiltiga värden. Det ingår i `npm test`. Kört mot den gamla koden underkänner det verandan (89 % svart), med rättningen 0 %.
+- **Tidsgränserna** i testerna är tre gånger längre i den verkliga stilen, eftersom testerna alltid ritar utan grafikkort. Sex delprov föll på tiden, inte på spelet, däribland i fall 11.
