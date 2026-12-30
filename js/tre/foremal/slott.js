@@ -738,7 +738,7 @@ function kandelaber(d, ctx) {
     ljus(cx * 0.22, ya + 0.07, cz * 0.22);
   }
   ljus(0, ya + 0.12, 0);
-  if (d.lyser !== false) ctx.ljus(g, new THREE.Vector3(0, Hh + 0.05, 0), '#ffc27a', d.styrka ?? 1.5, d.rackvidd ?? 5, true);
+  if (d.lyser !== false && d.lampa !== false) ctx.ljus(g, new THREE.Vector3(0, Hh + 0.05, 0), '#ffc27a', d.styrka ?? 1.5, d.rackvidd ?? 5, true);
   return { grupp: g, fotavtryck: 0.45, haloPos: new THREE.Vector3(0, Hh - 0.6, 0.15) };
 }
 

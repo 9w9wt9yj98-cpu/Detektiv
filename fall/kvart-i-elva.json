@@ -131,6 +131,8 @@
                 1.6,
                 2.2
               ],
+              "monster": "blom",
+              "ton": "brun",
               "kollision": false
             },
             {
@@ -706,6 +708,10 @@
             ],
             "titta": 0
           },
+          "matta": {
+            "monster": "slat",
+            "ton": "brun"
+          },
           "objekt": [
             {
               "id": "bord",
@@ -990,6 +996,10 @@
               1.2
             ],
             "titta": 0
+          },
+          "matta": {
+            "monster": "trasmatta",
+            "ton": "bla"
           },
           "objekt": [
             {

@@ -46,7 +46,8 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 
 Utöver fälten i [designförslaget](docs/forslag-v1.md#13-dataformat-för-fall-json):
 
-- `moment[].payload.visning: "3d"` och `rum` med `bredd`, `djup`, `hojd`, `miljo` (`inomhus`/`veranda`), `golv`, `tapet`, `panel`, `ljus`, `start` (`pos: [x, z]`, `titta` i grader, 0 = norr) och `objekt`.
+- `moment[].payload.visning: "3d"` och `rum` med `bredd`, `djup`, `hojd`, `miljo` (`inomhus`/`veranda`), `golv`, `tapet`, `panel`, `ljus`, `start` (`pos: [x, z]`, `titta` i grader, 0 = norr, valfri `lutning` i grader, minus = nedåt) och `objekt`.
+- Mattor: `{ "typ": "matta", "monster": …, "ton": … }`. `monster` är `perser`, `blom`, `trasmatta`, `rolakan`, `deco` eller `slat`, och `ton` är `rod`, `bla`, `gron`, `brun` eller `gra` (`js/tre/mattor.js`). Rum utan matta i `objekt` får en automatisk matta; styr den med rummets fält `matta: { monster, ton }`, eller `matta: false` för bart golv. Välj mönster efter epok och miljö.
 - Varje objekt har `typ` (se `js/tre/foremal/`: bl.a. `dorr`, `fonster`, `byra`, `skrin`, `eldstad`, `bokhylla`, `stol`, `langbord`, `vinglas`, `anteckningsbok`), `pos: [x, y, z]`, `rot`, samt valfritt `interaktiv: { namn, text, ger_fynd }`, `gar_till` (dörr till ett annat moment) och `funktion: "anteckningsbok"`.
 - `golv` är en färg (trägolv) eller `{ "typ": "sten" | "jarn" | "sno" }`. `sno` ger snötäckt mark; på den kan man lägga `trampad_sno` (nertrampad fläck med stövelavtryck) och `snodriva` (en låg hög, t.ex. innanför ett uppbrutet fönster).
 - En `person` kan ha `spjalk: "v"` eller `"h"` (spjälat ben). En `stege` med `topp: true` är stegens övre ände, med en lucka i golvet.

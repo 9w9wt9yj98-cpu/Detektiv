@@ -123,6 +123,8 @@
                 2.6,
                 3.8
               ],
+              "monster": "trasmatta",
+              "ton": "rod",
               "kollision": false
             },
             {
@@ -442,10 +444,10 @@
           },
           "start": {
             "pos": [
-              -1.6,
-              -5.4
+              -1.0,
+              -3.6
             ],
-            "titta": 170
+            "titta": 150
           },
           "objekt": [
             {
@@ -826,6 +828,10 @@
               1.1
             ],
             "titta": -22
+          },
+          "matta": {
+            "monster": "slat",
+            "ton": "gra"
           },
           "objekt": [
             {

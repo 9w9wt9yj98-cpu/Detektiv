@@ -908,3 +908,11 @@ Före- och efterbilder: `docs/bilder/filmisk-grafik/`.
 - **Varför testerna inte såg det:** testernas skärmbilder ritades förbi filmbilden. Nu tas de på samma sätt som i spelet.
 - **Nytt test, `test/rumsbilder.mjs`:** går in i alla 42 rum och underkänner svarta bilder och ogiltiga värden. Det ingår i `npm test`. Kört mot den gamla koden underkänner det verandan (89 % svart), med rättningen 0 %.
 - **Tidsgränserna** i testerna är tre gånger längre i den verkliga stilen, eftersom testerna alltid ritar utan grafikkort. Sex delprov föll på tiden, inte på spelet, däribland i fall 11.
+
+## Olika mattor, bättre startvyer och städad mobilvy (december 2026) – beställt av Martin 29 december
+
+- **Mattor efter epok och miljö (`js/tre/mattor.js`):** samma rombmatta låg i 26 av 42 rum. Nu finns sex mönster (persisk, blommig, trasmatta, rölakan, art déco och slät) i fem färgtoner, valda per rum i fallens JSON. Långa mattor är löpare med mönster som upprepas i stället för att dras ut. Mattan är borttagen i balsalen (där dansas det), polisarkivet (fall 9) och instrumentverkstaden (fall 12). Gäller båda stilarna.
+- **Startvyer:** blicken är lite högre i stående mobil, så att man ser mer av rummet och mindre golv. Sju rum har fått ny startplats som visar det viktiga: stora salen (fall 1), gården (fall 4), balsalen (fall 8), skidrummet och lobbyn (fall 9), ritkontoret (fall 11) och räknekammaren (fall 12). Nytt valfritt fält: `start.lutning`.
+- **Balsalen (fall 8):** bord med champagne vid dörren till galleriet, i linje med hovmästarens vittnesmål, stolar längs väggen och två kandelabrar (synliga lågor utan egen ljuskälla, `lampa: false`, så att mobilen inte får fler lampor att räkna på). Inga nya personer, så inga alibin påverkas.
+- **Mobilvyn:** hela uppdraget och fallets namn syns. I stående mobil skrivs fallets nummer inte ut högst upp. ”Nytt fynd” ligger över bokens rubrikrad i stället för över texten, och ledtrådarna numreras en gång.
+- **Inte ändrat:** texter, ledtrådar, fynd, lösningar och poäng.

@@ -120,10 +120,10 @@
           },
           "start": {
             "pos": [
-              0.6,
-              1.4
+              0.3,
+              1.6
             ],
-            "titta": 0
+            "titta": 18
           },
           "objekt": [
             {
@@ -359,10 +359,10 @@
           },
           "start": {
             "pos": [
-              0.2,
-              2.2
+              1.9,
+              1.6
             ],
-            "titta": 10
+            "titta": 38
           },
           "objekt": [
             {
@@ -629,6 +629,7 @@
             ],
             "titta": 0
           },
+          "matta": false,
           "objekt": [
             {
               "id": "hylla0",

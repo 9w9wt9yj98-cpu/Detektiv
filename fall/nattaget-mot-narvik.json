@@ -124,6 +124,8 @@
                 1.6,
                 2.2
               ],
+              "monster": "deco",
+              "ton": "bla",
               "kollision": false
             },
             {
@@ -379,6 +381,8 @@
                 0.8,
                 8.6
               ],
+              "monster": "slat",
+              "ton": "bla",
               "kollision": false
             },
             {
@@ -757,6 +761,10 @@
               2.9
             ],
             "titta": 0
+          },
+          "matta": {
+            "monster": "deco",
+            "ton": "rod"
           },
           "objekt": [
             {

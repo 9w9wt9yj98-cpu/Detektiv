@@ -5,6 +5,7 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 import { mat, box, cyl, sph, plan, massing, DELADE, slaIhop, MORKTRA, MAHOGNY, TRA } from './foremal/grund.js';
 import { prefabs } from './foremal/index.js';
 import * as T from './texturer.js';
+import { mattTextur } from './mattor.js';
 import { VERKLIG } from './stil.js';
 import { INGEN_TRAFF, ejKlickbar, doljMesh, friaSpan as friaSpanBas } from './hjalp.js';
 const laddaModell = (fil) => import('./modeller.js').then((m) => m.laddaModell(fil));
@@ -734,18 +735,12 @@ export function inredRum(scen, rum, { fallId = null, rumId = null, objPoster = [
   // 3. Matta / gångmatta på golvet (endast om golvet saknar matta och saknar golvledtrådar)
   const harMatta = objPoster.some(({ def }) => def.typ === 'matta');
   const harGolvLedtrad = objPoster.some(({ def }) => GOLVLEDTRAD.has(def.typ));
-  if (!harMatta && !harGolvLedtrad && !profil.ingenMatta && W >= 2.5 && D >= 3.2) {
-    let mw, md, variant;
-    if (W <= 3.1 && D >= 5.0) {
-      mw = 0.95; md = D - 1.5; variant = 2;
-    } else {
-      mw = Math.min(W - 1.3, 3.6);
-      md = Math.min(D - 1.3, 3.2);
-      variant = profil.tema === 'herrgard' || profil.tema === 'teater' ? 0 : profil.tema === 'kontor' || profil.tema === 'resa' ? 2 : 1;
-    }
+  if (!harMatta && !harGolvLedtrad && !profil.ingenMatta && rum.matta !== false && W >= 2.5 && D >= 3.2) {
+    const lopare = W <= 3.1 && D >= 5.0;
+    const mw = lopare ? 0.95 : Math.min(W - 1.3, 3.6), md = lopare ? D - 1.5 : Math.min(D - 1.3, 3.2);
     const mg = new THREE.Mesh(
       new THREE.PlaneGeometry(mw, md),
-      mat('#ffffff', { map: T.matta(variant), glans: 0.9 }),
+      mat('#ffffff', { map: mattTextur(rum.matta || {}, mw, md), glans: 0.9 }),
     );
     mg.rotation.x = -Math.PI / 2;
     mg.position.set(0, 0.005, 0);

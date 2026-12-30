@@ -2,6 +2,7 @@
 // Konventioner: se foremal/grund.js.
 import * as THREE from '../../../vendor/three/three.module.min.js';
 import * as T from '../texturer.js';
+import { mattTextur } from '../mattor.js';
 import { VERKLIG } from '../stil.js';
 import { dukGeo, fyllningGeo, fyllningSkiva, svarvatBen, tallrikGeo } from './snickeri.js';
 import { tramat, mat, box, cyl, sph, plan, massing, glas, flamma, prefabs, TRA, MORKTRA, MARMOR, TYG, MAHOGNY, JARN } from './grund.js';
@@ -9,7 +10,7 @@ import { tramat, mat, box, cyl, sph, plan, massing, glas, flamma, prefabs, TRA, 
 function matta(d) {
   const g = new THREE.Group();
   const [w, l] = d.storlek || [3, 2];
-  plan(g, w, l, mat('#ffffff', { map: T.matta() }), 0, 0.006, 0, -Math.PI / 2);
+  plan(g, w, l, mat('#ffffff', { map: mattTextur(d, w, l) }), 0, 0.006, 0, -Math.PI / 2);
   return { grupp: g, kollision: false };
 }
 

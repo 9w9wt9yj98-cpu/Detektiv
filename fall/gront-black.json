@@ -122,6 +122,8 @@
                 0.9,
                 10.2
               ],
+              "monster": "slat",
+              "ton": "rod",
               "kollision": false
             },
             {
@@ -404,6 +406,10 @@
               1.5
             ],
             "titta": 20
+          },
+          "matta": {
+            "monster": "blom",
+            "ton": "gron"
           },
           "objekt": [
             {

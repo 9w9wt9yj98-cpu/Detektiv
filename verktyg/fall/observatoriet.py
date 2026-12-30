@@ -149,9 +149,9 @@ raknekammaren = {
     "bakgrund": "#140e08", "dimma": [7, 18, "#18110a"],
     "golv": "#5a3d24", "verklig_golv": "fiskben",
     "ljus": INNE,
-    "start": {"pos": [0.0, -1.85], "titta": 180},
+    "start": {"pos": [1.9, 2.2], "titta": 40},
     "objekt": [
-      obj("matta", "matta", [0, 0, 0], storlek=[3.2, 2.4], kollision=False),
+      obj("matta", "matta", [0, 0, 0], storlek=[3.2, 2.4], monster="blom", ton="bla", kollision=False),
       obj("soderbergbord", "bord", [-2.05, 0, -1.45], storlek=[1.5, 0.76, 0.75], modell=BORD),
       obj("kva_brev", "papper", [-2.35, 0.76, -1.5],
           interaktiv=ia("Söderbergs låsta skrivbordslåda",
@@ -218,6 +218,7 @@ verkstaden = {
     "golv": "#4f3a26", "verklig_golv": "plankor",
     "ljus": INNE,
     "start": {"pos": [-1.4, 0.0], "titta": -90},
+    "matta": False,
     "objekt": [
       obj("arbetsbank", "bord", [0.65, 0, -1.65], storlek=[2.1, 0.82, 0.75], modell=BORD),
       obj("svarv", "svarv", [0.25, 0.82, -1.65],

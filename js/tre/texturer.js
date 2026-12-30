@@ -4,9 +4,9 @@ import * as THREE from '../../vendor/three/three.module.min.js';
 const cache = new Map();
 const canvasCache = new Map();
 const kvant = (v) => Math.max(0.5, Math.round(v * 2) / 2);
-function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+export function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-function skapa(nyckel, w, h, rita, { upprepa = [1, 1], farg = true } = {}) {
+export function skapa(nyckel, w, h, rita, { upprepa = [1, 1], farg = true } = {}) {
   const ux = kvant(upprepa[0]), uy = kvant(upprepa[1]);
   const ck = `${nyckel}|${w}|${h}`;
   const k = `${ck}|${ux}x${uy}`;
@@ -31,7 +31,7 @@ function skapa(nyckel, w, h, rita, { upprepa = [1, 1], farg = true } = {}) {
 }
 
 /** Lätt "gravyr": brus och fina skraffer. */
-function gravyr(g, w, h, styrka = 0.06, seed = 7) {
+export function gravyr(g, w, h, styrka = 0.06, seed = 7) {
   const r = rng(seed);
   g.save();
   for (let i = 0; i < (w * h) / 60; i++) {
@@ -181,45 +181,6 @@ export function jarnplat(upprepa = [2, 2]) {
     for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${r() < 0.6 ? '90,60,40' : '20,20,20'},${r() * 0.18})`; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 6, 0, 7); g.fill(); }
     g.strokeStyle = 'rgba(15,15,15,0.7)'; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2);
   }, { upprepa });
-}
-
-export function matta(variant = 0) {
-  const nyckel = variant ? 'matta' + variant : 'matta';
-  return skapa(nyckel, 512, 384, (g, w, h) => {
-    const toner = variant === 1
-      ? { kant: '#2b3627', guld: '#9f8754', b: '#1e271c', mitt: '#354330', r: '#273124', c: '#8d7546', seed: 35 }
-      : variant === 2
-        ? { kant: '#1b2433', guld: '#a38952', b: '#171f2d', mitt: '#222f42', r: '#2d2226', c: '#967d4d', seed: 37 }
-        : { kant: '#4d1f19', guld: '#a17f49', b: '#241b24', mitt: '#61281f', r: '#311b1b', c: '#9a7a47', seed: 31 };
-    g.fillStyle = toner.kant; g.fillRect(0, 0, w, h);
-    const ram = (i, lw, f) => { g.strokeStyle = f; g.lineWidth = lw; g.strokeRect(i, i, w - 2 * i, h - 2 * i); };
-    ram(12, 6, toner.b); ram(24, 9, toner.guld); ram(40, 8, toner.r); ram(52, 4, toner.guld);
-    g.fillStyle = toner.mitt; g.fillRect(58, 58, w - 116, h - 116);
-    const r = rng(toner.seed);
-    // Vävd medaljong integrerad i ullen (inga hårda kartoonromber eller ljusa prickar)
-    g.save(); g.translate(w / 2, h / 2); g.globalAlpha = 0.72;
-    for (const [sx, sy, f] of [[116, 86, toner.b], [96, 70, toner.guld], [76, 54, toner.kant], [44, 30, toner.c]]) {
-      g.fillStyle = f; g.beginPath();
-      g.moveTo(0, -sy); g.quadraticCurveTo(sx * 0.45, -sy * 0.6, sx, 0);
-      g.quadraticCurveTo(sx * 0.45, sy * 0.6, 0, sy);
-      g.quadraticCurveTo(-sx * 0.45, sy * 0.6, -sx, 0);
-      g.quadraticCurveTo(-sx * 0.45, -sy * 0.6, 0, -sy);
-      g.closePath(); g.fill();
-    }
-    g.strokeStyle = toner.guld; g.lineWidth = 2; g.globalAlpha = 0.55;
-    g.beginPath(); g.ellipse(0, 0, 20, 14, 0, 0, Math.PI * 2); g.stroke();
-    g.restore();
-    // Diskret slitage i kanter och mitt
-    const slitage = g.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.55);
-    slitage.addColorStop(0, 'rgba(220,205,180,0.08)'); slitage.addColorStop(1, 'rgba(15,10,6,0.22)');
-    g.fillStyle = slitage; g.fillRect(0, 0, w, h);
-    // Tät ullväv (korsande trådar)
-    for (let y = 0; y < h; y += 3) { g.fillStyle = y % 6 ? 'rgba(0,0,0,0.09)' : 'rgba(255,240,215,0.04)'; g.fillRect(0, y, w, 1); }
-    for (let x = 0; x < w; x += 3) { g.fillStyle = x % 6 ? 'rgba(0,0,0,0.07)' : 'rgba(255,240,215,0.03)'; g.fillRect(x, 0, 1, h); }
-    // Diskret frans i kortändar
-    for (let x = 0; x < w; x += 5) { g.fillStyle = `rgba(210,196,170,${0.32 + r() * 0.25})`; g.fillRect(x, 0, 2, 4); g.fillRect(x, h - 4, 2, 4); }
-    gravyr(g, w, h, 0.05, toner.seed + 2);
-  });
 }
 
 export function duk() {

@@ -35,7 +35,7 @@ kupe3 = {"id": "kupe3", "namn": "Kupé 3", "mekanik": "scen", "payload": {"visni
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.5, "bas": 0.3},
   "start": {"pos": [-0.35, 1.05], "titta": -10},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0.3], storlek=[1.6, 2.2], kollision=False),
+    obj("matta", "matta", [0, 0, 0.3], storlek=[1.6, 2.2], monster="deco", ton="bla", kollision=False),
     obj("fonster", "tagfonster", [0, 0, -1.59], interaktiv=ia("Fönstret",
         "Fönstret är fastfruset. Isen sitter obruten i alla fogar, och snön ligger orörd mot glaset. Det här fönstret har inte öppnats i natt – det går inte ens att rubba.", "f-fonster-is")),
     obj("koj", "koj", [0.85, 0, -0.45], langd=1.82),
@@ -67,7 +67,7 @@ korr = {"id": "korridoren", "namn": "Sovvagnskorridoren", "mekanik": "scen", "la
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.5, "bas": 0.3},
   "start": {"pos": [0.1, 0.6], "titta": 0},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0], storlek=[0.8, 8.6], kollision=False),
+    obj("matta", "matta", [0, 0, 0], storlek=[0.8, 8.6], monster="slat", ton="bla", kollision=False),
     *[obj(f"f{i}", "tagfonster", [-0.79, 0, z], rot=90, bredd=0.8, isig=True) for i, z in enumerate([-3.4, -1.7, 1.7, 3.4])],
     obj("tidtabell", "tavelkarta", [-0.785, 1.45, 0.05], rot=90, storlek=[0.62, 0.62], textstorlek=26,
         text="NATTÅG 3  STOCKHOLM–NARVIK\n\nVännäs      20.38\nBastuträsk  22.14\nBoden ank.  01.10\nBoden avg.  01.25\nGällivare   04.02\nKiruna      05.38",
@@ -101,6 +101,7 @@ rest = {"id": "restaurangvagnen", "namn": "Restaurangvagnen", "mekanik": "scen",
   "golv": "#4a2a1a", "verklig_vagg": "tra", "tapet": {"grund": "#7a4a2c", "monster": "#6a3a20"}, "panel": "#3a1a0e",
   "ljus": {"omgivning": "#ffdcae", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [0.0, 2.9], "titta": 0},
+  "matta": {"monster": "deco", "ton": "rod"},
   "objekt": [
     *[obj(f"fv{i}", "tagfonster", [-1.44, 0, z], rot=90, bredd=0.9, isig=True) for i, z in enumerate([-1.6, 0.4, 2.3])],
     *[obj(f"fh{i}", "tagfonster", [1.44, 0, z], rot=-90, bredd=0.9, isig=True) for i, z in enumerate([-1.6, 0.4, 2.3])],

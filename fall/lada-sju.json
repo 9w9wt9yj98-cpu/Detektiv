@@ -111,10 +111,14 @@
           },
           "start": {
             "pos": [
-              0.3,
-              1.9
+              1.0,
+              2.0
             ],
-            "titta": 0
+            "titta": 18
+          },
+          "matta": {
+            "monster": "slat",
+            "ton": "gron"
           },
           "objekt": [
             {
@@ -474,6 +478,8 @@
                 3.0,
                 2.2
               ],
+              "monster": "perser",
+              "ton": "brun",
               "kollision": false
             },
             {

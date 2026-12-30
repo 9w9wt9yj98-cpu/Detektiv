@@ -64,7 +64,8 @@ ritkontor = {"id": "ritkontoret", "namn": "Ritkontoret", "mekanik": "scen", "pay
   "bredd": 6.4, "djup": 5.2, "hojd": 2.9, "miljo": "inomhus", "bakgrund": "#120e0a", "dimma": [7, 16, "#16110c"],
   "golv": "#5a4028", "verklig_golv": "plankor", "vagg": "puts", "putsfarg": "#cfc8b4", "panel": "#5a4a36",
   "ljus": INNE,
-  "start": {"pos": [0.3, 1.9], "titta": 0},
+  "start": {"pos": [1.0, 2.0], "titta": 18},
+  "matta": {"monster": "slat", "ton": "gron"},
   "objekt": [
     obj("kaminen", "kamin", [-2.75, 0, -2.1], hojd=2.9),
     obj("vedlaren", "vedlar", [-2.05, 0, -2.25], interaktiv=ia("Vedlåren", "Vedlåren vid kaminen är full av björkved. Vaktmästaren fyller den när den är tom.")),
@@ -103,7 +104,7 @@ disp = {"id": "disponenten", "namn": "Disponentens rum", "mekanik": "scen", "las
   "ljus": INNE,
   "start": {"pos": [1.9, 1.5], "titta": 50},
   "objekt": [
-    obj("matta", "matta", [0, 0, 0.2], storlek=[3.0, 2.2], kollision=False),
+    obj("matta", "matta", [0, 0, 0.2], storlek=[3.0, 2.2], monster="perser", ton="brun", kollision=False),
     obj("skrivbord", "bord", [-0.2, 0, -1.25], storlek=[1.7, 0.76, 0.8], modell=SKRIVBORD),
     obj("l2", "vagglampa", [0.9, 2.1, -2.38], styrka=1.2, rackvidd=5),
     obj("brandel", "person", [-0.2, 0, -2.0], rot=10, rock="#2a2a30", byxor="#2a2a30", slips="#5a1a22", har="#9a9a9a", skagg=True, seed=63,

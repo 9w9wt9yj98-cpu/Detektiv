@@ -32,7 +32,7 @@ salen = {"id": "salen", "namn": "Salen", "mekanik": "scen", "payload": {"visning
   "ljus": {"omgivning": "#fff4dc", "omgivning_styrka": 0.95, "bas": 0.5},
   "start": {"pos": [-1.1, -0.7], "titta": 172},
   "objekt": [
-    obj("matta", "matta", [0.9, 0, -1.2], storlek=[2.6, 3.8], kollision=False),
+    obj("matta", "matta", [0.9, 0, -1.2], storlek=[2.6, 3.8], monster="trasmatta", ton="rod", kollision=False),
     obj("skank", "skank", [0, 0, 2.7], rot=180, storlek=[1.8, 0.95, 0.5]),
     obj("skanken", "skal", [0, 0.95, 2.7], tom=True, halostorlek=0.4, halo=[0, 1.15, 2.62], interaktiv=ia("Skänken",
         "Platsen där brudskålen stod. I det tunna lagret damm på skänken syns en ljus ring efter skålens fot. Vasen och ljusstaken står kvar.", "f-tom-plats")),
@@ -61,7 +61,7 @@ garden = {"id": "garden", "namn": "Gården", "mekanik": "scen", "payload": {"vis
   "bredd": 16.0, "djup": 14.0, "hojd": 3, "miljo": "ute", "bakgrund": "#cfdce0", "dimma": [18, 46, "#e6e6d4"], "gras": "#6a8a40",
   "grus": [[-1.6, -4.5, 2.2, 5], [0, 4.6, 15, 3.2]],
   "ljus": {"omgivning": "#fff6e0", "omgivning_styrka": 1.0, "bas": 0.45, "sol": 1.5},
-  "start": {"pos": [-1.6, -5.4], "titta": 170},
+  "start": {"pos": [-1.0, -3.6], "titta": 150},
   "objekt": [
     obj("hus", "hus", [0, 0, -7.0], bredd=9, dorr=False),
     obj("dorr-in", "dorr", [-1.6, 0, -6.98], farg="#2e4a3a", gar_till="salen", interaktiv=ia("In i salen", "Farstudörren in till salen.")),
@@ -98,6 +98,7 @@ kontoret = {"id": "kontoret", "namn": "Gunnars kontor", "mekanik": "scen", "last
   "golv": "#a8845a", "tapet": {"grund": "#d4d8c0", "monster": "#bcc4a4"}, "panel": "#c8c0a0",
   "ljus": {"omgivning": "#fff4dc", "omgivning_styrka": 0.9, "bas": 0.5},
   "start": {"pos": [-0.8, 1.1], "titta": -22},
+  "matta": {"monster": "slat", "ton": "gra"},
   "objekt": [
     obj("fonster", "dagfonster", [0.2, 0, -1.69], gardin=True),
     obj("skrivbord", "bord", [0.2, 0, -1.25], storlek=[1.4, 0.75, 0.7], farg="#8a6a44", modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),

@@ -40,6 +40,7 @@ function lampLjus(farg, styrka, avst) {
 }
 
 const KVALITET = 'detektiv:kvalitet';
+const START_LUTNING_MOBIL = -0.16; // stående mobil: mer rum och mindre golv i första vyn
 /**
  * Reflektionssonden står en aning vid sidan av rummets mitt. Marken i natur.js är ett rutnät med hörn på jämna metrar, och
  * ett hörn precis i sondkamerans sidoplan kan ge ogiltiga värden (NaN) som svärtar hela bilden (fall 3).
@@ -413,7 +414,7 @@ export class Rum3D {
       this.levande.push(byggDamm(scen, W, D, H, { mobil: this.mobil }));
     }
     const start = position || rum.start || { pos: [0, 0], titta: 0 };
-    this.flyttaTill(start.pos[0], start.pos[1], start.titta || 0);
+    this.flyttaTill(start.pos[0], start.pos[1], start.titta || 0, null, { lutning: start.lutning });
     this.skuggor(rum, W, D, H, ute || veranda);
     this.anpassa();
     // Modellerna och texturerna laddas i bakgrunden; rummet går att använda med prefaberna under tiden.
@@ -736,11 +737,11 @@ export class Rum3D {
     this.skuggorHus();
     const fallbackStart = this.rum.start || { pos: [0, 0], titta: 0 };
     const start = position || fallbackStart;
-    this.flyttaTill(start.pos[0], start.pos[1], start.titta || 0, startRumId);
+    this.flyttaTill(start.pos[0], start.pos[1], start.titta || 0, startRumId, { lutning: start.lutning });
     if (position) {
       const gp = this.golvPunkt(this.kamera.position.x, this.kamera.position.z);
       if (!gp || gp.rumId !== startRumId || this.kolliderar(this.kamera.position.x, this.kamera.position.z)) {
-        this.flyttaTill(fallbackStart.pos[0], fallbackStart.pos[1], fallbackStart.titta || 0, startRumId);
+        this.flyttaTill(fallbackStart.pos[0], fallbackStart.pos[1], fallbackStart.titta || 0, startRumId, { lutning: fallbackStart.lutning });
       }
     }
     this.anpassa();
@@ -1002,7 +1003,7 @@ export class Rum3D {
     const rm = this.husRum.get(rumId);
     if (!rm) return;
     const s = rm.rum.start || { pos: [0, 0], titta: 0 };
-    this.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rumId, { tyst: false });
+    this.flyttaTill(s.pos[0], s.pos[1], s.titta || 0, rumId, { tyst: false, lutning: s.lutning });
   }
 
   /**
@@ -1284,7 +1285,9 @@ export class Rum3D {
     }
   }
 
-  flyttaTill(x, z, tittaGrader = null, rumId = null, { tyst = true } = {}) {
+  flyttaTill(x, z, tittaGrader = null, rumId = null, { tyst = true, lutning = null } = {}) {
+    // Blickens lutning när man kommer in: rummets start.lutning (grader, minus = nedåt) eller ett standardläge
+    const pitch = Number.isFinite(lutning) ? rad(lutning) : this.kamera.aspect < 0.8 ? START_LUTNING_MOBIL : -0.1;
     if (this.film) this.film.nollstall = true;
     this._gangVikt = 0;
     if (this.husLage) {
@@ -1294,7 +1297,7 @@ export class Rum3D {
         this._golvY = rm.pos[1];
         this.kamera.position.set(w.x, this._golvY + OGONHOJD, w.z);
         this.kamera.rotation.z = 0;
-        if (tittaGrader !== null) { this.yaw = rad(tittaGrader) + (rm.rot || 0); this.pitch = this.kamera.aspect < 0.8 ? -0.22 : -0.1; }
+        if (tittaGrader !== null) { this.yaw = rad(tittaGrader) + (rm.rot || 0); this.pitch = pitch; }
         if (rm.id !== this.aktivtRumId) this.aktiveraRum(rm.id, { meddela: true, tyst });
         this._iTrappa = false;
         this.uppdateraSynlighet();
@@ -1305,7 +1308,7 @@ export class Rum3D {
     this._golvY = 0;
     this.kamera.position.set(x, OGONHOJD, z);
     this.kamera.rotation.z = 0;
-    if (tittaGrader !== null) { this.yaw = rad(tittaGrader); this.pitch = this.kamera.aspect < 0.8 ? -0.22 : -0.1; }
+    if (tittaGrader !== null) { this.yaw = rad(tittaGrader); this.pitch = pitch; }
     this.uppdateraKamera();
   }
   uppdateraKamera() { this.kamera.rotation.y = this.yaw; this.kamera.rotation.x = this.pitch; }

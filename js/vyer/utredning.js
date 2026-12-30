@@ -55,7 +55,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   app.innerHTML = `<div class="utredning" style="--accent:${esc(f.meta.accentfarg)}">
     <header class="hud-topp">
       <a class="ikonknapp" href="#/fall/${id}" aria-label="Till fallets presentation">${hemIkon()}</a>
-      <button class="hud-titel hud-titel-knapp" data-karta aria-label="Öppna karta och platser"><h1>${esc(fallTitel(f))}</h1><span class="rumnamn"></span></button>
+      <button class="hud-titel hud-titel-knapp" data-karta aria-label="Öppna karta och platser"><h1><span class="fallnr">Fall ${f.nummer} – </span>${esc(f.meta.titel)}</h1><span class="rumnamn"></span></button>
       <button class="ikonknapp ljudknapp" data-ljud></button>
       <button class="ikonknapp" data-ledtrad aria-label="Hjälp: gratis tips och ledtrådar">${lampa()}<span class="bricka"></span></button>
       <button class="ikonknapp liten-bok" data-bok aria-label="Öppna anteckningsboken">${bokIkon()}<span class="bricka fyndantal"></span></button>
@@ -99,7 +99,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     rk.classList.toggle('klar', r.hittat >= r.total);
     const x = r.perRum[aktuelltRum?.id];
     // Namnet kortas med … om det inte får plats; räknaren syns alltid och raden bryts aldrig.
-    $('.rumnamn', app).innerHTML = x ? `<span class="rn-namn">${esc(x.namn)}</span><span class="rn-kvar"> · ${x.hittat >= x.total ? 'allt hittat här ✓' : `${x.total - x.hittat} kvar här`}</span>` : '';
+    $('.rumnamn', app).innerHTML = x ? `<span class="rn-namn">${esc(x.namn)}</span><span class="rn-kvar"> · ${x.hittat >= x.total ? 'allt hittat ✓' : `${x.total - x.hittat} kvar`}</span>` : '';
     const kvar = MAX_FEL - st.fel.length;
     $('.anklaga-knapp small', app).textContent = `${kvar} försök`;
   };

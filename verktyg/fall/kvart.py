@@ -33,7 +33,7 @@ urmakeriet = {"id": "urmakeriet", "namn": "Urmakeriet", "mekanik": "scen", "payl
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [0.6, 1.5], "titta": -10},
   "objekt": [
-    obj("matta", "matta", [0.6, 0, 0.8], storlek=[1.6, 2.2], kollision=False),
+    obj("matta", "matta", [0.6, 0, 0.8], storlek=[1.6, 2.2], monster="blom", ton="brun", kollision=False),
     obj("monter", "monter", [0.3, 0, -0.5], tom=True, interaktiv=ia("Glasmontern",
         "Glaset är helt. Låset i mässing är öppnat och står uppvridet – du ser inte en enda repa, inget märke efter dyrk. På sammetsbädden står Polaris stativ tomt.", "f-monter")),
     obj("insno", "snodriva", [-1.2, 0, -1.9], storlek=[0.8, 0.42], hojd=0.03),
@@ -92,6 +92,7 @@ polis = {"id": "poliskammaren", "namn": "Poliskammaren", "mekanik": "scen", "las
   "golv": "#4a3420", "tapet": {"grund": "#8a7a5a", "monster": "#766848"}, "panel": "#3a2a1a",
   "ljus": {"omgivning": "#ffdcae", "omgivning_styrka": 0.6, "bas": 0.32},
   "start": {"pos": [0.2, 1.3], "titta": 0},
+  "matta": {"monster": "slat", "ton": "brun"},
   "objekt": [
     obj("bord", "bord", [0.2, 0, -0.6], storlek=[1.6, 0.76, 0.8], farg="#5a3a20", modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
     obj("liggaren", "liggare", [-0.35, 0.76, -0.6], storlek=[0.46, 0.32], farg="#2a3a2a", interaktiv=ia("Pantlåneliggaren",
@@ -125,6 +126,7 @@ rapp = {"id": "rapps-hem", "namn": "Rapps kök", "mekanik": "scen", "last_upp_av
   "golv": "#6a4a2c", "vagg": "puts", "putsfarg": "#d8ccb0", "panel": "#4a5a4a",
   "ljus": {"omgivning": "#ffd9a8", "omgivning_styrka": 0.55, "bas": 0.3},
   "start": {"pos": [0.0, 1.2], "titta": 0},
+  "matta": {"monster": "trasmatta", "ton": "bla"},
   "objekt": [
     obj("spis", "vedspis", [-1.3, 0, -1.45], styrka=1.6),
     obj("kokbord", "bord", [0.6, 0, -0.5], storlek=[1.2, 0.76, 0.7], farg="#8a6a44", duk=True, modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
