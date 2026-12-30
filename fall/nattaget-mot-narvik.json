@@ -537,10 +537,52 @@
               "interaktiv": {
                 "namn": "Fru Ahl",
                 "text": "Fru Ahl står vid dörren till sin kupé med händerna knäppta. Hon talar lågt.",
-                "ger_material": [
-                  "u-ahl-sov",
-                  "u-ahl-regel"
-                ]
+                "forhor": {
+                  "fragor": [
+                    {
+                      "id": "q-natten",
+                      "text": "Hur var natten för er?",
+                      "ger_material": [
+                        "u-ahl-sov"
+                      ]
+                    },
+                    {
+                      "id": "q-dorren",
+                      "text": "Det finns en dörr mellan er kupé och herr Bergs. Hur var den stängd?",
+                      "ger_material": [
+                        "u-ahl-regel"
+                      ]
+                    },
+                    {
+                      "id": "q-berg",
+                      "text": "Kände ni grosshandlare Berg?",
+                      "ger_material": [
+                        "u-ahl-berg"
+                      ]
+                    },
+                    {
+                      "id": "q-boden",
+                      "text": "Tåget stod en kvart i Boden. Hur var det på stationen?",
+                      "ger_material": [
+                        "u-ahl-lykta"
+                      ],
+                      "kraver": [
+                        "u-ahl-sov",
+                        "f-tidtabell"
+                      ]
+                    }
+                  ],
+                  "visa": {
+                    "f-mellandorr": "Hur herr Berg hade det på sin sida vet jag ingenting om. Min sida var reglad.",
+                    "f-duns": "Någon duns har jag inte hört.",
+                    "f-ahl-kedja": "Ja, jag hakade av den när konduktören knackade. Den hade suttit på hela natten.",
+                    "f-dodstid": "Då låg jag till sängs."
+                  },
+                  "annars": [
+                    "Jag förstår inte vad ni menar.",
+                    "Var det något mer ni ville veta?"
+                  ]
+                }
               }
             },
             {
@@ -559,12 +601,44 @@
               "seed": 1,
               "interaktiv": {
                 "namn": "Fröken Nyqvist",
-                "text": "Fröken Nyqvist har redan klätt sig och håller i sitt fickur. ”Jag stod här när konduktören klippte kedjan till kupé 3 klockan tio över sex. Den satt på – det såg jag själv.”",
-                "ger_fynd": "f-duns",
-                "ger_material": [
-                  "u-nyq-duns",
-                  "u-nyq-korridor"
-                ]
+                "text": "Fröken Nyqvist har redan klätt sig och håller i sitt fickur. Hon ser ut att ha väntat på att bli tillfrågad.",
+                "forhor": {
+                  "fragor": [
+                    {
+                      "id": "q-natten",
+                      "text": "Märkte ni något i natt?",
+                      "ger_material": [
+                        "u-nyq-duns"
+                      ],
+                      "ger_fynd": [
+                        "f-duns"
+                      ]
+                    },
+                    {
+                      "id": "q-korridoren",
+                      "text": "Såg ni någon i korridoren då?",
+                      "ger_material": [
+                        "u-nyq-korridor"
+                      ],
+                      "kraver": [
+                        "u-nyq-duns"
+                      ]
+                    },
+                    {
+                      "id": "q-kedjan",
+                      "text": "Var ni här när de öppnade kupé 3?",
+                      "svar": "Ja, jag stod här när konduktören klippte kedjan, klockan tio över sex. Den satt på – det såg jag själv."
+                    }
+                  ],
+                  "visa": {
+                    "f-fotspar": "De fanns inte där i natt. De kom i morse, med konduktören.",
+                    "f-tidtabell": "Avgång 01.25. Just så. Tidtabellen brukar jag lita på, och mitt ur ännu mer."
+                  },
+                  "annars": [
+                    "Det ena utesluter väl inte det andra?",
+                    "Nu gissar ni. Var noggrann."
+                  ]
+                }
               }
             },
             {
@@ -884,10 +958,33 @@
               "interaktiv": {
                 "namn": "Servitör Olsson",
                 "text": "Olsson torkar glas bakom disken. Han har inte sovit en blund.",
-                "ger_fynd": "f-sundin-alibi",
-                "ger_material": [
-                  "u-ols"
-                ]
+                "forhor": {
+                  "fragor": [
+                    {
+                      "id": "q-gaster",
+                      "text": "Vilka satt här i natt?",
+                      "ger_material": [
+                        "u-ols"
+                      ],
+                      "ger_fynd": [
+                        "f-sundin-alibi"
+                      ]
+                    },
+                    {
+                      "id": "q-disken",
+                      "text": "Gick ni själv ifrån disken någon gång?",
+                      "svar": "Aldrig. Någon måste vakta kassan. Fråga herr Sundin, han hade mig framför sig hela natten."
+                    }
+                  ],
+                  "visa": {
+                    "f-notan": "Det är min handstil. Jag skriver klockslaget när jag ställer fram det, inte efteråt.",
+                    "f-skuldsedel": "Så han är skyldig andra också? Det förvånar mig inte. Men härifrån gick han aldrig."
+                  },
+                  "annars": [
+                    "Det där får ni nog fråga någon annan om.",
+                    "Jag har sagt som det är."
+                  ]
+                }
               }
             },
             {
@@ -1032,10 +1129,33 @@
               "interaktiv": {
                 "namn": "Herr Sundin",
                 "text": "Erik Sundin sitter kvar vid bord 4 med en kortlek framför sig. Han blandar den om och om igen.",
-                "ger_material": [
-                  "u-sun-kort",
-                  "u-sun-kande"
-                ]
+                "forhor": {
+                  "fragor": [
+                    {
+                      "id": "q-natten",
+                      "text": "Var var ni mellan ett och två i natt?",
+                      "ger_material": [
+                        "u-sun-kort"
+                      ]
+                    },
+                    {
+                      "id": "q-berg",
+                      "text": "Kände ni grosshandlare Berg?",
+                      "ger_material": [
+                        "u-sun-kande"
+                      ]
+                    }
+                  ],
+                  "visa": {
+                    "f-notan": "Kaffe, konjak, kaffe och en smörgås. Olsson skriver upp varenda smula.",
+                    "f-sundin-alibi": "Där hör ni! Olsson har inte släppt mig med blicken.",
+                    "f-dodstid": "Då satt jag här, vid det här bordet."
+                  },
+                  "annars": [
+                    "Och? Det är väl inget konstigt med det.",
+                    "Det där går utmärkt ihop, om ni frågar mig."
+                  ]
+                }
               }
             },
             {
@@ -1055,11 +1175,51 @@
               "interaktiv": {
                 "namn": "Konduktör Lind",
                 "text": "Konduktör Lind har snö kvar på stövlarna och huvudnyckeln i en kedja vid bältet.",
-                "ger_fynd": "f-ahl-kedja",
-                "ger_material": [
-                  "u-lind-perrong",
-                  "u-lind-kedja"
-                ]
+                "forhor": {
+                  "fragor": [
+                    {
+                      "id": "q-boden",
+                      "text": "Var var ni under stoppet i Boden?",
+                      "ger_material": [
+                        "u-lind-perrong"
+                      ]
+                    },
+                    {
+                      "id": "q-morgon",
+                      "text": "Berätta om i morse.",
+                      "ger_material": [
+                        "u-lind-morgon"
+                      ]
+                    },
+                    {
+                      "id": "q-kupe2",
+                      "text": "Vad gjorde ni sedan?",
+                      "ger_material": [
+                        "u-lind-kedja"
+                      ],
+                      "ger_fynd": [
+                        "f-ahl-kedja"
+                      ],
+                      "kraver": [
+                        "u-lind-morgon"
+                      ]
+                    },
+                    {
+                      "id": "q-nyckel",
+                      "text": "Vem har nyckel till kupéerna?",
+                      "svar": "Bara jag. Huvudnyckeln går till varje lås i vagnen, och den har hängt vid mitt bälte hela natten."
+                    }
+                  ],
+                  "visa": {
+                    "f-fotspar": "Det är mina. Jag kom in från plattformen strax efter sex, med snö på stövlarna.",
+                    "f-kedja": "Den var hakad när jag kom. Dörren gick upp en handsbredd, inte mer. Jag hade inget annat val än att klippa.",
+                    "f-tidtabell": "Vi höll tiden på minuten i natt, trots snön."
+                  },
+                  "annars": [
+                    "Det ena hindrar väl inte det andra.",
+                    "Jag kan bara säga vad jag såg."
+                  ]
+                }
               }
             },
             {
@@ -1130,7 +1290,7 @@
       "payload": {
         "visning": "forhor",
         "kort_instruktion": "Leta efter utsagor som inte kan vara sanna samtidigt.",
-        "instruktion": "Tryck på en utsaga och sedan på en annan utsaga – eller ett fynd – som den inte kan stämma med. Tryck sedan på Invänd! Fel invändningar kostar ingenting.",
+        "instruktion": "Allt som har sagts under förhören står här. Du kan invända direkt när du talar med någon – eller här: tryck på en utsaga och sedan på en annan utsaga – eller ett fynd – som den inte kan stämma med. Tryck sedan på Invänd! Fel invändningar kostar ingenting.",
         "utsagor": [
           {
             "id": "u-ahl-sov",
@@ -1148,11 +1308,31 @@
             "id": "u-ahl-lykta",
             "person": "ahl",
             "titel": "Fru Ahl om stoppet i Boden",
-            "kraver": [
-              "u-ahl-sov",
-              "f-tidtabell"
-            ],
             "text": "Boden? Det var alldeles stilla på stationen. Bara stinsens lykta som lyste in genom isen på rutan – ganska länge."
+          },
+          {
+            "id": "u-ahl-berg",
+            "person": "ahl",
+            "titel": "Fru Ahl om Berg",
+            "text": "Nej. Namnet säger mig ingenting."
+          },
+          {
+            "id": "u-ahl-vaken",
+            "person": "ahl",
+            "titel": "Fru Ahl medger att hon var vaken",
+            "kraver": [
+              "f-ahl-vaken"
+            ],
+            "text": "Jag … jag vaknade väl till. På ett tåg vet man knappt själv när man sover. Jag såg ljuset på rutan, det är allt."
+          },
+          {
+            "id": "u-ahl-firman",
+            "person": "ahl",
+            "titel": "Fru Ahl medger att hon kände Berg",
+            "kraver": [
+              "f-ahl-firman"
+            ],
+            "text": "Ahl & Söner var min mans firma. Berg begärde den i konkurs för två år sedan. Jag ville slippa tala om det."
           },
           {
             "id": "u-nyq-duns",
@@ -1209,15 +1389,23 @@
             "text": "Jag var ute på perrongen i Boden från 01.10 till 01.25. Jag hoppade på i främsta vagnen när vi rullade och gick bakåt genom postvagnen. Strax efter halv två var jag tillbaka hos herr Sundin – genom sovvagnen gick jag inte."
           },
           {
-            "id": "u-lind-kedja",
+            "id": "u-lind-morgon",
             "person": "lind",
             "titel": "Lind om morgonen",
-            "text": "Strax efter sex skottade jag snö på plattformen bakom vagnen och gick sedan in genom bakdörren, raka vägen till kupé 3 – herr Berg hade bett att bli väckt i god tid före Narvik. Klockan 06.10 fick jag klippa kedjan till kupé 3. Fem minuter senare knackade jag på hos fru Ahl – och såg själv hur hon hakade av sin egen säkerhetskedja inifrån. Jag såg mig om där inne: fönstret var fastfruset som alla andra, och mot kupé 1 finns bara en hel vägg. Den kupén har stått tom och låst hela resan."
+            "text": "Strax efter sex skottade jag snö på plattformen bakom vagnen och gick sedan in genom bakdörren, raka vägen till kupé 3 – herr Berg hade bett att bli väckt i god tid före Narvik. Klockan 06.10 fick jag klippa kedjan till kupé 3."
+          },
+          {
+            "id": "u-lind-kedja",
+            "person": "lind",
+            "titel": "Lind om kupé 2",
+            "text": "Klockan 06.15 knackade jag på hos fru Ahl – och såg själv hur hon hakade av sin egen säkerhetskedja inifrån. Jag såg mig om där inne: fönstret var fastfruset som alla andra, och mot kupé 1 finns bara en hel vägg. Den kupén har stått tom och låst hela resan."
           }
         ],
         "motsagelser": [
           {
             "id": "m-ahl",
+            "person": "ahl",
+            "reaktion": "Fru Ahl öppnar munnen och stänger den igen.",
             "par": [
               [
                 "u-ahl-sov",
@@ -1228,7 +1416,22 @@
             "text": "Fru Ahl säger att hon sov oavbrutet – men hon minns stinsens lykta som lyste in ”ganska länge” under stoppet i Boden. Hon var vaken."
           },
           {
+            "id": "m-ahl-berg",
+            "person": "ahl",
+            "reaktion": "Fru Ahl ser länge på protokollet innan hon svarar.",
+            "par": [
+              [
+                "u-ahl-berg",
+                "f-konkurs"
+              ]
+            ],
+            "ger_fynd": "f-ahl-firman",
+            "text": "Fru Ahl säger att namnet Berg inte säger henne någonting – men han drev Ahl & Söner i konkurs, och någon har strukit under hennes efternamn."
+          },
+          {
             "id": "m-sundin",
+            "person": "sundin",
+            "reaktion": "Sundin slutar blanda. Ett kort faller ner på golvet.",
             "par": [
               [
                 "u-sun-kande",
@@ -1240,6 +1443,8 @@
           },
           {
             "id": "m-kortspel",
+            "person": "sundin",
+            "reaktion": "Sundin tänker efter och rycker på axlarna.",
             "par": [
               [
                 "u-sun-kort",
@@ -1380,6 +1585,17 @@
         "ahl"
       ],
       "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden."
+    },
+    {
+      "id": "f-ahl-firman",
+      "titel": "Fru Ahl ljög om Berg",
+      "ikon": "🖋️",
+      "typ": "stod",
+      "galler": [
+        "ahl"
+      ],
+      "text": "Fru Ahl sa att Bergs namn inte sa henne någonting – men han drev hennes mans firma, Ahl & Söner, i konkurs 1932.",
+      "forklaring": "Motivet. Det bevisar inget ensamt – Sundin hade också ett motiv, och ljög också om Berg."
     },
     {
       "id": "f-sundin-motiv",
@@ -1718,7 +1934,8 @@
       {
         "text": "Fru Ahl är skyldig. Berg hade drivit hennes makes firma i konkurs. Hon knackade på mellandörren, Berg drog undan sin regel – och efter slaget reglade hon sin egen sida igen.",
         "fynd": [
-          "f-konkurs"
+          "f-konkurs",
+          "f-ahl-firman"
         ]
       }
     ]

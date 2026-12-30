@@ -1,5 +1,5 @@
-// Fall 2 – Nattåget mot Narvik: tre rum, förhör med motsägelser (fel → rätt), slutsatser, ledtrådar, fel och rätt anklagelse.
-import { assert, vanta, nySida, bild, undersok, inspektera, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
+// Fall 2 – Nattåget mot Narvik: tre rum, förhör ansikte mot ansikte och invändningar (fel → rätt) i samtalet och i boken, slutsatser, ledtrådar, fel och rätt anklagelse.
+import { assert, vanta, nySida, bild, undersok, inspektera, forhor, invandForhor, stangKort, gaTill, startaFall, oppnaBok, stangBok, besvaraSlutsatser, anklaga, upplosning, raknare } from '../hjalp.mjs';
 const ID = 'nattaget-mot-narvik';
 
 async function hittaAllt(p) {
@@ -14,11 +14,35 @@ async function hittaAllt(p) {
   await vanta(500);
   assert.equal(await p.evaluate(() => window.__detektiv.rum()), 'korridoren');
   await bild(p, 'f2-korridoren');
-  await undersok(p, 'ahl', 0.1, 0.2); await bild(p, 'f2-fru-ahl'); await stangKort(p);
-  for (const o of ['nyqvist', 'tidtabell', 'fotspar']) { await inspektera(p, o); await stangKort(p); }
+  const nyFraga = () => p.evaluate(() => window.__detektiv.motor.hittaInteraktiv('korridoren:ahl').inspekterad === false);
+  // Fru Ahl: tre frågor går att ställa direkt, den fjärde först när tidtabellen är läst.
+  await undersok(p, 'ahl', 0.1, 0.2); await vanta(900); await bild(p, 'f2-forhor-start');
+  assert.equal(await p.locator('.fh-fraga').count(), 3);
+  assert.equal(await forhor(p, 'ahl', { redanOppet: true }), 3);
+  assert.match(await p.locator('.fh-tomt').innerText(), /Inga fler frågor/);
+  // Fel invändning kostar ingenting, fynd utan motsägelse får ett eget svar, och rätt invändning får henne att medge
+  assert.match(await invandForhor(p, 'u-ahl-sov', 'f-vagg4'), /Ingen motsägelse/);
+  assert.match(await invandForhor(p, 'u-ahl-regel', 'f-mellandorr'), /Min sida var reglad/);
+  await p.locator('[data-invand="u-ahl-berg"]').click(); await vanta(150); await bild(p, 'f2-forhor-valj'); await p.locator('[data-avbryt]').click(); await vanta(120);
+  assert.match(await invandForhor(p, 'u-ahl-berg', 'f-konkurs'), /Invändning![^]*min mans firma[^]*Fru Ahl ljög om Berg/);
+  await bild(p, 'f2-forhor-invandning'); await stangKort(p);
+  assert.equal(await nyFraga(), false, 'markören ska släckas när alla frågor är ställda');
+  await inspektera(p, 'tidtabell'); await stangKort(p);
+  assert.equal(await nyFraga(), true, 'markören ska tändas igen när en ny fråga öppnas');
+  assert.equal(await forhor(p, 'ahl'), 1);
+  assert.match(await invandForhor(p, 'u-ahl-sov', 'u-ahl-lykta'), /Invändning![^]*vaknade väl till/);
+  await stangKort(p);
+  assert.equal(await forhor(p, 'nyqvist'), 3); await stangKort(p);
+  await inspektera(p, 'fotspar'); await stangKort(p);
   await gaTill(p, 'restdorr', 'restaurangvagnen');
   await bild(p, 'f2-restaurangvagnen');
-  for (const o of ['olsson', 'notor', 'sundin', 'lind']) { await inspektera(p, o); await stangKort(p); }
+  await inspektera(p, 'notor'); await stangKort(p);
+  assert.equal(await forhor(p, 'olsson'), 2); await stangKort(p);
+  assert.equal(await forhor(p, 'sundin'), 2); await vanta(700); await bild(p, 'f2-forhor-sundin'); await stangKort(p);
+  assert.equal(await forhor(p, 'lind'), 4);
+  // Linds uppgift är sann: motsägelsen gäller Sundin och ska tas upp med honom
+  assert.match(await invandForhor(p, 'u-lind-perrong', 'u-sun-kort'), /vem som har fel/);
+  await stangKort(p);
 }
 
 async function invand(p, a, b) {
@@ -54,14 +78,21 @@ export async function ratt(browser, mobil = true) {
   assert.match(await invand(p, 'u-sun-kande', 'f-skuldsedel'), /Invändning!/);
   assert.ok(await p.locator('.jf-post[data-id="u-sun-erkann"]').count(), 'Sundins medgivande låstes inte upp');
   assert.match(await invand(p, 'u-sun-kort', 'u-lind-perrong'), /Invändning!/);
-  assert.match(await invand(p, 'u-ahl-sov', 'u-ahl-lykta'), /Invändning!.*vaken/);
-  assert.match(await p.locator('.jf-status').innerText(), /3 av 3/);
+  // De två invändningarna mot fru Ahl gjordes i samtalet och räknas här
+  assert.ok(await p.locator('.jf-post[data-id="u-ahl-firman"]').count(), 'medgivandet i samtalet saknas i boken');
+  assert.match(await p.locator('.jf-status').innerText(), /4 av 4/);
   await p.locator('.bok-sida').evaluate((e) => (e.scrollTop = 0));
   await bild(p, 'f2-forhor');
   await p.locator('[data-flik="slutsatser"]').click(); await vanta(200);
   assert.equal(await besvaraSlutsatser(p), 6);
   await bild(p, 'f2-slutsatser');
   await stangBok(p);
+  // Det Sundin medgav i boken syns i samtalet med honom, och samtalet finns kvar efter omladdning
+  await p.reload(); await p.locator('.rum3d-canvas').waitFor(); await vanta(1200);
+  await p.evaluate(() => window.__detektiv.byt('restaurangvagnen')); await vanta(400);
+  await inspektera(p, 'sundin');
+  assert.match(await p.locator('.fh-logg').innerText(), /Var var ni mellan ett och två[^]*trehundra kronor till honom på kortspel/);
+  await stangKort(p);
   // Ett fel först
   await anklaga(p, 'sundin');
   assert.match(await p.locator('.reaktion').innerText(), /motiv är inget bevis|servitören/i);
@@ -70,7 +101,7 @@ export async function ratt(browser, mobil = true) {
   const txt = await upplosning(p, 'f2-upplosning-ratt');
   assert.match(txt, /Fallet är löst/);
   await p.context().close();
-  console.log('Fall 2: tre rum, förhör (fel → 3 motsägelser), 6 slutsatser, fel → rätt anklagelse ✓');
+  console.log('Fall 2: tre rum, förhör i samtalet och i boken (fel → 4 motsägelser), 6 slutsatser, fel → rätt anklagelse ✓');
 }
 
 export async function fel(browser) {

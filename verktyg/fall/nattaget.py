@@ -9,6 +9,17 @@ def ia(namn, text, fynd=None, material=None):
     if material: d["ger_material"] = material
     return d
 
+def fr(id, text, material=None, fynd=None, svar=None, kraver=None):
+    d = {"id": id, "text": text}
+    if material: d["ger_material"] = material
+    if fynd: d["ger_fynd"] = fynd
+    if svar: d["svar"] = svar
+    if kraver: d["kraver"] = kraver
+    return d
+def forhors(namn, text, fragor, visa, annars):
+    """En person som förhörs ansikte mot ansikte: frågor, svar på fynd som läggs fram och svar när en invändning inte håller."""
+    return {"namn": namn, "text": text, "forhor": {"fragor": fragor, "visa": visa, "annars": annars}}
+
 fall = {
  "id": "nattaget-mot-narvik", "version": 1,
  "meta": {"titel": "Nattåget mot Narvik", "miljo": "Sovvagn på Malmbanan", "epok": "1930-tal", "brottstyp": "mord", "langd": "medel",
@@ -78,9 +89,24 @@ korr = {"id": "korridoren", "namn": "Sovvagnskorridoren", "mekanik": "scen", "la
     obj("d4", "kupedorr", [0.79, 0, 1.7], rot=-90, nummer=4),
     obj("d5", "kupedorr", [0.79, 0, 3.4], rot=-90, nummer=5),
     obj("ahl", "person", [0.3, 0, -1.55], rot=200, kon="k", rock="#1c1a1e", har="#6a5a4a", hatt="sjalett", hattfarg="#141216", seed=3,
-        interaktiv=ia("Fru Ahl", "Fru Ahl står vid dörren till sin kupé med händerna knäppta. Hon talar lågt.", material=["u-ahl-sov", "u-ahl-regel"])),
+        interaktiv=forhors("Fru Ahl", "Fru Ahl står vid dörren till sin kupé med händerna knäppta. Hon talar lågt.", [
+            fr("q-natten", "Hur var natten för er?", ["u-ahl-sov"]),
+            fr("q-dorren", "Det finns en dörr mellan er kupé och herr Bergs. Hur var den stängd?", ["u-ahl-regel"]),
+            fr("q-berg", "Kände ni grosshandlare Berg?", ["u-ahl-berg"]),
+            fr("q-boden", "Tåget stod en kvart i Boden. Hur var det på stationen?", ["u-ahl-lykta"], kraver=["u-ahl-sov", "f-tidtabell"])],
+          {"f-mellandorr": "Hur herr Berg hade det på sin sida vet jag ingenting om. Min sida var reglad.",
+           "f-duns": "Någon duns har jag inte hört.",
+           "f-ahl-kedja": "Ja, jag hakade av den när konduktören knackade. Den hade suttit på hela natten.",
+           "f-dodstid": "Då låg jag till sängs."},
+          ["Jag förstår inte vad ni menar.", "Var det något mer ni ville veta?"])),
     obj("nyqvist", "person", [-0.25, 0, 2.55], rot=160, kon="k", rock="#4a5a3a", har="#8a6a3a", glasogon=True, seed=1,
-        interaktiv=ia("Fröken Nyqvist", "Fröken Nyqvist har redan klätt sig och håller i sitt fickur. ”Jag stod här när konduktören klippte kedjan till kupé 3 klockan tio över sex. Den satt på – det såg jag själv.”", "f-duns", ["u-nyq-duns", "u-nyq-korridor"])),
+        interaktiv=forhors("Fröken Nyqvist", "Fröken Nyqvist har redan klätt sig och håller i sitt fickur. Hon ser ut att ha väntat på att bli tillfrågad.", [
+            fr("q-natten", "Märkte ni något i natt?", ["u-nyq-duns"], ["f-duns"]),
+            fr("q-korridoren", "Såg ni någon i korridoren då?", ["u-nyq-korridor"], kraver=["u-nyq-duns"]),
+            fr("q-kedjan", "Var ni här när de öppnade kupé 3?", svar="Ja, jag stod här när konduktören klippte kedjan, klockan tio över sex. Den satt på – det såg jag själv.")],
+          {"f-fotspar": "De fanns inte där i natt. De kom i morse, med konduktören.",
+           "f-tidtabell": "Avgång 01.25. Just så. Tidtabellen brukar jag lita på, och mitt ur ännu mer."},
+          ["Det ena utesluter väl inte det andra?", "Nu gissar ni. Var noggrann."])),
     obj("fotspar", "fotspar", [0, 0, 0], kollision=False, punkter=[[0.15, 4.3], [0.1, 2.0], [0.35, 0.6], [0.5, 0.15]],
         interaktiv=ia("Våta fotspår", "Våta, snöiga fotspår går från vagnsdörren längst bak fram till kupé 3. Avtrycken är stora, med grova stövelklackar.", "f-fotspar")),
     obj("vagnsdorr", "kupedorr", [0.2, 0, 4.49], rot=180, interaktiv=ia("Vagnsdörren", "Dörren ut mot plattformen mellan vagnarna. Snö har yrt in över tröskeln.")),
@@ -108,7 +134,12 @@ rest = {"id": "restaurangvagnen", "namn": "Restaurangvagnen", "mekanik": "scen",
     obj("disk", "bardisk", [0, 0, -2.95], storlek=[1.9, 1.05, 0.55]),
     obj("hylla", "hylla", [0, 0, -3.45], storlek=[2.2], kollision=False),
     obj("olsson", "person", [0.55, 0, -3.3], rot=0, rock="#e8e2d2", byxor="#1a1a20", forklade=True, slips="#1a1a20", har="#2a2018", seed=2,
-        interaktiv=ia("Servitör Olsson", "Olsson torkar glas bakom disken. Han har inte sovit en blund.", "f-sundin-alibi", ["u-ols"])),
+        interaktiv=forhors("Servitör Olsson", "Olsson torkar glas bakom disken. Han har inte sovit en blund.", [
+            fr("q-gaster", "Vilka satt här i natt?", ["u-ols"], ["f-sundin-alibi"]),
+            fr("q-disken", "Gick ni själv ifrån disken någon gång?", svar="Aldrig. Någon måste vakta kassan. Fråga herr Sundin, han hade mig framför sig hela natten.")],
+          {"f-notan": "Det är min handstil. Jag skriver klockslaget när jag ställer fram det, inte efteråt.",
+           "f-skuldsedel": "Så han är skyldig andra också? Det förvånar mig inte. Men härifrån gick han aldrig."},
+          ["Det där får ni nog fråga någon annan om.", "Jag har sagt som det är."])),
     obj("notor", "papper", [-0.45, 1.05, -2.95], antal=3, interaktiv=ia("Olssons notor",
         "Nattens notor från bord 4: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50. Varje rad är signerad av servitören när den bars fram.", "f-notan")),
     obj("bv1", "bord", [-0.95, 0, -0.6], storlek=[0.75, 0.75, 0.62], modell={"fil": "modeller/wooden_table_02.glb", "passa": "box"}),
@@ -120,9 +151,23 @@ rest = {"id": "restaurangvagnen", "namn": "Restaurangvagnen", "mekanik": "scen",
     obj("bank4", "sittbank", [0.95, 0, 1.9], rot=180, bredd=0.9),
     obj("kort", "kortlek", [0.95, 0.75, 1.15]),
     obj("sundin", "person", [0.95, 0, 1.75], rot=180, pose="sitta", rock="#5a4a3a", byxor="#3a3028", slips="#7a2e1f", har="#3a2a1a", skagg=True, seed=0,
-        interaktiv=ia("Herr Sundin", "Erik Sundin sitter kvar vid bord 4 med en kortlek framför sig. Han blandar den om och om igen.", material=["u-sun-kort", "u-sun-kande"])),
+        interaktiv=forhors("Herr Sundin", "Erik Sundin sitter kvar vid bord 4 med en kortlek framför sig. Han blandar den om och om igen.", [
+            fr("q-natten", "Var var ni mellan ett och två i natt?", ["u-sun-kort"]),
+            fr("q-berg", "Kände ni grosshandlare Berg?", ["u-sun-kande"])],
+          {"f-notan": "Kaffe, konjak, kaffe och en smörgås. Olsson skriver upp varenda smula.",
+           "f-sundin-alibi": "Där hör ni! Olsson har inte släppt mig med blicken.",
+           "f-dodstid": "Då satt jag här, vid det här bordet."},
+          ["Och? Det är väl inget konstigt med det.", "Det där går utmärkt ihop, om ni frågar mig."])),
     obj("lind", "person", [-0.55, 0, -1.75], rot=150, rock="#1e2433", byxor="#1e2433", hatt="mossa", har="#5a4a3a", seed=1,
-        interaktiv=ia("Konduktör Lind", "Konduktör Lind har snö kvar på stövlarna och huvudnyckeln i en kedja vid bältet.", "f-ahl-kedja", ["u-lind-perrong", "u-lind-kedja"])),
+        interaktiv=forhors("Konduktör Lind", "Konduktör Lind har snö kvar på stövlarna och huvudnyckeln i en kedja vid bältet.", [
+            fr("q-boden", "Var var ni under stoppet i Boden?", ["u-lind-perrong"]),
+            fr("q-morgon", "Berätta om i morse.", ["u-lind-morgon"]),
+            fr("q-kupe2", "Vad gjorde ni sedan?", ["u-lind-kedja"], ["f-ahl-kedja"], kraver=["u-lind-morgon"]),
+            fr("q-nyckel", "Vem har nyckel till kupéerna?", svar="Bara jag. Huvudnyckeln går till varje lås i vagnen, och den har hängt vid mitt bälte hela natten.")],
+          {"f-fotspar": "Det är mina. Jag kom in från plattformen strax efter sex, med snö på stövlarna.",
+           "f-kedja": "Den var hakad när jag kom. Dörren gick upp en handsbredd, inte mer. Jag hade inget annat val än att klippa.",
+           "f-tidtabell": "Vi höll tiden på minuten i natt, trots snön."},
+          ["Det ena hindrar väl inte det andra.", "Jag kan bara säga vad jag såg."])),
     obj("dorr", "kupedorr", [0, 0, 3.59], rot=180, gar_till="korridoren", interaktiv=ia("Till sovvagnen", "Tillbaka genom bälgen till sovvagnskorridoren.")),
     obj("l1", "vagglampa", [-1.42, 1.95, -0.6], rot=90, styrka=1.2),
     obj("l2", "vagglampa", [1.42, 1.95, 1.2], rot=-90, styrka=1.2),
@@ -131,11 +176,14 @@ rest = {"id": "restaurangvagnen", "namn": "Restaurangvagnen", "mekanik": "scen",
 
 forhor = {"id": "forhoret", "namn": "Förhör", "mekanik": "forhor", "payload": {
   "visning": "forhor", "kort_instruktion": "Leta efter utsagor som inte kan vara sanna samtidigt.",
-  "instruktion": "Tryck på en utsaga och sedan på en annan utsaga – eller ett fynd – som den inte kan stämma med. Tryck sedan på Invänd! Fel invändningar kostar ingenting.",
+  "instruktion": "Allt som har sagts under förhören står här. Du kan invända direkt när du talar med någon – eller här: tryck på en utsaga och sedan på en annan utsaga – eller ett fynd – som den inte kan stämma med. Tryck sedan på Invänd! Fel invändningar kostar ingenting.",
   "utsagor": [
     {"id": "u-ahl-sov", "person": "ahl", "titel": "Fru Ahl om natten", "text": "Jag hakade på kedjan när jag gick och lade mig, och sedan sov jag oavbrutet hela natten. Jag vaknade inte ens när vi stod i Boden."},
     {"id": "u-ahl-regel", "person": "ahl", "titel": "Fru Ahl om mellandörren", "text": "Mellandörren? Den var reglad från min sida hela natten. Jag rörde den inte."},
-    {"id": "u-ahl-lykta", "person": "ahl", "titel": "Fru Ahl om stoppet i Boden", "kraver": ["u-ahl-sov", "f-tidtabell"], "text": "Boden? Det var alldeles stilla på stationen. Bara stinsens lykta som lyste in genom isen på rutan – ganska länge."},
+    {"id": "u-ahl-lykta", "person": "ahl", "titel": "Fru Ahl om stoppet i Boden", "text": "Boden? Det var alldeles stilla på stationen. Bara stinsens lykta som lyste in genom isen på rutan – ganska länge."},
+    {"id": "u-ahl-berg", "person": "ahl", "titel": "Fru Ahl om Berg", "text": "Nej. Namnet säger mig ingenting."},
+    {"id": "u-ahl-vaken", "person": "ahl", "titel": "Fru Ahl medger att hon var vaken", "kraver": ["f-ahl-vaken"], "text": "Jag … jag vaknade väl till. På ett tåg vet man knappt själv när man sover. Jag såg ljuset på rutan, det är allt."},
+    {"id": "u-ahl-firman", "person": "ahl", "titel": "Fru Ahl medger att hon kände Berg", "kraver": ["f-ahl-firman"], "text": "Ahl & Söner var min mans firma. Berg begärde den i konkurs för två år sedan. Jag ville slippa tala om det."},
     {"id": "u-nyq-duns", "person": "nyqvist", "titel": "Fröken Nyqvist om dunsen", "text": "Jag var på väg till toaletten. Precis när tåget ryckte igång efter Boden – klockan var 01.25, jag tittade på mitt ur – hörde jag en tung duns inifrån kupé 3."},
     {"id": "u-nyq-korridor", "person": "nyqvist", "titel": "Fröken Nyqvist om korridoren", "text": "Korridoren var tom. Jag såg ingen komma eller gå, och alla kupédörrar var stängda."},
     {"id": "u-sun-kort", "person": "sundin", "titel": "Sundin om natten", "text": "Jag spelade kort med konduktören här i restaurangvagnen från halv ett till två. Hela tiden, utan uppehåll."},
@@ -144,12 +192,14 @@ forhor = {"id": "forhoret", "namn": "Förhör", "mekanik": "forhor", "payload": 
     {"id": "u-sun-patiens", "person": "sundin", "titel": "Sundin om stoppet", "kraver": ["f-sundin-patiens"], "text": "Konduktören gick ut när vi stod i Boden, ja, det hade jag glömt. Jag lade patiens tills han kom tillbaka. Olsson stod där bakom disken hela tiden."},
     {"id": "u-ols", "person": "olsson", "titel": "Olsson om herr Sundin", "text": "Herr Sundin satt vid bord 4 hela natten. Han lämnade aldrig vagnen, inte ens när konduktören gick ut i Boden. Jag höll ögonen på honom – han hade obetalda notor."},
     {"id": "u-lind-perrong", "person": "lind", "titel": "Lind om stoppet", "text": "Jag var ute på perrongen i Boden från 01.10 till 01.25. Jag hoppade på i främsta vagnen när vi rullade och gick bakåt genom postvagnen. Strax efter halv två var jag tillbaka hos herr Sundin – genom sovvagnen gick jag inte."},
-    {"id": "u-lind-kedja", "person": "lind", "titel": "Lind om morgonen", "text": "Strax efter sex skottade jag snö på plattformen bakom vagnen och gick sedan in genom bakdörren, raka vägen till kupé 3 – herr Berg hade bett att bli väckt i god tid före Narvik. Klockan 06.10 fick jag klippa kedjan till kupé 3. Fem minuter senare knackade jag på hos fru Ahl – och såg själv hur hon hakade av sin egen säkerhetskedja inifrån. Jag såg mig om där inne: fönstret var fastfruset som alla andra, och mot kupé 1 finns bara en hel vägg. Den kupén har stått tom och låst hela resan."}
+    {"id": "u-lind-morgon", "person": "lind", "titel": "Lind om morgonen", "text": "Strax efter sex skottade jag snö på plattformen bakom vagnen och gick sedan in genom bakdörren, raka vägen till kupé 3 – herr Berg hade bett att bli väckt i god tid före Narvik. Klockan 06.10 fick jag klippa kedjan till kupé 3."},
+    {"id": "u-lind-kedja", "person": "lind", "titel": "Lind om kupé 2", "text": "Klockan 06.15 knackade jag på hos fru Ahl – och såg själv hur hon hakade av sin egen säkerhetskedja inifrån. Jag såg mig om där inne: fönstret var fastfruset som alla andra, och mot kupé 1 finns bara en hel vägg. Den kupén har stått tom och låst hela resan."}
   ],
   "motsagelser": [
-    {"id": "m-ahl", "par": [["u-ahl-sov", "u-ahl-lykta"]], "ger_fynd": "f-ahl-vaken", "text": "Fru Ahl säger att hon sov oavbrutet – men hon minns stinsens lykta som lyste in ”ganska länge” under stoppet i Boden. Hon var vaken."},
-    {"id": "m-sundin", "par": [["u-sun-kande", "f-skuldsedel"]], "ger_fynd": "f-sundin-motiv", "text": "Sundin påstår att han knappt kände Berg – men han var skyldig honom trehundra kronor."},
-    {"id": "m-kortspel", "par": [["u-sun-kort", "u-lind-perrong"], ["u-sun-kort", "u-ols"]], "ger_fynd": "f-sundin-patiens", "text": "Sundin säger att han spelade kort med konduktören hela tiden – men Lind var ute på perrongen i Boden 01.10–01.25."}
+    {"id": "m-ahl", "person": "ahl", "reaktion": "Fru Ahl öppnar munnen och stänger den igen.", "par": [["u-ahl-sov", "u-ahl-lykta"]], "ger_fynd": "f-ahl-vaken", "text": "Fru Ahl säger att hon sov oavbrutet – men hon minns stinsens lykta som lyste in ”ganska länge” under stoppet i Boden. Hon var vaken."},
+    {"id": "m-ahl-berg", "person": "ahl", "reaktion": "Fru Ahl ser länge på protokollet innan hon svarar.", "par": [["u-ahl-berg", "f-konkurs"]], "ger_fynd": "f-ahl-firman", "text": "Fru Ahl säger att namnet Berg inte säger henne någonting – men han drev Ahl & Söner i konkurs, och någon har strukit under hennes efternamn."},
+    {"id": "m-sundin", "person": "sundin", "reaktion": "Sundin slutar blanda. Ett kort faller ner på golvet.", "par": [["u-sun-kande", "f-skuldsedel"]], "ger_fynd": "f-sundin-motiv", "text": "Sundin påstår att han knappt kände Berg – men han var skyldig honom trehundra kronor."},
+    {"id": "m-kortspel", "person": "sundin", "reaktion": "Sundin tänker efter och rycker på axlarna.", "par": [["u-sun-kort", "u-lind-perrong"], ["u-sun-kort", "u-ols"]], "ger_fynd": "f-sundin-patiens", "text": "Sundin säger att han spelade kort med konduktören hela tiden – men Lind var ute på perrongen i Boden 01.10–01.25."}
   ],
   "fel_text": "Strand skakar på huvudet: ”De två kan mycket väl vara sanna samtidigt.” Ingen motsägelse – försök med något annat."
 }}
@@ -171,6 +221,7 @@ fall["fynd"] = [
   {"id": "f-notan", "titel": "Notorna vid bord 4", "ikon": "🧾", "typ": "stod", "galler": ["sundin"], "text": "Olssons notor: kaffe 00.40, konjak 01.15, kaffe och smörgås 01.50 vid bord 4, signerade när de bars fram."},
   {"id": "f-ahl-kedja", "titel": "Fru Ahls kedja", "ikon": "🔗", "typ": "nyckel", "galler": ["ahl"], "text": "Konduktör Lind såg kl. 06.15 hur fru Ahl själv hakade av säkerhetskedjan på kupé 2 – inifrån."},
   {"id": "f-ahl-vaken", "titel": "Lyktan i Boden", "ikon": "🏮", "typ": "nyckel", "galler": ["ahl"], "text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta under stoppet i Boden."},
+  {"id": "f-ahl-firman", "titel": "Fru Ahl ljög om Berg", "ikon": "🖋️", "typ": "stod", "galler": ["ahl"], "text": "Fru Ahl sa att Bergs namn inte sa henne någonting – men han drev hennes mans firma, Ahl & Söner, i konkurs 1932.", "forklaring": "Motivet. Det bevisar inget ensamt – Sundin hade också ett motiv, och ljög också om Berg."},
   {"id": "f-sundin-motiv", "titel": "Sundin ljög om Berg", "ikon": "🃏", "typ": "avledande", "galler": ["sundin"], "text": "Sundin sa att han knappt kände Berg – men han var skyldig honom 300 kronor.", "forklaring": "Sundin ljög av skam, inte av skuld. Han lämnade aldrig restaurangvagnen."},
   {"id": "f-sundin-patiens", "titel": "Patiensen", "ikon": "🂡", "typ": "bakgrund", "galler": ["sundin"], "text": "Sundin spelade inte kort med konduktören hela natten – under stoppet i Boden lade han patiens, inför Olsson.", "forklaring": "En oskyldig felsägning: Sundin mindes fel, men Olsson såg honom hela tiden."}
 ]
@@ -240,7 +291,7 @@ fall["aterkoppling"] = {
     {"text": "Kupé 2:s egen korridordörr var hakad inifrån tills fru Ahl hakade av den kl. 06.15. Den som gick via kupé 2 måste ha stannat där – och där fanns bara fru Ahl.", "fynd": ["f-ahl-kedja"]},
     {"text": "Fru Ahl påstår att hon sov oavbrutet, men hon minns stinsens lykta i Boden. Hon var vaken när fröken Nyqvist hörde dunsen kl. 01.25 – mitt i läkarens tidsfönster.", "fynd": ["f-ahl-vaken", "f-duns", "f-dodstid"]},
     {"text": "Sundin ljög om skulden och mindes fel om kortspelet, men Olsson såg honom i restaurangvagnen hela natten. Lind var på perrongen, och ingen huvudnyckel rår på en kedja.", "fynd": ["f-sundin-alibi", "f-sundin-patiens", "f-skuldsedel"]},
-    {"text": "Fru Ahl är skyldig. Berg hade drivit hennes makes firma i konkurs. Hon knackade på mellandörren, Berg drog undan sin regel – och efter slaget reglade hon sin egen sida igen.", "fynd": ["f-konkurs"]}]}
+    {"text": "Fru Ahl är skyldig. Berg hade drivit hennes makes firma i konkurs. Hon knackade på mellandörren, Berg drog undan sin regel – och efter slaget reglade hon sin egen sida igen.", "fynd": ["f-konkurs", "f-ahl-firman"]}]}
 
 # Miljöljud per rum (se js/ljud.js)
 LJUD = {"kupe3": ["tag"], "korridoren": ["tag", {"typ": "vind", "styrka": 0.6}], "restaurangvagnen": ["tag"]}

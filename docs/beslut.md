@@ -916,3 +916,14 @@ Före- och efterbilder: `docs/bilder/filmisk-grafik/`.
 - **Balsalen (fall 8):** bord med champagne vid dörren till galleriet, i linje med hovmästarens vittnesmål, stolar längs väggen och två kandelabrar (synliga lågor utan egen ljuskälla, `lampa: false`, så att mobilen inte får fler lampor att räkna på). Inga nya personer, så inga alibin påverkas.
 - **Mobilvyn:** hela uppdraget och fallets namn syns. I stående mobil skrivs fallets nummer inte ut högst upp. ”Nytt fynd” ligger över bokens rubrikrad i stället för över texten, och ledtrådarna numreras en gång.
 - **Inte ändrat:** texter, ledtrådar, fynd, lösningar och poäng.
+
+## Förhör ansikte mot ansikte, försök i fall 2 (december 2026) – godkänt av Martin 30 december
+
+Ny mekanik på prov i *Nattåget mot Narvik*. Övriga fall är orörda.
+
+- **Frågor:** den som förhörs vänder sig mot spelaren, eller så flyttas blicken till platsen mitt emot om personen sitter. Spelaren väljer frågor, och samtalet finns kvar när man kommer tillbaka. Vissa frågor öppnas först av ett fynd eller ett svar. Då tänds markören ovanför personen igen, och ett meddelande säger i vilket rum det finns en ny fråga, aldrig till vem.
+- **Invänd i samtalet:** spelaren trycker *Invänd* på ett svar och lägger fram ett fynd eller en annan utsaga. En riktig motsägelse får personen att reagera och medge något. Fel invändning kostar ingenting. Några fynd ger ett eget svar.
+- **Boken:** fliken Förhör finns kvar, och det går lika bra att invända där. Läget är gemensamt.
+- **Ingen fråga kan missas:** alla frågor går att ställa, i valfri ordning, och räknaren *Fynd* och lampans gratis tips tar hänsyn till dem.
+- **Nytt i fallet:** fru Ahl påstår att Bergs namn inte säger henne någonting, vilket konkursprotokollet motsäger (fyndet *Fru Ahl ljög om Berg*). Motivet syns därmed redan under utredningen och inte först i upplösningen. Det är inget bevis: Sundin ljög om samma sak. Linds berättelse om morgonen är delad på två frågor. Lösning, bevis, ledtrådar och poäng är oförändrade.
+- **Kvar att bestämma:** om mekaniken ska införas i fler fall (närmast fall 7) efter Martins provspelning.

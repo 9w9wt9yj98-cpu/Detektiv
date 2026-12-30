@@ -410,6 +410,35 @@ legend small { font-weight: 400; color: var(--brun3); }
 @media (max-width: 480px) { .pk-ga { min-height: 44px; padding: 6px 13px; } }
 .pekare { margin: 4px 0 6px; padding: 6px 8px; background: rgba(122,46,31,.08); border-left: 3px solid var(--rod); font-size: 15px; }
 .visa-losning { text-align: center; margin: 10px 0 0; }
+/* Förhör ansikte mot ansikte: personen syns ovanför kortet (stående) eller till vänster om det (liggande och dator) */
+.forhorskort { align-items: flex-end; background: linear-gradient(180deg, rgba(10,8,6,0) 38%, rgba(10,8,6,.55)); padding-left: 8px; padding-right: 8px; padding-bottom: calc(8px + var(--sakert-botten)); }
+.forhorskort .modal { height: 56%; max-width: 520px; padding: 0; overflow: hidden; border-top: 3px solid var(--massing); }
+.fh, .fh-kropp { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.fh-kropp { flex: 1; }
+.fh-topp { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid rgba(74,61,51,.22); }
+.fh-topp > div { flex: 1; min-width: 0; } .fh-topp h3 { margin: 0; font-size: 18px; } .fh-topp .medaljong { width: 36px; height: 36px; font-size: 13px; }
+.fh-logg { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px; }
+.fh-berattare { margin: 4px 0 8px; font-size: 15px; font-style: italic; color: var(--brun3); }
+.fh-jag { width: fit-content; max-width: 86%; margin: 10px 0 6px auto; padding: 7px 12px; border-radius: 12px 12px 3px 12px; background: var(--brun); color: var(--papper); font: 400 14.5px/1.4 var(--sans); }
+.fh-svar { max-width: 94%; margin: 0 0 6px; padding: 9px 12px; border-radius: 12px 12px 12px 3px; background: #fbf4e2; border: 1.5px solid #c9ad7a; }
+.fh-svar blockquote { margin: 0; font-size: 16px; line-height: 1.45; }
+.fh-svar blockquote::before { content: '”'; } .fh-svar blockquote::after { content: '”'; }
+.fh-invand { display: block; min-height: 34px; margin: 4px -6px -4px auto; padding: 4px 10px; border: 0; background: none; color: var(--rod); font: 600 13.5px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fh-motsagd { display: block; width: fit-content; margin: 4px 0 0 auto; font: 600 12px var(--sans); color: var(--brun3); }
+.fh-genombrott { margin: 10px 0 6px; padding: 9px 12px; border-left: 4px solid var(--rod); background: rgba(122,46,31,.1); } .fh-genombrott p { margin: 0; font-size: 15px; }
+.fh-fynd { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 4px 0 8px; font: 400 13.5px var(--sans); color: var(--brun2); }
+.fh-fragor { display: grid; gap: 6px; padding: 8px 12px 10px; border-top: 1px solid rgba(74,61,51,.22); background: rgba(181,141,70,.1); }
+.fh-fraga { min-height: 40px; padding: 7px 12px; text-align: left; border: 1.5px solid var(--massing); border-radius: 6px; background: var(--papper); color: var(--black); font: 600 14.5px/1.3 var(--sans); cursor: pointer; }
+.fh-tomt { margin: 2px 0; font-size: 14.5px; font-style: italic; color: var(--brun3); }
+.fh-rubrik { margin: 10px 0 6px; font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--brun3); }
+.fh-val { display: block; width: 100%; margin: 0 0 6px; padding: 8px 11px; text-align: left; border: 1px solid rgba(110,95,82,.45); border-radius: 6px; background: var(--papper); color: var(--black); cursor: pointer; }
+.fh-val strong { display: flex; align-items: center; gap: 6px; font: 600 14.5px var(--sans); } .fh-val span { font-size: 14.5px; line-height: 1.35; }
+.fh-post.ny { animation: in .35s ease-out; }
+@media (orientation: landscape) {
+  .forhorskort { align-items: center; justify-content: flex-end; background: linear-gradient(90deg, rgba(10,8,6,0) 45%, rgba(10,8,6,.55)); }
+  .forhorskort .modal { width: 48%; height: min(100%, 640px); }
+}
+
 .replik { margin: 10px 0; padding: 10px 14px; background: #f7eed8; border-left: 4px solid var(--massing); font-style: italic; font-size: 17px; border-radius: 0 6px 6px 0; }
 .pamin { margin: 8px 0; font-size: 15px; } .pamin summary { cursor: pointer; font-weight: 600; color: var(--brun2); }
 .facit h2 { margin: 4px 0 8px; color: var(--rod); }
