@@ -100,6 +100,12 @@ for (const m of f.moment) {
       if (ia.text) rad += `: ${ia.text}`;
       p(rad);
       if (ia.kraver) p(`  - *Texten och fynden får spelaren först när spelaren har ${krav(ia.kraver)}. Innan dess: ${ia.last_text}*`);
+      for (const q of ia.forhor?.fragor || []) {
+        p(`  - Fråga: ”${q.text}”${q.kraver ? ` *(kan ställas först när spelaren har ${krav(q.kraver)})*` : ''}${q.svar ? ` – svar: ”${q.svar}”` : ''}`);
+        for (const g of [].concat(q.ger_material || [])) p(`    - Svaret är ${namnPa(g)}.`);
+        for (const g of [].concat(q.ger_fynd || [])) p(`    - Ger fyndet **${fynd.get(g).titel}**: ${fynd.get(g).text}`);
+      }
+      for (const [g, svar] of Object.entries(ia.forhor?.visa || {})) p(`  - Om spelaren lägger fram fyndet **${fynd.get(g).titel}**: ”${svar}”`);
       for (const g of [].concat(ia.ger_fynd || [])) { const x = fynd.get(g); p(`  - Ger fyndet **${x.titel}**: ${x.text}`); }
       for (const g of [].concat(ia.ger_material || ia.material || [])) if (dokument.has(g) || utsaga.has(g)) p(`  - Ger ${namnPa(g)} till anteckningsboken.`);
     }

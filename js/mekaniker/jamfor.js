@@ -1,9 +1,8 @@
 // Förhör och dokument: markera två utsagor, textstycken eller fynd som inte kan vara sanna samtidigt – ”Invänd!”.
 import { har, fyndMap } from '../motor/fall.js';
 import { vagTill, pekarText } from '../motor/vagledning.js';
+import { mekLage, provaInvandning } from '../motor/forhor.js';
 import { esc, medaljong, dokIkon, fyndIkon, html, $, $$ } from '../vyer/gemensamt.js';
-
-const nyckel = (a, b) => [a, b].sort().join('|');
 
 export function status(m, st) {
   const s = st.mek?.[m.id] || {};
@@ -16,8 +15,7 @@ export function status(m, st) {
 export function rendera(sida, m, ctx) {
   const { f, st } = ctx;
   const p = m.payload;
-  st.mek[m.id] ||= { hittade: [], markerade: [], dok: null };
-  const ms = st.mek[m.id];
+  const ms = mekLage(m, st);
   const fynd = fyndMap(f);
   const person = Object.fromEntries(f.personer.map((x) => [x.id, x]));
   const dokument = p.visning === 'dokument';
@@ -102,16 +100,15 @@ export function rendera(sida, m, ctx) {
 
   function invand() {
     if (valda.length !== 2) return;
-    const k = nyckel(valda[0], valda[1]);
-    const traff = (p.motsagelser || []).find((x) => x.par.some(([a, b]) => nyckel(a, b) === k));
-    if (!traff) {
+    const { typ, traff } = provaInvandning(m, st, valda[0], valda[1]);
+    if (typ === 'fel') {
       ms.fel = (ms.fel || 0) + 1;
       besked = { ok: false, text: p.fel_text || 'De två kan mycket väl vara sanna samtidigt. Ingen motsägelse – försök med något annat.' };
       rita();
       $('.jf-val', sida)?.classList.add('skaka');
       return;
     }
-    if (ms.hittade.includes(traff.id)) { besked = { ok: true, text: 'Den motsägelsen har du redan hittat.' }; valda = []; rita(); return; }
+    if (typ === 'redan') { besked = { ok: true, text: 'Den motsägelsen har du redan hittat.' }; valda = []; rita(); return; }
     ms.hittade.push(traff.id);
     valda = [];
     besked = { ok: true, text: 'Invändning! ' + traff.text };

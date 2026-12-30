@@ -36,7 +36,7 @@ Ett pusselspel med logik, observation och deduktion i klassisk deckarmiljö i st
 | `js/tre/modeller.js` | Den verkliga stilen (standard, se `js/tre/stil.js`): ersätter ett föremåls utseende med en glTF-modell ur `modeller/` (fältet `objekt.modell`). Källor och licenser i `modeller/KALLOR.md`. |
 | `js/ljud.js` | Miljöljud och effekter, syntetiserade med Web Audio (inga ljudfiler). |
 | `js/vyer/` | Meny, presentation, utredning, anteckningsbok, anklagelse och upplösning. |
-| `js/mekaniker/` | Mekanikerna i anteckningsboken: logikrutnät (`logikrutnat.js`), förhör/dokument (`jamfor.js`), bildjämförelse (`bildjamforelse.js`) och tidslinje (`tidslinje.js`). |
+| `js/mekaniker/` | Mekanikerna i anteckningsboken: logikrutnät (`logikrutnat.js`), förhör/dokument (`jamfor.js`; samtalen i rummet ligger i `js/vyer/forhor.js`), bildjämförelse (`bildjamforelse.js`) och tidslinje (`tidslinje.js`). |
 | `verktyg/fall/*.py` | Källor för fall 2 och senare – genererar `fall/*.json`. Ändra i `.py`-filen och kör den; ändras bara JSON-filen skrivs ändringen över nästa gång. Fall 1 och 3 saknar källa och redigeras direkt i JSON. |
 | `verktyg/` | `validera_fall.mjs` (validerar alla fall, bevisar att rutnät har exakt en lösning och att varje ledtråd behövs), `release.mjs` (service workerns cacheversion och fillista) och `verifiera_fall3.py`. |
 | `verktyg/spelarvy.mjs` | Spelarvy för blindtest: `node verktyg/spelarvy.mjs <fall-id>` skriver allt spelaren kan se i ett fall, utan facit (lösning, rätta svar, motsägelser, ledtrådar, villospårsmärkning); `--slutsatser` ger slutsatsfrågorna utan svar och `--ledtradar` ledtrådarna i lampan. |
@@ -59,6 +59,10 @@ Utöver fälten i [designförslaget](docs/forslag-v1.md#13-dataformat-för-fall-
 - `meta.fria_gissningar: true` gör fallet till övning: felgissningar räknas men kostar inga poäng (fall 1).
 - `slutsatser[].slutsats` ska stänga *frågan*, inte fallet: den får inte namnge eller ringa in den skyldige. Det steget är spelarens.
 - `interaktiv.kraver` låser det en person eller ett föremål ger tills spelaren har fynden/materialet. Innan dess visas `last_text` (krävs), och `upplast_text` är meddelandet när låset släpper. Lampans tips visar vägen (fall 9, Sune).
+- `interaktiv.forhor` gör en person till någon man förhör ansikte mot ansikte (fall 2, `js/vyer/forhor.js` och `js/motor/forhor.js`). Objektets id ska vara personens id.
+  - `fragor[]`: `{ id, text, ger_material?, ger_fynd?, svar?, kraver? }`. Svaret är utsagorna i `ger_material`, eller `svar` för ett svar som inte skrivs in i boken. En fråga med `kraver` visas först när spelaren har det som krävs.
+  - `visa`: `{ fynd-id: svar }` när spelaren lägger fram ett fynd som inte är en motsägelse. `annars`: allmänna svar när en invändning inte håller.
+  - Motsägelserna ligger som förut i momentet `forhor` och delas med boken. För personer med `forhor` behövs också `person` (den som motsägs; varje `par` börjar med den personens utsaga), och `reaktion` är valfri. Utsagor med `kraver` på motsägelsens fynd blir personens svar på invändningen.
 - `rum.vagg_sidor`: enstaka väggar kan visa en vinterpark i stället för rummets vanliga vägg, t.ex. `{ "S": "park" }` (fall 12).
 - En `person` med `kon: "k"` kan ha `kjol: "lang"` (fotsid, för fall före ungefär 1915; bara stående, i den verkliga stilen).
 - `rum.ljud`: miljöljud, t.ex. `["tag", {"typ": "vind", "styrka": 0.6}]`. Typer: `vind`, `storm`, `tag`, `tick`, `brasa`, `dropp`, `hav`, `faglar`, `syrsor` (se `js/ljud.js`; validatorn kontrollerar namnen).

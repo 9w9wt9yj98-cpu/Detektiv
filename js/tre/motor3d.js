@@ -142,7 +142,7 @@ export class Rum3D {
     // Sikta på ca 60° horisontellt synfält, men högst 100° vertikalt (porträttläge)
     const asp = w / h;
     const vert = (2 * Math.atan(Math.tan(rad(30)) / asp) * 180) / Math.PI;
-    this.kamera.fov = Math.max(60, Math.min(100, vert));
+    this._basFov = this.kamera.fov = Math.max(60, Math.min(100, vert));
     this.kamera.updateProjectionMatrix();
   }
 
@@ -1533,9 +1533,57 @@ export class Rum3D {
     }
   }
 
-  markera(id) {
+  markera(id, klar = true) {
     const p = this.hittaInteraktiv(id);
-    if (p) p.inspekterad = true;
+    if (p) p.inspekterad = klar;
+  }
+  /** Förhör: spelaren står stilla medan blicken och zoomen glider till personens ansikte, i den del av bilden som kortet lämnar fri. */
+  borjaSamtal(id) {
+    const p = this.hittaInteraktiv(id); if (!p) return;
+    this.kontroller.aktiv = false; this.kontroller.nollstall();
+    const c = this.kamera.position, g = p.grupp;
+    this.samtal = { post: p, pitch: this.pitch, yaw: this.yaw, hem: [c.x, c.z] };
+    const o = g.getWorldPosition(new THREE.Vector3()), v = new THREE.Euler().setFromQuaternion(g.getWorldQuaternion(new THREE.Quaternion()), 'YXZ').y;
+    const mot = Math.atan2(c.x - o.x, c.z - o.z), diff = Math.atan2(Math.sin(mot - v), Math.cos(mot - v));
+    if (p.def.pose === 'sitta') { // den som sitter kan inte vända sig: flytta blicken till platsen mitt emot
+      if (Math.abs(diff) > 0.6) this.samtal.plats = [o.x + Math.sin(v + 0.22) * 1.35, o.z + Math.cos(v + 0.22) * 1.35];
+    } else this.samtal.vrid = g.rotation.y + diff * 0.88;
+  }
+  slutaSamtal() {
+    if (!this.samtal) return;
+    this._aterPitch = { mal: this.samtal.pitch, kvar: 0.7 };
+    if (this.samtal.plats) { [this.kamera.position.x, this.kamera.position.z] = this.samtal.hem; this.yaw = this.samtal.yaw; } // tillbaka dit spelaren stod
+    this.samtal = null;
+    this.kontroller.aktiv = this.kor;
+  }
+  _stegaSamtal(dt) {
+    const k = this._lugn ? 1 : 1 - Math.exp(-7 * dt);
+    let fov = this._basFov;
+    if (this.samtal) {
+      const h = this.samtal.post.halo, c = this.kamera.position, { plats, vrid } = this.samtal;
+      if (plats) { c.x += (plats[0] - c.x) * k; c.z += (plats[1] - c.z) * k; }
+      if (vrid !== undefined) {
+        const g = this.samtal.post.grupp;
+        g.rotation.y += (vrid - g.rotation.y) * k * 0.6;
+        if (Math.abs(vrid - g.rotation.y) < 0.02) { g.rotation.y = vrid; delete this.samtal.vrid; this.renderer.shadowMap.needsUpdate = true; } // skuggan följer med
+      }
+      const dx = h.position.x - c.x, dz = h.position.z - c.z, d = Math.max(0.6, Math.hypot(dx, dz));
+      const liggande = this.kamera.aspect > 1;
+      // Hur många meter av personen som ska rymmas i bildhöjden, och var i bilden (−1…1) ansiktet hamnar
+      fov = Math.min(this._basFov, Math.max(26, (2 * Math.atan((liggande ? 0.62 : 0.95) / d) * 180) / Math.PI));
+      const t = Math.tan(rad(fov) / 2);
+      const malYaw = Math.atan2(-dx, -dz) - (liggande ? Math.atan(0.44 * t * this.kamera.aspect) : 0);
+      const malPitch = Math.atan2(h.userData.y0 - 0.36 - c.y, d) - Math.atan((liggande ? 0.12 : 0.5) * t);
+      const dy = Math.atan2(Math.sin(malYaw - this.yaw), Math.cos(malYaw - this.yaw));
+      this.yaw += dy * k; this.pitch += (malPitch - this.pitch) * k;
+      this.uppdateraKamera();
+    } else if (this._aterPitch) {
+      this.pitch += (this._aterPitch.mal - this.pitch) * k;
+      this._aterPitch.kvar -= dt;
+      if (this._lugn || this._aterPitch.kvar <= 0) this._aterPitch = null;
+      this.uppdateraKamera();
+    }
+    if (Math.abs(fov - this.kamera.fov) > 0.02) { this.kamera.fov += (fov - this.kamera.fov) * k; this.kamera.updateProjectionMatrix(); }
   }
 
   reageraPerson(id) {
@@ -1572,7 +1620,7 @@ export class Rum3D {
     this.uppdateraKamera();
   }
 
-  starta() { if (this.kor) return; if (this.tappad) { this._startaIgen = true; return; } this.kor = true; this.kontroller.aktiv = true; this.forraT = performance.now(); requestAnimationFrame(this._loop); }
+  starta() { if (this.kor) return; if (this.tappad) { this._startaIgen = true; return; } this.kor = true; this.kontroller.aktiv = !this.samtal; this.forraT = performance.now(); requestAnimationFrame(this._loop); }
   pausa() { this._startaIgen = false; this.kor = false; this.kontroller.aktiv = false; this.kontroller.nollstall(); }
 
   loop() {
@@ -1584,6 +1632,7 @@ export class Rum3D {
     this.forraT = nu; this.tid += dt;
     const t = this.tid;
     this.stega(dt);
+    this._stegaSamtal(dt);
     // Animera svängdörrar och ryckningar i låsta dörrar
     let behovSynl = false;
     for (const d of new Set(this.dorrar.values())) {
@@ -1625,7 +1674,7 @@ export class Rum3D {
     const k = this.kamera.position;
     for (const post of this.interaktiva.values()) {
       const { halo, inspekterad, def } = post;
-      if (!this.arSynligPost(post)) { halo.visible = false; continue; }
+      if (this.samtal || !this.arSynligPost(post)) { halo.visible = false; continue; }
       const bas = halo.userData.bas;
       // Undersökta ledtrådar får ingen markör. Övriga tonas in när man närmar sig, och den man tittar på
       // blir lite större och guppar.

@@ -100,6 +100,24 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
       if (o.interaktiv?.kraver && !o.interaktiv.last_text) varna(f.id, `${m.id}/${o.id} har kraver men saknar last_text`);
       lista(o.interaktiv?.ger_fynd).forEach((i) => kollaFynd(i, `${m.id}/${o.id}`));
       lista(o.interaktiv?.ger_material).forEach((i) => { if (!mat[i]) varna(f.id, `${m.id}/${o.id} ger okänt material ${i}`); });
+      const fh = o.interaktiv?.forhor;
+      if (fh) {
+        const var_ = `${m.id}/${o.id} förhör`;
+        if (!personId.has(o.id)) varna(f.id, `${var_}: ${o.id} finns inte bland personerna`);
+        if (new Set(fh.fragor.map((q) => q.id)).size !== fh.fragor.length) varna(f.id, `${var_}: dubbla fråge-id:n`);
+        for (const q of fh.fragor) {
+          if (!q.text) varna(f.id, `${var_}: frågan ${q.id} saknar text`);
+          if (!q.svar && !lista(q.ger_material).length) varna(f.id, `${var_}: frågan ${q.id} får inget svar`);
+          lista(q.kraver).forEach((i) => kollaId(i, `${var_} ${q.id} kraver`));
+          lista(q.ger_fynd).forEach((i) => kollaFynd(i, `${var_} ${q.id}`));
+          lista(q.ger_material).forEach((i) => { if (mat[i]?.person !== o.id) varna(f.id, `${var_}: ${q.id} ger ${i}, som inte är en utsaga av ${o.id}`); });
+        }
+        Object.keys(fh.visa || {}).forEach((i) => kollaFynd(i, `${var_} visa`));
+        if (!fh.annars?.length) varna(f.id, `${var_} saknar svar i annars`);
+        // Förhöret måste veta vem som motsägs: varje par börjar med den personens utsaga.
+        const utsagor = f.moment.flatMap((x) => (x.payload?.motsagelser || []).filter((y) => y.par.flat().some((i) => mat[i]?.person === o.id)));
+        for (const x of utsagor) if (!personId.has(x.person) || !x.par.every((p) => mat[p[0]]?.person === x.person)) varna(f.id, `${var_}: motsägelsen ${x.id} ska ha person, och varje par ska börja med den personens utsaga`);
+      }
       if (o.gar_till && !f.moment.some((x) => x.id === o.gar_till)) varna(f.id, `${m.id}/${o.id} går till okänt rum ${o.gar_till}`);
     }
   }
@@ -109,7 +127,7 @@ for (const kap of index.kapitel) for (const post of kap.fall) {
     const lagg = (id) => { if (id && !har.has(id)) { har.add(id); andrat = true; } };
     for (const m of f.moment) {
       if (!alla(m.last_upp_av)) continue;
-      for (const o of m.payload?.rum?.objekt || []) { if (!alla(o.interaktiv?.kraver)) continue; lista(o.interaktiv?.ger_fynd).forEach(lagg); lista(o.interaktiv?.ger_material).forEach(lagg); }
+      for (const o of m.payload?.rum?.objekt || []) { if (!alla(o.interaktiv?.kraver)) continue; for (const d of [o.interaktiv, ...(o.interaktiv?.forhor?.fragor || [])]) if (alla(d?.kraver)) { lista(d?.ger_fynd).forEach(lagg); lista(d?.ger_material).forEach(lagg); } }
       if (m.payload?.ger_fynd_nar_lost) lagg(m.payload.ger_fynd_nar_lost);
     }
     for (const [id, x] of Object.entries(mat)) if (x.kraver && alla(x.kraver)) lagg(id);

@@ -89,6 +89,19 @@ export async function inspektera(p, id) {
   await p.locator('.modal-bakgrund.oppen').first().waitFor({ timeout: 4000 * TID });
   await vanta(150);
 }
+/** Förhör en person i rummet: ställer alla frågor som går att ställa (även de som öppnas under samtalet) och lämnar kortet öppet. */
+export async function forhor(p, id, { redanOppet = false } = {}) {
+  if (!redanOppet) await inspektera(p, id);
+  let antal = 0;
+  for (; antal < 12 && await p.locator('.fh-fraga').count(); antal++) { await p.locator('.fh-fraga').first().click(); await vanta(120); }
+  return antal;
+}
+/** Invänd i ett öppet förhör: utsagan `uid` mot fyndet eller utsagan `mot`. Returnerar texten i den senaste posten. */
+export async function invandForhor(p, uid, mot) {
+  await p.locator(`[data-invand="${uid}"]`).click(); await vanta(120);
+  await p.locator(`[data-mot="${mot}"]`).click(); await vanta(250);
+  return p.locator('.fh-post').last().innerText();
+}
 export async function stangKort(p) { await p.locator('.modal-bakgrund.oppen [data-stang]').last().click(); await vanta(250); }
 export async function gaTill(p, dorrId, rumId) {
   const statusFore = await p.evaluate((id) => window.__detektiv.motor.dorrStatus?.(id) || null, dorrId);

@@ -1,10 +1,12 @@
 // Utredningen: förstapersonsvy i 3D med HUD, inspektionskort, anteckningsbok, ledtrådar och anklagelse.
-import { laddaFall, fyndMap, rumMoment, arUpplast, objektUpplast, fallTitel, materialMap, objektGer, rakning, uppdateraHarlett, kallor } from '../motor/fall.js';
+import { laddaFall, fyndMap, rumMoment, arUpplast, objektUpplast, fallTitel, materialMap, objektGer, rakning, uppdateraHarlett, kallor, arEgennamn, rumI } from '../motor/fall.js';
 import { fallData, spara, installningar } from '../motor/lagring.js';
 import { MAX_FEL } from '../motor/poang.js';
 import { bokMoment } from '../mekaniker/index.js';
 import { oppnaAnteckningsbok, oppnaLedtradar } from './anteckningsbok.js';
 import { oppnaAnklagelse, avslutaFall } from './anklagelse.js';
+import { oppnaForhor } from './forhor.js';
+import { forhorKlart, fragaOppen } from '../motor/forhor.js';
 import { startaHandledning } from './handledning.js';
 import { esc, modal, toast, doljToast, lampa, bokIkon, hemIkon, ljudIkon, sokIkon, dorrIkon, lasIkon, fyndIkon, medaljong, $ } from './gemensamt.js';
 import * as ljud from '../ljud.js';
@@ -118,7 +120,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   let modalOppen = 0;
   let nyttToastTimer = null;
   const pausa = () => { modalOppen++; doljToast(); motor.pausa(); fokusKnapp.hidden = true; };
-  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); motor.starta(); } uppdateraHud(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
+  const fortsatt = () => { modalOppen = Math.max(0, modalOppen - 1); if (!modalOppen) { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); motor.slutaSamtal(); motor.starta(); } uppdateraHud(); uppdateraForhorda(); visaFokus(motor.fokus?.def || null, motor.fokus?.nyckel || null); };
 
   const fokusKnapp = $('[data-fokus]', app);
   let fokusDef = null, fokusNyckel = null;
@@ -128,7 +130,9 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     const ds = motor?.dorrStatus?.(nyckel || def.id);
     let ikon = def.funktion === 'anteckningsbok' ? bokIkon() : def.gar_till ? dorrIkon(18) : sokIkon(18);
     let namn = def.funktion === 'anteckningsbok' ? 'Öppna anteckningsboken' : (def.interaktiv?.namn || (def.gar_till ? 'Dörren' : 'Föremålet'));
-    let klar = arInspekterad(aktuelltRum.id, def) && !def.funktion && !def.gar_till;
+    const forhor = def.interaktiv?.forhor && objektUpplast(def, st);
+    if (forhor) namn = `Förhör ${arEgennamn(f, namn) ? namn : namn.charAt(0).toLowerCase() + namn.slice(1)}`;
+    let klar = forhor ? forhorKlart(def, st) : arInspekterad(aktuelltRum.id, def) && !def.funktion && !def.gar_till;
     if (ds) {
       const ger = objektGer(def);
       const harNytt = ger.fynd.some((fid) => !st.fynd.includes(fid)) || ger.material.some((mid) => !st.material.includes(mid));
@@ -141,7 +145,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
       }
       klar = false;
     }
-    fokusKnapp.innerHTML = `<span class="fokus-ikon" aria-hidden="true">${ikon}</span> <span>${esc(namn)}${klar ? ' <small>(undersökt)</small>' : ''}</span>`;
+    fokusKnapp.innerHTML = `<span class="fokus-ikon" aria-hidden="true">${ikon}</span> <span>${esc(namn)}${klar ? ` <small>(${forhor ? 'förhörd' : 'undersökt'})</small>` : ''}</span>`;
     fokusKnapp.classList.toggle('undersokt', klar);
     fokusKnapp.hidden = false;
   }
@@ -170,6 +174,10 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     });
   } catch (e) { console.error(e); behallare.innerHTML = ''; return visaUtan3D(); }
 
+  const forhorda = rum.flatMap((m) => (m.payload.rum.objekt || []).filter((o) => o.interaktiv?.forhor).map((o) => ({ m, o })));
+  /** Markören ovanför den som förhörs släcks när inget nytt finns att fråga, och tänds igen när en ny fråga öppnas. */
+  function uppdateraForhorda() { for (const { m, o } of forhorda) if (objektUpplast(o, st)) motor.markera(motor.husLage ? `${m.id}:${o.id}` : o.id, forhorKlart(o, st)); }
+
   function laddaRum(m, { anvandSparad = false } = {}) {
     aktuelltRum = m;
     st.rum = m.id;
@@ -188,6 +196,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
     ljud.spelaRum(ljudLista(m.payload.rum));
     spara();
     uppdateraHud();
+    uppdateraForhorda();
   }
   laddaRum(aktuelltRum, { anvandSparad: true });
   motor.starta();
@@ -196,7 +205,10 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
   window.addEventListener('pointerdown', vakna); window.addEventListener('keydown', vakna);
 
   const lasbara = rum.flatMap((m) => (m.payload.rum.objekt || []).filter((o) => o.interaktiv?.kraver).map((o) => ({ m, o, nyckel: `obj:${m.id}:${o.id}` })));
-  function upplasta() { return new Set([...f.moment.filter((m) => arUpplast(m, st)).map((m) => m.id), ...lasbara.filter((x) => objektUpplast(x.o, st)).map((x) => x.nyckel)]); }
+  // Frågor som väntar på ett fynd. De som bygger på personens egna svar syns direkt i samtalet och behöver inget meddelande.
+  const foljdfragor = forhorda.flatMap(({ m, o }) => o.interaktiv.forhor.fragor.filter((q) => q.kraver).map((q) => ({ m, o, q, nyckel: `fraga:${m.id}:${o.id}:${q.id}` })));
+  function upplasta() { return new Set([...f.moment.filter((m) => arUpplast(m, st)).map((m) => m.id), ...lasbara.filter((x) => objektUpplast(x.o, st)).map((x) => x.nyckel),
+    ...foljdfragor.filter((x) => fragaOppen(x.q, st)).map((x) => x.nyckel)]); }
   function nyaUpplasningar(fore) {
     for (const m of f.moment) {
       if (!fore.has(m.id) && arUpplast(m, st)) {
@@ -205,14 +217,41 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
       }
     }
     for (const x of lasbara) if (!fore.has(x.nyckel) && arUpplast(x.m, st) && objektUpplast(x.o, st)) toast(x.o.interaktiv.upplast_text || `${x.o.interaktiv.namn} har mer att berätta.`);
+    // Personen nämns inte vid namn: meddelandet får aldrig råka peka ut den skyldige.
+    const ny = foljdfragor.find((x) => !fore.has(x.nyckel) && x.o.id !== iForhor && arUpplast(x.m, st) && fragaOppen(x.q, st));
+    if (ny) toast(`Du har en ny fråga att ställa ${rumI(ny.m)}.`);
   }
 
   let guide = null;
+  let iForhor = null; // id på den som förhörs just nu
+  function forhor(def, nyckel) {
+    modalOppen++; doljToast(); fokusKnapp.hidden = true;
+    iForhor = def.id;
+    motor.borjaSamtal(nyckel);
+    motor.reageraPerson?.(nyckel);
+    let fore = upplasta();
+    oppnaForhor(f, st, def, {
+      ge: (fids, mids) => {
+        const nya = [...fids.filter((x) => !st.fynd.includes(x)), ...mids.filter((x) => !st.material.includes(x))];
+        for (const x of nya) (fynd[x] ? st.fynd : st.material).push(x);
+        return [...nya, ...uppdateraHarlett(f, st)];
+      },
+      onSvar: ({ nytt, genombrott }) => {
+        motor.reageraPerson?.(nyckel);
+        if (genombrott || nytt.some((x) => fynd[x])) ljud.effekt('fynd');
+        nyaUpplasningar(fore); fore = upplasta();
+        uppdateraHud();
+        if (nytt.length) guide?.hande('inspektion');
+      },
+      onStang: () => { iForhor = null; fortsatt(); },
+    });
+  }
   function inspektera(def, { nyckel = null, tvingaKort = false } = {}) {
     if (def.funktion === 'anteckningsbok') { oppnaBok(); return; }
     // Låst person/föremål: visa `last_text`, ge inget och låt markören vara kvar.
     const holler = !objektUpplast(def, st);
     const i = holler ? { ...def.interaktiv, text: def.interaktiv.last_text } : def.interaktiv || {};
+    if (!holler && i.forhor) { forhor(def, nyckel || `${aktuelltRum.id}:${def.id}`); return; }
     const fore = upplasta();
     const ger = holler ? { fynd: [], material: [] } : objektGer(def);
     const nya = ger.fynd.filter((fid) => !st.fynd.includes(fid));
@@ -385,7 +424,7 @@ export async function visaUtredning(app, id, { avbruten = () => false } = {}) {
 
   // Tid och position sparas löpande (position bara på riktigt rumsgolv, inte i trappor/dörrtrösklar)
   let tick = 0;
-  const sparaPosition = () => { if (motor.iAktivtRum()) st.position = motor.position(); };
+  const sparaPosition = () => { if (!motor.samtal && motor.iAktivtRum()) st.position = motor.position(); };
   const timer = setInterval(() => {
     if (document.hidden) return;
     kollaFastnat();
